@@ -11568,7 +11568,21 @@
     }
 
     function getPersistentChordHistory() {
-      try { return JSON.parse(localStorage.getItem(CHORD_HISTORY_KEY) || '{}'); } catch (e) { return {}; }
+      try {
+        const key = (typeof getActiveUserScopePrefix === 'function')
+          ? (getActiveUserScopePrefix() + 'chord_history_v2')
+          : CHORD_HISTORY_KEY;
+        return JSON.parse(localStorage.getItem(key) || '{}');
+      } catch (e) { return {}; }
+    }
+
+    function savePersistentChordHistory(histObj) {
+      try {
+        const key = (typeof getActiveUserScopePrefix === 'function')
+          ? (getActiveUserScopePrefix() + 'chord_history_v2')
+          : CHORD_HISTORY_KEY;
+        localStorage.setItem(key, JSON.stringify(histObj || {}));
+      } catch (e) {}
     }
 
     function recordChordHistoryFromSession() {
@@ -11580,7 +11594,7 @@
         hist[ch].hits += (st.hits || 0);
         hist[ch].attempts += (st.attempts || 0);
       });
-      try { localStorage.setItem(CHORD_HISTORY_KEY, JSON.stringify(hist)); } catch (e) {}
+      savePersistentChordHistory(hist);
     }
 
     function getWeakestChordsList(limit = 3) {
@@ -11593,20 +11607,83 @@
         .slice(0, limit);
     }
 
+    // Server-backed Adaptive Coach Focus: analyzes actual user history across Precision, Timing, Fluency, Reading & Chords
     function renderCoachWeakSpotCard() {
       const card = document.getElementById('coachWeakSpotCard');
       if (!card) return;
-      const weak = getWeakestChordsList(3);
-      if (!weak.length) {
-        card.classList.add('hidden');
-        return;
-      }
-      card.classList.remove('hidden');
+      const metaEl = document.getElementById('coachWeakSpotMeta');
       const titleEl = document.getElementById('coachWeakSpotTitle');
       const descEl = document.getElementById('coachWeakSpotDesc');
-      const summary = weak.map(w => `${w.chord} (${w.acc}%)`).join(' · ');
-      if (titleEl) titleEl.textContent = `Focus Chords: ${summary}`;
-      if (descEl) descEl.textContent = `Your live mic history shows these chords need extra reps. Launch a custom 8-bar transition drill right now.`;
+      const btnWait = document.getElementById('btnDrillWeakSpotsWait');
+      const btnDrill = document.getElementById('btnDrillWeakSpots');
+
+      const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : { verifiedGrade: 1, samples: 0, precision: 0, timing: 0, fluency: 0, reading: 0 };
+      const scorecards = (typeof getDrillScorecardsMap === 'function') ? getDrillScorecardsMap() : {};
+      const weak = getWeakestChordsList(3);
+      const hasHistory = (Number(prof.samples || 0) > 0) || (Object.keys(scorecards).length > 0) || (weak.length > 0);
+
+      card.classList.remove('hidden');
+
+      // 1. Brand-new user with zero server practice history
+      if (!hasHistory) {
+        if (metaEl) metaEl.textContent = 'Ready when you are';
+        if (titleEl) titleEl.textContent = 'Begin Your Learning Journey';
+        if (descEl) descEl.textContent = 'Complete your first lesson or practice run with Live Listen ON so your Coach can analyze your Precision, Timing, Fluency, and chords to build a personal focus plan.';
+        if (btnWait) btnWait.classList.add('hidden');
+        if (btnDrill) btnDrill.classList.add('hidden');
+        return;
+      }
+
+      // 2. Analyze user's server-backed multi-subject gaps against their current Grade target
+      const g = Math.max(1, Math.min(8, Number(prof.verifiedGrade || 1)));
+      const nextUnit = Math.min(8, g + 1);
+      const spec = (typeof QCOACH_GRADE_SPECS !== 'undefined' && QCOACH_GRADE_SPECS[g]) ? QCOACH_GRADE_SPECS[g] : { req: { precision: 65, timing: 60, fluency: 60, reading: 0 } };
+      const req = spec.req;
+      const pVal = Math.round(Number(prof.precision || 0));
+      const tVal = Math.round(Number(prof.timing || 0));
+      const fVal = Math.round(Number(prof.fluency || 0));
+      const rVal = Math.round(Number(prof.reading || 0));
+
+      const gaps = [
+        { key: 'timing', label: 'Timing', val: tVal, target: req.timing, deficit: req.timing - tVal },
+        { key: 'precision', label: 'Precision', val: pVal, target: req.precision, deficit: req.precision - pVal },
+        { key: 'fluency', label: 'Fluency', val: fVal, target: req.fluency, deficit: req.fluency - fVal }
+      ];
+      if (req.reading > 0) {
+        gaps.push({ key: 'reading', label: 'Sight-Reading', val: rVal, target: req.reading, deficit: req.reading - rVal });
+      }
+      const lagging = gaps.filter(x => x.deficit > 0).sort((a, b) => b.deficit - a.deficit);
+      const hasWeakChords = weak.length > 0;
+      const chordSummary = weak.map(w => `${w.chord} (${w.acc}%)`).join(' · ');
+
+      if (btnWait) btnWait.classList.toggle('hidden', !hasWeakChords);
+      if (btnDrill) btnDrill.classList.toggle('hidden', !hasWeakChords);
+
+      if (lagging.length > 0) {
+        const top = lagging[0];
+        if (metaEl) metaEl.textContent = `Based on your server history · Target: Unit ${nextUnit} (Grade ${nextUnit})`;
+        if (top.key === 'timing') {
+          if (titleEl) titleEl.textContent = `Focus on Timing (${top.val}% → Target ${top.target}%)`;
+          if (descEl) descEl.textContent = `Your other skills are tracking well, but Timing is currently holding back your promotion to Unit ${nextUnit}. Practice with Beat Only at 80% tempo and lock your strums cleanly onto Beat 1.${hasWeakChords ? ' Extra chord reps recommended on: ' + chordSummary + '.' : ''}`;
+        } else if (top.key === 'fluency') {
+          if (titleEl) titleEl.textContent = `Focus on Fluency (${top.val}% → Target ${top.target}%)`;
+          if (descEl) descEl.textContent = `Keep your strumming hand moving steadily without pausing between chord changes to unlock Unit ${nextUnit}. Use Wait-for-Me mode on tricky switches, then play at steady tempo.${hasWeakChords ? ' Tricky chords: ' + chordSummary + '.' : ''}`;
+        } else if (top.key === 'reading') {
+          if (titleEl) titleEl.textContent = `Focus on Sight-Reading (${top.val}% → Target ${top.target}%)`;
+          if (descEl) descEl.textContent = `Your playing pillars are strong — build your Treble Staff & Notation accuracy in the Sight-Reading Trainer to unlock Unit ${nextUnit}.`;
+        } else {
+          if (titleEl) titleEl.textContent = hasWeakChords ? `Focus on Precision (${top.val}%) · ${chordSummary}` : `Focus on Chord Precision (${top.val}% → Target ${top.target}%)`;
+          if (descEl) descEl.textContent = `Clean, buzz-free chord shapes are the key to advancing to Unit ${nextUnit}.${hasWeakChords ? ' Launch a custom 8-bar drill on ' + chordSummary + ' right now.' : ' Slow down by 10% and fret each string cleanly close to the fret wire.'}`;
+        }
+      } else if (hasWeakChords) {
+        if (metaEl) metaEl.textContent = 'Based on your server history';
+        if (titleEl) titleEl.textContent = `Polish Chords: ${chordSummary}`;
+        if (descEl) descEl.textContent = `Your Grade ${g} pillars are on track! Give these chords a quick 8-bar transition polish before your Unit ${g} Gate-Pass Exam.`;
+      } else {
+        if (metaEl) metaEl.textContent = `Grade ${g} Pillars Cleared`;
+        if (titleEl) titleEl.textContent = `Ready for Unit ${nextUnit} (Grade ${nextUnit})!`;
+        if (descEl) descEl.textContent = `Your Precision (${pVal}%), Timing (${tVal}%), and Fluency (${fVal}%) all meet the target. Take the Unit ${g} Gate-Pass Exam whenever you're ready to advance.`;
+      }
     }
 
     function launchWeakSpotAutoDrill(useWaitMode = false) {
@@ -12788,9 +12865,7 @@
           if (ls.proficiency && typeof ls.proficiency === 'object') {
             saveProficiencyProfile(ls.proficiency);
           }
-          if (ls.chordHistory && typeof ls.chordHistory === 'object') {
-            localStorage.setItem(CHORD_HISTORY_KEY, JSON.stringify(ls.chordHistory));
-          }
+          savePersistentChordHistory((ls.chordHistory && typeof ls.chordHistory === 'object') ? ls.chordHistory : {});
           const today = new Date().toISOString().slice(0, 10);
           if (ls.todayDate === today) {
             localStorage.setItem('qcoach_today_date', today);
@@ -12800,6 +12875,8 @@
             saveGroupSetlist(ls.setlist);
           }
           localStorage.setItem('qcoach_chord_rush_best_v1', String(Number(ls.chordRushBest || 0)));
+        } else {
+          savePersistentChordHistory({});
         }
         const { data: songRows } = await sb.from('song_progress').select('*').eq('user_id', qcoachCloudUser.id);
         if (Array.isArray(songRows) && songRows.length) {
