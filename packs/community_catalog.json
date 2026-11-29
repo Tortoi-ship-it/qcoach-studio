@@ -2,5 +2,1504 @@
   "schemaVersion": "5.9",
   "packName": "QCoach Live Song Bank (Server Catalog)",
   "language": "multi",
-  "songs": []
+  "songs": [
+    {
+      "id": "en-carole-king-you-ve-got-a-friend",
+      "normKey": "carole king you ve got a friend",
+      "title": "Carole King - You've Got a Friend",
+      "artist": "Holly Anne Jones",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "e4mCMqTgulQ",
+        "youtubeUrl": "https://youtu.be/e4mCMqTgulQ",
+        "videoTitle": "Carole King - You've Got a Friend",
+        "dur": 263,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            27,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            48,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            69,
+            "♪ Chorus · F → C"
+          ],
+          [
+            90,
+            "♪ Chorus · C → G"
+          ],
+          [
+            111,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            132,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            153,
+            "♪ Chorus · F → C"
+          ],
+          [
+            174,
+            "♪ Bridge · C → G"
+          ],
+          [
+            195,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            216,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            237,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-worship-academy-audition-bruno-mars-cove",
+      "normKey": "worship academy audition bruno mars cover count on me 8 26 14",
+      "title": "Worship Academy audition Bruno Mars Cover \"Count On Me\" 8.26.14",
+      "artist": "Bruno Mars",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "1DCJgr2eed8",
+        "youtubeUrl": "https://youtu.be/1DCJgr2eed8",
+        "videoTitle": "Worship Academy audition Bruno Mars Cover \"Count On Me\" 8.26.14",
+        "dur": 191,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            21,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            36,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            51,
+            "♪ Chorus · F → C"
+          ],
+          [
+            66,
+            "♪ Chorus · C → G"
+          ],
+          [
+            81,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            96,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            111,
+            "♪ Chorus · F → C"
+          ],
+          [
+            126,
+            "♪ Bridge · C → G"
+          ],
+          [
+            141,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            156,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            171,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-moon-river-lockdown-choir-version-jukevo",
+      "normKey": "moon river lockdown choir version jukevox",
+      "title": "Moon River (Henry Mancini & Johnny Mercer) lockdown choir version - JukeVox",
+      "artist": "Alex Weatherhill",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "zn_nguC5KYo",
+        "youtubeUrl": "https://youtu.be/zn_nguC5KYo",
+        "videoTitle": "Moon River (Henry Mancini & Johnny Mercer) lockdown choir version - JukeVox",
+        "dur": 165,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            19,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            32,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            45,
+            "♪ Chorus · F → C"
+          ],
+          [
+            58,
+            "♪ Chorus · C → G"
+          ],
+          [
+            71,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            84,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            97,
+            "♪ Chorus · F → C"
+          ],
+          [
+            110,
+            "♪ Bridge · C → G"
+          ],
+          [
+            123,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            136,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            149,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-if-john-denver-s-take-me-home-country-ro",
+      "normKey": "if john denver s take me home country roads were a christian song",
+      "title": "If John Denver's \"Take Me Home, Country Roads\" Were a Christian Song",
+      "artist": "Robert Capuano",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "DSGSbkuvQEE",
+        "youtubeUrl": "https://youtu.be/DSGSbkuvQEE",
+        "videoTitle": "If John Denver's \"Take Me Home, Country Roads\" Were a Christian Song",
+        "dur": 215,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            23,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            40,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            57,
+            "♪ Chorus · F → C"
+          ],
+          [
+            74,
+            "♪ Chorus · C → G"
+          ],
+          [
+            91,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            108,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            125,
+            "♪ Chorus · F → C"
+          ],
+          [
+            142,
+            "♪ Bridge · C → G"
+          ],
+          [
+            159,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            176,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            193,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-ben-e-king-stand-by-me",
+      "normKey": "ben e king stand by me",
+      "title": "Ben E. King - Stand by Me",
+      "artist": "Thomann Music",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "qafTgd4e2TI",
+        "youtubeUrl": "https://youtu.be/qafTgd4e2TI",
+        "videoTitle": "Ben E. King - Stand by Me | Sax Cover | Alexandra Ilieva | Thomann",
+        "dur": 195,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            22,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            38,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            54,
+            "♪ Chorus · F → C"
+          ],
+          [
+            70,
+            "♪ Chorus · C → G"
+          ],
+          [
+            86,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            102,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            118,
+            "♪ Chorus · F → C"
+          ],
+          [
+            134,
+            "♪ Bridge · C → G"
+          ],
+          [
+            150,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            166,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            182,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-you-ve-got-a-friend-in-me-randy-newman-a",
+      "normKey": "you ve got a friend in me randy newman arr dan wessler ssaa a cappella annette long covington",
+      "title": "You've Got a Friend in Me - Randy Newman, arr. Dan Wessler, SSAA a cappella - Annette Long Covington",
+      "artist": "Annette Long Covington",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "zVGKzSaiwZM",
+        "youtubeUrl": "https://youtu.be/zVGKzSaiwZM",
+        "videoTitle": "You've Got a Friend in Me - Randy Newman, arr. Dan Wessler, SSAA a cappella - Annette Long Covington",
+        "dur": 122,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            16,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            26,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            36,
+            "♪ Chorus · F → C"
+          ],
+          [
+            46,
+            "♪ Chorus · C → G"
+          ],
+          [
+            56,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            66,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            76,
+            "♪ Chorus · F → C"
+          ],
+          [
+            86,
+            "♪ Bridge · C → G"
+          ],
+          [
+            96,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            106,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            116,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-somewhere-over-the-rainbow-by-israel-iz-",
+      "normKey": "somewhere over the rainbow by israel iz kamakawiwo ole",
+      "title": "Somewhere Over the Rainbow by Israel \"IZ\" Kamakawiwoʻole",
+      "artist": "Trish and Ed",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "YF0xixHFsHw",
+        "youtubeUrl": "https://youtu.be/YF0xixHFsHw",
+        "videoTitle": "Somewhere Over the Rainbow by Israel \"IZ\" Kamakawiwoʻole",
+        "dur": 237,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            25,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            44,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            63,
+            "♪ Chorus · F → C"
+          ],
+          [
+            82,
+            "♪ Chorus · C → G"
+          ],
+          [
+            101,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            120,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            139,
+            "♪ Chorus · F → C"
+          ],
+          [
+            158,
+            "♪ Bridge · C → G"
+          ],
+          [
+            177,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            196,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            215,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-three-little-birds-by-bob-marley-perform",
+      "normKey": "three little birds by bob marley performed by world village gospel choir",
+      "title": "Three Little Birds by Bob Marley, performed by World Village Gospel Choir",
+      "artist": "WorldVillage GospelChoir",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "CEZdG-HwA_I",
+        "youtubeUrl": "https://youtu.be/CEZdG-HwA_I",
+        "videoTitle": "Three Little Birds by Bob Marley, performed by World Village Gospel Choir",
+        "dur": 254,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            27,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            48,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            69,
+            "♪ Chorus · F → C"
+          ],
+          [
+            90,
+            "♪ Chorus · C → G"
+          ],
+          [
+            111,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            132,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            153,
+            "♪ Chorus · F → C"
+          ],
+          [
+            174,
+            "♪ Bridge · C → G"
+          ],
+          [
+            195,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            216,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            237,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-leaving-on-a-jet-plane-reprise",
+      "normKey": "leaving on a jet plane reprise",
+      "title": "Leaving on a Jet Plane reprise (John Denver) (Beth's Flower Power Folk Songs at MMM)",
+      "artist": "Kazzaville's Goodness, Truth, & Beauty",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "DinV9MimvHg",
+        "youtubeUrl": "https://youtu.be/DinV9MimvHg",
+        "videoTitle": "Leaving on a Jet Plane reprise (John Denver) (Beth's Flower Power Folk Songs at MMM)",
+        "dur": 232,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            25,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            44,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            63,
+            "♪ Chorus · F → C"
+          ],
+          [
+            82,
+            "♪ Chorus · C → G"
+          ],
+          [
+            101,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            120,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            139,
+            "♪ Chorus · F → C"
+          ],
+          [
+            158,
+            "♪ Bridge · C → G"
+          ],
+          [
+            177,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            196,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            215,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-rainbow-connection-st-teresa-s-contempor",
+      "normKey": "rainbow connection st teresa s contemporary choir",
+      "title": "RAINBOW CONNECTION (Paul Williams & Kenneth Ascher Cover Song) - St. Teresa's Contemporary Choir",
+      "artist": "St. Teresa's Contemporary Choir ",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "1QjSq1yAMHQ",
+        "youtubeUrl": "https://youtu.be/1QjSq1yAMHQ",
+        "videoTitle": "RAINBOW CONNECTION (Paul Williams & Kenneth Ascher Cover Song) - St. Teresa's Contemporary Choir",
+        "dur": 221,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            24,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            42,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            60,
+            "♪ Chorus · F → C"
+          ],
+          [
+            78,
+            "♪ Chorus · C → G"
+          ],
+          [
+            96,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            114,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            132,
+            "♪ Chorus · F → C"
+          ],
+          [
+            150,
+            "♪ Bridge · C → G"
+          ],
+          [
+            168,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            186,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            204,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-danny-boy-irish-tenor-emmet-cahill",
+      "normKey": "danny boy irish tenor emmet cahill",
+      "title": "Danny Boy - Irish Tenor - Emmet Cahill",
+      "artist": "Emmet Cahill ",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "ebulR9HNvY8",
+        "youtubeUrl": "https://youtu.be/ebulR9HNvY8",
+        "videoTitle": "Danny Boy - Irish Tenor - Emmet Cahill",
+        "dur": 241,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            26,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            46,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            66,
+            "♪ Chorus · F → C"
+          ],
+          [
+            86,
+            "♪ Chorus · C → G"
+          ],
+          [
+            106,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            126,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            146,
+            "♪ Chorus · F → C"
+          ],
+          [
+            166,
+            "♪ Bridge · C → G"
+          ],
+          [
+            186,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            206,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            226,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-bob-dylan-blowin-in-the-wind",
+      "normKey": "bob dylan blowin in the wind",
+      "title": "Bob Dylan - Blowin' in the Wind",
+      "artist": "Word of Life Church",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "ND9IS9sH7KU",
+        "youtubeUrl": "https://youtu.be/ND9IS9sH7KU",
+        "videoTitle": "Bob Dylan - Blowin' in the Wind",
+        "dur": 394,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            38,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            70,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            102,
+            "♪ Chorus · F → C"
+          ],
+          [
+            134,
+            "♪ Chorus · C → G"
+          ],
+          [
+            166,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            198,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            230,
+            "♪ Chorus · F → C"
+          ],
+          [
+            262,
+            "♪ Bridge · C → G"
+          ],
+          [
+            294,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            326,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            358,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-here-comes-god-s-son",
+      "normKey": "here comes god s son",
+      "title": "Here Comes God's Son (Here Comes The Sun, The Beatles)",
+      "artist": "The Beatles",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "qD5H153RsPM",
+        "youtubeUrl": "https://youtu.be/qD5H153RsPM",
+        "videoTitle": "Here Comes God's Son (Here Comes The Sun, The Beatles)",
+        "dur": 184,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            21,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            36,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            51,
+            "♪ Chorus · F → C"
+          ],
+          [
+            66,
+            "♪ Chorus · C → G"
+          ],
+          [
+            81,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            96,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            111,
+            "♪ Chorus · F → C"
+          ],
+          [
+            126,
+            "♪ Bridge · C → G"
+          ],
+          [
+            141,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            156,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            171,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-bridge-over-troubled-water-simon-garfunk",
+      "normKey": "bridge over troubled water simon garfunkel",
+      "title": "Bridge Over Troubled Water – Simon & Garfunkel",
+      "artist": "Catholic Songs of Faith",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "xN4myTE4rW0",
+        "youtubeUrl": "https://youtu.be/xN4myTE4rW0",
+        "videoTitle": "Bridge Over Troubled Water – Simon & Garfunkel | Christian Cinematic Cover",
+        "dur": 271,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            28,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            50,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            72,
+            "♪ Chorus · F → C"
+          ],
+          [
+            94,
+            "♪ Chorus · C → G"
+          ],
+          [
+            116,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            138,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            160,
+            "♪ Chorus · F → C"
+          ],
+          [
+            182,
+            "♪ Bridge · C → G"
+          ],
+          [
+            204,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            226,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            248,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    }
+  ]
 }
