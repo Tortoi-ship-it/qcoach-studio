@@ -2,5 +2,640 @@
   "schemaVersion": "5.9",
   "packName": "QCoach Live Song Bank (Server Catalog)",
   "language": "multi",
-  "songs": []
+  "songs": [
+    {
+      "id": "en-what-a-wonderful-world-key-of-c-video-so",
+      "normKey": "what a wonderful world key of c video soundtrack of louis armstrong song",
+      "title": "What A Wonderful World Key of C - Video Soundtrack of Louis Armstrong Song",
+      "artist": "Dale Pollett",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "Wn7iaOS31eg",
+        "youtubeUrl": "https://youtu.be/Wn7iaOS31eg",
+        "videoTitle": "What A Wonderful World   Key of C - Video Soundtrack of Louis Armstrong Song",
+        "dur": 246,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            26,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            46,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            66,
+            "♪ Chorus · F → C"
+          ],
+          [
+            86,
+            "♪ Chorus · C → G"
+          ],
+          [
+            106,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            126,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            146,
+            "♪ Chorus · F → C"
+          ],
+          [
+            166,
+            "♪ Bridge · C → G"
+          ],
+          [
+            186,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            206,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            226,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-jason-mraz-i-m-yours",
+      "normKey": "jason mraz i m yours",
+      "title": "Jason Mraz - I'm Yours",
+      "artist": "7clouds Indie",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "w5qOYi41WiA",
+        "youtubeUrl": "https://youtu.be/w5qOYi41WiA",
+        "videoTitle": "Jason Mraz - I'm Yours (Lyrics)",
+        "dur": 243,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            26,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            46,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            66,
+            "♪ Chorus · F → C"
+          ],
+          [
+            86,
+            "♪ Chorus · C → G"
+          ],
+          [
+            106,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            126,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            146,
+            "♪ Chorus · F → C"
+          ],
+          [
+            166,
+            "♪ Bridge · C → G"
+          ],
+          [
+            186,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            206,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            226,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-you-are-my-sunshine",
+      "normKey": "you are my sunshine",
+      "title": "YOU ARE MY SUNSHINE (Composers: Jimmie Davis & Charles Mitchell)",
+      "artist": "Miss Linda C Jones",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "HXHonT0ceOc",
+        "youtubeUrl": "https://youtu.be/HXHonT0ceOc",
+        "videoTitle": "YOU ARE MY SUNSHINE (Composers:  Jimmie Davis & Charles Mitchell)",
+        "dur": 76,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            14,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            22,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            30,
+            "♪ Chorus · F → C"
+          ],
+          [
+            38,
+            "♪ Chorus · C → G"
+          ],
+          [
+            46,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            54,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            62,
+            "♪ Chorus · F → C"
+          ],
+          [
+            70,
+            "♪ Bridge · C → G"
+          ],
+          [
+            78,
+            "♪ Bridge · G → Am"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-what-if-let-it-be-by-the-beatles-was-a-c",
+      "normKey": "what if let it be by the beatles was a christian song",
+      "title": "What if 'Let It Be' by THE BEATLES was a Christian song? (Joel Jackson Worship)",
+      "artist": "Joel Jackson Worship",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "x7-38GMcHzQ",
+        "youtubeUrl": "https://youtu.be/x7-38GMcHzQ",
+        "videoTitle": "What if 'Let It Be' by THE BEATLES was a Christian song? (Joel Jackson Worship)",
+        "dur": 189,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            21,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            36,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            51,
+            "♪ Chorus · F → C"
+          ],
+          [
+            66,
+            "♪ Chorus · C → G"
+          ],
+          [
+            81,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            96,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            111,
+            "♪ Chorus · F → C"
+          ],
+          [
+            126,
+            "♪ Bridge · C → G"
+          ],
+          [
+            141,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            156,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            171,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-can-t-help-falling-in-love",
+      "normKey": "can t help falling in love",
+      "title": "Can't Help Falling In Love (with The Royal Philharmonic Orchestra)",
+      "artist": "Elvis Presley",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "DJ8z7V8iGaE",
+        "youtubeUrl": "https://youtu.be/DJ8z7V8iGaE",
+        "videoTitle": "Can't Help Falling In Love (with The Royal Philharmonic Orchestra)",
+        "dur": 199,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            22,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            38,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            54,
+            "♪ Chorus · F → C"
+          ],
+          [
+            70,
+            "♪ Chorus · C → G"
+          ],
+          [
+            86,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            102,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            118,
+            "♪ Chorus · F → C"
+          ],
+          [
+            134,
+            "♪ Bridge · C → G"
+          ],
+          [
+            150,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            166,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            182,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "en-frank-sinatra-fly-me-to-the-moon-ft-coun",
+      "normKey": "frank sinatra fly me to the moon ft count basie and his orchestra",
+      "title": "Frank Sinatra - Fly Me To The Moon ft. Count Basie And His Orchestra",
+      "artist": "Frank Sinatra",
+      "category": "Worship",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "chords_youtube_only",
+      "musicalLevel": "Strummer",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 76,
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F"
+        ]
+      },
+      "strums": {
+        "b": "isl4",
+        "i": "ich4",
+        "e": [
+          "trv4",
+          "ich4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "C",
+          "Verse 1 · Strum steady"
+        ],
+        [
+          "G",
+          "Verse 1 · Hold groove"
+        ],
+        [
+          "Am",
+          "Chorus · Lift energy"
+        ],
+        [
+          "F",
+          "Chorus · Resolve clean"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "JYuyWrkwpok",
+        "youtubeUrl": "https://youtu.be/JYuyWrkwpok",
+        "videoTitle": "Frank Sinatra - Fly Me To The Moon (Audio) ft. Count Basie And His Orchestra",
+        "dur": 148,
+        "source": "chords_youtube_only",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            18,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            30,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            42,
+            "♪ Chorus · F → C"
+          ],
+          [
+            54,
+            "♪ Chorus · C → G"
+          ],
+          [
+            66,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            78,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            90,
+            "♪ Chorus · F → C"
+          ],
+          [
+            102,
+            "♪ Bridge · C → G"
+          ],
+          [
+            114,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            126,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            138,
+            "♪ Outro · F → C"
+          ]
+        ]
+      }
+    }
+  ]
 }
