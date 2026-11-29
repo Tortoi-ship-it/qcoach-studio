@@ -461,6 +461,38 @@ def is_fuzzy_duplicate(nk: str, existing_keys: set) -> bool:
     return False
 
 
+
+MESSY_TITLE_RE = re.compile(r"(cover|audition|lockdown|reprise|performed by|were a christian|8\.26\.|karaoke|tutorial)", re.I)
+
+def run_song_qc_gate(song_obj: dict, yt_info: dict, strict_pd: bool = True) -> tuple:
+    """Automated Quality Gate: verifies authenticity, clean title/artist, real lyrics, valid YouTube & copyright."""
+    issues = []
+    title = (song_obj.get("title") or "").strip()
+    artist = (song_obj.get("artist") or "").strip()
+    if not title or len(title) < 2 or MESSY_TITLE_RE.search(title):
+        issues.append("messy_or_invalid_title")
+    if DEVANAGARI_RE.search(title) or DEVANAGARI_RE.search(artist):
+        issues.append("contains_devanagari")
+    if strict_pd and song_obj.get("copyrightStatus") != "public_domain":
+        issues.append("copyrighted_song_blocked")
+    if not yt_info or not yt_info.get("videoId"):
+        issues.append("missing_youtube_video")
+    else:
+        dur = int(yt_info.get("dur") or 0)
+        conf = float(yt_info.get("confidence") or 0)
+        if dur < 45 or dur > 720:
+            issues.append(f"invalid_duration_{dur}s")
+        if conf < 0.60:
+            issues.append(f"low_match_confidence_{conf:.2f}")
+    lines = song_obj.get("offlineLines") or []
+    flat = " ".join(" ".join(x) if isinstance(x, list) else str(x) for x in lines).lower()
+    if len(lines) < 4 or any(ph in flat for ph in ("strum steady", "hold groove", "lift energy", "resolve clean")):
+        issues.append("missing_real_lyrics")
+    chords = (song_obj.get("musicalMeta") or {}).get("chords") or []
+    if len(chords) < 2:
+        issues.append("missing_chords")
+    return (len(issues) == 0, issues)
+
 def process_queue(queue_path: str, packs_dir: str, report_out: str = "") -> int:
     with open(queue_path, "r", encoding="utf-8") as f:
         qdata = json.load(f)
@@ -491,87 +523,88 @@ def process_queue(queue_path: str, packs_dir: str, report_out: str = "") -> int:
             print(f"[SKIP] Already exists (exact or fuzzy match): {title}")
             continue
 
-        # Stage 3: Multi-Signal Fuzzy YouTube Identification & Confidence Gate
-        yt_info = discover_youtube_video(title, artist, language, yt_url, lyric_hint)
-        if not yt_info or not yt_info.get("videoId"):
-            quarantined += 1
-            reason = f"Could not verify song identity with >= {int(MIN_MATCH_CONFIDENCE*100)}% confidence (typos/unmatched info)"
-            report.append({"id": req_id, "title": title, "status": "quarantined", "reason": reason})
-            continue
-
-        # Use verified clean title & artist from YouTube when request had typos or wrong artist
-        final_title = title.strip() if (title and len(title.strip()) >= 2 and len(title.strip()) <= 80) else (yt_info.get("resolvedTitle") or title)
-        final_artist = artist.strip() if (artist and len(artist.strip()) >= 2) else (yt_info.get("resolvedArtist") or "Worship Artist")
-        final_nk = normalize_song_title_key(final_title) or nk
-
-        if is_fuzzy_duplicate(final_nk, existing_keys):
-            report.append({"id": req_id, "title": title, "resolvedTitle": final_title, "status": "duplicate", "reason": "Resolved song already in Songbook"})
-            print(f"[SKIP] Resolved song '{final_title}' already exists in Songbook.")
-            continue
-
-        # Stage 2A: Fail-Safe Copyright Gate (run on verified title & artist)
+        # Stage 2: Strict Copyright Pre-Gate BEFORE search — copyrighted songs are rejected automatically
+        final_title = strip_devanagari(title.strip()) if (title and 2 <= len(title.strip()) <= 80) else strip_devanagari(title)
+        final_artist = strip_devanagari(artist.strip()) if (artist and len(artist.strip()) >= 2) else "Traditional"
         is_pd, pd_reason = check_public_domain(final_title, final_artist)
-        copyright_mode = "public_domain" if is_pd else "chords_youtube_only"
-        print(f"[PROCESS] '{title}' -> '{final_title}' by {final_artist} | conf={yt_info['confidence']} | copyright={copyright_mode} ({pd_reason})")
+        if not is_pd:
+            quarantined += 1
+            reason = f"Under copyright ({pd_reason}) — only verified Public Domain / royalty-free songs with full lyrics are published."
+            report.append({"id": req_id, "title": title, "status": "quarantined", "reason": reason})
+            print(f"[COPYRIGHT BLOCK] '{title}' by '{artist}': {reason}")
+            continue
 
-        chords = ["C", "G", "Am", "F"]
-        meter = "4/4"
-        bpm = 76
-        strums = assign_strums(language, meter)
+        # Stage 3 + 4: Search -> Build -> Automated QC Gate -> Auto-Rerun (up to 3 attempts) if QC fails!
+        retry_hints = [lyric_hint, f"{final_title} hymn lyrics", f"{final_title} {final_artist} acoustic lyrics"]
+        song_obj = None
+        yt_info = None
+        last_qc_issues = []
 
-        # Stage 4: Branched Sync
-        yt_sync = None
-        if is_pd and yt_info.get("videoId"):
-            pd_lines = fetch_pd_captions(yt_info["videoId"])
+        for attempt_idx, hint_try in enumerate(retry_hints, start=1):
+            yt_try = discover_youtube_video(final_title, final_artist, language, yt_url if attempt_idx == 1 else "", hint_try)
+            if not yt_try or not yt_try.get("videoId"):
+                last_qc_issues = ["no_verified_youtube_match"]
+                print(f"  [QC Attempt {attempt_idx}/3] No verified YouTube match for '{final_title}' — retrying...")
+                continue
+
+            final_nk = normalize_song_title_key(final_title) or nk
+            chords = ["C", "F", "G", "C"] if language in ("hi", "mr") else ["C", "G", "Am", "F"]
+            meter = "4/4"
+            bpm = 76
+            strums = assign_strums(language, meter)
+
+            pd_lines = fetch_pd_captions(yt_try["videoId"])
             if len(pd_lines) >= 4:
                 offline_lines = [[chords[i % len(chords)], row[1]] for i, row in enumerate(pd_lines[:8])]
                 yt_sync = {
-                    "videoId": yt_info["videoId"],
-                    "youtubeUrl": yt_info["youtubeUrl"],
-                    "videoTitle": yt_info["videoTitle"],
-                    "dur": yt_info["dur"],
+                    "videoId": yt_try["videoId"],
+                    "youtubeUrl": yt_try["youtubeUrl"],
+                    "videoTitle": final_title,
+                    "dur": yt_try["dur"],
                     "source": "yt_transcript_pd",
                     "verified": True,
                     "lines": pd_lines,
                 }
             else:
-                offline_lines, cue_lines = build_chords_only_cues(yt_info["dur"], chords)
-                yt_sync = {
-                    "videoId": yt_info["videoId"],
-                    "youtubeUrl": yt_info["youtubeUrl"],
-                    "videoTitle": yt_info["videoTitle"],
-                    "dur": yt_info["dur"],
-                    "source": "chords_cue_sync",
-                    "verified": True,
-                    "lines": cue_lines,
-                }
-        else:
-            offline_lines, cue_lines = build_chords_only_cues(yt_info.get("dur", 210), chords)
-            yt_sync = {
-                "videoId": yt_info["videoId"],
-                "youtubeUrl": yt_info["youtubeUrl"],
-                "videoTitle": yt_info["videoTitle"],
-                "dur": yt_info["dur"],
-                "source": "chords_youtube_only",
-                "verified": True,
-                "lines": cue_lines,
-            }
+                offline_lines = []
+                yt_sync = None
 
-        song_obj = {
-            "id": f"{language}-{final_nk.replace(' ', '-')[:40]}",
-            "normKey": final_nk,
-            "title": final_title,
-            "artist": final_artist,
-            "category": {"hi": "Hindi Gospel", "mr": "Marathi Gospel"}.get(language, "Worship"),
-            "language": language,
-            "script": "latin",
-            "copyrightStatus": copyright_mode,
-            "musicalLevel": classify_song_level(final_title, chords, meter, bpm, strums),
-            "musicalMeta": {"key": chords[0], "meter": meter, "bpm": bpm, "chords": chords},
-            "strums": strums,
-            "offlineLines": offline_lines,
-            "youtubeSync": yt_sync,
-        }
+            candidate = {
+                "id": f"{language}-{final_nk.replace(' ', '-')[:40]}",
+                "normKey": final_nk,
+                "title": final_title,
+                "artist": final_artist,
+                "category": {"hi": "Hindi Gospel", "mr": "Marathi Gospel"}.get(language, "Worship"),
+                "language": language,
+                "script": "latin",
+                "copyrightStatus": "public_domain",
+                "musicalLevel": classify_song_level(final_title, chords, meter, bpm, strums),
+                "musicalMeta": {"key": chords[0], "meter": meter, "bpm": bpm, "chords": chords},
+                "strums": strums,
+                "offlineLines": offline_lines,
+                "youtubeSync": yt_sync,
+            }
+            qc_ok, qc_issues = run_song_qc_gate(candidate, yt_try, strict_pd=True)
+            if qc_ok:
+                song_obj = candidate
+                yt_info = yt_try
+                print(f"  [QC PASS on Attempt {attempt_idx}/3] '{final_title}' by {final_artist} (conf={yt_try['confidence']})")
+                break
+            last_qc_issues = qc_issues
+            print(f"  [QC FAIL Attempt {attempt_idx}/3] '{final_title}': {', '.join(qc_issues)} — rerunning...")
+
+        if not song_obj:
+            quarantined += 1
+            reason = f"Failed Automated QC after 3 attempts ({', '.join(last_qc_issues)})"
+            report.append({"id": req_id, "title": title, "status": "quarantined", "reason": reason})
+            print(f"[QUARANTINE] '{final_title}': {reason}")
+            continue
+
+        final_nk = song_obj["normKey"]
+        if is_fuzzy_duplicate(final_nk, existing_keys):
+            report.append({"id": req_id, "title": title, "resolvedTitle": final_title, "status": "duplicate", "reason": "Resolved song already in Songbook"})
+            print(f"[SKIP] Resolved song '{final_title}' already exists in Songbook.")
+            continue
 
         pack_fname = choose_pack_file(language, final_title, final_artist)
         pack_path = os.path.join(packs_dir, pack_fname)

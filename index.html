@@ -913,8 +913,8 @@
         <div id="coachWeakSpotCard" class="hidden q-card rounded-2xl p-4 border border-rose-500/40 bg-gradient-to-r from-rose-500/10 via-transparent to-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-black uppercase">🧠 Adaptive Coach Focus</span>
-              <span id="coachWeakSpotMeta" class="text-[11px] font-mono text-amber-400 font-bold">Based on your live mic history</span>
+              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-black uppercase">🎯 Coach's Note</span>
+              <span id="coachWeakSpotMeta" class="text-[11px] font-mono text-amber-400 font-bold">Personal focus</span>
             </div>
             <h4 id="coachWeakSpotTitle" class="text-sm sm:text-base font-black text-qtext">Tighten Up Your Weakest Chords</h4>
             <p id="coachWeakSpotDesc" class="text-xs text-qmuted">Custom 8-bar transition drill generated automatically from your recent chord accuracy.</p>
@@ -11717,17 +11717,17 @@
 
       card.classList.remove('hidden');
 
-      // 1. Brand-new user with zero server practice history
+      // 1. Brand-new learner
       if (!hasHistory) {
-        if (metaEl) metaEl.textContent = 'Ready when you are';
-        if (titleEl) titleEl.textContent = 'Begin Your Learning Journey';
-        if (descEl) descEl.textContent = 'Complete your first lesson or practice run with Live Listen ON so your Coach can analyze your Precision, Timing, Fluency, and chords to build a personal focus plan.';
+        if (metaEl) metaEl.textContent = 'Welcome';
+        if (titleEl) titleEl.textContent = 'Ready to begin your journey?';
+        if (descEl) descEl.textContent = 'Play your first lesson with Listen ON, and I will tailor your next practice focus for you.';
         if (btnWait) btnWait.classList.add('hidden');
         if (btnDrill) btnDrill.classList.add('hidden');
         return;
       }
 
-      // 2. Analyze user's server-backed multi-subject gaps against their current Grade target
+      // 2. Direct, personal coaching voice based on multi-subject gaps
       const g = Math.max(1, Math.min(8, Number(prof.verifiedGrade || 1)));
       const nextUnit = Math.min(8, g + 1);
       const spec = (typeof QCOACH_GRADE_SPECS !== 'undefined' && QCOACH_GRADE_SPECS[g]) ? QCOACH_GRADE_SPECS[g] : { req: { precision: 65, timing: 60, fluency: 60, reading: 0 } };
@@ -11754,28 +11754,28 @@
 
       if (lagging.length > 0) {
         const top = lagging[0];
-        if (metaEl) metaEl.textContent = `Based on your server history · Target: Unit ${nextUnit} (Grade ${nextUnit})`;
+        if (metaEl) metaEl.textContent = `Next goal · Unit ${nextUnit}`;
         if (top.key === 'timing') {
-          if (titleEl) titleEl.textContent = `Focus on Timing (${top.val}% → Target ${top.target}%)`;
-          if (descEl) descEl.textContent = `Your other skills are tracking well, but Timing is currently holding back your promotion to Unit ${nextUnit}. Practice with Beat Only at 80% tempo and lock your strums cleanly onto Beat 1.${hasWeakChords ? ' Extra chord reps recommended on: ' + chordSummary + '.' : ''}`;
+          if (titleEl) titleEl.textContent = `Tighten up your Timing (${top.val}% → ${top.target}%)`;
+          if (descEl) descEl.textContent = `Your chords are coming along well, but timing is what's holding back Unit ${nextUnit}. Practice with Beat Only at 80% tempo and lock each strum onto Beat 1.${hasWeakChords ? ' Give extra reps to: ' + chordSummary + '.' : ''}`;
         } else if (top.key === 'fluency') {
-          if (titleEl) titleEl.textContent = `Focus on Fluency (${top.val}% → Target ${top.target}%)`;
-          if (descEl) descEl.textContent = `Keep your strumming hand moving steadily without pausing between chord changes to unlock Unit ${nextUnit}. Use Wait-for-Me mode on tricky switches, then play at steady tempo.${hasWeakChords ? ' Tricky chords: ' + chordSummary + '.' : ''}`;
+          if (titleEl) titleEl.textContent = `Smooth out your transitions (${top.val}% → ${top.target}%)`;
+          if (descEl) descEl.textContent = `Keep your strumming hand moving steadily without pausing between chords to unlock Unit ${nextUnit}. Try Wait-for-Me on tricky switches, then play in full flow.${hasWeakChords ? ' Tricky chords: ' + chordSummary + '.' : ''}`;
         } else if (top.key === 'reading') {
-          if (titleEl) titleEl.textContent = `Focus on Sight-Reading (${top.val}% → Target ${top.target}%)`;
-          if (descEl) descEl.textContent = `Your playing pillars are strong — build your Treble Staff & Notation accuracy in the Sight-Reading Trainer to unlock Unit ${nextUnit}.`;
+          if (titleEl) titleEl.textContent = `Sharpen your Sight-Reading (${top.val}% → ${top.target}%)`;
+          if (descEl) descEl.textContent = `Your playing is solid — spend a few minutes in the Sight-Reading Trainer to unlock Unit ${nextUnit}.`;
         } else {
-          if (titleEl) titleEl.textContent = hasWeakChords ? `Focus on Precision (${top.val}%) · ${chordSummary}` : `Focus on Chord Precision (${top.val}% → Target ${top.target}%)`;
-          if (descEl) descEl.textContent = `Clean, buzz-free chord shapes are the key to advancing to Unit ${nextUnit}.${hasWeakChords ? ' Launch a custom 8-bar drill on ' + chordSummary + ' right now.' : ' Slow down by 10% and fret each string cleanly close to the fret wire.'}`;
+          if (titleEl) titleEl.textContent = hasWeakChords ? `Clean up ${chordSummary}` : `Clean up your chord shapes (${top.val}% → ${top.target}%)`;
+          if (descEl) descEl.textContent = `Press right behind the fret wire for crisp, buzz-free chords to clear Unit ${nextUnit}.${hasWeakChords ? ' Run a quick 8-bar drill on ' + chordSummary + ' right now.' : ' Slow the tempo by 10% until every string rings cleanly.'}`;
         }
       } else if (hasWeakChords) {
-        if (metaEl) metaEl.textContent = 'Based on your server history';
-        if (titleEl) titleEl.textContent = `Polish Chords: ${chordSummary}`;
-        if (descEl) descEl.textContent = `Your Grade ${g} pillars are on track! Give these chords a quick 8-bar transition polish before your Unit ${g} Gate-Pass Exam.`;
+        if (metaEl) metaEl.textContent = `Quick polish`;
+        if (titleEl) titleEl.textContent = `Polish ${chordSummary}`;
+        if (descEl) descEl.textContent = `You're right on track for Grade ${g}! Give these chords a quick 8-bar polish before taking the Gate-Pass Exam.`;
       } else {
-        if (metaEl) metaEl.textContent = `Grade ${g} Pillars Cleared`;
-        if (titleEl) titleEl.textContent = `Ready for Unit ${nextUnit} (Grade ${nextUnit})!`;
-        if (descEl) descEl.textContent = `Your Precision (${pVal}%), Timing (${tVal}%), and Fluency (${fVal}%) all meet the target. Take the Unit ${g} Gate-Pass Exam whenever you're ready to advance.`;
+        if (metaEl) metaEl.textContent = `Ready to advance`;
+        if (titleEl) titleEl.textContent = `You're ready for Unit ${nextUnit}!`;
+        if (descEl) descEl.textContent = `Your Precision (${pVal}%), Timing (${tVal}%), and Fluency (${fVal}%) all clear the bar. Take the Unit ${g} Gate-Pass Exam whenever you're ready.`;
       }
     }
 
@@ -12718,36 +12718,63 @@
         if (!forceRefresh && remoteStamp && remoteStamp === lastStamp && state.songs.length >= expectedTotal) return;
 
         let totalAdded = 0;
-        const byKey = new Map();
-        state.songs.forEach((sg, idx) => byKey.set(normalizeSongTitleKey(sg.title), idx));
+        let totalUpdated = 0;
+        // Replace stale imported remote-pack songs whenever remote manifest updates (preserves user custom songs & core songs)
+        const remoteCommunityKeys = new Set();
+        const freshRemoteSongs = [];
         for (const p of packs) {
           const relUrl = String(p.url || '').replace(/^\.\//, '');
           const pr = await fetch(QCOACH_REMOTE_CATALOG_BASE + relUrl + '?' + bust, { cache: 'no-store' });
           if (!pr.ok) continue;
           const pData = await pr.json();
           const list = Array.isArray(pData.songs) ? pData.songs : [];
+          const isCommunity = String(p.id || '') === 'community_catalog';
           list.forEach((raw, idx) => {
             try {
               const expanded = expandImportedSongPackItem(raw, idx);
               if (!expanded) return;
+              if (isCommunity) expanded.isCommunityBankSong = true;
               const nk = normalizeSongTitleKey(expanded.title);
-              if (!byKey.has(nk)) {
-                byKey.set(nk, state.songs.length);
-                state.songs.push(expanded);
-                totalAdded++;
-              } else {
-                const existing = state.songs[byKey.get(nk)];
-                if (existing && raw.musicalLevel && !existing.musicalLevel) {
-                  existing.musicalLevel = raw.musicalLevel;
-                }
-              }
+              if (isCommunity) remoteCommunityKeys.add(nk);
+              freshRemoteSongs.push({ expanded, raw, nk, isCommunity });
             } catch (itemErr) {
               console.warn('[QCoach Catalog] Failed expanding song:', raw && raw.title, itemErr);
             }
           });
         }
+        // Purge obsolete community_catalog entries (e.g. old messy YouTube-titled versions) before merging clean ones
+        if (remoteCommunityKeys.size > 0) {
+          const beforeLen = state.songs.length;
+          state.songs = state.songs.filter(sg => {
+            if (!sg.isImportedPackSong) return true;
+            const nk = normalizeSongTitleKey(sg.title);
+            return remoteCommunityKeys.has(nk) || !String(sg.id || '').startsWith('en-');
+          });
+          if (state.songs.length !== beforeLen) totalUpdated++;
+        }
+        const byKey = new Map();
+        state.songs.forEach((sg, idx) => byKey.set(normalizeSongTitleKey(sg.title), idx));
+        freshRemoteSongs.forEach(({ expanded, raw, nk, isCommunity }) => {
+          if (!byKey.has(nk)) {
+            byKey.set(nk, state.songs.length);
+            state.songs.push(expanded);
+            totalAdded++;
+          } else if (isCommunity) {
+            // Refresh community catalog song with latest QC-verified chords, BPM & title while keeping user masteryStats
+            const idx = byKey.get(nk);
+            const prev = state.songs[idx];
+            if (prev && prev.masteryStats) expanded.masteryStats = prev.masteryStats;
+            state.songs[idx] = expanded;
+            totalUpdated++;
+          } else {
+            const existing = state.songs[byKey.get(nk)];
+            if (existing && raw.musicalLevel && !existing.musicalLevel) {
+              existing.musicalLevel = raw.musicalLevel;
+            }
+          }
+        });
         if (remoteStamp) localStorage.setItem('qcoach_catalog_synced_at_v2', remoteStamp);
-        if (totalAdded > 0) {
+        if (totalAdded > 0 || totalUpdated > 0) {
           hydrateCustomPackMapsFromSongs(state.songs);
           await saveSongsToIndexedDB();
           renderSongbook();
@@ -15005,6 +15032,25 @@
         }
       }
 
+      // Strict Copyright Pre-Gate: copyrighted commercial songs are not queued for Admin authorization
+      const QCOACH_COPYRIGHTED_ARTISTS = [
+        'bruno mars', 'the beatles', 'beatles', 'elvis presley', 'bob marley', 'john denver',
+        'bob dylan', 'carole king', 'simon & garfunkel', 'simon and garfunkel', 'randy newman',
+        'frank sinatra', 'edith piaf', 'ella fitzgerald', 'louis armstrong', 'ben e. king',
+        'jason mraz', 'vance joy', 'israel kamakawiwo', 'bill withers', 'rodgers & hammerstein',
+        'hillsong', 'elevation worship', 'bethel music', 'chris tomlin', 'phil wickham',
+        'lauren daigle', 'casting crowns', 'matt redman', 'maverick city', 'brandon lake',
+        'cece winans', 'michael w. smith', 'don moen', 'planetshakers', 'jesus culture',
+        'coldplay', 'ed sheeran', 'taylor swift', 'adele', 'queen', 'elton john'
+      ];
+      function isLikelyCopyrightedSong(title, artist) {
+        const hay = `${title || ''} ${artist || ''}`.toLowerCase();
+        if (/public domain|traditional|hymnal|gregorian|latin hymn|n\.?v\.?\s*tilak|narayan vaman tilak|john newton|fanny crosby|charles wesley|isaac watts|horatio spafford|martin luther|joseph scriven/i.test(hay)) {
+          return false;
+        }
+        return QCOACH_COPYRIGHTED_ARTISTS.some(a => hay.includes(a));
+      }
+
       document.getElementById('btnSubmitRequestSong')?.addEventListener('click', async () => {
         const title = (document.getElementById('reqSongTitle')?.value || '').trim();
         const artist = (document.getElementById('reqSongArtist')?.value || '').trim();
@@ -15012,6 +15058,10 @@
         const youtube_url = (document.getElementById('reqSongYoutube')?.value || '').trim();
         const lyricHint = (document.getElementById('reqSongLyricsHint')?.value || '').trim();
         if (!title) { showToast('Please enter the song title or a line of lyrics.', 'warn'); return; }
+        if (isLikelyCopyrightedSong(title, artist)) {
+          showToast('Copyrighted songs cannot be queued. Please request Public Domain hymns, traditional classics, or royalty-free worship songs.', 'warn');
+          return;
+        }
         let savedCloud = false;
         let cloudErrMsg = '';
         try {
@@ -15071,7 +15121,7 @@
             .order('created_at', { ascending: false })
             .limit(50);
           if (error) { listEl.innerHTML = `<span class="text-rose-400">Error: ${error.message}</span>`; return; }
-          cachedAdminSubmissions = data || [];
+          cachedAdminSubmissions = (data || []).filter(row => !isLikelyCopyrightedSong(row.title, row.artist));
           if (!cachedAdminSubmissions.length) {
             listEl.innerHTML = '<div class="text-emerald-400">✓ Queue is empty — no pending song requests!</div>';
             return;
