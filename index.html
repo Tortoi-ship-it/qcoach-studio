@@ -11442,6 +11442,8 @@
         return;
       }
       try { localStorage.setItem(getActiveUserScopePrefix() + 'started_guided_v1', '1'); } catch (e) {}
+      const u0Now = document.getElementById('unit0AbsoluteBeginnerCard');
+      if (u0Now) { delete u0Now.dataset.userToggled; u0Now.removeAttribute('open'); }
       recordDailyPracticeStreak();
       const examDrawnSong = (drill && QCOACH_EXAM_POOLS[drill.id]) ? pickRandomExamSongForDrill(drill) : null;
       const activeMeta = examDrawnSong
@@ -12420,6 +12422,7 @@
       if (u0Card && !u0Card.dataset.userToggled) {
         const hasStartedPath = localStorage.getItem(getActiveUserScopePrefix() + 'started_guided_v1') === '1'
           || Object.keys(getDrillScorecardsMap()).length > 0
+          || Object.keys(getDrillScoresMap()).length > 0
           || (stats.pillars && stats.pillars.samples > 0)
           || (stats.effortPoints || 0) > 0
           || (stats.verifiedGrade || 1) > 1;
@@ -15264,8 +15267,9 @@
         };
         openSightReadingTrainer(srDrill, true);
       });
-      document.getElementById('unit0AbsoluteBeginnerCard')?.addEventListener('toggle', (e) => {
-        e.currentTarget.dataset.userToggled = '1';
+      document.querySelector('#unit0AbsoluteBeginnerCard > summary')?.addEventListener('click', () => {
+        const u0 = document.getElementById('unit0AbsoluteBeginnerCard');
+        if (u0) u0.dataset.userToggled = '1';
       });
       document.getElementById('btnPlacementBrandNew')?.addEventListener('click', () => {
         closePlacementCheckModal();

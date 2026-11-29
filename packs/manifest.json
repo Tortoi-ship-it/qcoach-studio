@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0",
-  "updatedAt": "2026-11-29T14:50:14.563203+00:00",
+  "updatedAt": "2026-11-29T04:21:27.937134+00:00",
   "packs": [
     {
       "id": "catholic_and_hymns",
@@ -20,7 +20,7 @@
       "id": "community_catalog",
       "name": "QCoach Live Song Bank (Server Catalog)",
       "language": "multi",
-      "songCount": 22,
+      "songCount": 14,
       "url": "./packs/community_catalog.json"
     },
     {
