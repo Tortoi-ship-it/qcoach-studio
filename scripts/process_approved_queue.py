@@ -500,8 +500,8 @@ def process_queue(queue_path: str, packs_dir: str, report_out: str = "") -> int:
             continue
 
         # Use verified clean title & artist from YouTube when request had typos or wrong artist
-        final_title = strip_devanagari(yt_info.get("resolvedTitle") or title)
-        final_artist = strip_devanagari(yt_info.get("resolvedArtist") or artist or "Worship")
+        final_title = title.strip() if (title and len(title.strip()) >= 2 and len(title.strip()) <= 80) else (yt_info.get("resolvedTitle") or title)
+        final_artist = artist.strip() if (artist and len(artist.strip()) >= 2) else (yt_info.get("resolvedArtist") or "Worship Artist")
         final_nk = normalize_song_title_key(final_title) or nk
 
         if is_fuzzy_duplicate(final_nk, existing_keys):

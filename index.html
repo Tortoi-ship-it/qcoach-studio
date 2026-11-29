@@ -2782,6 +2782,7 @@
           { id: `sec-${songId}-br`, name: 'Bridge',  bars: brChords.map((c, idx) => mkHarmonicBar(idx, c, brLines[idx], beats, 3)) }
         ];
       }
+      window.buildFourSectionArrangement = buildFourSectionArrangement;
 
       DEFAULT_SONGS.forEach((sg) => {
         sg.arrangementVersion = QCOACH_ARRANGEMENT_VERSION;
@@ -11352,18 +11353,108 @@
       }));
     }
 
+    // 🎲 Randomized 5-Song Conservatory Gate-Pass Exam Pools (prevents memorizing a single fixed song)
+    const QCOACH_EXAM_POOLS = {
+      "mile-1": [
+            "This Little Light of Mine",
+            "Kumbaya, My Lord",
+            "I Have Decided to Follow Jesus",
+            "Lead Me, Guide Me",
+            "I Am the Bread of Life"
+      ],
+      "mile-2": [
+            "Holy God, We Praise Thy Name",
+            "Be Not Afraid",
+            "On Eagle's Wings",
+            "Take and Receive (Suscipe)",
+            "Table of Plenty"
+      ],
+      "mile-3": [
+            "Here I Am, Lord",
+            "The Lord Is My Hope",
+            "Silent Night",
+            "Hail Mary: Gentle Woman",
+            "Away in a Manger"
+      ],
+      "mile-4": [
+            "Khrist Guru Mauli",
+            "Prabhu Tu Maza Rakshanhar",
+            "Yeshu Maza Raja (Yeshu Maza Prabhu)",
+            "Dhanyavad Prabhu (Kiti Karu Tujhe)",
+            "Aaradhana Karu Ya (Prabhuchi)"
+      ],
+      "mile-hindi-bonus": [
+            "Aradhana (Yeshu Tera Naam)",
+            "Tu Hi Mera (Yeshu Tu Hai Mahan)",
+            "Aa Pavitra Aatma (Pavitra Aatma Aa)",
+            "Stuti Aradhana Upar Jaati Hai",
+            "Dhanyavaad Ke Saath Stuti Gaoonga"
+      ],
+      "mile-5": [
+            "In Christ Alone",
+            "Seek Ye First",
+            "Christ Be Our Light",
+            "Mary, Did You Know?",
+            "Abide With Me"
+      ],
+      "mile-6": [
+            "Days of Elijah",
+            "Forever (Give Thanks to the Lord)",
+            "Your Grace Is Enough",
+            "What Child Is This",
+            "Ave Maria (Schubert)"
+      ],
+      "mile-7": [
+            "How Great Thou Art",
+            "Prayer of St. Francis (Make Me)",
+            "I Could Sing of Your Love Forever",
+            "Change My Heart, O God",
+            "When the Saints Go Marching In"
+      ],
+      "mile-8": [
+            "Be Thou My Vision",
+            "Emmanuel (His Name Is Called)",
+            "He's Got the Whole World in His Hands",
+            "How Great Thou Art",
+            "Prayer of St. Francis (Make Me)"
+      ]
+};
+    const qcoachLastExamSongByDrill = {};
+
+    function pickRandomExamSongForDrill(drill) {
+      if (!drill || !drill.id) return null;
+      const poolTitles = QCOACH_EXAM_POOLS[drill.id];
+      if (!Array.isArray(poolTitles) || !poolTitles.length) return null;
+      const candidates = poolTitles
+        .map(t => state.songs.find(sg => normalizeSongTitleKey(sg.title) === normalizeSongTitleKey(t)))
+        .filter(Boolean);
+      if (!candidates.length) return null;
+      const lastId = qcoachLastExamSongByDrill[drill.id];
+      const fresh = candidates.length > 1 ? candidates.filter(sg => sg.id !== lastId) : candidates;
+      const chosen = fresh[Math.floor(Math.random() * fresh.length)] || candidates[0];
+      qcoachLastExamSongByDrill[drill.id] = chosen.id;
+      return chosen;
+    }
+
     function launchInteractiveDrill(drill, isAutoRamp = false) {
       if (drill && drill.sightReadingMode) {
         openSightReadingTrainer(drill);
         return;
       }
+      try { localStorage.setItem(getActiveUserScopePrefix() + 'started_guided_v1', '1'); } catch (e) {}
       recordDailyPracticeStreak();
-      state.activeDrillMeta = drill;
+      const examDrawnSong = (drill && QCOACH_EXAM_POOLS[drill.id]) ? pickRandomExamSongForDrill(drill) : null;
+      const activeMeta = examDrawnSong
+        ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title }
+        : drill;
+      state.activeDrillMeta = activeMeta;
       state.smartDrillActive = isAutoRamp;
       state.smartDrillTargetBpm = drill.bpm || 74;
       const startBpm = isAutoRamp ? Math.max(48, Math.round((drill.bpm || 74) * 0.75)) : (drill.bpm || 74);
 
-      if (drill.songKey) {
+      if (examDrawnSong) {
+        state.currentSongId = examDrawnSong.id;
+      } else if (drill.songKey) {
         const found = state.songs.find(sg => normalizeSongTitleKey(sg.title) === drill.songKey) || state.songs[0];
         if (found) state.currentSongId = found.id;
       } else {
@@ -12327,7 +12418,12 @@
       }
       const u0Card = document.getElementById('unit0AbsoluteBeginnerCard');
       if (u0Card && !u0Card.dataset.userToggled) {
-        if (stats.verifiedGrade === 1 && (stats.effortPoints || 0) === 0) u0Card.setAttribute('open', '');
+        const hasStartedPath = localStorage.getItem(getActiveUserScopePrefix() + 'started_guided_v1') === '1'
+          || Object.keys(getDrillScorecardsMap()).length > 0
+          || (stats.pillars && stats.pillars.samples > 0)
+          || (stats.effortPoints || 0) > 0
+          || (stats.verifiedGrade || 1) > 1;
+        if (!hasStartedPath) u0Card.setAttribute('open', '');
         else u0Card.removeAttribute('open');
       }
       const crPill = document.getElementById('chordRushBestPill');
@@ -12506,8 +12602,16 @@
             const rEl = document.getElementById('jumpModalReqBox');
             if (bEl) bEl.textContent = `⚡ Unit ${uNum} Gate-Pass Exam`;
             if (tEl) tEl.textContent = `Jump straight to Grade ${targetGrade}?`;
-            if (dEl) dEl.textContent = `Feel you're already beyond Unit ${uNum}? Pass "${it.title}" in one clean take to unlock this unit and jump directly to Grade ${targetGrade}.`;
-            if (rEl) rEl.innerHTML = `<div>🎯 Exam: <strong>${it.title}</strong> (${it.bpm} BPM)</div><div>✅ Required: Precision ≥${r.precision}% · Timing ≥${r.timing}% · Fluency ≥${r.fluency}%</div>`;
+            const poolList = QCOACH_EXAM_POOLS[it.id] || [];
+            const isBlind = uNum >= 5;
+            if (dEl) dEl.textContent = `Feel you're already beyond Unit ${uNum}? Pass a randomly drawn song from the Unit ${uNum} Exam Pool in one clean take to unlock this unit and jump directly to Grade ${targetGrade}.`;
+            if (rEl) rEl.innerHTML = `<div>🎲 <strong>${isBlind ? 'Blind Exam Draw (1 of 5)' : 'Random Draw (1 of 5 Pool Songs)'}</strong></div>`
+              + (poolList.length
+                ? (isBlind
+                  ? `<div class="text-qmuted">1 of 5 Grade ${uNum} repertoire songs will be drawn when you start (tests live-band readiness).</div>`
+                  : `<div class="text-qmuted">Pool: ${poolList.join(' · ')}</div>`)
+                : `<div>🎯 Exam: <strong>${it.title}</strong></div>`)
+              + `<div>✅ Required: Precision ≥${r.precision}% · Timing ≥${r.timing}% · Fluency ≥${r.fluency}%</div>`;
             modal.classList.remove('hidden');
             const closeM = () => modal.classList.add('hidden');
             const btnX = document.getElementById('btnCloseJumpModal');
@@ -12596,51 +12700,59 @@
       ? './'
       : 'https://tortoi-ship-it.github.io/qcoach-studio/';
 
-    async function autoSyncRemoteCatalogQuietly() {
+    async function autoSyncRemoteCatalogQuietly(forceRefresh = false) {
       try {
         if (!navigator.onLine) return;
-        const mUrl = QCOACH_REMOTE_CATALOG_BASE + 'packs/manifest.json';
+        const bust = 'v=' + Date.now();
+        const mUrl = QCOACH_REMOTE_CATALOG_BASE + 'packs/manifest.json?' + bust;
         const res = await fetch(mUrl, { cache: 'no-store' });
         if (!res.ok) return;
         const manifest = await res.json();
         const remoteStamp = String(manifest.updatedAt || '');
-        const lastStamp = localStorage.getItem('qcoach_catalog_synced_at') || '';
+        const lastStamp = localStorage.getItem('qcoach_catalog_synced_at_v2') || '';
         const packs = Array.isArray(manifest.packs) ? manifest.packs : [];
-        if (remoteStamp && remoteStamp === lastStamp) return;
+        const expectedTotal = packs.reduce((acc, p) => acc + (Number(p.songCount) || 0), 0);
+        if (!forceRefresh && remoteStamp && remoteStamp === lastStamp && state.songs.length >= expectedTotal) return;
 
         let totalAdded = 0;
         const byKey = new Map();
         state.songs.forEach((sg, idx) => byKey.set(normalizeSongTitleKey(sg.title), idx));
         for (const p of packs) {
           const relUrl = String(p.url || '').replace(/^\.\//, '');
-          const pr = await fetch(QCOACH_REMOTE_CATALOG_BASE + relUrl, { cache: 'no-store' });
+          const pr = await fetch(QCOACH_REMOTE_CATALOG_BASE + relUrl + '?' + bust, { cache: 'no-store' });
           if (!pr.ok) continue;
           const pData = await pr.json();
           const list = Array.isArray(pData.songs) ? pData.songs : [];
           list.forEach((raw, idx) => {
-            const expanded = expandImportedSongPackItem(raw, idx);
-            if (!expanded) return;
-            const nk = normalizeSongTitleKey(expanded.title);
-            if (!byKey.has(nk)) {
-              byKey.set(nk, state.songs.length);
-              state.songs.push(expanded);
-              totalAdded++;
-            } else {
-              const existing = state.songs[byKey.get(nk)];
-              if (existing && raw.musicalLevel && !existing.musicalLevel) {
-                existing.musicalLevel = raw.musicalLevel;
+            try {
+              const expanded = expandImportedSongPackItem(raw, idx);
+              if (!expanded) return;
+              const nk = normalizeSongTitleKey(expanded.title);
+              if (!byKey.has(nk)) {
+                byKey.set(nk, state.songs.length);
+                state.songs.push(expanded);
+                totalAdded++;
+              } else {
+                const existing = state.songs[byKey.get(nk)];
+                if (existing && raw.musicalLevel && !existing.musicalLevel) {
+                  existing.musicalLevel = raw.musicalLevel;
+                }
               }
+            } catch (itemErr) {
+              console.warn('[QCoach Catalog] Failed expanding song:', raw && raw.title, itemErr);
             }
           });
         }
-        if (remoteStamp) localStorage.setItem('qcoach_catalog_synced_at', remoteStamp);
+        if (remoteStamp) localStorage.setItem('qcoach_catalog_synced_at_v2', remoteStamp);
         if (totalAdded > 0) {
           hydrateCustomPackMapsFromSongs(state.songs);
           await saveSongsToIndexedDB();
           renderSongbook();
-          showToast(`🎵 ${totalAdded} new song(s) added from QCoach Song Bank!`, 'success');
+          showToast(`🎵 ${totalAdded} new song(s) synced into your Songbook!`, 'success');
         }
-      } catch (e) {}
+      } catch (e) {
+        console.warn('[QCoach Catalog] Remote sync error:', e);
+      }
     }
 
     async function syncHostedSongPacks() {
