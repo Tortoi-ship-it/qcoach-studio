@@ -41,7 +41,8 @@ VERIFIED_PD_AUTHORS = {
 BLOCKLIST_WORDS = (
     "instrumental", "karaoke", "minus one", "piano only", "ringtone",
     "tutorial", "lesson", "medley", "non-stop", "jukebox", "1 hour",
-    "reaction", "unboxing", "podcast", "sermon", "full album"
+    "reaction", "unboxing", "podcast", "sermon", "full album",
+    "bollywood", "item song", "t-series film", "explicit", "nsfw", "parody"
 )
 
 STOP_WORDS = {

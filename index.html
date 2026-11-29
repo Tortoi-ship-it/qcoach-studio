@@ -686,7 +686,10 @@
       <div class="q-card rounded-2xl p-5 space-y-4">
         <div class="flex flex-col gap-3 border-b border-[#2C2C2E] pb-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-lg font-extrabold text-qtext">Songbook (<span id="songbookCountBadge">221</span> Songs)</h2>
+            <div class="flex items-baseline gap-2">
+              <h2 class="text-lg font-extrabold text-qtext">Songbook</h2>
+              <span id="songbookMatchHint" class="hidden text-xs font-mono text-qmuted"></span>
+            </div>
             <div class="flex items-center gap-2">
               <button id="btnOpenRequestSong" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-xs font-mono font-bold text-amber-300 transition">
                 🎵 Request a Song
@@ -697,7 +700,7 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input id="songbookFilterInput" type="text" placeholder="Search title, artist, fingerpicking, 3-chord, 3/4, Christmas..." class="w-full sm:w-80 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-qtext placeholder-qmuted focus:outline-none focus:border-amber-500">
+            <input id="songbookFilterInput" type="text" placeholder="Search title, artist/band, or lyrics (spelling &amp; Hindi/Marathi tolerant)..." class="w-full sm:w-96 bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-1.5 text-xs text-qtext placeholder-qmuted focus:outline-none focus:border-amber-500">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" data-sb-cat="all" class="sb-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500 text-black">All</button>
               <button type="button" data-sb-cat="english" class="sb-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-900 text-qmuted border border-zinc-800 hover:text-qtext">English</button>
@@ -1217,13 +1220,34 @@
       </div>
     </div>
 
+    <!-- ⚡ DUOLINGO-STYLE JUMP HERE / GATE-PASS CONFIRMATION MODAL -->
+    <div id="jumpUnitModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="q-card rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-indigo-400/50">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span id="jumpModalBadge" class="inline-block px-2 py-0.5 rounded-md bg-indigo-500/20 border border-indigo-400/40 text-[10px] font-mono font-bold text-indigo-300 uppercase">⚡ Jump Ahead</span>
+            <h3 id="jumpModalTitle" class="text-base font-black text-qtext mt-1">Jump straight to Grade 2?</h3>
+          </div>
+          <button id="btnCloseJumpModal" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qmuted text-xs font-bold shrink-0">✕</button>
+        </div>
+        <p id="jumpModalDesc" class="text-xs text-qmuted leading-relaxed">
+          Already comfortable with this unit? Pass the 1-take Gate-Pass Exam to unlock the unit immediately and advance your Grade.
+        </p>
+        <div id="jumpModalReqBox" class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 text-[11px] font-mono text-qtext space-y-1"></div>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelJumpModal" type="button" class="flex-1 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">Not Now</button>
+          <button id="btnConfirmJumpExam" type="button" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs shadow transition">🎓 Start Gate-Pass</button>
+        </div>
+      </div>
+    </div>
+
     <!-- 🎵 REQUEST A SONG MODAL (Saves to Supabase community_song_submissions) -->
     <div id="requestSongModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="q-card rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-amber-500/40">
         <div class="flex items-start justify-between gap-2">
           <div>
             <h3 class="text-base font-black text-qtext">🎵 Request a Song</h3>
-            <p class="text-xs text-qmuted mt-0.5">Tell us what song you want added to the curated QCoach Songbook.</p>
+            <p class="text-xs text-qmuted mt-0.5">Request a song for the QCoach Songbook — we curate Christian praise &amp; worship, gospel, hymns, and wholesome uplifting songs that honor God across modern and classic styles.</p>
           </div>
           <button id="btnCloseRequestSong" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qmuted text-xs font-bold shrink-0">✕</button>
         </div>
@@ -1387,10 +1411,32 @@
         <button type="button" data-help-tab="stage" class="help-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-qmuted border border-zinc-800 hover:text-qtext transition">🎸 Stage Controls</button>
         <button type="button" data-help-tab="adjustments" class="help-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-qmuted border border-zinc-800 hover:text-qtext transition">🎛️ Key Adjustments</button>
         <button type="button" data-help-tab="tools" class="help-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-qmuted border border-zinc-800 hover:text-qtext transition">📚 Songs &amp; Tuner</button>
+        <button type="button" data-help-tab="mission" class="help-tab-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-900 text-qmuted border border-zinc-800 hover:text-qtext transition">✨ Purpose &amp; Ethos</button>
       </div>
 
       <!-- Scrollable Guide Body -->
       <div class="overflow-y-auto p-4 sm:p-5 space-y-4 flex-1">
+
+        <!-- SECTION 0: PURPOSE & ETHOS -->
+        <div data-help-section="mission" class="help-section rounded-xl bg-[#121212] border border-amber-500/40 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">✨ Our Purpose &amp; Foundation</h3>
+            <span class="text-xs font-mono text-qmuted">Why QCoach Exists</span>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            QCoach Studio is built on a simple, deeply held conviction: <span class="font-semibold text-qtext">music and musical instruments exist at their heart to praise, worship, and glorify God — Jesus Christ, the Savior of the world.</span> Every lesson, chord guide, and practice tool here is crafted to help you grow in musical excellence so your playing can be offered in worship, gratitude, and joy.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs pt-0.5">
+            <div class="rounded-lg bg-[#1C1C1E] border border-[#2C2C2E] p-3 space-y-1">
+              <div class="font-bold text-emerald-400">Contemporary Spirit, Classical Craft</div>
+              <p class="text-zinc-300 leading-relaxed">Built for today's players — modern praise &amp; worship, gospel, hymns, acoustic folk, and even contemporary styles like Christian hip-hop when they honor God — while respecting timeless musical craft and classical heritage.</p>
+            </div>
+            <div class="rounded-lg bg-[#1C1C1E] border border-[#2C2C2E] p-3 space-y-1">
+              <div class="font-bold text-amber-400">Songbook Curation Ethos</div>
+              <p class="text-zinc-300 leading-relaxed">Lovingly curated around Christian praise &amp; worship, gospel, and hymns across English, Hindi, and Marathi, alongside wholesome, uplifting songs that honorably celebrate human love, joy, gratitude, and life's deeper moments. Every song we add is chosen to uplift the heart and honor God.</p>
+            </div>
+          </div>
+        </div>
 
         <!-- SECTION A: QUICK START -->
         <div data-help-section="quickstart" class="help-section rounded-xl bg-[#121212] border border-emerald-500/30 p-4 space-y-3">
@@ -7370,30 +7416,214 @@
       });
     }
 
+    // Romanized Devanagari (Hindi/Marathi) + Typo-Tolerant Fuzzy Search Engine
+    function normalizeIndicPhonetic(raw) {
+      let s = String(raw || '').toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ').trim();
+      if (!s) return '';
+      // Collapse common Romanized Devanagari & English phonetic equivalents
+      s = s
+        .replace(/aa+/g, 'a')
+        .replace(/ee+|ii+/g, 'i')
+        .replace(/oo+|uu+/g, 'u')
+        .replace(/au|aw/g, 'o')
+        .replace(/ai|ay|ei/g, 'e')
+        .replace(/chh/g, 'ch')
+        .replace(/sh|s'/g, 's')
+        .replace(/ph/g, 'f')
+        .replace(/kh|gh|bh|dh|th|jh|ch/g, m => m[0])
+        .replace(/w/g, 'v')
+        .replace(/z/g, 'j')
+        .replace(/q|ck/g, 'k')
+        .replace(/c(?=[aouklrt])/g, 'k')
+        .replace(/([a-z])\1+/g, '$1');
+      // Drop schwa-like trailing 'a' on 4+ char Indic words (e.g. aradhana -> aradhan, rama -> ram)
+      return s.split(' ').map(w => (w.length >= 4 && w.endsWith('a')) ? w.slice(0, -1) : w).join(' ');
+    }
+
+    function boundedLevenshtein(a, b, maxDist) {
+      if (a === b) return 0;
+      const al = a.length, bl = b.length;
+      if (Math.abs(al - bl) > maxDist) return maxDist + 1;
+      let prev = new Array(bl + 1);
+      let curr = new Array(bl + 1);
+      for (let j = 0; j <= bl; j++) prev[j] = j;
+      for (let i = 1; i <= al; i++) {
+        curr[0] = i;
+        let rowMin = curr[0];
+        const ca = a.charCodeAt(i - 1);
+        for (let j = 1; j <= bl; j++) {
+          const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+          const v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          curr[j] = v;
+          if (v < rowMin) rowMin = v;
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+        const tmp = prev; prev = curr; curr = tmp;
+      }
+      return prev[bl];
+    }
+
+    function scoreFieldTokens(qTokens, qPhonTokens, rawField, phonField) {
+      if (!rawField) return 0;
+      const fWords = rawField.split(/\s+/).filter(Boolean);
+      const pWords = phonField ? phonField.split(/\s+/).filter(Boolean) : [];
+      let matched = 0;
+      let quality = 0;
+      for (let i = 0; i < qTokens.length; i++) {
+        const qt = qTokens[i];
+        const qp = qPhonTokens[i] || qt;
+        if (!qt) continue;
+        if (rawField.includes(qt)) {
+          matched++;
+          quality += (fWords.includes(qt) ? 1.0 : 0.85);
+          continue;
+        }
+        if (qp.length >= 2 && phonField && phonField.includes(qp)) {
+          matched++;
+          quality += 0.82;
+          continue;
+        }
+        // Typo-tolerant token match (allow 1 edit for len>=4, 2 edits for len>=7)
+        const maxD = qt.length >= 7 ? 2 : (qt.length >= 4 ? 1 : 0);
+        if (maxD > 0) {
+          let bestD = maxD + 1;
+          for (let w of fWords) {
+            const d = boundedLevenshtein(qt, w, maxD);
+            if (d < bestD) { bestD = d; if (d === 1) break; }
+          }
+          if (bestD > maxD && qp.length >= 3) {
+            const pMax = qp.length >= 6 ? 2 : 1;
+            for (let pw of pWords) {
+              const d = boundedLevenshtein(qp, pw, pMax);
+              if (d <= pMax) { bestD = Math.min(bestD, d); break; }
+            }
+          }
+          if (bestD <= maxD) {
+            matched++;
+            quality += (bestD === 1 ? 0.68 : 0.52);
+          }
+        }
+      }
+      if (matched === 0) return 0;
+      // Require all tokens for 1-2 word queries, or >= 65% of tokens for multi-word lyric searches
+      const minNeeded = qTokens.length <= 2 ? qTokens.length : Math.ceil(qTokens.length * 0.65);
+      if (matched < minNeeded) return 0;
+      return quality / qTokens.length;
+    }
+
+    function getSongSearchIndex(sg) {
+      if (sg._searchIdx) return sg._searchIdx;
+      const titleRaw = String(sg.title || '').toLowerCase();
+      const artistRaw = String(sg.artist || '').toLowerCase();
+      const metaRaw = `${sg.mediaFormat || ''} ${sg.category || ''}`.toLowerCase();
+      const lyricLines = [];
+      (sg.sections || []).forEach(sec => {
+        if (sec && sec.name) lyricLines.push(String(sec.name));
+        (sec.bars || []).forEach(b => {
+          const lyr = String((b && (b.lyrics || b.lyric || b.text)) || '').trim();
+          if (lyr && !/^\[.*\]$/.test(lyr) && lyr !== '—') lyricLines.push(lyr);
+        });
+      });
+      const lyricsJoined = lyricLines.join(' ').toLowerCase();
+      sg._searchIdx = {
+        titleRaw,
+        titlePhon: normalizeIndicPhonetic(titleRaw),
+        artistRaw,
+        artistPhon: normalizeIndicPhonetic(artistRaw),
+        metaRaw,
+        lyricLines,
+        lyricsRaw: lyricsJoined,
+        lyricsPhon: normalizeIndicPhonetic(lyricsJoined)
+      };
+      return sg._searchIdx;
+    }
+
+    function scoreSongSearchMatch(sg, filterQ) {
+      const idx = getSongSearchIndex(sg);
+      const qClean = filterQ.replace(/[^a-z0-9\s\/\-]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!qClean) return { score: 1, matchedLyric: '' };
+      const qTokens = qClean.split(' ').filter(t => t.length >= 1);
+      const qPhon = normalizeIndicPhonetic(qClean);
+      const qPhonTokens = qPhon ? qPhon.split(' ') : qTokens;
+
+      let score = 0;
+      let matchedLyric = '';
+
+      if (idx.titleRaw.includes(qClean)) score = Math.max(score, 100);
+      else if (qPhon.length >= 3 && idx.titlePhon.includes(qPhon)) score = Math.max(score, 92);
+      else {
+        const ts = scoreFieldTokens(qTokens, qPhonTokens, idx.titleRaw, idx.titlePhon);
+        if (ts > 0) score = Math.max(score, Math.round(ts * 88));
+      }
+
+      if (idx.artistRaw.includes(qClean)) score = Math.max(score, 80);
+      else if (qPhon.length >= 3 && idx.artistPhon.includes(qPhon)) score = Math.max(score, 74);
+      else {
+        const as = scoreFieldTokens(qTokens, qPhonTokens, idx.artistRaw, idx.artistPhon);
+        if (as > 0) score = Math.max(score, Math.round(as * 70));
+      }
+
+      if (idx.metaRaw.includes(qClean)) score = Math.max(score, 55);
+
+      // Lyrics fuzzy & phonetic search
+      if (idx.lyricsRaw) {
+        const directLyric = idx.lyricsRaw.includes(qClean);
+        const phonLyric = qPhon.length >= 3 && idx.lyricsPhon.includes(qPhon);
+        const tokLyric = (!directLyric && !phonLyric) ? scoreFieldTokens(qTokens, qPhonTokens, idx.lyricsRaw, idx.lyricsPhon) : 0;
+        if (directLyric || phonLyric || tokLyric > 0) {
+          const lScore = directLyric ? 76 : (phonLyric ? 68 : Math.round(tokLyric * 62));
+          if (lScore > score) {
+            score = lScore;
+            // Pick best matching lyric line for subtle preview
+            let bestLine = '';
+            let bestLineScore = 0;
+            for (const line of idx.lyricLines) {
+              const lLow = line.toLowerCase();
+              const lPh = normalizeIndicPhonetic(lLow);
+              if (lLow.includes(qClean) || (qPhon.length >= 3 && lPh.includes(qPhon))) {
+                bestLine = line;
+                break;
+              }
+              const ls = scoreFieldTokens(qTokens, qPhonTokens, lLow, lPh);
+              if (ls > bestLineScore) { bestLineScore = ls; bestLine = line; }
+            }
+            matchedLyric = bestLine;
+          }
+        }
+      }
+
+      return { score, matchedLyric };
+    }
+
     function renderSongbook() {
-      const countBadge = document.getElementById('songbookCountBadge');
-      if (countBadge) countBadge.textContent = state.songs.length;
       const grid = document.getElementById('songbookGrid');
       if (!grid) return;
       grid.innerHTML = '';
       const filterEl = document.getElementById('songbookFilterInput');
       const filterQ = filterEl ? filterEl.value.trim().toLowerCase() : '';
       const cat = state.songbookCategory || 'all';
-      const visibleSongs = state.songs.filter(sg => {
+      const scoredSongs = [];
+      state.songs.forEach(sg => {
         const isHindi = (sg.mediaFormat || '').toLowerCase().includes('hindi') || (sg.artist || '').toLowerCase().includes('hindi');
         const isMarathi = (sg.mediaFormat || '').toLowerCase().includes('marathi') || (sg.artist || '').toLowerCase().includes('marathi');
-        if (cat === 'english' && (isHindi || isMarathi)) return false;
-        if (cat === 'catholic' && !((sg.mediaFormat || '').toLowerCase().includes('catholic') || (sg.artist || '').toLowerCase().includes('hymn') || (sg.artist || '').toLowerCase().includes('catholic'))) return false;
-        if (cat === 'hindi' && !isHindi) return false;
-        if (cat === 'marathi' && !isMarathi) return false;
+        if (cat === 'english' && (isHindi || isMarathi)) return;
+        if (cat === 'catholic' && !((sg.mediaFormat || '').toLowerCase().includes('catholic') || (sg.artist || '').toLowerCase().includes('hymn') || (sg.artist || '').toLowerCase().includes('catholic'))) return;
+        if (cat === 'hindi' && !isHindi) return;
+        if (cat === 'marathi' && !isMarathi) return;
         const songLvl = getSongMusicalLevel(sg);
-        if (cat === 'lvl_beginner' && songLvl !== 'Beginner') return false;
-        if (cat === 'lvl_strummer' && songLvl !== 'Strummer') return false;
-        if (cat === 'lvl_rhythm' && songLvl !== 'Rhythm Player') return false;
-        if (cat === 'lvl_band' && songLvl !== 'Band Player') return false;
-        if (cat === 'lvl_leader' && songLvl !== 'Worship Leader') return false;
-        if (cat === 'lvl_maestro' && songLvl !== 'Maestro') return false;
-        if (!filterQ) return true;
+        if (cat === 'lvl_beginner' && songLvl !== 'Beginner') return;
+        if (cat === 'lvl_strummer' && songLvl !== 'Strummer') return;
+        if (cat === 'lvl_rhythm' && songLvl !== 'Rhythm Player') return;
+        if (cat === 'lvl_band' && songLvl !== 'Band Player') return;
+        if (cat === 'lvl_leader' && songLvl !== 'Worship Leader') return;
+        if (cat === 'lvl_maestro' && songLvl !== 'Maestro') return;
+        if (!filterQ) {
+          scoredSongs.push({ song: sg, score: 1, matchedLyric: '' });
+          return;
+        }
 
         const patText = getPatternLabelForSong(sg).toLowerCase();
         const ts = sg.musicalMeta && sg.musicalMeta.timeSignature;
@@ -7406,21 +7636,35 @@
         }));
         const uniqueChordCount = chordSet.size;
 
-        if (/finger\s*pick|arpeggio|travis|picking/.test(filterQ)) return isFp;
-        if (/(3|three)[\s-]*(chord|finger)|easy\s*chord/.test(filterQ)) return uniqueChordCount > 0 && uniqueChordCount <= 3;
-        if (/(4|four)[\s-]*(chord|finger)/.test(filterQ)) return uniqueChordCount > 0 && uniqueChordCount <= 4;
-        if (/waltz|3\/4/.test(filterQ)) return meterStr === '3/4';
-        if (/6\/8|dadra|rolling/.test(filterQ)) return meterStr === '6/8';
+        if (/finger\s*pick|arpeggio|travis|picking/.test(filterQ)) { if (isFp) scoredSongs.push({ song: sg, score: 90, matchedLyric: '' }); return; }
+        if (/(3|three)[\s-]*(chord|finger)|easy\s*chord/.test(filterQ)) { if (uniqueChordCount > 0 && uniqueChordCount <= 3) scoredSongs.push({ song: sg, score: 90, matchedLyric: '' }); return; }
+        if (/(4|four)[\s-]*(chord|finger)/.test(filterQ)) { if (uniqueChordCount > 0 && uniqueChordCount <= 4) scoredSongs.push({ song: sg, score: 90, matchedLyric: '' }); return; }
+        if (/waltz|3\/4/.test(filterQ)) { if (meterStr === '3/4') scoredSongs.push({ song: sg, score: 90, matchedLyric: '' }); return; }
+        if (/6\/8|dadra|rolling/.test(filterQ)) { if (meterStr === '6/8') scoredSongs.push({ song: sg, score: 90, matchedLyric: '' }); return; }
 
-        return (sg.title || '').toLowerCase().includes(filterQ)
-          || (sg.artist || '').toLowerCase().includes(filterQ)
-          || (sg.mediaFormat || '').toLowerCase().includes(filterQ)
-          || (sg.category || '').toLowerCase().includes(filterQ)
-          || patText.includes(filterQ)
-          || meterStr.includes(filterQ)
-          || chordSet.has(filterQ);
+        if (patText.includes(filterQ) || meterStr.includes(filterQ) || chordSet.has(filterQ)) {
+          scoredSongs.push({ song: sg, score: 65, matchedLyric: '' });
+          return;
+        }
+        const m = scoreSongSearchMatch(sg, filterQ);
+        if (m.score > 0) scoredSongs.push({ song: sg, score: m.score, matchedLyric: m.matchedLyric });
       });
-      visibleSongs.forEach((song) => {
+
+      if (filterQ) scoredSongs.sort((a, b) => b.score - a.score);
+      const matchHint = document.getElementById('songbookMatchHint');
+      if (matchHint) {
+        if (filterQ) {
+          matchHint.textContent = `${scoredSongs.length} ${scoredSongs.length === 1 ? 'match' : 'matches'}`;
+          matchHint.classList.remove('hidden');
+        } else {
+          matchHint.classList.add('hidden');
+        }
+      }
+      if (scoredSongs.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 text-xs text-qmuted">No songs matched "<strong>${filterQ.replace(/</g, '&lt;')}</strong>". Try a shorter phrase or request it with <strong>🎵 Request a Song</strong>.</div>`;
+        return;
+      }
+      scoredSongs.forEach(({ song, matchedLyric }) => {
         const isCurrent = song.id === state.currentSongId;
         const card = document.createElement('div');
         card.className = `rounded-xl p-4 border flex flex-col justify-between gap-3 transition ${
@@ -7462,6 +7706,7 @@
             </div>
             <h3 class="font-bold text-base text-qtext">${song.title}</h3>
             <p class="text-xs text-qmuted">${song.artist}</p>
+            ${matchedLyric ? `<p class="text-[11px] italic text-amber-400/90 truncate" title="${matchedLyric.replace(/"/g, '&quot;')}">💬 “…${matchedLyric.slice(0, 64)}…”</p>` : ''}
             <div class="flex flex-wrap items-center gap-1 pt-0.5 text-xs font-mono">
               <span class="px-1.5 py-0.5 rounded ${isFp ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'bg-zinc-900 text-amber-300 border border-zinc-800'}">${isFp ? '🤌' : '🎸'} ${patLabel}</span>
             </div>
@@ -8616,8 +8861,49 @@
           bestNote += ' · 🏆 Target Tempo Mastered!';
         }
       }
-      if (state.activeDrillMeta && state.activeDrillMeta.id && evalOutcome.passedAllSubjects) {
-        saveDrillScore(state.activeDrillMeta.id, finalPct);
+      if (state.activeDrillMeta && state.activeDrillMeta.id) {
+        const uNum = (typeof getUnitNumberForDrill === 'function') ? getUnitNumberForDrill(state.activeDrillMeta.id) : 0;
+        const isJump = !!state.activeDrillMeta.isJumpExam;
+        saveDrillScore(state.activeDrillMeta.id, finalPct, {
+          unitNum: uNum,
+          drillType: isJump ? 'jump_exam' : (String(state.activeDrillMeta.id).startsWith('mile-') ? 'milestone' : 'drill'),
+          precisionPct: chordPct,
+          timingPct: rhythmPct,
+          fluencyPct: fluencyPct,
+          award: evalOutcome.award || (evalOutcome.passedAllSubjects ? 'Pass' : 'Practice'),
+          passed: !!evalOutcome.passedAllSubjects
+        });
+        if (typeof logPracticeEvent === 'function') {
+          logPracticeEvent(isJump ? 'jump_exam_attempt' : 'drill_complete', {
+            entityId: state.activeDrillMeta.id,
+            entityTitle: state.activeDrillMeta.title || state.activeDrillMeta.id,
+            scorePct: finalPct,
+            precisionPct: chordPct,
+            timingPct: rhythmPct,
+            fluencyPct: fluencyPct,
+            passed: !!evalOutcome.passedAllSubjects,
+            meta: { unit: uNum, award: evalOutcome.award || 'Practice' }
+          });
+        }
+      } else if (song && typeof logPracticeEvent === 'function') {
+        logPracticeEvent('song_complete', {
+          entityId: normalizeSongTitleKey(song.title),
+          entityTitle: song.title,
+          scorePct: finalPct,
+          precisionPct: chordPct,
+          timingPct: rhythmPct,
+          fluencyPct: fluencyPct,
+          passed: finalPct >= 65
+        });
+      }
+      if (evalOutcome && evalOutcome.promotedToGrade && typeof logPracticeEvent === 'function') {
+        logPracticeEvent('grade_promoted', {
+          entityId: 'grade_' + evalOutcome.promotedToGrade,
+          entityTitle: 'Promoted to Grade ' + evalOutcome.promotedToGrade,
+          grade: evalOutcome.promotedToGrade,
+          scorePct: finalPct,
+          passed: true
+        });
       }
       if (typeof renderLearnPathView === 'function') renderLearnPathView();
       if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
@@ -10328,12 +10614,38 @@
       return seq;
     }
 
+    function getActiveUserScopePrefix() {
+      const uid = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id)
+        ? qcoachCloudUser.id
+        : 'guest';
+      return `qcoach_u_${uid}_`;
+    }
+
+    function getDrillScorecardsMap() {
+      try {
+        const key = getActiveUserScopePrefix() + 'drill_scorecards_v1';
+        return JSON.parse(localStorage.getItem(key) || '{}');
+      } catch (e) { return {}; }
+    }
+
+    function setDrillScorecardsMap(mapObj) {
+      try {
+        const key = getActiveUserScopePrefix() + 'drill_scorecards_v1';
+        localStorage.setItem(key, JSON.stringify(mapObj || {}));
+      } catch (e) {}
+    }
+
+    function getDrillScorecardForItem(itemOrId) {
+      const id = typeof itemOrId === 'string' ? itemOrId : (itemOrId && itemOrId.id);
+      if (!id) return null;
+      const cards = getDrillScorecardsMap();
+      return cards[id] || null;
+    }
+
     function getBestScoreForItem(item) {
       if (!item) return 0;
-      if (item.songKey) {
-        const sg = state.songs.find(s => normalizeSongTitleKey(s.title) === item.songKey);
-        return Number(sg && sg.masteryStats && sg.masteryStats.bestListenScore) || 0;
-      }
+      const card = getDrillScorecardForItem(item.id);
+      if (card) return Number(card.best_score || 0);
       return Number(getDrillScoresMap()[item.id] || 0);
     }
 
@@ -10384,12 +10696,23 @@
       return uNum > 0 ? getUnitMasteryRules(uNum).passPct : 65;
     }
 
+    // Explicit prerequisites for bonus exams outside the main 8-unit linear track
+    const QCOACH_BONUS_PREREQS = {
+      'mile-hindi-bonus': 'mile-4' // Requires completing Unit 4 (Indian Worship Grooves)
+    };
+
     function isLessonPassed(item) {
       if (!item) return false;
+      const card = getDrillScorecardForItem(item.id);
+      if (card) return !!card.passed;
       return getBestScoreForItem(item) >= getPassThresholdForItem(item);
     }
 
     function getPrerequisiteLesson(drillId) {
+      if (QCOACH_BONUS_PREREQS[drillId]) {
+        const preItem = findDrillById(QCOACH_BONUS_PREREQS[drillId]);
+        return preItem ? { unit: 4, stepLabel: 'Unit 4 Milestone', item: preItem } : null;
+      }
       const seq = getFlatGuidedSequence();
       const idx = seq.findIndex(s => s.item.id === drillId);
       if (idx <= 0) return null;
@@ -10398,10 +10721,18 @@
 
     function isLessonUnlocked(drillId) {
       if (!drillId) return true;
+      // Bonus exams require their explicit prerequisite milestone
+      if (QCOACH_BONUS_PREREQS[drillId]) {
+        const preItem = findDrillById(QCOACH_BONUS_PREREQS[drillId]);
+        return preItem ? isLessonPassed(preItem) : false;
+      }
       const seq = getFlatGuidedSequence();
       const idx = seq.findIndex(s => s.item.id === drillId);
-      // Optional Warm-Ups (like 1-2-3-4 Finger Stretch) are always unlocked
-      if (idx < 0) return true;
+      if (idx < 0) {
+        // Only Warm-Up drills are always unlocked outside the linear Guided Path
+        const warmups = (QCOACH_DRILL_LIBRARY && QCOACH_DRILL_LIBRARY.warmup) || [];
+        return warmups.some(w => w.id === drillId);
+      }
       if (idx === 0) return true;
       if (isLessonPassed(seq[idx].item)) return true;
       const myUnit = QCOACH_GUIDED_UNITS.find(u => u.unit === seq[idx].unit);
@@ -10458,16 +10789,89 @@
     state.listenTimingStats = { onBeat: 0, early: 0, late: 0 };
 
     function getDrillScoresMap() {
-      try { return JSON.parse(localStorage.getItem('qcoach_drill_scores_v3') || '{}'); } catch (e) { return {}; }
-    }
-    function saveDrillScore(drillId, pct) {
       try {
+        const key = getActiveUserScopePrefix() + 'drill_scores_v4';
+        return JSON.parse(localStorage.getItem(key) || '{}');
+      } catch (e) { return {}; }
+    }
+    function saveDrillScore(drillId, pct, details) {
+      try {
+        const d = details || {};
+        const cards = getDrillScorecardsMap();
+        const prev = cards[drillId] || {};
+        const nowIso = new Date().toISOString();
+        const passedNow = typeof d.passed === 'boolean' ? d.passed : (pct >= getPassThresholdForItem(findDrillById(drillId)));
+        const nextCard = {
+          drill_id: drillId,
+          unit_num: Number(d.unitNum || prev.unit_num || 0),
+          drill_type: d.drillType || prev.drill_type || (String(drillId).startsWith('mile-') ? 'milestone' : 'drill'),
+          best_score: Math.max(Number(prev.best_score || 0), Math.round(Number(pct || 0))),
+          precision_pct: Math.max(Number(prev.precision_pct || 0), Math.round(Number(d.precisionPct || 0))),
+          timing_pct: Math.max(Number(prev.timing_pct || 0), Math.round(Number(d.timingPct || 0))),
+          fluency_pct: Math.max(Number(prev.fluency_pct || 0), Math.round(Number(d.fluencyPct || 0))),
+          grade_award: (passedNow && d.award) ? d.award : (prev.grade_award || (passedNow ? 'Pass' : 'Practice')),
+          passed: !!(prev.passed || passedNow),
+          attempt_count: Number(prev.attempt_count || 0) + 1,
+          first_attempted_at: prev.first_attempted_at || nowIso,
+          passed_at: prev.passed_at || (passedNow ? nowIso : null),
+          updated_at: nowIso
+        };
+        cards[drillId] = nextCard;
+        setDrillScorecardsMap(cards);
+
         const m = getDrillScoresMap();
-        if (pct > (Number(m[drillId]) || 0)) {
-          m[drillId] = pct;
-          localStorage.setItem('qcoach_drill_scores_v3', JSON.stringify(m));
-          if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
+        if (nextCard.best_score > (Number(m[drillId]) || 0)) {
+          m[drillId] = nextCard.best_score;
+          localStorage.setItem(getActiveUserScopePrefix() + 'drill_scores_v4', JSON.stringify(m));
         }
+        if (typeof upsertDrillScorecardToServer === 'function') upsertDrillScorecardToServer(nextCard);
+        if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
+      } catch (e) {}
+    }
+
+    async function upsertDrillScorecardToServer(card) {
+      try {
+        const sb = await ensureSupabaseClient();
+        if (!sb || !qcoachCloudUser || !navigator.onLine || !card || !card.drill_id) return;
+        await sb.from('drill_scorecards').upsert({
+          user_id: qcoachCloudUser.id,
+          drill_id: card.drill_id,
+          unit_num: card.unit_num || 0,
+          drill_type: card.drill_type || 'drill',
+          best_score: card.best_score || 0,
+          precision_pct: card.precision_pct || 0,
+          timing_pct: card.timing_pct || 0,
+          fluency_pct: card.fluency_pct || 0,
+          grade_award: card.grade_award || 'Practice',
+          passed: !!card.passed,
+          attempt_count: card.attempt_count || 1,
+          first_attempted_at: card.first_attempted_at || new Date().toISOString(),
+          passed_at: card.passed_at || null,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id,drill_id' });
+      } catch (e) {}
+    }
+
+    // Privacy-Safe Behavioral Telemetry (UUID only, zero PII)
+    async function logPracticeEvent(eventType, info) {
+      try {
+        const sb = await ensureSupabaseClient();
+        if (!sb || !qcoachCloudUser || !navigator.onLine) return;
+        const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : { verifiedGrade: 1 };
+        const d = info || {};
+        await sb.from('practice_events').insert({
+          user_id: qcoachCloudUser.id,
+          event_type: String(eventType || 'practice'),
+          entity_id: d.entityId ? String(d.entityId) : null,
+          entity_title: d.entityTitle ? String(d.entityTitle).slice(0, 120) : null,
+          grade_at_event: Number(d.grade || prof.verifiedGrade || 1),
+          score_pct: d.scorePct != null ? Math.round(Number(d.scorePct)) : null,
+          precision_pct: d.precisionPct != null ? Math.round(Number(d.precisionPct)) : null,
+          timing_pct: d.timingPct != null ? Math.round(Number(d.timingPct)) : null,
+          fluency_pct: d.fluencyPct != null ? Math.round(Number(d.fluencyPct)) : null,
+          passed: typeof d.passed === 'boolean' ? d.passed : null,
+          meta: d.meta || {}
+        });
       } catch (e) {}
     }
 
@@ -10549,7 +10953,7 @@
         gradeCleanRuns: {}
       };
       try {
-        const raw = JSON.parse(localStorage.getItem('qcoach_proficiency_v6') || localStorage.getItem('qcoach_proficiency_v2') || 'null');
+        const raw = JSON.parse(localStorage.getItem(getActiveUserScopePrefix() + 'proficiency_v6') || 'null');
         if (raw && typeof raw === 'object') {
           return {
             ...def,
@@ -10563,7 +10967,7 @@
     }
 
     function saveProficiencyProfile(p) {
-      try { localStorage.setItem('qcoach_proficiency_v6', JSON.stringify(p)); } catch (e) {}
+      try { localStorage.setItem(getActiveUserScopePrefix() + 'proficiency_v6', JSON.stringify(p)); } catch (e) {}
     }
 
     function computeAttainmentBand(passedAllSubjects, finalPct) {
@@ -11943,8 +12347,8 @@
                 <div class="text-[11px] font-mono font-bold text-amber-400 uppercase">${activeUnit.badge} · ${passedInUnit}/${activeUnit.lessonIds.length} Done · Pass ≥ ${unitRules.passPct}% (±${unitRules.timingWindowMs}ms)</div>
                 <h3 class="text-sm sm:text-base font-black text-qtext">${activeUnit.title}</h3>
               </div>
-              <button type="button" data-testout-id="${activeUnit.testOutId}" class="unit-testout-btn px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-indigo-300 text-[11px] font-mono font-bold transition">
-                🎓 Gate-Pass Exam
+              <button type="button" data-testout-id="${activeUnit.testOutId}" data-jump-unit="${activeUnit.unit}" class="unit-testout-btn px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-indigo-300 text-[11px] font-mono font-bold transition" title="Pass this 1-take exam to complete Unit ${activeUnit.unit} and jump to Grade ${Math.min(8, activeUnit.unit + 1)}">
+                ⚡ Jump to Grade ${Math.min(8, activeUnit.unit + 1)}
               </button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${stepsHtml}</div>
@@ -11985,7 +12389,7 @@
               </div>
               <div class="flex items-center gap-2 shrink-0">
                 <span class="font-mono text-[11px] ${allDone ? 'text-emerald-400 font-bold' : 'text-qmuted'}">${pCnt}/${u.lessonIds.length}</span>
-                ${!allDone ? `<button type="button" data-testout-id="${u.testOutId}" class="unit-testout-btn px-2 py-0.5 rounded bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono font-bold">Skip</button>` : ''}
+                ${!allDone ? `<button type="button" data-testout-id="${u.testOutId}" data-jump-unit="${u.unit}" class="unit-testout-btn px-2.5 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono font-bold transition" title="Take Unit ${u.unit} Gate-Pass Exam to jump straight to Grade ${Math.min(8, u.unit + 1)}">⚡ Jump Here</button>` : ''}
               </div>
             </div>`;
         }).join('');
@@ -12012,7 +12416,32 @@
         unitsWrap.querySelectorAll('.unit-testout-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             const it = findDrillById(btn.getAttribute('data-testout-id'));
-            if (it) launchInteractiveDrill(it, false);
+            const uNum = Number(btn.getAttribute('data-jump-unit') || 1);
+            if (!it) return;
+            const targetGrade = Math.min(8, uNum + 1);
+            const spec = QCOACH_GRADE_SPECS[uNum] || QCOACH_GRADE_SPECS[1];
+            const r = spec.req;
+            const modal = document.getElementById('jumpUnitModalBackdrop');
+            if (!modal) { launchInteractiveDrill({ ...it, isJumpExam: true }, false); return; }
+            const bEl = document.getElementById('jumpModalBadge');
+            const tEl = document.getElementById('jumpModalTitle');
+            const dEl = document.getElementById('jumpModalDesc');
+            const rEl = document.getElementById('jumpModalReqBox');
+            if (bEl) bEl.textContent = `⚡ Unit ${uNum} Gate-Pass Exam`;
+            if (tEl) tEl.textContent = `Jump straight to Grade ${targetGrade}?`;
+            if (dEl) dEl.textContent = `Feel you're already beyond Unit ${uNum}? Pass "${it.title}" in one clean take to unlock this unit and jump directly to Grade ${targetGrade}.`;
+            if (rEl) rEl.innerHTML = `<div>🎯 Exam: <strong>${it.title}</strong> (${it.bpm} BPM)</div><div>✅ Required: Precision ≥${r.precision}% · Timing ≥${r.timing}% · Fluency ≥${r.fluency}%</div>`;
+            modal.classList.remove('hidden');
+            const closeM = () => modal.classList.add('hidden');
+            const btnX = document.getElementById('btnCloseJumpModal');
+            const btnC = document.getElementById('btnCancelJumpModal');
+            const btnGo = document.getElementById('btnConfirmJumpExam');
+            if (btnX) btnX.onclick = closeM;
+            if (btnC) btnC.onclick = closeM;
+            if (btnGo) btnGo.onclick = () => {
+              closeM();
+              launchInteractiveDrill({ ...it, isJumpExam: true }, false);
+            };
           });
         });
       }
@@ -12036,24 +12465,24 @@
           : 'learn-pane-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1C1C1E] text-qmuted border border-[#2C2C2E] hover:text-qtext transition';
       });
 
-      const drillScores = getDrillScoresMap();
       const items = QCOACH_DRILL_LIBRARY[state.activeLearnPane] || QCOACH_DRILL_LIBRARY.chords;
       grid.innerHTML = '';
       items.forEach(item => {
-        const best = item.songKey
-          ? Number((state.songs.find(sg => normalizeSongTitleKey(sg.title) === item.songKey)?.masteryStats?.bestListenScore) || 0)
-          : Number(drillScores[item.id] || 0);
+        const scCard = getDrillScorecardForItem(item.id);
+        const best = scCard ? Number(scCard.best_score || 0) : getBestScoreForItem(item);
         const unlocked = isLessonUnlocked(item.id);
         const prereq = getPrerequisiteLesson(item.id);
         const passReq = getPassThresholdForItem(item);
-        const stars = best >= Math.min(95, passReq + 12) ? '⭐⭐⭐' : (best >= passReq ? '⭐⭐' : (best > 0 ? '⭐' : '☆☆☆'));
+        const passed = isLessonPassed(item);
+        const passedDateStr = (scCard && scCard.passed_at) ? new Date(scCard.passed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        const stars = best >= Math.min(95, passReq + 12) ? '⭐⭐⭐' : (passed ? '⭐⭐' : (best > 0 ? '⭐' : '☆☆☆'));
         const card = document.createElement('div');
         card.className = `q-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${unlocked ? '' : 'opacity-60'}`;
         card.innerHTML = `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-400">${unlocked ? item.badge : '🔒 Locked'}</span>
-              <span class="text-xs font-mono text-amber-400">${stars} ${best > 0 ? best + '%' : ''}</span>
+              <span class="text-xs font-mono text-amber-400" title="${scCard && passed ? `Server-verified pass${passedDateStr ? ' on ' + passedDateStr : ''} · Precision ${scCard.precision_pct || 0}% · Timing ${scCard.timing_pct || 0}% · Fluency ${scCard.fluency_pct || 0}%` : ''}">${stars} ${best > 0 ? best + '%' : ''}${passedDateStr ? ' · ' + passedDateStr : ''}</span>
             </div>
             <h3 class="text-base font-black text-qtext">${item.title}</h3>
             <p class="text-xs text-qmuted leading-relaxed">${item.desc}</p>
@@ -12316,49 +12745,61 @@
       try {
         const sb = await ensureSupabaseClient();
         if (!sb || !qcoachCloudUser || !navigator.onLine) return;
-        const { data: prof } = await sb.from('profiles').select('*').eq('id', qcoachCloudUser.id).maybeSingle();
+        const uid = qcoachCloudUser.id;
+        // 1. Server is the SINGLE SOURCE OF TRUTH for verified drill scorecards
+        const { data: scRows, error: scErr } = await sb
+          .from('drill_scorecards')
+          .select('*')
+          .eq('user_id', uid);
+        if (!scErr && Array.isArray(scRows)) {
+          const freshCards = {};
+          const freshScores = {};
+          scRows.forEach(r => {
+            if (!r || !r.drill_id) return;
+            freshCards[r.drill_id] = {
+              drill_id: r.drill_id,
+              unit_num: Number(r.unit_num || 0),
+              drill_type: r.drill_type || 'drill',
+              best_score: Number(r.best_score || 0),
+              precision_pct: Number(r.precision_pct || 0),
+              timing_pct: Number(r.timing_pct || 0),
+              fluency_pct: Number(r.fluency_pct || 0),
+              grade_award: r.grade_award || 'Practice',
+              passed: !!r.passed,
+              attempt_count: Number(r.attempt_count || 1),
+              first_attempted_at: r.first_attempted_at || null,
+              passed_at: r.passed_at || null,
+              updated_at: r.updated_at || null
+            };
+            freshScores[r.drill_id] = Number(r.best_score || 0);
+          });
+          setDrillScorecardsMap(freshCards);
+          localStorage.setItem(getActiveUserScopePrefix() + 'drill_scores_v4', JSON.stringify(freshScores));
+        }
+
+        // 2. Hydrate profile & conservatory proficiency strictly from Supabase
+        const { data: prof } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
         if (prof) {
           if (prof.role) setCachedCloudRole(prof.role);
-          const localStreak = Number(localStorage.getItem('qcoach_streak_count') || 0);
-          if ((prof.daily_streak || 0) > localStreak) {
-            localStorage.setItem('qcoach_streak_count', String(prof.daily_streak));
-          }
-          if (prof.last_practice_date && prof.last_practice_date > (localStorage.getItem('qcoach_streak_last_date') || '')) {
-            localStorage.setItem('qcoach_streak_last_date', prof.last_practice_date);
-          }
-          if (prof.skill_level && !localStorage.getItem('qcoach_skill_level')) {
-            localStorage.setItem('qcoach_skill_level', prof.skill_level);
-          }
+          localStorage.setItem('qcoach_streak_count', String(prof.daily_streak || 0));
+          if (prof.last_practice_date) localStorage.setItem('qcoach_streak_last_date', prof.last_practice_date);
+          if (prof.skill_level) localStorage.setItem('qcoach_skill_level', prof.skill_level);
           const ls = prof.learning_state || {};
-          if (ls.drillScores && typeof ls.drillScores === 'object') {
-            const curD = getDrillScoresMap();
-            Object.entries(ls.drillScores).forEach(([k, v]) => {
-              if (Number(v) > (Number(curD[k]) || 0)) curD[k] = Number(v);
-            });
-            localStorage.setItem('qcoach_drill_scores_v3', JSON.stringify(curD));
+          if (ls.proficiency && typeof ls.proficiency === 'object') {
+            saveProficiencyProfile(ls.proficiency);
           }
           if (ls.chordHistory && typeof ls.chordHistory === 'object') {
-            const curH = getPersistentChordHistory();
-            Object.entries(ls.chordHistory).forEach(([ch, st]) => {
-              if (!st) return;
-              if (!curH[ch] || (st.attempts || 0) > (curH[ch].attempts || 0)) {
-                curH[ch] = { hits: st.hits || 0, attempts: st.attempts || 0 };
-              }
-            });
-            localStorage.setItem(CHORD_HISTORY_KEY, JSON.stringify(curH));
+            localStorage.setItem(CHORD_HISTORY_KEY, JSON.stringify(ls.chordHistory));
           }
           const today = new Date().toISOString().slice(0, 10);
-          if (ls.todayDate === today && Number(ls.todayLessons || 0) > getTodayLessonsCompleted()) {
+          if (ls.todayDate === today) {
             localStorage.setItem('qcoach_today_date', today);
-            localStorage.setItem('qcoach_today_lessons', String(ls.todayLessons));
+            localStorage.setItem('qcoach_today_lessons', String(ls.todayLessons || 0));
           }
-          if (ls.setlist && Array.isArray(ls.setlist.songKeys) && ls.setlist.songKeys.length) {
-            const curSl = getSavedSetlist();
-            if (!curSl.songKeys || !curSl.songKeys.length) saveGroupSetlist(ls.setlist);
+          if (ls.setlist && Array.isArray(ls.setlist.songKeys)) {
+            saveGroupSetlist(ls.setlist);
           }
-          if (Number(ls.chordRushBest || 0) > Number(localStorage.getItem('qcoach_chord_rush_best_v1') || 0)) {
-            localStorage.setItem('qcoach_chord_rush_best_v1', String(ls.chordRushBest));
-          }
+          localStorage.setItem('qcoach_chord_rush_best_v1', String(Number(ls.chordRushBest || 0)));
         }
         const { data: songRows } = await sb.from('song_progress').select('*').eq('user_id', qcoachCloudUser.id);
         if (Array.isArray(songRows) && songRows.length) {
@@ -12395,6 +12836,7 @@
         const stats = getLearnStats();
         const today = new Date().toISOString().slice(0, 10);
         const learningState = {
+          proficiency: (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : {},
           drillScores: getDrillScoresMap(),
           chordHistory: getPersistentChordHistory(),
           todayDate: today,
@@ -14772,7 +15214,8 @@
         setCachedCloudUser(null);
         setCachedCloudRole(null);
         // Clear user-specific local progress so another user on this device starts cleanly
-        ['qcoach_drill_scores_v3', 'qcoach_streak_count', 'qcoach_streak_last_date',
+        ['qcoach_drill_scores_v3', 'qcoach_proficiency_v6', 'qcoach_proficiency_v2',
+         'qcoach_streak_count', 'qcoach_streak_last_date',
          'qcoach_today_lessons', 'qcoach_today_date', 'qcoach_chord_history_v1',
          'qcoach_group_setlist_v1', 'qcoach_chord_rush_best_v1'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
         document.getElementById('cloudAuthModalBackdrop')?.classList.add('hidden');
