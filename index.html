@@ -845,8 +845,8 @@
         <details id="unit0AbsoluteBeginnerCard" class="q-card rounded-2xl p-4 border border-cyan-500/40 bg-gradient-to-r from-cyan-500/5 via-transparent to-emerald-500/5">
           <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">📘 Unit 0 · Absolute Beginner</span>
-              <span class="text-xs sm:text-sm font-black text-qtext">Holding, Strings (G-C-E-A), Diagrams &amp; How to Strum</span>
+              <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">📘 Unit 0 · Basics &amp; Warm-Ups</span>
+              <span class="text-xs sm:text-sm font-black text-qtext">Holding, Strings (G-C-E-A), Diagrams, First Strum &amp; Finger Warm-Up</span>
             </div>
             <span class="text-[11px] font-mono text-cyan-400 font-bold">Tap to Read ▾</span>
           </summary>
@@ -870,8 +870,11 @@
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2">
-              <span class="text-xs text-qtext"><strong>Ready to try your first strum?</strong> Practice a slow 60 BPM all-down pulse before starting Unit 1.</span>
-              <button id="btnUnit0OpenStrum" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition shrink-0">🎸 Try First Strum (60 BPM)</button>
+              <span class="text-xs text-qtext"><strong>Warm-Up &amp; First Strum:</strong> Loosen your fingers or practice a slow 60 BPM all-down pulse before starting Unit 1.</span>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button id="btnUnit0WarmupSpider" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-300 font-bold text-xs transition">🖐️ 1-2-3-4 Finger Warm-Up</button>
+                <button id="btnUnit0OpenStrum" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">🎸 First Strum (60 BPM)</button>
+              </div>
             </div>
           </div>
         </details>
@@ -895,19 +898,7 @@
           </div>
         </div>
 
-        <!-- 📅 SMART 10-MINUTE DAILY / WEEKLY PRACTICE PLAN -->
-        <div id="weeklyPracticePlanCard" class="q-card rounded-2xl p-4 border border-cyan-500/35 bg-gradient-to-r from-cyan-500/5 via-transparent to-emerald-500/5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">📅 Smart 10-Min Routine</span>
-                <span id="weeklyPlanProgressBadge" class="text-[11px] font-mono font-bold text-emerald-400">0 / 3 Blocks Today</span>
-              </div>
-              <p class="text-xs text-qmuted mt-0.5">Auto-built for your level: Warm-Up → Focus Drill → Song Milestone.</p>
-            </div>
-          </div>
-          <div id="weeklyPlanBlocks" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
-        </div>
+
 
         <!-- 🧠 Adaptive Coach Weak-Spot Auto-Drill Card -->
         <div id="coachWeakSpotCard" class="hidden q-card rounded-2xl p-4 border border-rose-500/40 bg-gradient-to-r from-rose-500/10 via-transparent to-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -931,6 +922,15 @@
 
         <!-- Step-by-Step Interleaved Units & Lessons -->
         <div id="guidedUnitsList" class="space-y-4"></div>
+
+        <!-- Optional Smart 10-Min Routine (Collapsed by default below Active Unit so Learn stays uncluttered) -->
+        <details id="weeklyPracticePlanCard" class="q-card rounded-2xl p-3.5 text-xs">
+          <summary class="cursor-pointer font-mono font-bold text-qmuted hover:text-qtext select-none flex items-center justify-between gap-2">
+            <span>📅 Optional 10-Min Practice Routine (Warm-Up → Focus → Song)</span>
+            <span id="weeklyPlanProgressBadge" class="text-[11px] font-mono font-bold text-emerald-400">0 / 3 Today</span>
+          </summary>
+          <div id="weeklyPlanBlocks" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3 pt-2 border-t border-[#2C2C2E]"></div>
+        </details>
       </div>
 
       <!-- MODE B: 🏋️ SKILL GYM (Daily Challenge + 5 Targeted Drill Panes) -->
@@ -10720,6 +10720,28 @@
       return seq[idx - 1];
     }
 
+    // Canonical unit completion check: a unit is complete if its Gate-Pass Milestone (testOutId) is passed
+    // OR every lesson in that unit is passed OR a higher unit is already completed!
+    function isUnitDirectlyCompleted(u) {
+      if (!u) return false;
+      if (u.testOutId && isLessonPassed(findDrillById(u.testOutId))) return true;
+      return Array.isArray(u.lessonIds) && u.lessonIds.length > 0 && u.lessonIds.every(id => isLessonPassed(findDrillById(id)));
+    }
+
+    function getHighestCompletedUnitNum() {
+      let highest = 0;
+      QCOACH_GUIDED_UNITS.forEach(u => {
+        if (isUnitDirectlyCompleted(u) && u.unit > highest) highest = u.unit;
+      });
+      return highest;
+    }
+
+    function isUnitCompleted(u) {
+      if (!u) return false;
+      if (isUnitDirectlyCompleted(u)) return true;
+      return u.unit <= getHighestCompletedUnitNum();
+    }
+
     function isLessonUnlocked(drillId) {
       if (!drillId) return true;
       // Bonus exams require their explicit prerequisite milestone
@@ -10737,14 +10759,21 @@
       if (idx === 0) return true;
       if (isLessonPassed(seq[idx].item)) return true;
       const myUnit = QCOACH_GUIDED_UNITS.find(u => u.unit === seq[idx].unit);
-      if (myUnit && myUnit.testOutId && isLessonPassed(findDrillById(myUnit.testOutId))) return true;
+      if (myUnit && isUnitCompleted(myUnit)) return true;
+      // First lesson of Unit N unlocks immediately when Unit N-1 is completed (including via Gate-Pass Milestone!)
+      const prevUnit = QCOACH_GUIDED_UNITS.find(u => u.unit === seq[idx].unit - 1);
+      if (myUnit && myUnit.lessonIds[0] === drillId && prevUnit && isUnitCompleted(prevUnit)) return true;
       return isLessonPassed(seq[idx - 1].item);
     }
 
     function getNextRecommendedGuidedStep() {
       const seq = getFlatGuidedSequence();
-      const firstUnpassed = seq.find(s => !isLessonPassed(s.item));
-      return firstUnpassed || seq[seq.length - 1];
+      // Skip all completed units (including units completed via Gate-Pass Milestone!)
+      const firstActiveUnit = QCOACH_GUIDED_UNITS.find(u => !isUnitCompleted(u));
+      if (!firstActiveUnit) return seq[seq.length - 1];
+      const unitSteps = seq.filter(s => s.unit === firstActiveUnit.unit);
+      const firstUnpassedInUnit = unitSteps.find(s => !isLessonPassed(s.item));
+      return firstUnpassedInUnit || unitSteps[0] || seq[seq.length - 1];
     }
 
     function getFollowingGuidedLesson(currentDrillId) {
@@ -10754,7 +10783,6 @@
         const nextEntry = seq[idx + 1];
         if (isLessonUnlocked(nextEntry.item.id)) return nextEntry.item;
       }
-      // If finished an optional Warm-Up (not on guided path), route to the user's actual next unlocked guided lesson!
       const rec = getNextRecommendedGuidedStep();
       return rec ? rec.item : null;
     }
@@ -12556,7 +12584,8 @@
         roadmapDetails.className = 'q-card rounded-2xl p-3.5 text-xs';
         const summaryRows = QCOACH_GUIDED_UNITS.map(u => {
           const pCnt = u.lessonIds.filter(id => isLessonPassed(findDrillById(id))).length;
-          const allDone = pCnt >= u.lessonIds.length;
+          const allDone = isUnitCompleted(u);
+          const statusTxt = allDone ? (pCnt >= u.lessonIds.length ? `${pCnt}/${u.lessonIds.length}` : '✓ Passed') : `${pCnt}/${u.lessonIds.length}`;
           return `
             <div class="flex items-center justify-between gap-2 py-2 border-b border-[#2C2C2E] last:border-b-0">
               <div class="min-w-0">
@@ -12564,7 +12593,7 @@
                 <div class="text-[11px] text-qmuted truncate">${u.title}</div>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono text-[11px] ${allDone ? 'text-emerald-400 font-bold' : 'text-qmuted'}">${pCnt}/${u.lessonIds.length}</span>
+                <span class="font-mono text-[11px] ${allDone ? 'text-emerald-400 font-bold' : 'text-qmuted'}">${statusTxt}</span>
                 ${!allDone ? `<button type="button" data-testout-id="${u.testOutId}" data-jump-unit="${u.unit}" class="unit-testout-btn px-2.5 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono font-bold transition" title="Take Unit ${u.unit} Gate-Pass Exam to jump straight to Grade ${Math.min(8, u.unit + 1)}">⚡ Jump Here</button>` : ''}
               </div>
             </div>`;
@@ -15342,6 +15371,10 @@
         saveProficiencyProfile(prof);
         renderLearnPathView();
         showToast(`🎸 Starting smoothly at Grade ${prof.verifiedGrade}!`, 'success');
+      });
+      document.getElementById('btnUnit0WarmupSpider')?.addEventListener('click', () => {
+        const wu = findDrillById('drill-wu-spider') || ((QCOACH_DRILL_LIBRARY && QCOACH_DRILL_LIBRARY.warmup) || [])[0];
+        if (wu) launchInteractiveDrill(wu, false);
       });
       document.getElementById('btnUnit0OpenStrum')?.addEventListener('click', () => {
         launchInteractiveDrill({
