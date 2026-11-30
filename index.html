@@ -629,7 +629,7 @@
           <span class="text-red-400">▶</span>
           <span id="stageYouTubeBtnLabel">YouTube: OFF</span>
         </button>
-          <button id="btnToggleStageListen" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-emerald-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" title="Real-Time Chord &amp; Strum Listening — uses your mic to score chord accuracy &amp; rhythm live (100% offline)">
+          <button id="btnToggleStageListen" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-emerald-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" aria-hidden="true">
             <span id="stageListenDot" class="text-emerald-400">🎙️</span>
             <span id="stageListenBtnLabel">Listen: OFF</span>
           </button>
@@ -637,7 +637,7 @@
             <span>⏸️</span>
             <span id="stageWaitModeLabel">Wait for Me: OFF</span>
           </button>
-          <button id="btnToggleTabHighway" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-cyan-400/60 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" title="Toggle 4-String Ukulele TAB Highway &amp; Single-Note Pitch Tracking">
+          <button id="btnToggleTabHighway" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-cyan-400/60 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" aria-hidden="true">
             <span>🎼</span>
             <span id="stageTabHighwayLabel">Note Guide</span>
           </button>
@@ -809,6 +809,9 @@
             <h4 id="coachWeakSpotTitle" class="text-sm font-black text-qtext leading-snug">Ready to begin your journey?</h4>
             <p id="coachWeakSpotDesc" class="text-xs text-qmuted leading-relaxed">Play your first lesson with Listen ON, and I will tailor your next practice focus for you.</p>
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button id="btnCoachSmartAction" type="button" class="hidden w-full px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-300 font-black text-[11px] transition">
+                🐢 Try at 75% Tempo
+              </button>
               <button id="btnDrillWeakSpotsWait" type="button" class="hidden flex-1 px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-[11px] transition" title="Launch Weak-Spot drill with Wait Mode ON">
                 ⏸️ Wait-Mode
               </button>
@@ -1304,6 +1307,7 @@
       <div class="flex flex-wrap items-center justify-end gap-2">
         <button id="btnCoachDiagClose" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">✕ Close</button>
         <button id="btnCoachDiagBackLearn" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">🎓 Back to Learn</button>
+        <button id="btnCoachDiagSlowdown" type="button" class="hidden px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-300 font-black text-xs transition">🐢 Try at 75% Tempo</button>
         <button id="btnCoachDiagRetry" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition">🔁 Replay to Improve</button>
         <button id="btnCoachDiagNextLesson" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">▶ Next Lesson →</button>
       </div>
@@ -1326,6 +1330,16 @@
         <span id="srTargetLabel" class="text-amber-400 font-bold">Pass: ≥ 90%</span>
       </div>
       <div id="srVisualStage" class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 flex flex-col items-center justify-center min-h-[150px] space-y-2"></div>
+      <div id="srMicBar" class="hidden rounded-xl bg-[#121212] border border-emerald-500/40 px-3 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="srMicLiveDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="srMicStatusPill" class="text-xs font-mono font-bold text-emerald-400 truncate">🎙️ Listening — pluck the note on your ukulele</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnSrEnableMic" type="button" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-[11px] font-mono font-black transition">🎙️ Allow Mic</button>
+          <button id="btnSrSkipNote" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-qmuted hover:text-qtext text-[11px] font-mono font-bold transition">Skip →</button>
+        </div>
+      </div>
       <p id="srPromptText" class="text-xs sm:text-sm font-bold text-qtext text-center">Identify this note on the treble clef staff:</p>
       <div id="srChoicesGrid" class="grid grid-cols-2 gap-2"></div>
       <div id="srFeedbackBar" class="text-xs font-mono text-center min-h-[18px] text-qmuted"></div>
@@ -1507,7 +1521,7 @@
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold">⋮</span>
             <div>
-              <h2 class="text-base font-extrabold text-qtext">QCoach v3.0 Settings &amp; Configuration</h2>
+              <h2 class="text-base font-extrabold text-qtext">QCoach v6.6.3 Settings &amp; Configuration</h2>
               <p class="text-xs text-qmuted">Coaching mode, song loader, audio mixer, and cloud sync</p>
             </div>
           </div>
@@ -8089,6 +8103,9 @@
         const ctx = ensureAudioContext();
         if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
       } catch (e) {}
+      if (!state.listenEnabled && typeof startChordListener === 'function') {
+        Promise.resolve(startChordListener()).catch(() => {});
+      }
 
       if (!skipCountdown && state.countdownEnabled) {
         state.isCountingDown = true;
@@ -8731,12 +8748,8 @@
       const scorePill = document.getElementById('listenScorePill');
       const card = document.getElementById('nowChordCard');
 
-      if (btn && lbl) {
-        lbl.textContent = state.listenEnabled ? 'Listen: ON' : 'Listen: OFF';
-        btn.classList.toggle('listen-active', !!state.listenEnabled);
-        btn.className = state.listenEnabled
-          ? 'listen-active inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400 text-xs font-mono font-bold text-emerald-300 transition shadow-sm'
-          : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-emerald-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm';
+      if (btn) {
+        btn.className = 'hidden';
       }
 
       if (!state.listenEnabled) {
@@ -10855,6 +10868,7 @@
           grade_award: (passedNow && d.award) ? d.award : (prev.grade_award || (passedNow ? 'Pass' : 'Practice')),
           passed: !!(prev.passed || passedNow),
           attempt_count: Number(prev.attempt_count || 0) + 1,
+          consecutive_fails: passedNow ? 0 : (state.smartDrillActive ? Number(prev.consecutive_fails || 0) : (Number(prev.consecutive_fails || 0) + 1)),
           first_attempted_at: prev.first_attempted_at || nowIso,
           passed_at: prev.passed_at || (passedNow ? nowIso : null),
           updated_at: nowIso
@@ -11273,16 +11287,16 @@
 
     // 🎼 INTERACTIVE CONSERVATORY SIGHT-READING & MUSICAL NOTATION ENGINE
     const SR_STAFF_NOTES = [
-      { name: 'C4 (Middle C)', note: 'C', y: 102, ledger: true,  hint: 'Open C string (String 3)' },
-      { name: 'D4',            note: 'D', y: 94,  ledger: false, hint: 'C string · Fret 2' },
-      { name: 'E4',            note: 'E', y: 86,  ledger: false, hint: 'Open E string (String 2) — Bottom Line' },
-      { name: 'F4',            note: 'F', y: 78,  ledger: false, hint: 'E string · Fret 1 — Space 1' },
-      { name: 'G4',            note: 'G', y: 70,  ledger: false, hint: 'Open G string (String 4) — Line 2' },
-      { name: 'A4',            note: 'A', y: 62,  ledger: false, hint: 'Open A string (String 1) — Space 2' },
-      { name: 'B4',            note: 'B', y: 54,  ledger: false, hint: 'A string · Fret 2 — Middle Line' },
-      { name: 'C5',            note: 'C', y: 46,  ledger: false, hint: 'A string · Fret 3 — Space 3' },
-      { name: 'D5',            note: 'D', y: 38,  ledger: false, hint: 'A string · Fret 5 — Line 4' },
-      { name: 'E5',            note: 'E', y: 30,  ledger: false, hint: 'A string · Fret 7 — Top Space' }
+      { name: 'C4 (Middle C)', note: 'C', hz: 261.63, y: 102, ledger: true,  hint: 'Open C string (String 3)' },
+      { name: 'D4',            note: 'D', hz: 293.66, y: 94,  ledger: false, hint: 'C string · Fret 2' },
+      { name: 'E4',            note: 'E', hz: 329.63, y: 86,  ledger: false, hint: 'Open E string (String 2) — Bottom Line' },
+      { name: 'F4',            note: 'F', hz: 349.23, y: 78,  ledger: false, hint: 'E string · Fret 1 — Space 1' },
+      { name: 'G4',            note: 'G', hz: 392.00, y: 70,  ledger: false, hint: 'Open G string (String 4) — Line 2' },
+      { name: 'A4',            note: 'A', hz: 440.00, y: 62,  ledger: false, hint: 'Open A string (String 1) — Space 2' },
+      { name: 'B4',            note: 'B', hz: 493.88, y: 54,  ledger: false, hint: 'A string · Fret 2 — Middle Line' },
+      { name: 'C5',            note: 'C', hz: 523.25, y: 46,  ledger: false, hint: 'A string · Fret 3 — Space 3' },
+      { name: 'D5',            note: 'D', hz: 587.33, y: 38,  ledger: false, hint: 'A string · Fret 5 — Line 4' },
+      { name: 'E5',            note: 'E', hz: 659.25, y: 30,  ledger: false, hint: 'A string · Fret 7 — Top Space' }
     ];
     const SR_SYMBOL_QUESTIONS = [
       { sym: '𝅝', prompt: 'How many beats does a Whole Note get in 4/4 time?', ans: '4 beats', opts: ['1 beat', '2 beats', '3 beats', '4 beats'] },
@@ -11297,7 +11311,176 @@
       { sym: '𝄐', prompt: 'What does a Fermata (𝄐) over a note or chord mean?', ans: 'Hold the note longer than its written value', opts: ['Mute immediately (chuck)', 'Play twice as fast', 'Hold the note longer than its written value', 'Skip to the coda'] },
       { sym: ':||', prompt: 'What does a Repeat Sign (:||) instruct the player to do?', ans: 'Repeat the previous musical section', opts: ['Stop the song', 'Modulate up one key', 'Repeat the previous musical section', 'Play an octave higher'] }
     ];
-    let srState = { drill: null, mode: 'staff', qIdx: 0, total: 10, correct: 0, currentAns: '', queue: [] };
+    let srState = { drill: null, mode: 'staff', qIdx: 0, total: 10, correct: 0, currentAns: '', queue: [], answering: false };
+    let srMic = {
+      active: false, stream: null, analyser: null, source: null, rafId: null,
+      matchFrames: 0, wrongFrames: 0, lastHeardName: '',
+      readyForNewPluck: true, prevRms: 0
+    };
+
+    function updateSightReadingMicUi(errorMsg = '') {
+      const dot = document.getElementById('srMicLiveDot');
+      const pill = document.getElementById('srMicStatusPill');
+      const allowBtn = document.getElementById('btnSrEnableMic');
+      if (allowBtn) allowBtn.classList.toggle('hidden', srMic.active || !errorMsg);
+      if (dot) {
+        dot.className = srMic.active
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+      }
+      if (pill) {
+        if (errorMsg) {
+          pill.className = 'text-xs font-mono font-bold text-amber-300 truncate';
+          pill.textContent = errorMsg;
+        } else if (srMic.active) {
+          pill.className = 'text-xs font-mono font-bold text-emerald-400 truncate';
+          pill.textContent = '🎙️ Listening — pluck the note on your ukulele';
+        } else {
+          pill.className = 'text-xs font-mono text-qmuted truncate';
+          pill.textContent = 'Starting microphone…';
+        }
+      }
+    }
+
+    function stopSightReadingMic() {
+      srMic.active = false;
+      srMic.matchFrames = 0;
+      srMic.wrongFrames = 0;
+      srMic.lastHeardName = '';
+      srMic.readyForNewPluck = true;
+      srMic.prevRms = 0;
+      if (srMic.rafId) { cancelAnimationFrame(srMic.rafId); srMic.rafId = null; }
+      try { if (srMic.source) srMic.source.disconnect(); } catch (e) {}
+      srMic.source = null;
+      srMic.analyser = null;
+      if (srMic.stream) {
+        try { srMic.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        srMic.stream = null;
+      }
+    }
+
+    function nearestStaffNoteFromHz(hz) {
+      if (!hz || hz < 200 || hz > 720) return null;
+      let best = null;
+      let bestCents = Infinity;
+      for (const n of SR_STAFF_NOTES) {
+        const cents = Math.abs(1200 * Math.log2(hz / n.hz));
+        if (cents < bestCents) {
+          bestCents = cents;
+          best = n;
+        }
+      }
+      return best ? { noteObj: best, cents: bestCents } : null;
+    }
+
+    async function startSightReadingMic() {
+      if (srMic.active) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        updateSightReadingMicUi('Microphone not supported in this browser');
+        return;
+      }
+      updateSightReadingMicUi('');
+      try {
+        const ctx = ensureAudioContext();
+        if (ctx.state === 'suspended') await ctx.resume();
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+        });
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 4096;
+        source.connect(analyser);
+        srMic = {
+          active: true, stream, analyser, source, rafId: null,
+          matchFrames: 0, wrongFrames: 0, lastHeardName: '',
+          readyForNewPluck: true, prevRms: 0
+        };
+        updateSightReadingMicUi();
+        const buf = new Float32Array(analyser.fftSize);
+
+        const tick = () => {
+          if (!srMic.active || !srMic.analyser) return;
+          srMic.analyser.getFloatTimeDomainData(buf);
+          const pill = document.getElementById('srMicStatusPill');
+          if (!srState.answering && srState.mode === 'staff' && srState.qIdx < srState.total) {
+            const targetObj = srState.queue[srState.qIdx];
+            const res = autoCorrelatePitch(buf, ctx.sampleRate);
+            const rms = (res && typeof res.rms === 'number') ? res.rms : 0;
+
+            // Wait for brief decay or fresh pluck attack between consecutive notes
+            if (!srMic.readyForNewPluck) {
+              if (rms < 0.015 || (srMic.prevRms > 0.005 && rms > srMic.prevRms * 1.85 && rms > 0.025)) {
+                srMic.readyForNewPluck = true;
+              }
+            }
+            srMic.prevRms = rms;
+
+            if (srMic.readyForNewPluck && res && res.hz > 0 && res.clarity >= 0.78) {
+              const near = nearestStaffNoteFromHz(res.hz);
+              if (near && near.cents <= 38) {
+                const heard = near.noteObj.name;
+                if (pill) {
+                  pill.className = `text-xs font-mono font-bold truncate ${heard === targetObj.name ? 'text-emerald-400' : 'text-rose-400'}`;
+                  pill.textContent = `Heard: ${heard} (${Math.round(res.hz)} Hz)`;
+                }
+                if (heard === targetObj.name) {
+                  srMic.wrongFrames = 0;
+                  srMic.matchFrames = (srMic.lastHeardName === heard) ? (srMic.matchFrames + 1) : 1;
+                  srMic.lastHeardName = heard;
+                  if (srMic.matchFrames >= 3) {
+                    srMic.matchFrames = 0;
+                    srMic.readyForNewPluck = false;
+                    submitSightReadingAnswer(heard, 'mic');
+                  }
+                } else if (res.clarity >= 0.82 && rms >= 0.018) {
+                  srMic.matchFrames = 0;
+                  srMic.wrongFrames = (srMic.lastHeardName === heard) ? (srMic.wrongFrames + 1) : 1;
+                  srMic.lastHeardName = heard;
+                  if (srMic.wrongFrames >= 5) {
+                    srMic.wrongFrames = 0;
+                    srMic.readyForNewPluck = false;
+                    submitSightReadingAnswer(heard, 'mic');
+                  }
+                }
+              }
+            }
+          }
+          srMic.rafId = requestAnimationFrame(tick);
+        };
+        srMic.rafId = requestAnimationFrame(tick);
+      } catch (err) {
+        stopSightReadingMic();
+        updateSightReadingMicUi('Mic permission needed — tap Allow Mic to play');
+      }
+    }
+
+    function submitSightReadingAnswer(picked, source = 'tap') {
+      if (srState.answering || srState.qIdx >= srState.total) return;
+      srState.answering = true;
+      const fb = document.getElementById('srFeedbackBar');
+      const q = srState.queue[srState.qIdx];
+      const ok = picked === srState.currentAns;
+      if (ok) srState.correct++;
+      if (fb) {
+        fb.className = `text-xs font-mono text-center min-h-[18px] ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
+        if (ok) {
+          fb.textContent = source === 'mic'
+            ? `✓ Played ${srState.currentAns} cleanly!${q.hint ? ' (' + q.hint + ')' : ''}`
+            : `✓ Correct!${q.hint ? ' (' + q.hint + ')' : ''}`;
+        } else if (source === 'skip') {
+          fb.textContent = `⏭ Skipped — target was ${srState.currentAns}${q.hint ? ' (' + q.hint + ')' : ''}`;
+        } else if (source === 'mic') {
+          fb.textContent = `✕ You played ${picked} — target was ${srState.currentAns}${q.hint ? ' (' + q.hint + ')' : ''}`;
+        } else {
+          fb.textContent = `✕ Answer: ${srState.currentAns}${q.hint ? ' — ' + q.hint : ''}`;
+        }
+      }
+      srState.qIdx++;
+      setTimeout(() => {
+        srState.answering = false;
+        renderSightReadingQuestion();
+      }, ok ? 750 : 1400);
+    }
 
     function buildTrebleStaffSvg(noteObj) {
       const linesY = [22, 38, 54, 70, 86];
@@ -11316,21 +11499,23 @@
     function openSightReadingTrainer(drill, isPreview = false) {
       const modal = document.getElementById('sightReadingModal');
       if (!modal) return;
+      stopSightReadingMic();
       const mode = drill.sightReadingMode || 'staff';
-      srState.isPreview = !!isPreview;
       const pool = mode === 'staff' ? SR_STAFF_NOTES.slice() : SR_SYMBOL_QUESTIONS.slice();
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      srState = { drill, mode, isPreview: !!isPreview, qIdx: 0, total: 10, correct: 0, currentAns: '', queue: pool.slice(0, 10) };
+      srState = { drill, mode, isPreview: !!isPreview, qIdx: 0, total: 10, correct: 0, currentAns: '', queue: pool.slice(0, 10), answering: false };
       const passReq = getPassThresholdForItem(drill);
-      document.getElementById('srModeBadge').textContent = mode === 'staff' ? '🎼 Unit 7 · Treble Staff Reading' : '🎼 Unit 8 · Maestro Notation';
+      document.getElementById('srModeBadge').textContent = mode === 'staff' ? '🎼 Unit 7 · Live Sight-Reading' : '🎼 Unit 8 · Maestro Notation';
       document.getElementById('srTitle').textContent = drill.title;
       document.getElementById('srTargetLabel').textContent = `Pass: ≥ ${passReq}%`;
       document.getElementById('srFeedbackBar').textContent = '';
+      document.getElementById('srMicBar')?.classList.toggle('hidden', mode !== 'staff');
       modal.classList.remove('hidden');
       renderSightReadingQuestion();
+      if (mode === 'staff') startSightReadingMic();
     }
 
     function renderSightReadingQuestion() {
@@ -11341,6 +11526,9 @@
       if (!visual || !grid) return;
 
       if (srState.qIdx >= srState.total) {
+        stopSightReadingMic();
+        document.getElementById('srMicBar')?.classList.add('hidden');
+        grid.classList.remove('hidden');
         const pct = Math.round((srState.correct / srState.total) * 100);
         const passReq = getPassThresholdForItem(srState.drill);
         const passed = pct >= passReq;
@@ -11352,51 +11540,44 @@
         incrementTodayLessonsCompleted();
         if (typeof renderLearnPathView === 'function') renderLearnPathView();
         visual.innerHTML = `<div class="text-4xl font-black ${passed ? 'text-emerald-400' : 'text-amber-400'}">${pct}%</div>
-          <div class="text-xs text-qmuted">${srState.correct} / ${srState.total} Correct · Target ≥ ${passReq}%</div>`;
+          <div class="text-xs text-qmuted">${srState.correct} / ${srState.total} Played Cleanly · Target ≥ ${passReq}%</div>`;
         prompt.textContent = passed
           ? '🎉 Sight-Reading Mastery Passed! Your Lead & Reading pillar has been updated.'
-          : `Keep drilling! You need ≥ ${passReq}% to pass this conservatory notation test.`;
+          : `Keep playing! You need ≥ ${passReq}% to pass this conservatory sight-reading test.`;
         grid.innerHTML = `
-          <button id="btnSrRetry" type="button" class="py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs">🔁 Try Again</button>
+          <button id="btnSrRetry" type="button" class="py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs">🔁 Play Again</button>
           <button id="btnSrDone" type="button" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs">✓ Back to Learn</button>`;
-        document.getElementById('btnSrRetry')?.addEventListener('click', () => openSightReadingTrainer(srState.drill));
-        document.getElementById('btnSrDone')?.addEventListener('click', () => document.getElementById('sightReadingModal')?.classList.add('hidden'));
+        document.getElementById('btnSrRetry')?.addEventListener('click', () => openSightReadingTrainer(srState.drill, srState.isPreview));
+        document.getElementById('btnSrDone')?.addEventListener('click', () => {
+          stopSightReadingMic();
+          document.getElementById('sightReadingModal')?.classList.add('hidden');
+        });
         if (fb) fb.textContent = '';
         return;
       }
 
-      document.getElementById('srProgressLabel').textContent = `Question ${srState.qIdx + 1} / ${srState.total}`;
+      document.getElementById('srProgressLabel').textContent = `Note ${srState.qIdx + 1} / ${srState.total}`;
       document.getElementById('srScoreLabel').textContent = `Score: ${srState.correct} / ${srState.qIdx}`;
       const q = srState.queue[srState.qIdx];
-      let opts = [];
       if (srState.mode === 'staff') {
         visual.innerHTML = buildTrebleStaffSvg(q);
-        prompt.textContent = 'Which note is shown on the treble clef staff?';
+        prompt.textContent = 'Play this note on your ukulele:';
         srState.currentAns = q.name;
-        const distractors = SR_STAFF_NOTES.filter(x => x.name !== q.name).sort(() => Math.random() - 0.5).slice(0, 3).map(x => x.name);
-        opts = [q.name, ...distractors].sort(() => Math.random() - 0.5);
+        grid.innerHTML = '';
+        grid.classList.add('hidden');
+        if (srMic.active) updateSightReadingMicUi();
       } else {
+        grid.classList.remove('hidden');
         visual.innerHTML = `<div class="text-5xl font-serif font-black text-amber-400 py-2">${q.sym}</div>`;
         prompt.textContent = q.prompt;
         srState.currentAns = q.ans;
-        opts = q.opts.slice().sort(() => Math.random() - 0.5);
+        const opts = q.opts.slice().sort(() => Math.random() - 0.5);
+        grid.innerHTML = opts.map(o => `<button type="button" data-sr-opt="${o.replace(/"/g, '&quot;')}" class="sr-opt-btn px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-qtext transition text-left">${o}</button>`).join('');
+        grid.querySelectorAll('.sr-opt-btn').forEach(b => b.addEventListener('click', () => {
+          submitSightReadingAnswer(b.getAttribute('data-sr-opt'), 'tap');
+        }));
       }
-      grid.innerHTML = opts.map(o => `<button type="button" data-sr-opt="${o.replace(/"/g, '&quot;')}" class="sr-opt-btn px-3 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-qtext transition text-left">${o}</button>`).join('');
-      grid.querySelectorAll('.sr-opt-btn').forEach(b => b.addEventListener('click', () => {
-        const picked = b.getAttribute('data-sr-opt');
-        const ok = picked === srState.currentAns;
-        if (ok) srState.correct++;
-        if (fb) {
-          fb.className = `text-xs font-mono text-center min-h-[18px] ${ok ? 'text-emerald-400' : 'text-rose-400'}`;
-          fb.textContent = ok
-            ? `✓ Correct!${q.hint ? ' (' + q.hint + ')' : ''}`
-            : `✕ Answer: ${srState.currentAns}${q.hint ? ' — ' + q.hint : ''}`;
-        }
-        srState.qIdx++;
-        setTimeout(renderSightReadingQuestion, ok ? 650 : 1200);
-      }));
     }
-
     // 🎲 Randomized 5-Song Conservatory Gate-Pass Exam Pools (prevents memorizing a single fixed song)
     const QCOACH_EXAM_POOLS = {
       "mile-1": [
@@ -11669,6 +11850,16 @@
           ? '🎉 Amazing Performance!'
           : (finalPct >= 65 ? '👏 Nice Run — Getting Tighter!' : '🎸 Good Practice — Try Again!');
       }
+      const scCardNow = (isLesson && typeof getDrillScorecardsMap === 'function') ? getDrillScorecardsMap()[drillMeta.id] : null;
+      const offerSlowdown = isLesson && !passedLesson && !state.smartDrillActive && Number(scCardNow && scCardNow.consecutive_fails || 0) >= 2;
+      if (offerSlowdown) {
+        const targetSlowBpm = Math.max(48, Math.round(((drillMeta && drillMeta.bpm) || 74) * 0.75));
+        const advBox = document.getElementById('coachDiagAdviceBox');
+        if (advBox) {
+          advBox.innerHTML += `<div class="text-cyan-300">🐢 <strong>Smart Slowdown:</strong> Full speed has been stubborn twice in a row—lock in clean muscle memory at <strong>${targetSlowBpm} BPM (75%)</strong> first, then ramp back up.</div>`;
+        }
+      }
+      document.getElementById('btnCoachDiagSlowdown')?.classList.toggle('hidden', !offerSlowdown);
       const canAdvanceNext = isLesson && passedLesson && !!getFollowingGuidedLesson(drillMeta && drillMeta.id);
       document.getElementById('btnCoachDiagNextLesson')?.classList.toggle('hidden', !canAdvanceNext);
       document.getElementById('btnCoachDiagBackLearn')?.classList.toggle('hidden', !isLesson);
@@ -11795,10 +11986,53 @@
       const hasWeakChords = weak.length > 0;
       const chordSummary = weak.map(w => `${w.chord} (${w.acc}%)`).join(' · ');
 
+      const btnSmart = document.getElementById('btnCoachSmartAction');
+      if (btnSmart) {
+        btnSmart.classList.add('hidden');
+        btnSmart.onclick = null;
+      }
+
+      // Check for 2+ consecutive failed attempts at 100% BPM (Auto-Slowdown Recovery)
+      let slowdownCandidate = null;
+      Object.values(scorecards || {}).forEach(sc => {
+        if (!sc || !sc.drill_id || String(sc.drill_id).startsWith('gym:')) return;
+        if (!sc.passed && Number(sc.consecutive_fails || 0) >= 2) {
+          const item = (typeof findDrillById === 'function') ? findDrillById(sc.drill_id) : null;
+          if (item && (!slowdownCandidate || (sc.updated_at || '') > (slowdownCandidate.sc.updated_at || ''))) {
+            slowdownCandidate = { sc, item };
+          }
+        }
+      });
+
+      // Check for passed skills untouched for 21+ days (Spaced Repetition Refresher)
+      const nowMs = Date.now();
+      const STALE_MS = 21 * 24 * 60 * 60 * 1000;
+      let staleCandidate = null;
+      Object.values(scorecards || {}).forEach(sc => {
+        if (!sc || !sc.drill_id || !sc.passed || String(sc.drill_id).startsWith('gym:')) return;
+        const ts = Date.parse(sc.updated_at || sc.passed_at || '');
+        if (!isNaN(ts) && (nowMs - ts) >= STALE_MS) {
+          const item = (typeof findDrillById === 'function') ? findDrillById(sc.drill_id) : null;
+          if (item && (!staleCandidate || ts < staleCandidate.ts)) {
+            staleCandidate = { sc, item, ts, days: Math.floor((nowMs - ts) / 86400000) };
+          }
+        }
+      });
+
       if (btnWait) btnWait.classList.toggle('hidden', !hasWeakChords);
       if (btnDrill) btnDrill.classList.toggle('hidden', !hasWeakChords);
 
-      if (lagging.length > 0) {
+      if (slowdownCandidate) {
+        const slowBpm = Math.max(48, Math.round((slowdownCandidate.item.bpm || 74) * 0.75));
+        if (metaEl) metaEl.textContent = 'Tempo Recovery';
+        if (titleEl) titleEl.textContent = `Ease back to ${slowBpm} BPM on ${slowdownCandidate.item.title}`;
+        if (descEl) descEl.textContent = `That lesson tripped you up twice at full speed—totally normal! Run one clean pass at 75% tempo (${slowBpm} BPM) to lock in your fingers, then step back up.`;
+        if (btnSmart) {
+          btnSmart.textContent = `🐢 Practice at ${slowBpm} BPM (75%)`;
+          btnSmart.classList.remove('hidden');
+          btnSmart.onclick = () => launchInteractiveDrill(slowdownCandidate.item, true);
+        }
+      } else if (lagging.length > 0) {
         const top = lagging[0];
         if (metaEl) metaEl.textContent = `Next goal · Unit ${nextUnit}`;
         if (top.key === 'timing') {
@@ -11813,6 +12047,20 @@
         } else {
           if (titleEl) titleEl.textContent = hasWeakChords ? `Clean up ${chordSummary}` : `Clean up your chord shapes (${top.val}% → ${top.target}%)`;
           if (descEl) descEl.textContent = `Press right behind the fret wire for crisp, buzz-free chords to clear Unit ${nextUnit}.${hasWeakChords ? ' Run a quick 8-bar drill on ' + chordSummary + ' right now.' : ' Slow the tempo by 10% until every string rings cleanly.'}`;
+        }
+        if (staleCandidate && btnSmart) {
+          btnSmart.textContent = `🔁 2-Min Refresher: ${staleCandidate.item.title} (${staleCandidate.days}d ago)`;
+          btnSmart.classList.remove('hidden');
+          btnSmart.onclick = () => launchInteractiveDrill(staleCandidate.item, false);
+        }
+      } else if (staleCandidate) {
+        if (metaEl) metaEl.textContent = `Refresher · ${staleCandidate.days}d ago`;
+        if (titleEl) titleEl.textContent = `2-Minute Refresher: ${staleCandidate.item.title}`;
+        if (descEl) descEl.textContent = `It's been ${staleCandidate.days} days since you played this skill. A quick 2-minute run keeps your muscle memory razor-sharp.`;
+        if (btnSmart) {
+          btnSmart.textContent = `🔁 Run 2-Min Refresher`;
+          btnSmart.classList.remove('hidden');
+          btnSmart.onclick = () => launchInteractiveDrill(staleCandidate.item, false);
         }
       } else if (hasWeakChords) {
         if (metaEl) metaEl.textContent = `Quick polish`;
@@ -13318,8 +13566,8 @@
       rms = Math.sqrt(rms / size);
       if (rms < 0.010) return { hz: -1, clarity: 0, rms };
 
-      // Restrict lag search strictly to Ukulele range: 145 Hz (flat Low G) to 620 Hz (sharp A4)
-      const minLag = Math.max(16, Math.floor(sampleRate / 620));
+      // Restrict lag search strictly to Ukulele range: 145 Hz (flat Low G) to 720 Hz (up to E5/F5 sight-reading)
+      const minLag = Math.max(16, Math.floor(sampleRate / 720));
       const maxLag = Math.min(Math.floor(size / 2), Math.ceil(sampleRate / 145));
 
       const nsdf = new Float32Array(maxLag + 2);
@@ -15405,7 +15653,14 @@
         btnDaily.addEventListener('click', () => launchInteractiveDrill(getTodaysDailyChallenge(), false));
       }
       document.getElementById('btnCloseSightReading')?.addEventListener('click', () => {
+        stopSightReadingMic();
         document.getElementById('sightReadingModal')?.classList.add('hidden');
+      });
+      document.getElementById('btnSrEnableMic')?.addEventListener('click', () => {
+        startSightReadingMic();
+      });
+      document.getElementById('btnSrSkipNote')?.addEventListener('click', () => {
+        submitSightReadingAnswer('', 'skip');
       });
       document.getElementById('btnPreviewSightReading')?.addEventListener('click', () => {
         const srDrill = findDrillById('drill-sr-treble') || {
@@ -15472,6 +15727,13 @@
           switchTab('learn');
         });
       }
+      document.getElementById('btnCoachDiagSlowdown')?.addEventListener('click', () => {
+        document.getElementById('coachDiagnosisModal')?.classList.add('hidden');
+        if (state.activeDrillMeta) {
+          launchInteractiveDrill(state.activeDrillMeta, true);
+          showToast('🐢 Dropped to 75% tempo for clean recovery!', 'info');
+        }
+      });
       const btnDiagRetry = document.getElementById('btnCoachDiagRetry');
       if (btnDiagRetry) {
         btnDiagRetry.addEventListener('click', () => {
@@ -15605,6 +15867,7 @@
 
       const settingsModal = document.getElementById('settingsModalBackdrop');
       document.getElementById('btnOpenSettingsDrawer').addEventListener('click', () => {
+        if (typeof updateAdminUiVisibility === 'function') updateAdminUiVisibility();
         settingsModal.classList.remove('hidden');
       });
       document.querySelectorAll('.settings-tab-btn').forEach(btn => {
@@ -16796,18 +17059,28 @@
 
 
     function switchSettingsTab(tabName) {
-      const target = ['practice', 'audio', 'library'].includes(tabName) ? tabName : 'practice';
+      const isAdmin = (typeof isCurrentUserAdmin === 'function') ? isCurrentUserAdmin() : false;
+      const requested = ['practice', 'audio', 'library'].includes(tabName) ? tabName : 'practice';
+      const target = (requested === 'library' && !isAdmin) ? 'practice' : requested;
+      const tabGrid = document.getElementById('settingsTabGrid');
+      if (tabGrid) {
+        tabGrid.classList.toggle('grid-cols-3', isAdmin);
+        tabGrid.classList.toggle('grid-cols-2', !isAdmin);
+      }
       document.querySelectorAll('.settings-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-settings-tab') === target;
-        btn.className = active
+        const tabKey = btn.getAttribute('data-settings-tab');
+        const active = tabKey === target;
+        const hideAdminBtn = (tabKey === 'library' && !isAdmin);
+        btn.className = (hideAdminBtn ? 'hidden ' : '') + (active
           ? 'settings-tab-btn py-2 px-2 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition'
-          : 'settings-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-qmuted hover:text-qtext transition';
+          : 'settings-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-qmuted hover:text-qtext transition');
       });
       document.querySelectorAll('.settings-tab-panel').forEach(panel => {
-        const match = panel.getAttribute('data-settings-panel') === target;
+        const panelKey = panel.getAttribute('data-settings-panel');
+        const match = (panelKey === target) && !(panelKey === 'library' && !isAdmin);
         panel.classList.toggle('hidden', !match);
       });
-      if (target === 'library' && typeof loadAdminSongRequests === 'function') {
+      if (target === 'library' && isAdmin && typeof loadAdminSongRequests === 'function') {
         loadAdminSongRequests();
       }
     }
