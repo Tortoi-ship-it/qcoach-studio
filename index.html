@@ -10606,11 +10606,29 @@
       return seq;
     }
 
+    // 🎸 Multi-Instrument Architecture Foundation (v6.5 — Ukulele live; Guitar/Piano/Harmonium/Bass/Vocals ready to plug in)
+    const QCOACH_INSTRUMENT_PROFILES = {
+      ukulele:   { id: 'ukulele',   label: 'Concert Ukulele', status: 'active',  tuning: ['G4','C4','E4','A4'], minHz: 185, maxHz: 1050, syllabusUrl: './packs/syllabus.json' },
+      guitar:    { id: 'guitar',    label: 'Acoustic Guitar', status: 'planned', tuning: ['E2','A2','D3','G3','B3','E4'], minHz: 75, maxHz: 1200, syllabusUrl: './packs/syllabus_guitar.json' },
+      piano:     { id: 'piano',     label: 'Worship Piano',   status: 'planned', tuning: ['C2','C6'], minHz: 60, maxHz: 2100, syllabusUrl: './packs/syllabus_piano.json' },
+      harmonium: { id: 'harmonium', label: 'Harmonium',       status: 'planned', tuning: ['C3','C6'], minHz: 120, maxHz: 1500, syllabusUrl: './packs/syllabus_harmonium.json' },
+      bass:      { id: 'bass',      label: '4-String Bass',   status: 'planned', tuning: ['E1','A1','D2','G2'], minHz: 38, maxHz: 420, syllabusUrl: './packs/syllabus_bass.json' },
+      vocals:    { id: 'vocals',    label: 'Worship Vocals',  status: 'planned', tuning: ['C3','C6'], minHz: 85, maxHz: 1100, syllabusUrl: './packs/syllabus_vocals.json' }
+    };
+
+    function getActiveInstrument() {
+      try {
+        const saved = localStorage.getItem('qcoach_active_instrument_v1') || 'ukulele';
+        return (QCOACH_INSTRUMENT_PROFILES[saved] && QCOACH_INSTRUMENT_PROFILES[saved].status === 'active') ? saved : 'ukulele';
+      } catch (e) { return 'ukulele'; }
+    }
+
     function getActiveUserScopePrefix() {
       const uid = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id)
         ? qcoachCloudUser.id
         : 'guest';
-      return `qcoach_u_${uid}_`;
+      const inst = getActiveInstrument();
+      return inst === 'ukulele' ? `qcoach_u_${uid}_` : `qcoach_u_${uid}_${inst}_`;
     }
 
     function getDrillScorecardsMap() {
@@ -10860,6 +10878,7 @@
         if (!sb || !qcoachCloudUser || !navigator.onLine || !card || !card.drill_id) return;
         await sb.from('drill_scorecards').upsert({
           user_id: qcoachCloudUser.id,
+          instrument: getActiveInstrument(),
           drill_id: card.drill_id,
           unit_num: card.unit_num || 0,
           drill_type: card.drill_type || 'drill',
@@ -10873,7 +10892,7 @@
           first_attempted_at: card.first_attempted_at || new Date().toISOString(),
           passed_at: card.passed_at || null,
           updated_at: new Date().toISOString()
-        }, { onConflict: 'user_id,drill_id' });
+        }, { onConflict: 'user_id,instrument,drill_id' });
       } catch (e) {}
     }
 
@@ -10886,6 +10905,7 @@
         const d = info || {};
         await sb.from('practice_events').insert({
           user_id: qcoachCloudUser.id,
+          instrument: getActiveInstrument(),
           event_type: String(eventType || 'practice'),
           entity_id: d.entityId ? String(d.entityId) : null,
           entity_title: d.entityTitle ? String(d.entityTitle).slice(0, 120) : null,
@@ -13031,7 +13051,8 @@
         const { data: scRows, error: scErr } = await sb
           .from('drill_scorecards')
           .select('*')
-          .eq('user_id', uid);
+          .eq('user_id', uid)
+          .eq('instrument', getActiveInstrument());
         if (!scErr && Array.isArray(scRows)) {
           const freshCards = {};
           const freshScores = {};

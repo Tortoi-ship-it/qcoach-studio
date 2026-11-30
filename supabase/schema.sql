@@ -45,6 +45,7 @@ create table if not exists public.song_progress (
 create table if not exists public.drill_scorecards (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,
+  instrument text not null default 'ukulele',
   drill_id text not null,
   unit_num int default 0,
   drill_type text default 'drill' check (drill_type in ('drill','milestone','sight_reading','jump_exam')),
@@ -58,8 +59,19 @@ create table if not exists public.drill_scorecards (
   first_attempted_at timestamptz default now(),
   passed_at timestamptz,
   updated_at timestamptz default now(),
-  unique (user_id, drill_id)
+  unique (user_id, instrument, drill_id)
 );
+
+-- Safe idempotent migration for existing databases upgrading from v6.1 -> v6.5
+alter table public.drill_scorecards add column if not exists instrument text not null default 'ukulele';
+alter table public.drill_scorecards drop constraint if exists drill_scorecards_user_id_drill_id_key;
+do $$ begin
+  if not exists (
+    select 1 from pg_constraint where conname = 'drill_scorecards_user_id_instrument_drill_id_key'
+  ) then
+    alter table public.drill_scorecards add constraint drill_scorecards_user_id_instrument_drill_id_key unique (user_id, instrument, drill_id);
+  end if;
+end $$;
 
 create index if not exists idx_drill_scorecards_user on public.drill_scorecards(user_id);
 create index if not exists idx_drill_scorecards_drill on public.drill_scorecards(drill_id);
@@ -68,6 +80,7 @@ create index if not exists idx_drill_scorecards_drill on public.drill_scorecards
 create table if not exists public.practice_events (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,
+  instrument text not null default 'ukulele',
   event_type text not null,
   entity_id text,
   entity_title text,
@@ -81,6 +94,7 @@ create table if not exists public.practice_events (
   created_at timestamptz default now()
 );
 
+alter table public.practice_events add column if not exists instrument text not null default 'ukulele';
 create index if not exists idx_practice_events_type_time on public.practice_events(event_type, created_at desc);
 create index if not exists idx_practice_events_user_time on public.practice_events(user_id, created_at desc);
 
