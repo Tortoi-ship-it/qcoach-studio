@@ -758,57 +758,7 @@
       </div>
 
       <div id="learnUnlockedContent" class="space-y-4">
-      <!-- Top Header: Coach Level, Stars, Streak & Account -->
-      <div class="q-card rounded-2xl p-4 sm:p-5 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="text-xs font-mono uppercase tracking-wider text-qmuted font-bold">Your Level</span>
-            <span id="learnRankBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-xs sm:text-sm font-black text-emerald-400">Beginner</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-xs font-mono font-bold text-amber-400" title="Hard Work / Practice Effort Points (never inflates your Grade)">
-              ⚡ <span id="learnEffortPoints">0</span> Effort
-            </div>
-            <div id="learnDailyRingPill" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-xs font-mono font-bold text-cyan-300" title="Complete 3 practice runs today to close your Daily Ring">
-              🎯 <span id="learnDailyRingCount">0</span>/3 Today
-            </div>
-            <div class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs font-mono font-bold text-emerald-400">
-              🔥 <span id="learnStreakCount">0</span>d
-            </div>
-            <span id="learnStarsCount" class="hidden">0</span>
-            <button id="btnStartPlacementCheck" type="button" class="px-3 py-1.5 rounded-xl bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] text-xs font-mono font-bold text-qtext transition" title="2-Minute Indicative Diagnostic + Gate-Pass Verification">
-              🧭 2-Min Diagnostic
-            </button>
-            <button id="btnOpenCloudAuth" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-xs font-mono font-bold text-indigo-300 transition">
-              ☁️ <span id="cloudAuthBtnLabel">Sign In</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- 3000-Point Ukulele Rating & 4-Pillar Breakdown -->
-        <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] px-3 py-2.5 space-y-2">
-          <div class="flex items-center justify-between text-[11px] font-mono">
-            <span id="learnRankProgressLabel" class="text-qtext font-bold">Grade 1 Exam Readiness · Next: Grade 2 (Strummer)</span>
-            <span id="learnRatingNumber" class="text-amber-400 font-black">0% Ready</span>
-          </div>
-          <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
-            <div id="learnRankProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 4%;"></div>
-          </div>
-          <div id="learnRatingPillars" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-0.5 text-[10px] font-mono">
-            <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🎯 Precision</span><span id="pillarChordsVal" class="text-emerald-400 font-bold">—</span></div>
-            <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">⏱️ Timing</span><span id="pillarRhythmVal" class="text-amber-400 font-bold">—</span></div>
-            <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🌊 Fluency</span><span id="pillarLeadVal" class="text-cyan-400 font-bold">—</span></div>
-            <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🎼 Reading</span><span id="pillarSongsVal" class="text-indigo-400 font-bold">—</span></div>
-          </div>
-          <div id="learnGradeGrindRow" class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-qmuted pt-0.5">
-            <span id="learnGradeGrindLabel">Grade 1 Coursework: 0 / 6 clean runs</span>
-            <span id="learnGradeExamTarget">Gate-Pass Exam: Precision ≥65% · Timing ≥60% · Fluency ≥60%</span>
-          </div>
-          <div id="learnPromotionGateBanner" class="hidden rounded-lg bg-amber-500/10 border border-amber-500/40 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug"></div>
-        </div>
-      </div>
-
-      <!-- Primary 2-Way Mode Switch: 🗺️ Guided Path (Default) | 🏋️ Skill Gym -->
+      <!-- Top Mode Switcher Bar (Clean, Single-Row Navigation) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121212] border border-[#2C2C2E]">
           <button id="btnLearnModePath" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-black bg-amber-500 text-black shadow transition">🗺️ Guided Path</button>
@@ -816,7 +766,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btnPreviewSightReading" type="button" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-300 text-xs font-bold shadow transition" title="Preview the Grade 7-8 Treble Staff &amp; Musical Notation Trainer">
-            🎼 Sight-Reading Preview
+            🎼 Sight-Reading
           </button>
           <button id="btnOpenChordRush" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 text-xs font-black shadow transition">
             ⚡ 60s Chord Rush <span id="chordRushBestPill" class="ml-1 text-[10px] font-mono opacity-85"></span>
@@ -824,83 +774,105 @@
         </div>
       </div>
 
-      <!-- MODE A (DEFAULT): 🗺️ LINEAR GUIDED PATH (Clean, Focused: Active Unit First -> Coach's Note -> Full Journey Below) -->
-      <div id="learnGuidedPathContainer" class="space-y-3">
-        <!-- 🧭 INDICATIVE PLACEMENT VERIFICATION CARD (Only shown when an unverified diagnostic grade is pending) -->
-        <div id="indicativePlacementCard" class="hidden q-card rounded-2xl p-4 border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/15 via-transparent to-indigo-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-mono font-black uppercase">🧭 Indicative Level (Unverified)</span>
-              <span id="indicativeGradeBadge" class="text-xs font-mono font-bold text-amber-300">Grade 3 · Rhythm Player</span>
+      <!-- MODE A (DEFAULT): 🗺️ GUIDED PATH — Duolingo-Style 2-Column Workspace (8-col Curriculum + 4-col Coach & Stats Rail) -->
+      <div id="learnGuidedPathContainer" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- LEFT MAIN COLUMN (8 cols): PURE CURRICULUM — Active Unit at Top + Collapsed Full Journey (Unit 0–8) Below -->
+        <div class="lg:col-span-8 space-y-3">
+          <!-- 🧭 INDICATIVE PLACEMENT VERIFICATION CARD (Shown only when an unverified diagnostic grade is pending) -->
+          <div id="indicativePlacementCard" class="hidden q-card rounded-2xl p-4 border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/15 via-transparent to-indigo-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-amber-500 text-black text-[10px] font-mono font-black uppercase">🧭 Indicative Level (Unverified)</span>
+                <span id="indicativeGradeBadge" class="text-xs font-mono font-bold text-amber-300">Grade 3 · Rhythm Player</span>
+              </div>
+              <p id="indicativeGradeDesc" class="text-xs text-qtext leading-snug">Take the Grade 3 Gate-Pass Exam now to officially verify and unlock Grade 3, or start smoothly one grade below.</p>
             </div>
-            <p id="indicativeGradeDesc" class="text-xs text-qtext leading-snug">Take the Grade 3 Gate-Pass Exam now to officially verify and unlock Grade 3, or start smoothly one grade below.</p>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button id="btnStartBelowIndicative" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">Start 1 Grade Below</button>
+              <button id="btnVerifyIndicativeNow" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs shadow transition">🎓 Verify Grade Now</button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="btnStartBelowIndicative" type="button" class="px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">Start 1 Grade Below</button>
-            <button id="btnVerifyIndicativeNow" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs shadow transition">🎓 Verify Grade Now</button>
-          </div>
+
+          <!-- Active Unit In Focus + Collapsed Full Journey (Unit 0 – Unit 8) rendered here -->
+          <div id="guidedUnitsList" class="space-y-3"></div>
         </div>
 
-        <!-- 1. ACTIVE UNIT IN FOCUS (Always right at the top, immediately below Guided Path!) -->
-        <div id="guidedUnitsList" class="space-y-3"></div>
+        <!-- RIGHT SIDEBAR RAIL (4 cols): COACH'S NOTE + YOUR LEVEL & 4 PILLARS (Distinct from Lessons!) -->
+        <aside class="lg:col-span-4 space-y-3 lg:sticky lg:top-16">
+          <!-- 🎯 COACH'S NOTE (Side-rail mentor note — clearly distinct from lessons!) -->
+          <div id="coachWeakSpotCard" class="q-card rounded-2xl p-4 border-l-4 border-l-amber-500 border border-[#2C2C2E] bg-gradient-to-br from-amber-500/5 via-transparent to-rose-500/5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-black uppercase tracking-wider text-amber-400">🎯 Coach's Note</span>
+              <span id="coachWeakSpotMeta" class="text-[10px] font-mono text-qmuted font-bold">Welcome</span>
+            </div>
+            <h4 id="coachWeakSpotTitle" class="text-sm font-black text-qtext leading-snug">Ready to begin your journey?</h4>
+            <p id="coachWeakSpotDesc" class="text-xs text-qmuted leading-relaxed">Play your first lesson with Listen ON, and I will tailor your next practice focus for you.</p>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button id="btnDrillWeakSpotsWait" type="button" class="hidden flex-1 px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-[11px] transition" title="Launch Weak-Spot drill with Wait Mode ON">
+                ⏸️ Wait-Mode
+              </button>
+              <button id="btnDrillWeakSpots" type="button" class="hidden flex-1 px-3 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-[11px] shadow transition">
+                🎯 Practice Focus
+              </button>
+            </div>
+          </div>
 
-        <!-- 2. COMPACT COACH'S NOTE (Direct, personal, zero clutter) -->
-        <div id="coachWeakSpotCard" class="hidden q-card rounded-2xl px-4 py-3 border border-rose-500/35 bg-gradient-to-r from-rose-500/5 via-transparent to-amber-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-          <div class="space-y-0.5 min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-black uppercase">🎯 Coach's Note</span>
-              <span id="coachWeakSpotMeta" class="text-[11px] font-mono text-amber-400 font-bold">Personal focus</span>
+          <!-- YOUR LEVEL, EXAM READINESS & 4 PILLARS -->
+          <div class="q-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-qmuted font-bold">Your Level</span>
+              <span id="learnRankBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-xs font-black text-emerald-400">Grade 1 · Beginner</span>
             </div>
-            <h4 id="coachWeakSpotTitle" class="text-sm font-black text-qtext">Ready to begin your journey?</h4>
-            <p id="coachWeakSpotDesc" class="text-xs text-qmuted">Play your first lesson with Listen ON, and I will tailor your next practice focus for you.</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btnDrillWeakSpotsWait" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition" title="Launch Weak-Spot drill with Wait Mode ON">
-              ⏸️ Wait-Mode
-            </button>
-            <button id="btnDrillWeakSpots" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow transition">
-              🎯 Drill Weak Spots
-            </button>
-          </div>
-        </div>
 
-        <!-- 3. UNIT 0 · BASICS & WARM-UPS (Always collapsed neatly below Active Unit; tap anytime to open) -->
-        <details id="unit0AbsoluteBeginnerCard" class="q-card rounded-2xl p-3.5 border border-cyan-500/35 text-xs">
-          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">📘 Unit 0 · Basics &amp; Warm-Ups</span>
-              <span class="text-xs font-bold text-qtext">Holding, Strings (G-C-E-A), Diagrams, First Strum &amp; Finger Warm-Up</span>
+            <div class="grid grid-cols-3 gap-1.5 text-center font-mono">
+              <div class="px-2 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[11px] font-bold text-amber-400" title="Hard Work / Practice Effort Points (never inflates your Grade)">
+                ⚡ <span id="learnEffortPoints">0</span>
+                <div class="text-[9px] text-qmuted font-normal">Effort</div>
+              </div>
+              <div id="learnDailyRingPill" class="px-2 py-1.5 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-[11px] font-bold text-cyan-300" title="Complete 3 practice runs today to close your Daily Ring">
+                🎯 <span id="learnDailyRingCount">0</span>/3
+                <div class="text-[9px] text-qmuted font-normal">Today</div>
+              </div>
+              <div class="px-2 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-bold text-emerald-400">
+                🔥 <span id="learnStreakCount">0</span>d
+                <div class="text-[9px] text-qmuted font-normal">Streak</div>
+              </div>
+              <span id="learnStarsCount" class="hidden">0</span>
             </div>
-            <span class="text-[11px] font-mono text-cyan-400 font-bold">Tap to Open ▾</span>
-          </summary>
-          <div class="mt-3 pt-3 border-t border-[#2C2C2E] space-y-3">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
-              <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
-                <div class="font-black text-emerald-400">1. Hold at Chest Height</div>
-                <p class="text-qmuted leading-relaxed">Rest the ukulele body against your chest and gently cradle the lower edge with your strumming forearm. Keep your left thumb flat behind the middle of the neck.</p>
+
+            <!-- Exam Readiness & 4 Pillars -->
+            <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                <span id="learnRankProgressLabel" class="text-qtext font-bold truncate">Grade 1 Exam Readiness</span>
+                <span id="learnRatingNumber" class="text-amber-400 font-black shrink-0">0% Ready</span>
               </div>
-              <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
-                <div class="font-black text-cyan-400">2. The 4 Strings (G – C – E – A)</div>
-                <p class="text-qmuted leading-relaxed">Top string (closest to chin) to bottom: <strong>G – C – E – A</strong> (<em>"Good Cats Eat Apples"</em>). Press with your <strong>fingertip</strong> just behind the metal fret wire.</p>
+              <div class="w-full h-2 rounded-full bg-zinc-800 overflow-hidden">
+                <div id="learnRankProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-300" style="width: 4%;"></div>
               </div>
-              <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
-                <div class="font-black text-amber-400">3. How to Read Chord Diagrams</div>
-                <p class="text-qmuted leading-relaxed"><strong>Vertical lines</strong> = G, C, E, A strings. <strong>Horizontal bars</strong> = Frets 1–4. <strong>Numbered dots</strong> = fingers (<code>1</code> Index, <code>2</code> Middle, <code>3</code> Ring, <code>4</code> Pinky). <code>O</code> = open string.</p>
+              <div id="learnRatingPillars" class="grid grid-cols-2 gap-1.5 text-[10px] font-mono">
+                <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🎯 Precision</span><span id="pillarChordsVal" class="text-emerald-400 font-bold">—</span></div>
+                <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">⏱️ Timing</span><span id="pillarRhythmVal" class="text-amber-400 font-bold">—</span></div>
+                <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🌊 Fluency</span><span id="pillarLeadVal" class="text-cyan-400 font-bold">—</span></div>
+                <div class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-800 flex justify-between"><span class="text-qmuted">🎼 Reading</span><span id="pillarSongsVal" class="text-indigo-400 font-bold">—</span></div>
               </div>
-              <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
-                <div class="font-black text-fuchsia-400">4. Down (↓ D), Up (↑ U), Rest (-) &amp; Chuck (✕)</div>
-                <p class="text-qmuted leading-relaxed">Strum with a loose wrist where the neck meets the body: <strong>D</strong> = brush down; <strong>U</strong> = brush up; <strong>-</strong> = ghost-miss; <strong>✕</strong> = light palm mute.</p>
+              <div id="learnGradeGrindRow" class="space-y-0.5 text-[10px] font-mono text-qmuted pt-0.5">
+                <div id="learnGradeGrindLabel">Grade 1 Coursework: 0 / 6 clean runs</div>
+                <div id="learnGradeExamTarget">Gate-Pass: Precision ≥65% · Timing ≥60% · Fluency ≥60%</div>
               </div>
+              <div id="learnPromotionGateBanner" class="hidden rounded-lg bg-amber-500/10 border border-amber-500/40 px-2.5 py-1.5 text-[11px] text-amber-200 leading-snug"></div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2">
-              <span class="text-xs text-qtext"><strong>Warm-Up &amp; First Strum:</strong> Loosen your fingers or practice a slow 60 BPM pulse anytime.</span>
-              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button id="btnUnit0WarmupSpider" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-300 font-bold text-xs transition">🖐️ 1-2-3-4 Finger Warm-Up</button>
-                <button id="btnUnit0OpenStrum" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">🎸 First Strum (60 BPM)</button>
-              </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="btnStartPlacementCheck" type="button" class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] text-[11px] font-mono font-bold text-qtext transition" title="2-Minute Indicative Diagnostic + Gate-Pass Verification">
+                🧭 2-Min Check
+              </button>
+              <button id="btnOpenCloudAuth" type="button" class="flex-1 px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-[11px] font-mono font-bold text-indigo-300 transition">
+                ☁️ <span id="cloudAuthBtnLabel">Sign In</span>
+              </button>
             </div>
           </div>
-        </details>
+        </aside>
       </div>
 
       <!-- MODE B: 🏋️ SKILL GYM (Open Practice Gym — tracks stats without altering Guided Path progression) -->
@@ -7817,10 +7789,13 @@
 
     async function selectSongById(songId) {
       stopPlayback();
+      state.activeDrillMeta = null;
+      if (typeof updateStageLessonGoalBanner === 'function') updateStageLessonGoalBanner();
       state.currentSongId = songId;
       state.activeSectionIndex = -1;
       state.currentBarIndex = 0;
       state.currentSubdivisionIndex = 0;
+      if (typeof resetListenSessionScores === 'function') resetListenSessionScores();
 
       const song = getCurrentSong();
       const audioEl = document.getElementById('hiddenAudioPlayer');
@@ -8080,10 +8055,16 @@
 
     function startPlayback(skipCountdown = false) {
       if (state.isPlaying || state.isCountingDown) return;
-      if (state.currentBarIndex === 0 && state.currentSubdivisionIndex === 0) {
+      const curSec = (typeof getCurrentSection === 'function') ? getCurrentSection() : null;
+      const totalB = (curSec && curSec.bars) ? curSec.bars.length : 0;
+      const atStartOrEnd = (state.currentBarIndex === 0 && state.currentSubdivisionIndex === 0)
+        || (totalB > 0 && state.currentBarIndex >= totalB - 1);
+      if (atStartOrEnd) {
+        if (totalB > 0 && state.currentBarIndex >= totalB - 1) {
+          state.currentBarIndex = 0;
+          state.currentSubdivisionIndex = 0;
+        }
         if (typeof resetListenSessionScores === 'function') resetListenSessionScores();
-        if (typeof tabHighwayState !== 'undefined') tabHighwayState.hitSlots = {};
-        if (typeof renderTeleprompterAndContour === 'function') renderTeleprompterAndContour();
       }
       try {
         const ctx = ensureAudioContext();
@@ -8701,12 +8682,26 @@
 
     function resetListenSessionScores() {
       state.listenBarResults = {};
+      state.listenChordStats = {};
+      state.listenTimingStats = { onBeat: 0, early: 0, late: 0 };
       state.listenLastFeedback = '';
       state.listenLastStatus = 'idle';
       state.listenHoldUntilMs = 0;
-      listenEngine.onsetCount = 0;
-      listenEngine.onBeatCount = 0;
+      state.waitModePausedOnBar = false;
+      if (typeof tabHighwayState !== 'undefined') tabHighwayState.hitSlots = {};
+      if (typeof listenEngine !== 'undefined') {
+        listenEngine.onsetCount = 0;
+        listenEngine.onBeatCount = 0;
+        listenEngine.lastDetectedChord = '';
+        listenEngine.confirmCount = 0;
+      }
+      const nowCard = document.getElementById('nowChordCard');
+      if (nowCard) nowCard.classList.remove('listen-hit', 'listen-miss');
+      if (typeof updateWaitModeBanner === 'function') updateWaitModeBanner(false, '');
       updateListenStageUi();
+      if (typeof renderTeleprompterAndContour === 'function') {
+        try { renderTeleprompterAndContour(); } catch (e) {}
+      }
     }
 
     function updateListenStageUi() {
@@ -11451,6 +11446,8 @@
         openSightReadingTrainer(drill);
         return;
       }
+      stopPlayback();
+      if (typeof resetListenSessionScores === 'function') resetListenSessionScores();
       try { localStorage.setItem(getActiveUserScopePrefix() + 'started_guided_v1', '1'); } catch (e) {}
       const u0Now = document.getElementById('unit0AbsoluteBeginnerCard');
       if (u0Now) { delete u0Now.dataset.userToggled; u0Now.removeAttribute('open'); }
@@ -12583,9 +12580,31 @@
               ${replayChips}
             </div>`;
         }).join('');
+        const unit0DrawerRow = `
+          <details id="unit0AbsoluteBeginnerCard" class="py-2 border-b border-[#2C2C2E]">
+            <summary class="cursor-pointer list-none flex items-center justify-between gap-2 select-none">
+              <div class="min-w-0">
+                <div class="font-bold text-cyan-400 truncate">📘 Unit 0 · Basics &amp; Warm-Ups</div>
+                <div class="text-[11px] text-qmuted truncate">Holding, G-C-E-A Strings, Chord Diagrams, First Strum &amp; Finger Warm-Up</div>
+              </div>
+              <span class="font-mono text-[10px] text-cyan-400 font-bold shrink-0">Open ▾</span>
+            </summary>
+            <div class="mt-2.5 pt-2.5 border-t border-[#2C2C2E] space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <div class="rounded-lg bg-[#121212] border border-[#2C2C2E] p-2.5"><strong class="text-emerald-400">1. Hold:</strong> Rest uke at chest height; thumb flat behind neck.</div>
+                <div class="rounded-lg bg-[#121212] border border-[#2C2C2E] p-2.5"><strong class="text-cyan-400">2. Strings:</strong> Top to bottom: <strong>G – C – E – A</strong> ("Good Cats Eat Apples").</div>
+                <div class="rounded-lg bg-[#121212] border border-[#2C2C2E] p-2.5"><strong class="text-amber-400">3. Diagrams:</strong> Lines = G C E A; dots = fingers 1–4; O = open.</div>
+                <div class="rounded-lg bg-[#121212] border border-[#2C2C2E] p-2.5"><strong class="text-fuchsia-400">4. Strums:</strong> D = down, U = up, - = ghost miss, ✕ = palm chuck.</div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-u0-action="warmup" class="u0-inline-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-300 font-bold text-[11px] transition">🖐️ 1-2-3-4 Finger Warm-Up</button>
+                <button type="button" data-u0-action="strum" class="u0-inline-btn px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-black text-[11px] transition">🎸 First Strum (60 BPM)</button>
+              </div>
+            </div>
+          </details>`;
         roadmapDetails.innerHTML = `
-          <summary class="cursor-pointer font-mono font-bold text-qmuted hover:text-qtext select-none">🗺️ View Full 8-Unit Maestro Journey (${masteredItems.length}/${flatSeq.length} Mastered)</summary>
-          <div class="mt-2 pt-1">${summaryRows}</div>
+          <summary class="cursor-pointer font-mono font-bold text-qmuted hover:text-qtext select-none">🗺️ Full Journey: Unit 0 Basics &amp; Units 1–8 (${masteredItems.length}/${flatSeq.length} Mastered)</summary>
+          <div class="mt-2 pt-1">${unit0DrawerRow}${summaryRows}</div>
         `;
         unitsWrap.appendChild(roadmapDetails);
 
@@ -12601,6 +12620,22 @@
               return;
             }
             launchInteractiveDrill(it, false);
+          });
+        });
+        unitsWrap.querySelectorAll('.u0-inline-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.getAttribute('data-u0-action');
+            if (act === 'warmup') {
+              const wu = findDrillById('drill-wu-spider') || ((QCOACH_DRILL_LIBRARY && QCOACH_DRILL_LIBRARY.warmup) || [])[0];
+              if (wu) launchInteractiveDrill({ ...wu, isSkillGym: true }, false);
+            } else {
+              launchInteractiveDrill({
+                id: 'drill-u0-open-strum',
+                title: 'Unit 0 · First Open Strum (60 BPM)',
+                desc: 'Gentle all-down strums on C major to feel the beat.',
+                bpm: 60, meter: '4/4', chords: ['C','C','C','C'], isSkillGym: true
+              }, false);
+            }
           });
         });
         unitsWrap.querySelectorAll('.unit-testout-btn').forEach(btn => {
