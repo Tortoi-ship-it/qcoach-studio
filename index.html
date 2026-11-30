@@ -824,9 +824,9 @@
         </div>
       </div>
 
-      <!-- MODE A (DEFAULT): 🗺️ LINEAR GUIDED PATH -->
-      <div id="learnGuidedPathContainer" class="space-y-4">
-        <!-- 🧭 INDICATIVE PLACEMENT VERIFICATION CARD (Two-Stage Diagnostic -> Gate-Pass Exam) -->
+      <!-- MODE A (DEFAULT): 🗺️ LINEAR GUIDED PATH (Clean, Focused: Active Unit First -> Coach's Note -> Full Journey Below) -->
+      <div id="learnGuidedPathContainer" class="space-y-3">
+        <!-- 🧭 INDICATIVE PLACEMENT VERIFICATION CARD (Only shown when an unverified diagnostic grade is pending) -->
         <div id="indicativePlacementCard" class="hidden q-card rounded-2xl p-4 border-2 border-amber-400/70 bg-gradient-to-r from-amber-500/15 via-transparent to-indigo-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
@@ -841,36 +841,59 @@
           </div>
         </div>
 
-        <!-- 📘 UNIT 0: ABSOLUTE BEGINNER ESSENTIALS (Collapsible, non-blocking for experienced players) -->
-        <details id="unit0AbsoluteBeginnerCard" class="q-card rounded-2xl p-4 border border-cyan-500/40 bg-gradient-to-r from-cyan-500/5 via-transparent to-emerald-500/5">
+        <!-- 1. ACTIVE UNIT IN FOCUS (Always right at the top, immediately below Guided Path!) -->
+        <div id="guidedUnitsList" class="space-y-3"></div>
+
+        <!-- 2. COMPACT COACH'S NOTE (Direct, personal, zero clutter) -->
+        <div id="coachWeakSpotCard" class="hidden q-card rounded-2xl px-4 py-3 border border-rose-500/35 bg-gradient-to-r from-rose-500/5 via-transparent to-amber-500/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-black uppercase">🎯 Coach's Note</span>
+              <span id="coachWeakSpotMeta" class="text-[11px] font-mono text-amber-400 font-bold">Personal focus</span>
+            </div>
+            <h4 id="coachWeakSpotTitle" class="text-sm font-black text-qtext">Ready to begin your journey?</h4>
+            <p id="coachWeakSpotDesc" class="text-xs text-qmuted">Play your first lesson with Listen ON, and I will tailor your next practice focus for you.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btnDrillWeakSpotsWait" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition" title="Launch Weak-Spot drill with Wait Mode ON">
+              ⏸️ Wait-Mode
+            </button>
+            <button id="btnDrillWeakSpots" type="button" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow transition">
+              🎯 Drill Weak Spots
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. UNIT 0 · BASICS & WARM-UPS (Always collapsed neatly below Active Unit; tap anytime to open) -->
+        <details id="unit0AbsoluteBeginnerCard" class="q-card rounded-2xl p-3.5 border border-cyan-500/35 text-xs">
           <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 select-none">
             <div class="flex items-center gap-2">
               <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">📘 Unit 0 · Basics &amp; Warm-Ups</span>
-              <span class="text-xs sm:text-sm font-black text-qtext">Holding, Strings (G-C-E-A), Diagrams, First Strum &amp; Finger Warm-Up</span>
+              <span class="text-xs font-bold text-qtext">Holding, Strings (G-C-E-A), Diagrams, First Strum &amp; Finger Warm-Up</span>
             </div>
-            <span class="text-[11px] font-mono text-cyan-400 font-bold">Tap to Read ▾</span>
+            <span class="text-[11px] font-mono text-cyan-400 font-bold">Tap to Open ▾</span>
           </summary>
           <div class="mt-3 pt-3 border-t border-[#2C2C2E] space-y-3">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
               <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
                 <div class="font-black text-emerald-400">1. Hold at Chest Height</div>
-                <p class="text-qmuted leading-relaxed">Rest the ukulele body against your chest and gently cradle the lower edge with your strumming forearm. Keep your left thumb flat behind the middle of the neck — never grip it like a baseball bat.</p>
+                <p class="text-qmuted leading-relaxed">Rest the ukulele body against your chest and gently cradle the lower edge with your strumming forearm. Keep your left thumb flat behind the middle of the neck.</p>
               </div>
               <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
                 <div class="font-black text-cyan-400">2. The 4 Strings (G – C – E – A)</div>
-                <p class="text-qmuted leading-relaxed">Top string (closest to your chin) to bottom (closest to floor): <strong>G – C – E – A</strong> (<em>"Good Cats Eat Apples"</em>). Press with your <strong>fingertip</strong> just behind the metal fret wire, arched like a bridge so other strings ring cleanly.</p>
+                <p class="text-qmuted leading-relaxed">Top string (closest to chin) to bottom: <strong>G – C – E – A</strong> (<em>"Good Cats Eat Apples"</em>). Press with your <strong>fingertip</strong> just behind the metal fret wire.</p>
               </div>
               <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
                 <div class="font-black text-amber-400">3. How to Read Chord Diagrams</div>
-                <p class="text-qmuted leading-relaxed"><strong>Vertical lines</strong> = the 4 strings (left to right: G, C, E, A). <strong>Horizontal bars</strong> = Frets 1, 2, 3, 4. <strong>Numbered dots</strong> = left-hand fingers (<code>1</code> Index, <code>2</code> Middle, <code>3</code> Ring, <code>4</code> Pinky). <code>O</code> = play string open.</p>
+                <p class="text-qmuted leading-relaxed"><strong>Vertical lines</strong> = G, C, E, A strings. <strong>Horizontal bars</strong> = Frets 1–4. <strong>Numbered dots</strong> = fingers (<code>1</code> Index, <code>2</code> Middle, <code>3</code> Ring, <code>4</code> Pinky). <code>O</code> = open string.</p>
               </div>
               <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 space-y-1">
                 <div class="font-black text-fuchsia-400">4. Down (↓ D), Up (↑ U), Rest (-) &amp; Chuck (✕)</div>
-                <p class="text-qmuted leading-relaxed">Strum gently where the neck meets the body with a loose wrist: <strong>D</strong> = index fingernail brushes down across all 4 strings; <strong>U</strong> = soft fingertip pad brushes up; <strong>-</strong> = ghost-miss to keep your wrist moving; <strong>✕</strong> = light palm mute.</p>
+                <p class="text-qmuted leading-relaxed">Strum with a loose wrist where the neck meets the body: <strong>D</strong> = brush down; <strong>U</strong> = brush up; <strong>-</strong> = ghost-miss; <strong>✕</strong> = light palm mute.</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/35 px-3 py-2">
-              <span class="text-xs text-qtext"><strong>Warm-Up &amp; First Strum:</strong> Loosen your fingers or practice a slow 60 BPM all-down pulse before starting Unit 1.</span>
+              <span class="text-xs text-qtext"><strong>Warm-Up &amp; First Strum:</strong> Loosen your fingers or practice a slow 60 BPM pulse anytime.</span>
               <div class="flex flex-wrap items-center gap-1.5 shrink-0">
                 <button id="btnUnit0WarmupSpider" type="button" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-300 font-bold text-xs transition">🖐️ 1-2-3-4 Finger Warm-Up</button>
                 <button id="btnUnit0OpenStrum" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">🎸 First Strum (60 BPM)</button>
@@ -878,63 +901,13 @@
             </div>
           </div>
         </details>
-        <!-- Hero Continue Next Lesson Card -->
-        <div class="q-card rounded-2xl p-4 sm:p-5 border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-500/10 via-transparent to-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-black text-[10px] font-mono font-black uppercase tracking-wider">▶ Up Next On Your Path</span>
-              <span id="nextLessonUnitBadge" class="text-[11px] font-mono text-amber-400 font-bold">Unit 1 · Lesson 1.1</span>
-            </div>
-            <h3 id="nextLessonTitle" class="text-base sm:text-lg font-black text-qtext">C Major Mastery</h3>
-            <p id="nextLessonDesc" class="text-xs text-qmuted">Play cleanly to unlock the next lesson.</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btnContinueNextLessonDrill" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition" title="Start at 75% tempo with Auto-Ramp">
-              🔁 Auto-Ramp
-            </button>
-            <button id="btnContinueNextLesson" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs sm:text-sm shadow transition">
-              ▶ Continue Lesson
-            </button>
-          </div>
-        </div>
-
-
-
-        <!-- 🧠 Adaptive Coach Weak-Spot Auto-Drill Card -->
-        <div id="coachWeakSpotCard" class="hidden q-card rounded-2xl p-4 border border-rose-500/40 bg-gradient-to-r from-rose-500/10 via-transparent to-amber-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-mono font-black uppercase">🎯 Coach's Note</span>
-              <span id="coachWeakSpotMeta" class="text-[11px] font-mono text-amber-400 font-bold">Personal focus</span>
-            </div>
-            <h4 id="coachWeakSpotTitle" class="text-sm sm:text-base font-black text-qtext">Tighten Up Your Weakest Chords</h4>
-            <p id="coachWeakSpotDesc" class="text-xs text-qmuted">Custom 8-bar transition drill generated automatically from your recent chord accuracy.</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="btnDrillWeakSpotsWait" type="button" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition" title="Launch Weak-Spot drill with Wait Mode ON">
-              ⏸️ Wait-Mode Drill
-            </button>
-            <button id="btnDrillWeakSpots" type="button" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-xs shadow transition">
-              🎯 Drill Weak Spots
-            </button>
-          </div>
-        </div>
-
-        <!-- Step-by-Step Interleaved Units & Lessons -->
-        <div id="guidedUnitsList" class="space-y-4"></div>
-
-        <!-- Optional Smart 10-Min Routine (Collapsed by default below Active Unit so Learn stays uncluttered) -->
-        <details id="weeklyPracticePlanCard" class="q-card rounded-2xl p-3.5 text-xs">
-          <summary class="cursor-pointer font-mono font-bold text-qmuted hover:text-qtext select-none flex items-center justify-between gap-2">
-            <span>📅 Optional 10-Min Practice Routine (Warm-Up → Focus → Song)</span>
-            <span id="weeklyPlanProgressBadge" class="text-[11px] font-mono font-bold text-emerald-400">0 / 3 Today</span>
-          </summary>
-          <div id="weeklyPlanBlocks" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-3 pt-2 border-t border-[#2C2C2E]"></div>
-        </details>
       </div>
 
-      <!-- MODE B: 🏋️ SKILL GYM (Daily Challenge + 5 Targeted Drill Panes) -->
+      <!-- MODE B: 🏋️ SKILL GYM (Open Practice Gym — tracks stats without altering Guided Path progression) -->
       <div id="learnSkillGymContainer" class="hidden space-y-4">
+        <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] px-3.5 py-2 text-xs text-qmuted flex flex-wrap items-center justify-between gap-2">
+          <span><strong class="text-qtext">🏋️ Open Skill Gym:</strong> Practice any chord, transition, groove, or song freely to sharpen weak spots. Your stats are tracked without affecting your Guided Path curriculum.</span>
+        </div>
         <!-- 🏆 Today's Daily Challenge Banner -->
         <div id="dailyChallengeCard" class="q-card rounded-2xl p-4 border-2 border-amber-500/60 bg-gradient-to-r from-amber-500/10 via-transparent to-emerald-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
@@ -8845,9 +8818,11 @@
       recordDailyPracticeStreak();
       incrementTodayLessonsCompleted();
 
-      // Apply Chess-style Elo + Rolling Proficiency update (can go UP or DOWN!)
+      // Apply Rolling Proficiency update (Skill Gym captures stats & Effort, NEVER triggers Guided Path Grade promotion)
+      const isGymSession = !!(state.activeDrillMeta && state.activeDrillMeta.isSkillGym);
+      const evalDrillMeta = isGymSession ? { ...state.activeDrillMeta, id: 'gym:' + state.activeDrillMeta.id, isCapstone: false } : state.activeDrillMeta;
       const evalOutcome = (typeof recordProficiencySession === 'function')
-        ? recordProficiencySession({ chordPct, rhythmPct, fluencyPct, finalPct, drillMeta: state.activeDrillMeta })
+        ? recordProficiencySession({ chordPct, rhythmPct, fluencyPct, finalPct, drillMeta: evalDrillMeta })
         : { eloDelta: 0, passedAllSubjects: finalPct >= 65, failedSubjects: [], promotedToGrade: null };
 
       if (state.smartDrillActive && evalOutcome.passedAllSubjects && song && song.musicalMeta) {
@@ -8863,11 +8838,13 @@
         }
       }
       if (state.activeDrillMeta && state.activeDrillMeta.id) {
-        const uNum = (typeof getUnitNumberForDrill === 'function') ? getUnitNumberForDrill(state.activeDrillMeta.id) : 0;
-        const isJump = !!state.activeDrillMeta.isJumpExam;
-        saveDrillScore(state.activeDrillMeta.id, finalPct, {
+        const isGymRun = !!state.activeDrillMeta.isSkillGym;
+        const uNum = isGymRun ? 0 : ((typeof getUnitNumberForDrill === 'function') ? getUnitNumberForDrill(state.activeDrillMeta.id) : 0);
+        const isJump = !isGymRun && !!state.activeDrillMeta.isJumpExam;
+        const scorecardKey = isGymRun ? ('gym:' + state.activeDrillMeta.id) : state.activeDrillMeta.id;
+        saveDrillScore(scorecardKey, finalPct, {
           unitNum: uNum,
-          drillType: isJump ? 'jump_exam' : (String(state.activeDrillMeta.id).startsWith('mile-') ? 'milestone' : 'drill'),
+          drillType: isGymRun ? 'drill' : (isJump ? 'jump_exam' : (String(state.activeDrillMeta.id).startsWith('mile-') ? 'milestone' : 'drill')),
           precisionPct: chordPct,
           timingPct: rhythmPct,
           fluencyPct: fluencyPct,
@@ -10730,6 +10707,11 @@
 
     function getHighestCompletedUnitNum() {
       let highest = 0;
+      // 1. Always sync with verified Conservatory Grade: Grade N means Units 1..(N-1) are completed!
+      const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : null;
+      const vg = Number(prof && prof.verifiedGrade) || 1;
+      if (vg > 1) highest = Math.max(highest, vg - 1);
+      // 2. Also check explicit Guided Path unit completion (Gate-Pass Milestone or all lessons passed)
       QCOACH_GUIDED_UNITS.forEach(u => {
         if (isUnitDirectlyCompleted(u) && u.unit > highest) highest = u.unit;
       });
@@ -12448,14 +12430,7 @@
       }
       const u0Card = document.getElementById('unit0AbsoluteBeginnerCard');
       if (u0Card && !u0Card.dataset.userToggled) {
-        const hasStartedPath = localStorage.getItem(getActiveUserScopePrefix() + 'started_guided_v1') === '1'
-          || Object.keys(getDrillScorecardsMap()).length > 0
-          || Object.keys(getDrillScoresMap()).length > 0
-          || (stats.pillars && stats.pillars.samples > 0)
-          || (stats.effortPoints || 0) > 0
-          || (stats.verifiedGrade || 1) > 1;
-        if (!hasStartedPath) u0Card.setAttribute('open', '');
-        else u0Card.removeAttribute('open');
+        u0Card.removeAttribute('open');
       }
       const crPill = document.getElementById('chordRushBestPill');
       if (crPill) crPill.textContent = stats.chordRushBest > 0 ? `(Best: ${stats.chordRushBest})` : '';
@@ -12546,14 +12521,17 @@
           }).join('');
 
           unitTrack.innerHTML = `
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="text-[11px] font-mono font-bold text-amber-400 uppercase">${activeUnit.badge} · ${passedInUnit}/${activeUnit.lessonIds.length} Done · Pass ≥ ${unitRules.passPct}% (±${unitRules.timingWindowMs}ms)</div>
-                <h3 class="text-sm sm:text-base font-black text-qtext">${activeUnit.title}</h3>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#2C2C2E]">
+              <div class="min-w-0">
+                <div class="text-[11px] font-mono font-bold text-amber-400 uppercase">▶ Current Focus · ${activeUnit.badge} · ${passedInUnit}/${activeUnit.lessonIds.length} Done · Pass ≥ ${unitRules.passPct}%</div>
+                <h3 class="text-base sm:text-lg font-black text-qtext">${activeUnit.title}</h3>
               </div>
-              <button type="button" data-testout-id="${activeUnit.testOutId}" data-jump-unit="${activeUnit.unit}" class="unit-testout-btn px-2.5 py-1 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-indigo-300 text-[11px] font-mono font-bold transition" title="Pass this 1-take exam to complete Unit ${activeUnit.unit} and jump to Grade ${Math.min(8, activeUnit.unit + 1)}">
-                ⚡ Jump to Grade ${Math.min(8, activeUnit.unit + 1)}
-              </button>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                ${nextStep ? `<button type="button" data-guided-id="${nextStep.item.id}" class="guided-node-btn px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs shadow transition">▶ Continue: ${nextStep.item.title.split(':')[0].slice(0, 22)}</button>` : ''}
+                <button type="button" data-testout-id="${activeUnit.testOutId}" data-jump-unit="${activeUnit.unit}" class="unit-testout-btn px-2.5 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/50 text-indigo-300 text-[11px] font-mono font-bold transition" title="Pass this 1-take exam to complete Unit ${activeUnit.unit} and jump to Grade ${Math.min(8, activeUnit.unit + 1)}">
+                  ⚡ Jump to Grade ${Math.min(8, activeUnit.unit + 1)}
+                </button>
+              </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${stepsHtml}</div>
           `;
@@ -12585,17 +12563,24 @@
         const summaryRows = QCOACH_GUIDED_UNITS.map(u => {
           const pCnt = u.lessonIds.filter(id => isLessonPassed(findDrillById(id))).length;
           const allDone = isUnitCompleted(u);
-          const statusTxt = allDone ? (pCnt >= u.lessonIds.length ? `${pCnt}/${u.lessonIds.length}` : '✓ Passed') : `${pCnt}/${u.lessonIds.length}`;
+          const statusTxt = allDone ? '✓ Completed' : `${pCnt}/${u.lessonIds.length}`;
+          const replayChips = allDone ? `<div class="flex flex-wrap gap-1.5 mt-1.5">${u.lessonIds.map(lid => {
+            const it = findDrillById(lid);
+            return it ? `<button type="button" data-guided-id="${it.id}" class="guided-node-btn px-2 py-0.5 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-[#2C2C2E] text-[10px] text-qtext transition">↺ ${it.title}</button>` : '';
+          }).join('')}</div>` : '';
           return `
-            <div class="flex items-center justify-between gap-2 py-2 border-b border-[#2C2C2E] last:border-b-0">
-              <div class="min-w-0">
-                <div class="font-bold text-qtext truncate">${allDone ? '✅ ' : (u.unit === activeUnitNum ? '▶ ' : '○ ')}${u.badge}</div>
-                <div class="text-[11px] text-qmuted truncate">${u.title}</div>
+            <div class="py-2 border-b border-[#2C2C2E] last:border-b-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-qtext truncate">${allDone ? '✅ ' : (u.unit === activeUnitNum ? '▶ ' : '○ ')}${u.badge}</div>
+                  <div class="text-[11px] text-qmuted truncate">${u.title}</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono text-[11px] ${allDone ? 'text-emerald-400 font-bold' : 'text-qmuted'}">${statusTxt}</span>
+                  ${!allDone ? `<button type="button" data-testout-id="${u.testOutId}" data-jump-unit="${u.unit}" class="unit-testout-btn px-2.5 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono font-bold transition" title="Take Unit ${u.unit} Gate-Pass Exam to jump straight to Grade ${Math.min(8, u.unit + 1)}">⚡ Jump Here</button>` : ''}
+                </div>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="font-mono text-[11px] ${allDone ? 'text-emerald-400 font-bold' : 'text-qmuted'}">${statusTxt}</span>
-                ${!allDone ? `<button type="button" data-testout-id="${u.testOutId}" data-jump-unit="${u.unit}" class="unit-testout-btn px-2.5 py-0.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-300 text-[10px] font-mono font-bold transition" title="Take Unit ${u.unit} Gate-Pass Exam to jump straight to Grade ${Math.min(8, u.unit + 1)}">⚡ Jump Here</button>` : ''}
-              </div>
+              ${replayChips}
             </div>`;
         }).join('');
         roadmapDetails.innerHTML = `
@@ -12681,27 +12666,24 @@
       const items = QCOACH_DRILL_LIBRARY[state.activeLearnPane] || QCOACH_DRILL_LIBRARY.chords;
       grid.innerHTML = '';
       items.forEach(item => {
-        const scCard = getDrillScorecardForItem(item.id);
-        const best = scCard ? Number(scCard.best_score || 0) : getBestScoreForItem(item);
-        const unlocked = isLessonUnlocked(item.id);
-        const prereq = getPrerequisiteLesson(item.id);
+        // Skill Gym is an open practice gym with its own isolated stats ('gym:' prefix) — never locks or alters Guided Path
+        const scCard = getDrillScorecardForItem('gym:' + item.id) || getDrillScorecardForItem(item.id);
+        const best = scCard ? Number(scCard.best_score || 0) : 0;
         const passReq = getPassThresholdForItem(item);
-        const passed = isLessonPassed(item);
-        const passedDateStr = (scCard && scCard.passed_at) ? new Date(scCard.passed_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        const passed = !!(scCard && scCard.passed);
         const stars = best >= Math.min(95, passReq + 12) ? '⭐⭐⭐' : (passed ? '⭐⭐' : (best > 0 ? '⭐' : '☆☆☆'));
         const card = document.createElement('div');
-        card.className = `q-card rounded-2xl p-4 flex flex-col justify-between gap-3 ${unlocked ? '' : 'opacity-60'}`;
+        card.className = 'q-card rounded-2xl p-4 flex flex-col justify-between gap-3';
         card.innerHTML = `
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-400">${unlocked ? item.badge : '🔒 Locked'}</span>
-              <span class="text-xs font-mono text-amber-400" title="${scCard && passed ? `Server-verified pass${passedDateStr ? ' on ' + passedDateStr : ''} · Precision ${scCard.precision_pct || 0}% · Timing ${scCard.timing_pct || 0}% · Fluency ${scCard.fluency_pct || 0}%` : ''}">${stars} ${best > 0 ? best + '%' : ''}${passedDateStr ? ' · ' + passedDateStr : ''}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-[11px] font-mono font-bold text-amber-400">${item.badge}</span>
+              <span class="text-xs font-mono text-amber-400">${stars} ${best > 0 ? best + '%' : ''}</span>
             </div>
             <h3 class="text-base font-black text-qtext">${item.title}</h3>
             <p class="text-xs text-qmuted leading-relaxed">${item.desc}</p>
-            <div class="text-[11px] font-mono text-cyan-400 font-semibold">${item.meter || '4/4'} · ${item.bpm} BPM · Pass ≥ ${passReq}%</div>
+            <div class="text-[11px] font-mono text-cyan-400 font-semibold">${item.meter || '4/4'} · ${item.bpm} BPM</div>
           </div>
-          ${unlocked ? `
           <div class="flex items-center gap-2 pt-1">
             <button type="button" data-drill-id="${item.id}" data-ramp="true" class="learn-launch-btn flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs transition" title="Starts at 75% tempo and auto-ramps +5% BPM on each clean pass">
               🔁 Auto-Ramp
@@ -12709,10 +12691,7 @@
             <button type="button" data-drill-id="${item.id}" data-ramp="false" class="learn-launch-btn flex-1 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">
               ▶ Practice
             </button>
-          </div>` : `
-          <div class="pt-1 text-[11px] font-mono text-amber-300/80">
-            🔒 Pass <strong>${prereq ? prereq.item.title : 'previous lesson'}</strong> first
-          </div>`}
+          </div>
         `;
         grid.appendChild(card);
       });
@@ -12722,7 +12701,7 @@
           const id = btn.getAttribute('data-drill-id');
           const ramp = btn.getAttribute('data-ramp') === 'true';
           const item = items.find(x => x.id === id);
-          if (item) launchInteractiveDrill(item, ramp);
+          if (item) launchInteractiveDrill({ ...item, isSkillGym: true }, ramp);
         });
       });
     }
