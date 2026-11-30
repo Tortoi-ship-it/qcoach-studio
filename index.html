@@ -627,7 +627,7 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btnToggleStageYouTube" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-red-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" title="Play &amp; sync the real YouTube recording with your chords, Beat LEDs, and lyrics">
           <span class="text-red-400">▶</span>
-          <span id="stageYouTubeBtnLabel">YouTube: OFF</span>
+          <span id="stageYouTubeBtnLabel">YouTube</span>
         </button>
           <button id="btnToggleStageListen" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-emerald-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" aria-hidden="true">
             <span id="stageListenDot" class="text-emerald-400">🎙️</span>
@@ -635,7 +635,7 @@
           </button>
           <button id="btnToggleWaitMode" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-amber-400/60 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" title="Yousician-Style Wait Mode — automatically pauses on any missed chord until your ukulele plays it cleanly">
             <span>⏸️</span>
-            <span id="stageWaitModeLabel">Wait for Me: OFF</span>
+            <span id="stageWaitModeLabel">Wait for Me</span>
           </button>
           <button id="btnToggleTabHighway" type="button" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-cyan-400/60 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm" aria-hidden="true">
             <span>🎼</span>
@@ -1521,7 +1521,7 @@
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold">⋮</span>
             <div>
-              <h2 class="text-base font-extrabold text-qtext">QCoach v6.6.3 Settings &amp; Configuration</h2>
+              <h2 class="text-base font-extrabold text-qtext">QCoach v6.6.4 Settings &amp; Configuration</h2>
               <p class="text-xs text-qmuted">Coaching mode, song loader, audio mixer, and cloud sync</p>
             </div>
           </div>
@@ -1535,6 +1535,22 @@
           <button type="button" data-settings-tab="practice" class="settings-tab-btn py-2 px-2 rounded-lg text-xs font-extrabold bg-amber-500 text-black transition">🎸 Practice</button>
           <button type="button" data-settings-tab="audio" class="settings-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-qmuted hover:text-qtext transition">🎛️ Audio</button>
           <button id="btnSettingsAdminTab" type="button" data-settings-tab="library" class="hidden settings-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-qmuted hover:text-qtext transition">🛡️ Admin</button>
+        </div>
+
+        <!-- 🎸 MUSICAL INSTRUMENT SELECTOR (Multi-Instrument Core Worship Studio) -->
+        <div data-settings-panel="practice" class="settings-tab-panel rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Musical Instrument</h3>
+            <span id="activeInstrumentReadout" class="text-[11px] font-mono text-emerald-400 font-bold">Concert Ukulele</span>
+          </div>
+          <div id="instrumentSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            <button type="button" data-instrument="ukulele" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow">🎸 Ukulele</button>
+            <button type="button" data-instrument="guitar" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎸 Guitar <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+            <button type="button" data-instrument="piano" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎹 Piano <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+            <button type="button" data-instrument="harmonium" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🪗 Harmonium <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+            <button type="button" data-instrument="bass" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎸 Bass <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+            <button type="button" data-instrument="vocals" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎤 Vocals <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+          </div>
         </div>
 
         <!-- DISPLAY THEME: Auto (Phone Default) / Dark / Gray Tone / Bright -->
@@ -1566,7 +1582,7 @@
 
           <div class="pt-2 border-t border-zinc-800">
             <button id="btnStageVoiceCoach" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-bold border transition bg-zinc-800 text-qmuted border-zinc-700 hover:text-qtext flex items-center justify-center gap-1.5">
-              <span>🔇 Voice Coach: OFF</span>
+              <span>🗣️ Voice Coach</span>
             </button>
             <div class="hidden" aria-hidden="true">
               <button id="btnStageTtsLyrics" type="button"></button>
@@ -1897,7 +1913,7 @@
           <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Sound &amp; Volume</h3>
 
           <button id="btnToggleChordChangeCue" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition flex items-center justify-center gap-1.5">
-            🔔 Chord-Change Chime: ON
+            🔔 Chord-Change Chime
           </button>
 
           <div class="space-y-3">
@@ -8188,17 +8204,12 @@
         urlIn.value = song.youtubeUrl || '';
       }
       if (lbl) {
-        if (state.ytSearching) {
-          lbl.textContent = 'YouTube Sync: Finding…';
-        } else {
-          lbl.textContent = state.ytSyncEnabled
-            ? (vid ? 'YouTube: ON' : 'YouTube Sync: Add Link')
-            : (vid ? 'YouTube Sync: Ready' : 'YouTube: OFF');
-        }
+        lbl.textContent = state.ytSearching ? 'YouTube…' : 'YouTube';
       }
       if (btn) {
+        btn.setAttribute('aria-pressed', state.ytSyncEnabled ? 'true' : 'false');
         btn.className = state.ytSyncEnabled
-          ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/15 hover:bg-red-500/25 border border-red-500/50 text-xs font-mono font-bold text-red-400 transition shadow-sm'
+          ? 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500 text-white border border-red-400 text-xs font-mono font-black shadow transition'
           : 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-red-500/50 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm';
       }
       if (panel) panel.classList.toggle('hidden', !state.ytSyncEnabled);
@@ -11876,11 +11887,11 @@
       const btn = document.getElementById('btnToggleWaitMode');
       const lbl = document.getElementById('stageWaitModeLabel');
       if (!btn || !lbl) return;
+      lbl.textContent = 'Wait for Me';
+      btn.setAttribute('aria-pressed', state.waitModeEnabled ? 'true' : 'false');
       if (state.waitModeEnabled) {
-        lbl.textContent = 'Wait for Me: ON';
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500 text-black border border-amber-300 text-xs font-mono font-black shadow transition';
       } else {
-        lbl.textContent = 'Wait for Me: OFF';
         btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] hover:border-amber-400/60 text-xs font-mono font-bold text-qmuted hover:text-qtext transition shadow-sm';
       }
     }
@@ -15873,6 +15884,21 @@
       document.querySelectorAll('.settings-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchSettingsTab(btn.getAttribute('data-settings-tab')));
       });
+      document.querySelectorAll('.instrument-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const instId = btn.getAttribute('data-instrument');
+          const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined') ? QCOACH_INSTRUMENT_PROFILES[instId] : null;
+          if (!prof) return;
+          if (prof.status !== 'active') {
+            showToast(`${prof.label} is coming next in Core Worship Studio!`, 'info');
+            return;
+          }
+          try { localStorage.setItem('qcoach_active_instrument_v1', instId); } catch (e) {}
+          const rEl = document.getElementById('activeInstrumentReadout');
+          if (rEl) rEl.textContent = prof.label;
+          showToast(`Instrument set to ${prof.label}`, 'success');
+        });
+      });
       document.getElementById('btnCloseSettingsDrawer').addEventListener('click', () => {
         settingsModal.classList.add('hidden');
       });
@@ -15991,7 +16017,7 @@
 
         const stageCoachBtn = document.getElementById('btnStageVoiceCoach');
         if (stageCoachBtn) {
-          stageCoachBtn.innerHTML = state.ttsEnabled ? '<span>🗣️ Voice Coach: ON</span>' : '<span>🔇 Voice Coach: OFF</span>';
+          stageCoachBtn.innerHTML = '<span>🗣️ Voice Coach</span>'; stageCoachBtn.setAttribute('aria-pressed', state.ttsEnabled ? 'true' : 'false');
           stageCoachBtn.className = state.ttsEnabled
             ? 'px-3 py-1.5 rounded-xl text-xs font-mono font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow-md shadow-amber-500/10 flex items-center gap-1.5'
             : 'px-3 py-1.5 rounded-xl text-xs font-mono font-semibold border transition bg-zinc-800 text-qmuted border-zinc-700 hover:text-qtext flex items-center gap-1.5';
@@ -16421,10 +16447,11 @@
       if (btnCueToggle) {
         btnCueToggle.addEventListener('click', () => {
           state.chordChangeCueEnabled = !state.chordChangeCueEnabled;
-          btnCueToggle.textContent = state.chordChangeCueEnabled ? 'ON' : 'OFF';
+          btnCueToggle.textContent = '🔔 Chord-Change Chime';
+          btnCueToggle.setAttribute('aria-pressed', state.chordChangeCueEnabled ? 'true' : 'false');
           btnCueToggle.className = state.chordChangeCueEnabled
-            ? 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0 transition'
-            : 'px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-800 text-qmuted border border-zinc-700 shrink-0 transition';
+            ? 'w-full py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-500 text-black border border-emerald-300 transition flex items-center justify-center gap-1.5 shadow'
+            : 'w-full py-2 px-3 rounded-xl text-xs font-bold bg-zinc-800 text-qmuted border border-zinc-700 hover:text-qtext transition flex items-center justify-center gap-1.5';
           if (state.chordChangeCueEnabled) {
             playBeatClick(true, false, true, true);
           }
