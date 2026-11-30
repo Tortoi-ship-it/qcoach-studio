@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": "6.8.3",
+  "updatedAt": "2026-11-30",
+  "rankThresholds": {
+    "intermediateStars": 30,
+    "expertStars": 70
+  },
+  "guidedUnits": [
+    {
+      "unit": 1,
+      "badge": "Grade 1 · Foundation (Trinity / RSL)",
+      "title": "Open E-A-D-G, Quarter-Note Root Pocket (C, Am, F, G) & C Major Scale",
+      "goal": "Lock steady quarter-note roots with alternating index-middle plucking, clean string muting, and C Major scale.",
+      "lessonIds": [
+        "drill-ch-c",
+        "drill-ch-am",
+        "drill-st-down",
+        "drill-ch-f",
+        "drill-sc-cmaj",
+        "mile-1"
+      ],
+      "testOutId": "mile-1",
+      "passPct": 65,
+      "timingWindowMs": 185
+    },
+    {
+      "unit": 2,
+      "badge": "Grade 2 · Elementary (Trinity / RSL)",
+      "title": "Root–Fifth Grooves, 8th-Note Drive, 3/4 Waltz & Smooth Neck Shifts",
+      "goal": "Add the 5th on Beat 3, maintain even 8th-note drive across C, F, and G, and lock into 3/4 worship waltz.",
+      "lessonIds": [
+        "drill-ch-g",
+        "drill-st-downup",
+        "drill-tr-c-f",
+        "drill-tr-c-g",
+        "drill-st-waltz",
+        "mile-2"
+      ],
+      "testOutId": "mile-2",
+      "passPct": 70,
+      "timingWindowMs": 165
+    },
+    {
+      "unit": 3,
+      "badge": "Grade 3 · Intermediate I (Trinity / RSL)",
+      "title": "Keys of G & D (Dm, Em, D, A), Pentatonic Box & Ballad Syncopation",
+      "goal": "Anchor the band in Keys of G and D with syncopated pushes into Beat 1 and clean pentatonic box patterns.",
+      "lessonIds": [
+        "drill-ch-dm",
+        "drill-ch-d-a",
+        "drill-st-ballad-sync",
+        "drill-tr-key-g",
+        "drill-sc-pent",
+        "mile-3"
+      ],
+      "testOutId": "mile-3",
+      "passPct": 74,
+      "timingWindowMs": 150
+    },
+    {
+      "unit": 4,
+      "badge": "Grade 4 · Intermediate II (Trinity / RSL)",
+      "title": "Compound 6/8 Pocket, Keherwa, Dadra & Muted Ghost Notes",
+      "goal": "Lock tightly with the kick drum and Indian percussion (Keherwa & 6/8 Dadra) using left-hand ghost-note mutes.",
+      "lessonIds": [
+        "drill-st-keherwa",
+        "drill-tr-indian-minor",
+        "drill-st-dadra",
+        "drill-st-dadra-chuck",
+        "drill-tr-split-bar",
+        "mile-4"
+      ],
+      "testOutId": "mile-4",
+      "passPct": 78,
+      "timingWindowMs": 135
+    },
+    {
+      "unit": 5,
+      "badge": "Grade 5 · Upper Intermediate (Trinity / RSL)",
+      "title": "Flat/Sharp Box Shapes (Bb, Bm), Driving 16ths & Octave Lifts",
+      "goal": "Navigate Bb and Bm across the neck with crisp percussive ghost-notes and high-energy 16th-note band drive.",
+      "lessonIds": [
+        "drill-wu-bb",
+        "drill-wu-bm",
+        "drill-st-chuck",
+        "drill-st-driving16",
+        "drill-tr-key-d",
+        "mile-5"
+      ],
+      "testOutId": "mile-5",
+      "passPct": 82,
+      "timingWindowMs": 120
+    },
+    {
+      "unit": 6,
+      "badge": "Grade 6 · Advanced I (Trinity / RSL)",
+      "title": "Triad Arpeggios, Walking Passing Tones & Live Transposition",
+      "goal": "Outline chord tones with walking passing notes into Beat 1 and transpose worship basslines live across 3 keys.",
+      "lessonIds": [
+        "drill-sc-arp",
+        "drill-sc-travis",
+        "drill-st-waltz-chuck",
+        "drill-ek-transpose",
+        "drill-ek-ear-triads",
+        "mile-6"
+      ],
+      "testOutId": "mile-6",
+      "passPct": 86,
+      "timingWindowMs": 110
+    },
+    {
+      "unit": 7,
+      "badge": "Grade 7 · Advanced II (Trinity / RSL)",
+      "title": "Melodic Bass Fills, Upper-Register Phrasing & Staff Sight-Reading",
+      "goal": "Weave tasteful upper-neck fills and chord-melody phrasing while sight-reading staff notation accurately.",
+      "lessonIds": [
+        "drill-sc-melodic-fill",
+        "drill-sc-chord-melody",
+        "drill-sc-waltz-riff",
+        "drill-ek-nashville",
+        "drill-sr-treble",
+        "mile-7"
+      ],
+      "testOutId": "mile-7",
+      "passPct": 90,
+      "timingWindowMs": 95
+    },
+    {
+      "unit": 8,
+      "badge": "Grade 8 · Diploma / Maestro (Trinity / RSL)",
+      "title": "Syncopated Maestro Grooves, Extended Harmony, Modulation & Notation",
+      "goal": "Command the full worship band with syncopated grooves, live modulations, 6/8 arpeggios, and full notation.",
+      "lessonIds": [
+        "drill-st-sync-riff",
+        "drill-ch-jazz-worship",
+        "drill-tr-modulation",
+        "drill-sc-arp6-master",
+        "drill-sr-rhythm-keys",
+        "mile-8"
+      ],
+      "testOutId": "mile-8",
+      "passPct": 93,
+      "timingWindowMs": 85
+    }
+  ],
+  "drillLibrary": {
+    "chords": [
+      {
+        "id": "drill-ch-c",
+        "title": "C Root & Fifth Mastery (A:3 / D:5)",
+        "tier": "beginner",
+        "badge": "Step 1",
+        "desc": "Anchor C on A-string Fret 3 (Root) and G on D-string Fret 5 (5th) with clean alternating plucking.",
+        "chords": [
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 68,
+        "tip": "Keep your fretting finger just behind the 3rd fret wire and mute the open E-string with your thumb."
+      },
+      {
+        "id": "drill-ch-am",
+        "title": "A Minor Root Pocket (Open A / E:5)",
+        "tier": "beginner",
+        "badge": "Step 2",
+        "desc": "Lock onto Open A-string (Root) and E-string Fret 0 / D-string Fret 2 (5th) with warm sustain.",
+        "chords": [
+          "Am",
+          "Am",
+          "Am",
+          "Am",
+          "Am",
+          "Am",
+          "Am",
+          "Am"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 68,
+        "tip": "Rest your plucking finger against the E-string after plucking A so the low E never rings accidentally."
+      },
+      {
+        "id": "drill-ch-f",
+        "title": "F Root & Fifth Mastery (E:1 / A:3)",
+        "tier": "beginner",
+        "badge": "Step 3",
+        "desc": "Fret F on E-string Fret 1 (Root) and C on A-string Fret 3 (5th)—essential worship bass foundation.",
+        "chords": [
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 66,
+        "tip": "Use your index finger on E:1 and ring/pinky on A:3 for a comfortable one-finger-per-fret reach."
+      },
+      {
+        "id": "drill-ch-g",
+        "title": "G Root & Fifth Mastery (E:3 / A:5)",
+        "tier": "beginner",
+        "badge": "Step 4",
+        "desc": "Lock onto G on E-string Fret 3 (Root) and D on A-string Fret 5 (5th) with rock-solid Beat 1 timing.",
+        "chords": [
+          "G",
+          "G",
+          "G",
+          "G",
+          "G",
+          "G",
+          "G",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 64,
+        "tip": "Keep your thumb centered behind the back of the neck so your fingers curve cleanly onto E:3."
+      },
+      {
+        "id": "drill-ch-dm",
+        "title": "D Minor & E Minor Bass Roots (D:0 & E:0)",
+        "tier": "intermediate",
+        "badge": "🎸 Level 2",
+        "desc": "Alternate open D-string (Dm root) and open E-string (Em root) with clean left-hand muting between bars.",
+        "chords": [
+          "Dm",
+          "Dm",
+          "Em",
+          "Em",
+          "Dm",
+          "Dm",
+          "Em",
+          "Em"
+        ],
+        "meter": "4/4",
+        "strumCode": "bal4",
+        "bpm": 70,
+        "tip": "Gently touch the open string with your left hand right on Beat 4& so notes never bleed into the next chord."
+      },
+      {
+        "id": "drill-ch-d-a",
+        "title": "D & A Bass Roots (Keys of G/D)",
+        "tier": "intermediate",
+        "badge": "🎸 Level 2",
+        "desc": "Lock onto D (D:0 or A:5) and A (A:0 or E:5) cleanly in the Keys of G and D.",
+        "chords": [
+          "D",
+          "D",
+          "A",
+          "A",
+          "D",
+          "D",
+          "A",
+          "A"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 72,
+        "tip": "Using A:5 for D and E:5 for A gives you tight fretted control with zero open-string ring."
+      },
+      {
+        "id": "drill-ch-g7",
+        "title": "G7 & E7 Dominant Bass Turnarounds",
+        "tier": "intermediate",
+        "badge": "🎸 Color Chords",
+        "desc": "Walk cleanly from G (E:3) back to C (A:3), and from E (E:0) back to A (A:0).",
+        "chords": [
+          "G7",
+          "G7",
+          "C",
+          "C",
+          "E7",
+          "E7",
+          "Am",
+          "Am"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 74,
+        "tip": "Land solidly on Beat 1 of each turnaround bar to guide the entire worship band home."
+      },
+      {
+        "id": "drill-ch-jazz-worship",
+        "title": "Lush Color Chords (Cmaj7, Fmaj7, G6, Am7)",
+        "tier": "expert",
+        "badge": "Color Voicings",
+        "desc": "Upgrade basic triads into studio-grade worship voicings used by pro arrangers.",
+        "chords": [
+          "Cmaj7",
+          "Am7",
+          "Fmaj7",
+          "G6",
+          "Cmaj7",
+          "Dm7",
+          "G7",
+          "Cmaj7"
+        ],
+        "meter": "4/4",
+        "strumCode": "bal4",
+        "bpm": 72,
+        "tip": "Let every open string shimmer cleanly—avoid muting the G-string on Fmaj7."
+      }
+    ],
+    "transitions": [
+      {
+        "id": "drill-tr-c-am",
+        "title": "C ↔ Am Smooth Switch",
+        "tier": "beginner",
+        "badge": "Easiest Switch",
+        "desc": "Alternate 1-finger C and Am every bar with zero pause between beats.",
+        "chords": [
+          "C",
+          "Am",
+          "C",
+          "Am",
+          "C",
+          "Am",
+          "C",
+          "Am"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 72,
+        "tip": "Keep your hand relaxed; switch fingers right on the '&' of beat 4."
+      },
+      {
+        "id": "drill-tr-c-f",
+        "title": "C ↔ F Worship Switch",
+        "tier": "beginner",
+        "badge": "Core Switch",
+        "desc": "Switch smoothly between C (A:3) and F (E:1) every bar with zero silence or string buzz.",
+        "chords": [
+          "C",
+          "F",
+          "C",
+          "F",
+          "C",
+          "F",
+          "C",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 68,
+        "tip": "Keep your hand close to Frets 1–3 so your index finger drops effortlessly onto E:1."
+      },
+      {
+        "id": "drill-tr-c-g",
+        "title": "C ↔ G Anchor Switch",
+        "tier": "beginner",
+        "badge": "Core Switch",
+        "desc": "Use your ring finger on Fret 3 as a pivot from G-string to E-string.",
+        "chords": [
+          "C",
+          "G",
+          "C",
+          "G",
+          "C",
+          "G",
+          "C",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 70,
+        "tip": "Slide your ring finger from A-3 straight across to E-3—never lift your whole hand away."
+      },
+      {
+        "id": "drill-tr-f-g",
+        "title": "F ↔ G Challenge",
+        "tier": "intermediate",
+        "badge": "🎸 Key Milestone",
+        "desc": "Slide cleanly up two frets from F (E:1) to G (E:3) on the low E-string.",
+        "chords": [
+          "F",
+          "G",
+          "F",
+          "G",
+          "F",
+          "G",
+          "F",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 72,
+        "tip": "Keep your index finger gliding lightly along the E-string between Fret 1 and Fret 3."
+      },
+      {
+        "id": "drill-tr-4chord",
+        "title": "C → G → Am → F Anthem",
+        "tier": "intermediate",
+        "badge": "🎸 4-Chord Loop",
+        "desc": "The universal worship progression used in 100+ songs in QCoach.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "C",
+          "G",
+          "Am",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 76,
+        "tip": "Notice Am to F only requires adding your index finger on E-Fret 1—leave middle finger down!"
+      },
+      {
+        "id": "drill-tr-key-g",
+        "title": "Key of G Loop (G → D → Em → C)",
+        "tier": "intermediate",
+        "badge": "🎼 New Key",
+        "desc": "The #2 most common worship key—essential for singing higher-range hymns.",
+        "chords": [
+          "G",
+          "D",
+          "Em",
+          "C",
+          "G",
+          "D",
+          "Em",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 76,
+        "tip": "Keep your index finger near Fret 2 as a bridge between G, D, and Em."
+      },
+      {
+        "id": "drill-tr-split-bar",
+        "title": "Split-Bar Changes (2 Chords/Bar)",
+        "tier": "intermediate",
+        "badge": "⚡ Fast Switch",
+        "desc": "Switch chords every 2 beats (C|G → Am|F)—the key bridge into intermediate songs.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "C",
+          "G",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "splitBar": true,
+        "strumCode": "dn4",
+        "bpm": 70,
+        "tip": "Count '1 - 2 &' on the first chord, then land cleanly on Beat 3 for the second chord."
+      },
+      {
+        "id": "drill-tr-indian-minor",
+        "title": "Am → G → F → E7 Bhajan",
+        "tier": "intermediate",
+        "badge": "🪘 Indian Minor",
+        "desc": "Classic minor progression for Hindi & Marathi bhajans (Mann Aikena, Yeshu Naam).",
+        "chords": [
+          "Am",
+          "G",
+          "F",
+          "E7",
+          "Am",
+          "G",
+          "F",
+          "E7"
+        ],
+        "meter": "4/4",
+        "strumCode": "keh4",
+        "bpm": 82,
+        "tip": "Keep your pluck wrist loose for the Keherwa off-beat accent on beat 3."
+      },
+      {
+        "id": "drill-tr-key-d",
+        "title": "Key of D Loop (D → A → Bm → G)",
+        "tier": "expert",
+        "badge": "🔥 Barre Key",
+        "desc": "Bright congregational key combining D, A, and the Bm full box-shape.",
+        "chords": [
+          "D",
+          "A",
+          "Bm",
+          "G",
+          "D",
+          "A",
+          "Bm",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "flk4",
+        "bpm": 80,
+        "tip": "Roll your index finger slightly onto its bony side edge so Bm rings clearly."
+      },
+      {
+        "id": "drill-tr-modulation",
+        "title": "Live Band Key Modulation (C → D → G)",
+        "tier": "expert",
+        "badge": "Band Skill",
+        "desc": "Execute seamless mid-song key changes used in live concerts and worship medleys.",
+        "chords": [
+          "C",
+          "G",
+          "A7",
+          "D",
+          "A",
+          "D7",
+          "G",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "ich4",
+        "bpm": 88,
+        "tip": "Use the dominant 7th pivot chord (A7 → D, D7 → G) to signal the whole band cleanly."
+      }
+    ],
+    "strumming": [
+      {
+        "id": "drill-st-down",
+        "title": "All-Down Metronome Lock",
+        "tier": "beginner",
+        "badge": "Rhythm 1",
+        "desc": "Hold C Major and lock every down-pluck squarely on Beats 1–2–3–4.",
+        "chords": [
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 72,
+        "tip": "Pluck over the sweet spot where the neck meets the body for warm deep bass tone."
+      },
+      {
+        "id": "drill-st-waltz",
+        "title": "3/4 Worship Waltz",
+        "tier": "beginner",
+        "badge": "3/4 Meter",
+        "desc": "D - D U D U (1 - 2 & 3 &) for Amazing Grace & traditional Catholic hymns.",
+        "chords": [
+          "C",
+          "C",
+          "G",
+          "G",
+          "C",
+          "C",
+          "F",
+          "C"
+        ],
+        "meter": "3/4",
+        "strumCode": "wlz3",
+        "bpm": 74,
+        "tip": "Accent Beat 1 slightly stronger, then keep Beats 2 & 3 light and flowing."
+      },
+      {
+        "id": "drill-st-island",
+        "title": "Island / Calypso Groove",
+        "tier": "beginner",
+        "badge": "Rhythm 2",
+        "desc": "Lock into the Island/Calypso bass pocket (Root on 1, 5th on 2&, Root on 4) across C–G–Am–F.",
+        "chords": [
+          "C",
+          "C",
+          "G",
+          "G",
+          "Am",
+          "Am",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 78,
+        "tip": "Keep your alternating index-middle fingers relaxed and steady with the metronome."
+      },
+      {
+        "id": "drill-st-keherwa",
+        "title": "Keherwa Worship (8-Beat)",
+        "tier": "intermediate",
+        "badge": "🪘 Indian Taal",
+        "desc": "D - D U X U D U — authentic Indian gospel groove with crisp chuck on beat 3.",
+        "chords": [
+          "C",
+          "C",
+          "F",
+          "F",
+          "G",
+          "G",
+          "C",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "keh4",
+        "bpm": 86,
+        "tip": "Mute the strings lightly with the edge of your palm on the X chuck for tabla-like snap."
+      },
+      {
+        "id": "drill-st-dadra",
+        "title": "6/8 Dadra Rolling Groove",
+        "tier": "intermediate",
+        "badge": "🪘 Indian Taal",
+        "desc": "D - D U D U in 6/8 for Khrist Guru Mauli, Kiti God, & Living Sacrifice.",
+        "chords": [
+          "C",
+          "C",
+          "F",
+          "G",
+          "C",
+          "C",
+          "F",
+          "C"
+        ],
+        "meter": "6/8",
+        "strumCode": "rol6",
+        "bpm": 82,
+        "tip": "Feel two big pulses per bar (1-2-3, 4-5-6) rather than six stiff beats."
+      },
+      {
+        "id": "drill-st-dadra-chuck",
+        "title": "Dadra 6/8 Chuck Accent",
+        "tier": "intermediate",
+        "badge": "🪘 Marathi Groove",
+        "desc": "D - D U X U in 6/8 — adds a lively dholak snap on beat 5.",
+        "chords": [
+          "Am",
+          "Am",
+          "F",
+          "G",
+          "Am",
+          "Am",
+          "E7",
+          "Am"
+        ],
+        "meter": "6/8",
+        "strumCode": "dad6",
+        "bpm": 84,
+        "tip": "Keep the X chuck crisp and light so the gentle 6/8 sway never rushes."
+      },
+      {
+        "id": "drill-st-chuck",
+        "title": "Percussive Island Chuck",
+        "tier": "expert",
+        "badge": "🔥 Dynamic Control",
+        "desc": "Master crisp muted bass ghost-notes (X) on Beats 2 & 4 to lock in tightly with the drums.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "C",
+          "G",
+          "Am",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "chk4",
+        "bpm": 88,
+        "tip": "Relax your left-hand fretting pressure slightly on X so the string gives a tight percussive thump."
+      },
+      {
+        "id": "drill-st-driving",
+        "title": "Driving 16th Worship Energy",
+        "tier": "expert",
+        "badge": "🔥 Chorus Lift",
+        "desc": "D U X U D U X U — high-energy praise groove for upbeat choruses.",
+        "chords": [
+          "G",
+          "D",
+          "Em",
+          "C",
+          "G",
+          "D",
+          "C",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "drv4",
+        "bpm": 92,
+        "tip": "Stay loose in the wrist—use small, brisk strokes instead of swinging your whole elbow."
+      },
+      {
+        "id": "drill-st-downup",
+        "title": "Steady 8th-Note Bass Drive (C ↔ F)",
+        "tier": "beginner",
+        "badge": "Strum 2",
+        "desc": "Keep your alternating index-middle plucking smooth and even across C (A:3) and F (E:1).",
+        "chords": [
+          "C",
+          "C",
+          "F",
+          "F",
+          "C",
+          "C",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "flk4",
+        "bpm": 68,
+        "tip": "Pluck with the fleshy pads of your index and middle fingers—never use fingernails on bass."
+      },
+      {
+        "id": "drill-st-folk",
+        "title": "Driving Folk Pluck (C–G–Am–F)",
+        "tier": "beginner",
+        "badge": "Strum 4",
+        "desc": "Build steady forward momentum with the classic Folk Drive pattern (D - D U D U D U).",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "C",
+          "G",
+          "Am",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "flk4",
+        "bpm": 78,
+        "tip": "Accent beats 2 and 4 lightly so the groove feels alive and musical."
+      },
+      {
+        "id": "drill-st-ballad-sync",
+        "title": "Ballad Syncopation (D - D - D U D U)",
+        "tier": "intermediate",
+        "badge": "Strum 5",
+        "desc": "Master expressive worship ballad basslines with syncopated pushes into Beat 1 and Beat 3.",
+        "chords": [
+          "G",
+          "D",
+          "Em",
+          "C",
+          "G",
+          "D",
+          "C",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "syn4",
+        "bpm": 74,
+        "tip": "Let Beat 1 ring full and warm before adding the gentle 8th-note lead-in on Beat 4&."
+      },
+      {
+        "id": "drill-st-driving16",
+        "title": "Driving 16th-Note Percussive Chuck",
+        "tier": "expert",
+        "badge": "Percussion 2",
+        "desc": "High-energy band groove combining continuous D-U motion with crisp palm chucks on 2 & 4.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "C",
+          "G",
+          "F",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "drv4",
+        "bpm": 96,
+        "tip": "Mute the strings with the heel of your right palm the exact instant your fingers strike X."
+      },
+      {
+        "id": "drill-st-waltz-chuck",
+        "title": "3/4 Waltz Percussive Chuck",
+        "tier": "intermediate",
+        "badge": "Percussion 3",
+        "desc": "Elevate 3/4 hymns with a subtle percussive chuck on beat 3 (D - D U X U).",
+        "chords": [
+          "G",
+          "C",
+          "D",
+          "G",
+          "Em",
+          "C",
+          "D",
+          "G"
+        ],
+        "meter": "3/4",
+        "strumCode": "wch3",
+        "bpm": 78,
+        "tip": "Keep the chuck crisp and quiet—it should feel like a soft snare brush."
+      },
+      {
+        "id": "drill-st-sync-riff",
+        "title": "Syncopated Percussive Riff (Maestro Groove)",
+        "tier": "expert",
+        "badge": "Maestro Groove",
+        "desc": "Blend single-string bass plucks, percussive chucks, and syncopated upstrokes at 104 BPM.",
+        "chords": [
+          "C",
+          "Am",
+          "F",
+          "G",
+          "C",
+          "Em",
+          "F",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "srf4",
+        "bpm": 104,
+        "tip": "Stay completely relaxed in the forearm—speed comes from small wrist rotations, not tension."
+      }
+    ],
+    "warmup": [
+      {
+        "id": "drill-wu-spider",
+        "title": "1-2-3-4 Finger Stretch Warm-Up",
+        "tier": "beginner",
+        "badge": "💪 60s Warm-Up",
+        "desc": "Wake up all four fretting fingers with clean slow changes across open & 3-finger shapes.",
+        "chords": [
+          "C",
+          "Am",
+          "F",
+          "G",
+          "Dm",
+          "Em",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 62,
+        "tip": "Press just behind each metal fret wire—never right on top of it—for zero buzz."
+      },
+      {
+        "id": "drill-wu-buzz",
+        "title": "Clean-Fret Arpeggio Buzz Check",
+        "tier": "beginner",
+        "badge": "💪 Tone Check",
+        "desc": "Pick every string individually (Root-5th-Octave) to expose any muted or buzzing finger.",
+        "chords": [
+          "C",
+          "F",
+          "G",
+          "Am",
+          "Dm",
+          "G7",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "arp4",
+        "bpm": 60,
+        "tip": "If a string thuds instead of ringing, curl your knuckle more vertically over the fretboard."
+      },
+      {
+        "id": "drill-wu-bb",
+        "title": "Bb Box-Shape Mastery (A:1 / E:1)",
+        "tier": "intermediate",
+        "badge": "💪 Barre Step 1",
+        "desc": "Lock onto Bb on A-string Fret 1 and F on E-string Fret 1 cleanly without hand tension.",
+        "chords": [
+          "Bb",
+          "Bb",
+          "F",
+          "F",
+          "Bb",
+          "Bb",
+          "C",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 64,
+        "tip": "Place your thumb directly behind Fret 1 so your index finger presses cleanly near the fret wire."
+      },
+      {
+        "id": "drill-wu-bm",
+        "title": "Bm Box-Shape Mastery (A:2 / D:4)",
+        "tier": "expert",
+        "badge": "💪 Barre Step 2",
+        "desc": "Play B on A-string Fret 2 (Root) and F# on D-string Fret 4 (5th)—unlocks the bright Key of D.",
+        "chords": [
+          "Bm",
+          "Bm",
+          "G",
+          "G",
+          "D",
+          "D",
+          "A",
+          "Bm"
+        ],
+        "meter": "4/4",
+        "strumCode": "bal4",
+        "bpm": 68,
+        "tip": "Use index on A:2 and ring/pinky on D:4 for a rock-solid, buzz-free power-fifth box shape."
+      },
+      {
+        "id": "drill-wu-barre-flow",
+        "title": "Box-Shape Endurance Flow (F → Bb → C → F)",
+        "tier": "expert",
+        "badge": "🔥 Stamina",
+        "desc": "Build hand stamina switching smoothly in and out of Bb without cramping.",
+        "chords": [
+          "F",
+          "Bb",
+          "C",
+          "F",
+          "Dm",
+          "Bb",
+          "C",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 76,
+        "tip": "Release thumb squeeze for a split second during every chord switch so your hand stays fresh."
+      }
+    ],
+    "scales": [
+      {
+        "id": "drill-sc-cmaj",
+        "title": "C Major Scale (Do-Re-Mi)",
+        "tier": "beginner",
+        "badge": "🎼 Melody 1",
+        "desc": "Pluck single notes cleanly across C, E, and A strings in Melody View.",
+        "chords": [
+          "C",
+          "F",
+          "G",
+          "C",
+          "C",
+          "F",
+          "G",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 68,
+        "playMode": "scale",
+        "tip": "Use your thumb for C/E strings and index finger for the G-string."
+      },
+      {
+        "id": "drill-sc-pent",
+        "title": "Worship Pentatonic Melody",
+        "tier": "intermediate",
+        "badge": "🎼 Melody 2",
+        "desc": "Build finger independence and pitch accuracy for hymn melodies.",
+        "chords": [
+          "Am",
+          "G",
+          "F",
+          "C",
+          "Am",
+          "G",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "bal4",
+        "bpm": 74,
+        "playMode": "scale",
+        "tip": "Let each note ring smoothly until the next subdivision dot lights up."
+      },
+      {
+        "id": "drill-sc-arp",
+        "title": "4-String Worship Arpeggio",
+        "tier": "expert",
+        "badge": "🎼 Fingerpick",
+        "desc": "Root-5th-Octave-C-E-A-E fingerpicking pattern for reflective prayer songs.",
+        "chords": [
+          "C",
+          "Am",
+          "F",
+          "G",
+          "C",
+          "Am",
+          "F",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "arp4",
+        "bpm": 70,
+        "playMode": "chord",
+        "tip": "Assign Thumb to G/C, Index to E, and Middle finger to A so your hand stays steady."
+      },
+      {
+        "id": "drill-sc-travis",
+        "title": "Travis / PIMA Fingerpicking",
+        "tier": "expert",
+        "badge": "🔥 Fingerpick Pro",
+        "desc": "Alternating thumb-and-finger flow (C-E-G-E-A-E-G-E) for acoustic worship intros.",
+        "chords": [
+          "G",
+          "Em",
+          "C",
+          "D",
+          "G",
+          "Em",
+          "C",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "trv4",
+        "bpm": 74,
+        "playMode": "chord",
+        "tip": "Anchor your pinky gently on the soundboard below the G-string for steady spacing."
+      },
+      {
+        "id": "drill-sc-melodic-fill",
+        "title": "Melodic Fill Hybrid (Pluck + Lead Pick)",
+        "tier": "expert",
+        "badge": "Lead 3",
+        "desc": "Weave single-note melodic fills between full chord plucks inside every bar.",
+        "chords": [
+          "C",
+          "F",
+          "G",
+          "C",
+          "Am",
+          "F",
+          "G",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "rif4",
+        "bpm": 82,
+        "playMode": "scale",
+        "tip": "Keep the thumb steady on G/C strings while your index and middle fingers sing the melody."
+      },
+      {
+        "id": "drill-sc-chord-melody",
+        "title": "Chord-Melody Walk (Solo Bass Style)",
+        "tier": "expert",
+        "badge": "Chord-Melody",
+        "desc": "Play bass, harmony, and lead voice together like a concert solo bass artist.",
+        "chords": [
+          "C",
+          "Am",
+          "Dm",
+          "G7",
+          "C",
+          "F",
+          "G",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "wlk4",
+        "bpm": 78,
+        "playMode": "scale",
+        "tip": "Voice the top G-string melody slightly louder than the inner harmony strings."
+      },
+      {
+        "id": "drill-sc-arp6-master",
+        "title": "6/8 Concert Arpeggio Flow",
+        "tier": "expert",
+        "badge": "Concert Pick",
+        "desc": "Liquid 6/8 fingerpicking flow for ballads, hymns, and Indian Dadra accompaniment.",
+        "chords": [
+          "G",
+          "Em",
+          "C",
+          "D",
+          "G",
+          "Em",
+          "C",
+          "D"
+        ],
+        "meter": "6/8",
+        "strumCode": "arp6",
+        "bpm": 86,
+        "playMode": "scale",
+        "tip": "Assign one finger per string (Thumb=G/C, Index=E, Middle=A) for effortless speed."
+      },
+      {
+        "id": "drill-sc-waltz-riff",
+        "title": "3/4 Waltz Melody Riff (Virtuoso)",
+        "tier": "expert",
+        "badge": "🏆 Level 7",
+        "desc": "Weave single-note melody fills between 3/4 worship chords in concert timing.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "Dm",
+          "Em",
+          "G",
+          "C"
+        ],
+        "meter": "3/4",
+        "strumCode": "rif3",
+        "bpm": 78,
+        "tip": "Let the melody note on beat 3 ring clearly into the next chord change."
+      }
+    ],
+    "earkeys": [
+      {
+        "id": "drill-ek-transpose",
+        "title": "Same Song, 3 Keys (C → G → D)",
+        "tier": "expert",
+        "badge": "🎹 Transposition",
+        "desc": "Play the classic I–V–vi–IV progression seamlessly across Key of C, Key of G, and Key of D.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "G",
+          "D",
+          "Em",
+          "C",
+          "D",
+          "A",
+          "Bm",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 74,
+        "tip": "Listen to how the emotional color stays identical even as the pitch shifts up to fit any singer!"
+      },
+      {
+        "id": "drill-ek-maj-min",
+        "title": "Major vs. Minor Ear Contrast",
+        "tier": "intermediate",
+        "badge": "👂 Ear Focus",
+        "desc": "Alternate bright Major chords with their relative Minors (C↔Am, F↔Dm, G↔Em) and hear the mood shift.",
+        "chords": [
+          "C",
+          "Am",
+          "F",
+          "Dm",
+          "G",
+          "Em",
+          "F",
+          "C"
+        ],
+        "meter": "4/4",
+        "strumCode": "bal4",
+        "bpm": 70,
+        "tip": "Notice how each Major chord sounds bright/open while its relative Minor feels reflective."
+      },
+      {
+        "id": "drill-ek-ear-triads",
+        "title": "I–IV–V–vi Worship Cadence Fluency",
+        "tier": "intermediate",
+        "badge": "Band Ear",
+        "desc": "Internalize the backbone progression of 80% of worship songs across C and G.",
+        "chords": [
+          "C",
+          "F",
+          "G",
+          "Am",
+          "G",
+          "C",
+          "D",
+          "Em"
+        ],
+        "meter": "4/4",
+        "strumCode": "isl4",
+        "bpm": 82,
+        "tip": "Listen for the lift from IV to V and the home resolution back to I."
+      },
+      {
+        "id": "drill-ek-nashville",
+        "title": "Nashville Numbers Mastery (3 Keys Live)",
+        "tier": "expert",
+        "badge": "Maestro Theory",
+        "desc": "Play I–V–vi–IV instantly in C, G, and D without reading chord charts—essential for session pros.",
+        "chords": [
+          "C",
+          "G",
+          "Am",
+          "F",
+          "G",
+          "D",
+          "Em",
+          "C",
+          "D",
+          "A",
+          "Bm",
+          "G"
+        ],
+        "meter": "4/4",
+        "strumCode": "ich4",
+        "bpm": 90,
+        "tip": "Think in numbers (1–5–6m–4) instead of letter names so you can follow any band leader live."
+      },
+      {
+        "id": "drill-sr-treble",
+        "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
+        "tier": "expert",
+        "badge": "🎼 Level 7",
+        "desc": "Read real notes on the 5-line treble clef staff for Concert Bass (score ≥ 90% to unlock Concert Virtuoso).",
+        "chords": [
+          "C",
+          "F",
+          "G",
+          "Am"
+        ],
+        "meter": "4/4",
+        "strumCode": "arp4",
+        "bpm": 72,
+        "sightReadingMode": "staff",
+        "tip": "Lines from bottom to top: E–G–B–D–F. Spaces: F–A–C–E. Middle C sits on the ledger line below."
+      },
+      {
+        "id": "drill-sr-rhythm-keys",
+        "title": "🎼 Maestro Notation: Keys, Rhythms & Symbols",
+        "tier": "expert",
+        "badge": "🎼 Level 8",
+        "desc": "Master key signatures, note/rest durations, time signatures, and expression marks (score ≥ 93% for Maestro).",
+        "chords": [
+          "C",
+          "G",
+          "D",
+          "F"
+        ],
+        "meter": "4/4",
+        "strumCode": "arp4",
+        "bpm": 76,
+        "sightReadingMode": "symbols",
+        "tip": "Sharps order: F–C–G–D–A–E–B. Flats order: B–E–A–D–G–C–F. Every Maestro reads both pitch and dynamics."
+      }
+    ],
+    "songs": [
+      {
+        "id": "mile-1",
+        "songKey": "this little light of mine",
+        "title": "Milestone 1: This Little Light of Mine",
+        "tier": "beginner",
+        "badge": "Unit 1 Exam",
+        "desc": "Score ≥75% with steady 4/4 bass pocket and clean beginner root switches.",
+        "bpm": 76,
+        "tip": "Keep your right hand steady on every beat—focus on crisp C and F landings."
+      },
+      {
+        "id": "mile-2",
+        "songKey": "amazing grace",
+        "title": "Milestone 2: Amazing Grace",
+        "tier": "beginner",
+        "badge": "🎸 Unit 2 Exam",
+        "desc": "Score ≥75% in 3/4 Waltz using C, F, and G with live mic listening.",
+        "bpm": 70,
+        "tip": "Focus on smooth C → F → G transitions right on Beat 1."
+      },
+      {
+        "id": "mile-3",
+        "songKey": "here i am lord",
+        "title": "Milestone 3: Here I Am, Lord",
+        "tier": "intermediate",
+        "badge": "🎼 Unit 3 Exam",
+        "desc": "Score ≥75% with expressive minor chords and smooth verse-to-chorus flow.",
+        "bpm": 74,
+        "tip": "Let the gentle swell breathe on the verses, then open up on the refrain."
+      },
+      {
+        "id": "mile-4",
+        "songKey": "khrist guru mauli",
+        "title": "Milestone 4: Khrist Guru Mauli",
+        "tier": "intermediate",
+        "badge": "🪘 Unit 4 Exam",
+        "desc": "Rev. Narayan Vaman Tilak 6/8 Dadra mastery with live listening.",
+        "bpm": 82,
+        "tip": "Lock into the gentle 6/8 Dadra sway—feel two big pulses per bar."
+      },
+      {
+        "id": "mile-5",
+        "songKey": "in christ alone",
+        "title": "Milestone 5: In Christ Alone",
+        "tier": "expert",
+        "badge": "💪 Unit 5 Exam",
+        "desc": "Dynamic worship anthem testing box-shape confidence and steady rhythmic control.",
+        "bpm": 76,
+        "tip": "Keep your transitions quiet and controlled as the dynamics build."
+      },
+      {
+        "id": "mile-6",
+        "songKey": "days of elijah",
+        "title": "Milestone 6: Days of Elijah",
+        "tier": "expert",
+        "badge": "🔥 Unit 6 Mastery",
+        "desc": "Full leadership exam: driving rhythm, clean switches, and high energy at 92 BPM.",
+        "bpm": 92,
+        "tip": "Nail the driving chuck energy on the chorus without rushing the tempo."
+      },
+      {
+        "id": "mile-hindi-bonus",
+        "songKey": "aradhana",
+        "title": "Bonus Hindi Exam: Aradhana (Yeshu Tera Naam)",
+        "tier": "intermediate",
+        "badge": "🪘 Hindi Bonus",
+        "desc": "Master the joyful Keherwa 8-beat groove on a beloved Hindi worship anthem.",
+        "bpm": 84,
+        "tip": "Highlight the Keherwa chuck on beat 3 for authentic congregational feel."
+      },
+      {
+        "id": "mile-7",
+        "songKey": "how great thou art",
+        "title": "Milestone 7: How Great Thou Art (Concert)",
+        "tier": "expert",
+        "badge": "Unit 7 Exam",
+        "desc": "Concert Virtuoso exam combining dynamic ballad phrasing, clean switches, and melodic control.",
+        "bpm": 76,
+        "tip": "Build gently from verse into a full, resonant chorus without rushing Beat 1."
+      },
+      {
+        "id": "mile-8",
+        "songKey": "be thou my vision",
+        "title": "Milestone 8: Be Thou My Vision (Maestro)",
+        "tier": "expert",
+        "badge": "Maestro Capstone",
+        "desc": "Final Maestro certification exam in flowing 3/4 meter—demands concert-grade tone and timing.",
+        "bpm": 84,
+        "tip": "Keep every 3/4 bar lyrical and unbroken from start to finish."
+      }
+    ]
+  },
+  "instrument": "bass",
+  "standardRef": "Trinity Rock & Pop / RSL 4-String Bass (Grades 1–8)"
+}

@@ -44,5 +44,8 @@
       "songCount": 21,
       "url": "./packs/sword_of_the_spirit.json"
     }
-  ]
+  ],
+  "syllabus_piano": "syllabus_piano.json",
+  "syllabus_bass": "syllabus_bass.json",
+  "syllabus_harmonica": "syllabus_harmonica.json"
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v6-7-2';
+const CACHE_NAME = 'qcoach-studio-v6-9-0';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,10 @@ const CORE_ASSETS = [
   './icons/icon-512.png',
   './packs/manifest.json',
   './packs/syllabus.json',
-  './packs/syllabus_guitar.json'
+  './packs/syllabus_guitar.json',
+  './packs/syllabus_piano.json',
+  './packs/syllabus_bass.json',
+  './packs/syllabus_harmonica.json'
 ];
 
 self.addEventListener('install', (event) => {

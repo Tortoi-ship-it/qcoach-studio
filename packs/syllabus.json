@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "5.13",
+  "schemaVersion": "6.8.3",
   "updatedAt": "2026-11-28",
   "rankThresholds": {
     "intermediateStars": 30,
@@ -8,15 +8,15 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Unit 1 · Beginner (400–799)",
-      "title": "First 4 Chords (C, Am, F, G) & Steady Pulse",
-      "goal": "Master C, Am, F, and G one chord at a time with steady down-strums before playing your first full song.",
+      "badge": "Grade 1 · Foundation (RSL / VCM)",
+      "title": "Open Chords (C, Am, F, G), Down-Strum Pulse & C Major Scale",
+      "goal": "Establish clean 1–3 finger open chords, steady quarter-note down-strums, and a 1-octave C Major scale.",
       "lessonIds": [
         "drill-ch-c",
         "drill-ch-am",
         "drill-st-down",
         "drill-ch-f",
-        "drill-ch-g",
+        "drill-sc-cmaj",
         "mile-1"
       ],
       "testOutId": "mile-1",
@@ -25,15 +25,15 @@
     },
     {
       "unit": 2,
-      "badge": "Unit 2 · Strummer (800–1199)",
-      "title": "Down-Up Strumming, Anchor Switches, 3/4 Waltz & Island Groove",
-      "goal": "Connect your first 4 chords smoothly using Down-Up, 3/4 Waltz, Island, and Folk strumming grooves.",
+      "badge": "Grade 2 · Strummer (RSL / VCM)",
+      "title": "G Major Triangle, 8th-Note Strumming, 3/4 Waltz & Island Groove",
+      "goal": "Lock in the 3-finger G triangle, anchor switches (C ↔ G), 8th-note down-up motion, 3/4 Waltz, and Island groove.",
       "lessonIds": [
+        "drill-ch-g",
         "drill-st-downup",
         "drill-tr-c-g",
         "drill-st-waltz",
         "drill-st-island",
-        "drill-st-folk",
         "mile-2"
       ],
       "testOutId": "mile-2",
@@ -42,15 +42,15 @@
     },
     {
       "unit": 3,
-      "badge": "Unit 3 · Rhythm Player (1200–1599)",
-      "title": "Minors, Key of G, Syncopation & Split Bars",
-      "goal": "Play confidently in Key of G, add soulful minor chords, syncopated strums, and 2-chord bars.",
+      "badge": "Grade 3 · Rhythm Player (RSL / VCM)",
+      "title": "Minor & 7th Chords (Dm, Em, D, A, G7), Key of G & Pentatonic Melody",
+      "goal": "Expand into Keys of G and D, ballad syncopation, split-bar changes, and pentatonic melodic phrasing.",
       "lessonIds": [
         "drill-ch-dm",
         "drill-ch-d-a",
         "drill-st-ballad-sync",
         "drill-tr-key-g",
-        "drill-tr-split-bar",
+        "drill-sc-pent",
         "mile-3"
       ],
       "testOutId": "mile-3",
@@ -59,15 +59,15 @@
     },
     {
       "unit": 4,
-      "badge": "Unit 4 · Groove Specialist (1400–1799)",
-      "title": "Indian Worship Grooves: Keherwa 8-Beat & Dadra 6/8",
-      "goal": "Master authentic tabla-inspired Keherwa and Dadra rhythms for Hindi & Marathi gospel.",
+      "badge": "Grade 4 · Groove Specialist (RSL / VCM)",
+      "title": "Compound 6/8 Meter, Keherwa, Dadra & Split-Bar Fluency",
+      "goal": "Command 6/8 compound grooves, Indian worship taals (Keherwa & Dadra), and 2-chords-per-bar transitions.",
       "lessonIds": [
+        "drill-tr-split-bar",
         "drill-st-keherwa",
         "drill-tr-indian-minor",
         "drill-st-dadra",
         "drill-st-dadra-chuck",
-        "drill-tr-4chord",
         "mile-4"
       ],
       "testOutId": "mile-4",
@@ -76,9 +76,9 @@
     },
     {
       "unit": 5,
-      "badge": "Unit 5 · Band Player (1600–1999)",
-      "title": "Barre Chords, Key of D & Percussive Chucks",
-      "goal": "Clear the barre-chord wall (Bb & Bm) and drive a live band with crisp percussive chucks.",
+      "badge": "Grade 5 · Band Player (RSL / VCM)",
+      "title": "Partial & Full Barre Chords (Bb, Bm), Key of D & Percussive Chucks",
+      "goal": "Master buzz-free Bb and Bm barre shapes, percussive palm chucks, and driving 16th-note band energy.",
       "lessonIds": [
         "drill-wu-bb",
         "drill-wu-bm",
@@ -93,9 +93,9 @@
     },
     {
       "unit": 6,
-      "badge": "Unit 6 · Worship Leader (2000–2399)",
-      "title": "Fingerpicking, Waltz Chuck & Live Transposition",
-      "goal": "Blend arpeggios, Travis picking, and on-the-fly key transposition to lead any room.",
+      "badge": "Grade 6 · Worship Leader (RSL / VCM)",
+      "title": "4-String Arpeggios, Travis/PIMA Fingerpicking & Live Transposition",
+      "goal": "Play fluent 4-string arpeggios, Travis fingerpicking, ear-guided cadences, and live 3-key transposition.",
       "lessonIds": [
         "drill-sc-arp",
         "drill-sc-travis",
@@ -110,14 +110,14 @@
     },
     {
       "unit": 7,
-      "badge": "Unit 7 · Concert Virtuoso (2400–2799)",
-      "title": "Lead Scales, Chord-Melody & Treble Staff Sight-Reading",
-      "goal": "Play single-note lead melodies, solo chord-melody, and read real treble-staff notation.",
+      "badge": "Grade 7 · Concert Virtuoso (RSL / VCM)",
+      "title": "Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
+      "goal": "Combine harmony and vocal melody in solo chord-melody style while sight-reading treble staff notation.",
       "lessonIds": [
-        "drill-sc-cmaj",
-        "drill-sc-pent",
         "drill-sc-melodic-fill",
         "drill-sc-chord-melody",
+        "drill-sc-waltz-riff",
+        "drill-ek-nashville",
         "drill-sr-treble",
         "mile-7"
       ],
@@ -127,9 +127,9 @@
     },
     {
       "unit": 8,
-      "badge": "Unit 8 · Maestro (2800–3000)",
-      "title": "Syncopated Riffs, Color Voicings & Maestro Notation",
-      "goal": "Earn full Maestro certification across syncopated percussion, jazz voicings, and full musical notation.",
+      "badge": "Grade 8 · Maestro / Diploma (RSL / VCM)",
+      "title": "Syncopated Riffs, Extended Color Voicings, Modulation & Full Notation",
+      "goal": "Deliver concert-grade worship arrangements with extended voicings, live modulations, and full notation literacy.",
       "lessonIds": [
         "drill-st-sync-riff",
         "drill-ch-jazz-worship",
@@ -1329,5 +1329,6 @@
         "tip": "Keep every 3/4 bar lyrical and unbroken from start to finish."
       }
     ]
-  }
+  },
+  "standardRef": "RSL / VCM / Trinity Graded Ukulele (Grades 1–8)"
 }

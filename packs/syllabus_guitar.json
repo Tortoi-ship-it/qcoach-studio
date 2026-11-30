@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "5.13",
+  "schemaVersion": "6.8.3",
   "updatedAt": "2026-11-30",
   "rankThresholds": {
     "intermediateStars": 30,
@@ -8,15 +8,15 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Unit 1 · Beginner (400–799)",
-      "title": "First 4 Open Chords (Em, G, C, D) & Steady Pulse",
-      "goal": "Master open Em, G, C, and D on 6 strings with clean bass notes and steady down-strums before playing your first full worship song.",
+      "badge": "Grade 1 · Foundation (Trinity / RSL)",
+      "title": "First Open Chords (Em, G, C, D), Quarter-Note Pulse & Open C Scale",
+      "goal": "Play clean 6-string open chords (Em, G, C, D), steady down-strums, and a 1-octave open C Major scale.",
       "lessonIds": [
         "drill-ch-em",
         "drill-ch-g",
         "drill-st-down",
         "drill-ch-c",
-        "drill-ch-d",
+        "drill-sc-cmaj",
         "mile-1"
       ],
       "testOutId": "mile-1",
@@ -25,15 +25,15 @@
     },
     {
       "unit": 2,
-      "badge": "Unit 2 · Strummer (800–1199)",
-      "title": "A Minor (Am), Smooth Switches & Island Groove",
-      "goal": "Add open Am, lock in clean C ↔ G switches, and build flowing 3/4 Waltz and Island strumming.",
+      "badge": "Grade 2 · Elementary (Trinity / RSL)",
+      "title": "Open D, Am & 8th-Note Strumming, 3/4 Waltz & C ↔ G Switches",
+      "goal": "Master open D and Am, fluid 8th-note down-up strumming, 3/4 Waltz, and clean chord transitions.",
       "lessonIds": [
+        "drill-ch-d",
         "drill-ch-am",
         "drill-st-downup",
         "drill-tr-c-g",
         "drill-st-waltz",
-        "drill-st-island",
         "mile-2"
       ],
       "testOutId": "mile-2",
@@ -42,15 +42,15 @@
     },
     {
       "unit": 3,
-      "badge": "Unit 3 · Rhythm Player (1200–1599)",
-      "title": "Full Worship Key Changes (Key of G, C & D) & 3/4 Waltz",
-      "goal": "Switch smoothly across 6-string chords in 3/4 and 4/4 time with clean bass-root strumming.",
+      "badge": "Grade 3 · Intermediate I (Trinity / RSL)",
+      "title": "Keys of G & D (Dm, A, G7), Island Syncopation & Pentatonic Melody",
+      "goal": "Control syncopated Island/Ballad strumming, Keys of G & D open chords, split bars, and pentatonic lead lines.",
       "lessonIds": [
         "drill-ch-dm",
         "drill-ch-d-a",
-        "drill-st-ballad-sync",
+        "drill-st-island",
         "drill-tr-key-g",
-        "drill-tr-split-bar",
+        "drill-sc-pent",
         "mile-3"
       ],
       "testOutId": "mile-3",
@@ -59,14 +59,14 @@
     },
     {
       "unit": 4,
-      "badge": "Unit 4 · Groove Specialist (1400–1799)",
-      "title": "Percussive Palm-Mute, Chucking & 6/8 Worship Feel",
-      "goal": "Add right-hand palm muting, percussive chucks, and flowing 6/8 dynamics for band-ready acoustic guitar.",
+      "badge": "Grade 4 · Intermediate II (Trinity / RSL)",
+      "title": "First Barre Foundations (F Major), 6/8 Feel & Percussive Palm-Mute",
+      "goal": "Introduce full 6-string F barre mechanics, compound 6/8 rolling grooves, and Keherwa/Dadra percussive feel.",
       "lessonIds": [
+        "drill-ch-f",
         "drill-st-keherwa",
-        "drill-tr-indian-minor",
         "drill-st-dadra",
-        "drill-st-dadra-chuck",
+        "drill-tr-split-bar",
         "drill-tr-4chord",
         "mile-4"
       ],
@@ -76,14 +76,14 @@
     },
     {
       "unit": 5,
-      "badge": "Unit 5 · Band Player (1600–1999)",
-      "title": "Barre Chord Foundations (F Major, Bm & Bb) & Band Groove",
-      "goal": "Build index-finger barre strength across all 6 strings for F Major, Bm, and Bb without buzz.",
+      "badge": "Grade 5 · Upper Intermediate (Trinity / RSL)",
+      "title": "A-Shape & Minor Barres (Bb, Bm), Driving Chucks & Key of D",
+      "goal": "Achieve buzz-free A-shape and minor barre fluency (Bb, Bm), tight 16th-note chucks, and Key of D control.",
       "lessonIds": [
-        "drill-ch-f",
-        "drill-wu-bm",
         "drill-wu-bb",
+        "drill-wu-bm",
         "drill-st-chuck",
+        "drill-st-driving16",
         "drill-tr-key-d",
         "mile-5"
       ],
@@ -93,9 +93,9 @@
     },
     {
       "unit": 6,
-      "badge": "Unit 6 · Worship Leader (2000–2399)",
-      "title": "Fingerstyle Travis Picking (P-I-M-A) & Arpeggios",
-      "goal": "Alternate thumb bass notes (E-A-D) with treble melody strings (G-B-e) for expressive worship accompaniment.",
+      "badge": "Grade 6 · Advanced I (Trinity / RSL)",
+      "title": "Fingerstyle P-I-M-A Arpeggios, Travis Picking & Live Transposition",
+      "goal": "Coordinate alternating thumb bass (E-A-D) with treble melody strings (G-B-e) and transpose live across 3 keys.",
       "lessonIds": [
         "drill-sc-arp",
         "drill-sc-travis",
@@ -110,14 +110,14 @@
     },
     {
       "unit": 7,
-      "badge": "Unit 7 · Concert Virtuoso (2400–2799)",
-      "title": "Lead Scales, Treble Sight-Reading & Melodic Fills",
-      "goal": "Navigate G & C major scales across the guitar fretboard and sight-read treble staff notes directly on your instrument.",
+      "badge": "Grade 7 · Advanced II (Trinity / RSL)",
+      "title": "Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
+      "goal": "Weave single-note fills into acoustic accompaniment, play solo chord-melody, and sight-read treble staff notation.",
       "lessonIds": [
-        "drill-sc-cmaj",
-        "drill-sc-pent",
         "drill-sc-melodic-fill",
         "drill-sc-chord-melody",
+        "drill-sc-waltz-riff",
+        "drill-ek-nashville",
         "drill-sr-treble",
         "mile-7"
       ],
@@ -127,9 +127,9 @@
     },
     {
       "unit": 8,
-      "badge": "Unit 8 · Maestro (2800–3000)",
-      "title": "Maestro Worship Guitar & Full Arrangement Mastery",
-      "goal": "Combine dynamic strumming, fingerstyle, barre chords, and musical notation into stage-ready worship leadership.",
+      "badge": "Grade 8 · Diploma / Maestro (Trinity / RSL)",
+      "title": "Concert Fingerstyle, Extended Voicings, Modulation & Full Notation",
+      "goal": "Deliver stage-ready acoustic arrangements with extended voicings, live key modulations, and full notation fluency.",
       "lessonIds": [
         "drill-st-sync-riff",
         "drill-ch-jazz-worship",
@@ -234,7 +234,7 @@
         "title": "D Major Triangle",
         "tier": "beginner",
         "badge": "Step 4",
-        "desc": "Index on G-string Fret 2, Ring on B-string Fret 3, Middle on high e Fret 2 (×-×-0-2-3-2). Strum top 4 strings.",
+        "desc": "3-finger open triangle (×-×-0-2-3-2) on the top 4 strings. Essential beginner guitar chord.",
         "chords": [
           "D",
           "D",
@@ -248,7 +248,7 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 66,
-        "tip": "Aim your pick from the open D-string (4th string) downward so the bass note stays crisp."
+        "tip": "Keep your ring finger arched on B-string Fret 3 so the high e-string Fret 2 rings clearly."
       },
       {
         "id": "drill-ch-g",
@@ -297,7 +297,7 @@
         "title": "D Major & A Major (Keys of G/D)",
         "tier": "intermediate",
         "badge": "🎸 Level 2",
-        "desc": "Stack 3 fingers on Fret 2 for D (×-×-0-2-3-2), and open A (×-0-2-2-2-0) cleanly.",
+        "desc": "Switch cleanly between D Major (×-×-0-2-3-2) and A Major (×-0-2-2-2-0) in the Keys of G and D.",
         "chords": [
           "D",
           "D",
@@ -311,7 +311,7 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Angle your hand slightly toward the headstock so all 3 fingers fit inside Fret 2 for D."
+        "tip": "Keep your index finger anchored near Fret 2 as a pivot between D and A."
       },
       {
         "id": "drill-ch-g7",
@@ -332,7 +332,7 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 74,
-        "tip": "Anchor your index finger on Fret 1 first for both G7 and E7."
+        "tip": "Anchor your index finger on Fret 1 first for both G7 (high e-1) and E7 (G-1)."
       },
       {
         "id": "drill-ch-jazz-worship",
@@ -362,7 +362,7 @@
         "title": "C ↔ Am Smooth Switch",
         "tier": "beginner",
         "badge": "Easiest Switch",
-        "desc": "Alternate 1-finger C and Am every bar with zero pause between beats.",
+        "desc": "Alternate open C (×-3-2-0-1-0) and Am (×-0-2-2-1-0) cleanly—your index and middle fingers stay glued down!",
         "chords": [
           "C",
           "Am",
@@ -376,14 +376,14 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Keep your hand relaxed; switch fingers right on the '&' of beat 4."
+        "tip": "Only move your ring finger between A-string Fret 3 (C) and G-string Fret 2 (Am)."
       },
       {
         "id": "drill-tr-c-f",
-        "title": "C ↔ F Worship Switch",
+        "title": "C ↔ Fmaj7 / F Worship Switch",
         "tier": "beginner",
         "badge": "Core Switch",
-        "desc": "The #1 chord change in hymns & gospel songs. Nail clean F landings.",
+        "desc": "Switch cleanly between open C (×-3-2-0-1-0) and Fmaj7 / F (×-×-3-2-1-0 or 1-3-3-2-1-1).",
         "chords": [
           "C",
           "F",
@@ -397,14 +397,14 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 68,
-        "tip": "Hover your index finger over E-Fret 1 during beat 4 before lifting your ring finger."
+        "tip": "Keep your index finger anchored on B-string Fret 1 while your middle and ring fingers step down together."
       },
       {
         "id": "drill-tr-c-g",
         "title": "C ↔ G Anchor Switch",
         "tier": "beginner",
         "badge": "Core Switch",
-        "desc": "Use your ring finger on Fret 3 as a pivot from A-string to E-string.",
+        "desc": "Connect open C (×-3-2-0-1-0) and G (3-2-0-0-0-3) cleanly without breaking rhythm.",
         "chords": [
           "C",
           "G",
@@ -418,14 +418,14 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 70,
-        "tip": "Slide your ring finger from A-3 straight across to E-3—never lift your whole hand away."
+        "tip": "Move your middle and ring fingers together as a single unit between the C and G bass strings."
       },
       {
         "id": "drill-tr-f-g",
         "title": "F ↔ G Challenge",
         "tier": "intermediate",
         "badge": "🎸 Key Milestone",
-        "desc": "Smoothly jump between F (1-3-3-2-1-1) and G (3-2-0-0-0-3) without breaking rhythm.",
+        "desc": "Smoothly transition between F (1-3-3-2-1-1 or Fmaj7) and G (3-2-0-0-0-3) on Beat 1.",
         "chords": [
           "F",
           "G",
@@ -439,14 +439,14 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 72,
-        "tip": "Move your middle finger down one string (G-2 to C-2) as your guide anchor."
+        "tip": "Lead the switch with your bass finger landing on low E-string Fret 3 for G."
       },
       {
         "id": "drill-tr-4chord",
         "title": "C → G → Am → F Anthem",
         "tier": "intermediate",
         "badge": "🎸 4-Chord Loop",
-        "desc": "The universal worship progression used in 100+ songs in QCoach.",
+        "desc": "The universal 6-string worship progression (C → G → Am → F) used in 100+ songs in QCoach.",
         "chords": [
           "C",
           "G",
@@ -460,7 +460,7 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Notice Am to F only requires adding your index finger on E-Fret 1—leave middle finger down!"
+        "tip": "Use your Index finger on B-string Fret 1 as a common anchor when moving from Am into F."
       },
       {
         "id": "drill-tr-key-g",
@@ -575,7 +575,7 @@
         "title": "All-Down Metronome Lock",
         "tier": "beginner",
         "badge": "Rhythm 1",
-        "desc": "Hold C Major and lock every down-strum squarely on Beats 1–2–3–4.",
+        "desc": "Hold open G or C Major and lock every down-strum squarely on Beats 1–2–3–4.",
         "chords": [
           "C",
           "C",
@@ -589,7 +589,7 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Strum over the sweet spot where the neck meets the body for warm warm acoustic tone."
+        "tip": "Strum just behind the soundhole with a relaxed wrist for a warm, balanced acoustic guitar tone."
       },
       {
         "id": "drill-st-waltz",
@@ -892,7 +892,7 @@
         "title": "Clean-Fret Arpeggio Buzz Check",
         "tier": "beginner",
         "badge": "💪 Tone Check",
-        "desc": "Pick every string individually (C-E-G-A) to expose any muted or buzzing finger.",
+        "desc": "Pick every string individually (Bass - G - B - e) to expose any muted or buzzing finger.",
         "chords": [
           "C",
           "F",
@@ -910,10 +910,10 @@
       },
       {
         "id": "drill-wu-bb",
-        "title": "Bb Partial-Barre Mastery (×-1-3-3-3-1)",
+        "title": "Bb A-Shape Barre Mastery (×-1-3-3-3-1)",
         "tier": "intermediate",
         "badge": "💪 Barre Step 1",
-        "desc": "Flatten your index pad across E & A strings at Fret 1—the #1 gateway barre chord.",
+        "desc": "Index barre on Fret 1 (strings 5–1) with Ring/Pinky or mini-barre on D, G, B at Fret 3—the gateway A-shape barre.",
         "chords": [
           "Bb",
           "Bb",
@@ -927,14 +927,14 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 64,
-        "tip": "Pull your elbow gently toward your ribs and place your thumb directly behind Fret 1."
+        "tip": "Mute the Low E string with the tip of your index finger and place your thumb behind Fret 1."
       },
       {
         "id": "drill-wu-bm",
         "title": "Bm Full-Barre Mastery (×-2-4-4-3-2)",
         "tier": "expert",
         "badge": "💪 Barre Step 2",
-        "desc": "Full index barre across Fret 2 with ring finger on G-Fret 4. Unlocks Key of D.",
+        "desc": "Index barre across Fret 2 (strings 5–1) with Middle on B-3, Ring on D-4, Pinky on G-4. Unlocks Key of D.",
         "chords": [
           "Bm",
           "Bm",
@@ -948,7 +948,7 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 68,
-        "tip": "Roll your index finger slightly sideways toward the nut—the bony edge needs half the pressure."
+        "tip": "Roll your index finger slightly onto its bony outer edge toward the nut—it takes half the pressure."
       },
       {
         "id": "drill-wu-barre-flow",
@@ -978,7 +978,7 @@
         "title": "C Major Scale (Do-Re-Mi)",
         "tier": "beginner",
         "badge": "🎼 Melody 1",
-        "desc": "Pluck single notes cleanly across C, E, and A strings in Melody View.",
+        "desc": "Pluck the open C Major scale (C3–C4) cleanly across the A, D, G, and B strings in Melody View.",
         "chords": [
           "C",
           "F",
@@ -993,14 +993,14 @@
         "strumCode": "dn4",
         "bpm": 68,
         "playMode": "scale",
-        "tip": "Use your thumb for C/E strings and index finger for the A-string."
+        "tip": "Use one finger per fret (Index=Fret 1, Middle=Fret 2, Ring=Fret 3) and alternate pick down-up cleanly."
       },
       {
         "id": "drill-sc-pent",
         "title": "Worship Pentatonic Melody",
         "tier": "intermediate",
         "badge": "🎼 Melody 2",
-        "desc": "Build finger independence and pitch accuracy for hymn melodies.",
+        "desc": "Build left-hand independence and clean alternate picking on the 6-string worship pentatonic scale (A, D, G, B strings).",
         "chords": [
           "Am",
           "G",
@@ -1015,14 +1015,14 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Let each note ring smoothly until the next subdivision dot lights up."
+        "tip": "Let each note ring smoothly until the next subdivision dot lights up—keep your fretting hand relaxed."
       },
       {
         "id": "drill-sc-arp",
         "title": "6-String Worship Arpeggio",
         "tier": "expert",
         "badge": "🎼 Fingerpick",
-        "desc": "C-E-G-A-C-E-A-E fingerpicking pattern for reflective prayer songs.",
+        "desc": "Bass (E/A/D) - G - B - e fingerpicking pattern for reflective prayer songs.",
         "chords": [
           "C",
           "Am",
@@ -1037,14 +1037,14 @@
         "strumCode": "arp4",
         "bpm": 70,
         "playMode": "chord",
-        "tip": "Assign Thumb to G/C, Index to E, and Middle finger to A so your hand stays steady."
+        "tip": "Assign Thumb (P) to E/A/D bass strings, Index (I) to G, Middle (M) to B, and Ring (A) to high e so your hand stays steady."
       },
       {
         "id": "drill-sc-travis",
         "title": "Travis / PIMA Fingerpicking",
         "tier": "expert",
         "badge": "🔥 Fingerpick Pro",
-        "desc": "Alternating thumb-and-finger flow (C-E-G-E-A-E-G-E) for acoustic worship intros.",
+        "desc": "Alternating thumb-and-finger flow (Bass - d - B - e alternating P-I-M-A) for acoustic worship intros.",
         "chords": [
           "G",
           "Em",
@@ -1059,7 +1059,7 @@
         "strumCode": "trv4",
         "bpm": 74,
         "playMode": "chord",
-        "tip": "Anchor your pinky gently on the soundboard below the A-string for steady spacing."
+        "tip": "Anchor your pinky gently on the soundboard below the high e-string for steady spacing."
       },
       {
         "id": "drill-sc-melodic-fill",
@@ -1081,7 +1081,7 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep the thumb steady on G/C strings while your index and middle fingers sing the melody."
+        "tip": "Keep the thumb steady on E/A/D bass strings while your index and middle fingers sing the melody."
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1103,7 +1103,7 @@
         "strumCode": "wlk4",
         "bpm": 78,
         "playMode": "scale",
-        "tip": "Voice the top A-string melody slightly louder than the inner harmony strings."
+        "tip": "Voice the top high e-string melody slightly louder than the inner harmony strings."
       },
       {
         "id": "drill-sc-arp6-master",
@@ -1125,7 +1125,7 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Assign one finger per string (Thumb=G/C, Index=E, Middle=A) for effortless speed."
+        "tip": "Assign one finger per string (Thumb=E/A/D, Index=G, Middle=B, Ring=e) for effortless speed."
       },
       {
         "id": "drill-sc-waltz-riff",
@@ -1372,5 +1372,6 @@
       }
     ]
   },
-  "instrument": "guitar"
+  "instrument": "guitar",
+  "standardRef": "Trinity College London / RSL Acoustic Guitar (Grades 1–8)"
 }

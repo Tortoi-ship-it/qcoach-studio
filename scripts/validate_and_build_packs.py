@@ -117,9 +117,9 @@ def validate_packs(packs_dir: str, rebuild_manifest: bool = False) -> int:
         })
 
 
-    # Validate packs/syllabus.json if present
-    syllabus_fp = os.path.join(packs_dir, "syllabus.json")
-    if os.path.exists(syllabus_fp):
+    # Validate all packs/syllabus*.json files
+    for syllabus_fp in sorted(glob.glob(os.path.join(packs_dir, "syllabus*.json"))):
+        sname = os.path.basename(syllabus_fp)
         with open(syllabus_fp, "r", encoding="utf-8") as sf:
             syl = json.load(sf)
         lib = syl.get("drillLibrary") or {}
@@ -129,19 +129,19 @@ def validate_packs(packs_dir: str, rebuild_manifest: bool = False) -> int:
             for d in items:
                 did = d.get("id")
                 if not did:
-                    errors.append(f"syllabus.json ({pane}): drill missing id")
+                    errors.append(f"{sname} ({pane}): drill missing id")
                     continue
                 if did in all_drill_ids:
-                    errors.append(f"syllabus.json: duplicate drill id '{did}'")
+                    errors.append(f"{sname}: duplicate drill id '{did}'")
                 all_drill_ids[did] = d
                 sc = d.get("strumCode")
                 if sc and sc not in VALID_PALETTE_SLOTS:
-                    errors.append(f"syllabus.json '{did}': invalid strumCode '{sc}'")
+                    errors.append(f"{sname} '{did}': invalid strumCode '{sc}'")
         for u in units:
             for lid in u.get("lessonIds") or []:
                 if lid not in all_drill_ids:
-                    errors.append(f"syllabus.json Unit {u.get('unit')}: missing lessonId '{lid}'")
-        print(f"Validated syllabus.json: {len(units)} units, {len(all_drill_ids)} drills across {len(lib)} panes.")
+                    errors.append(f"{sname} Unit {u.get('unit')}: missing lessonId '{lid}'")
+        print(f"Validated {sname}: {len(units)} units, {len(all_drill_ids)} drills across {len(lib)} panes.")
 
     if rebuild_manifest and not errors:
         manifest = {
