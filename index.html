@@ -735,12 +735,12 @@
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-xs font-mono font-bold text-indigo-300">
           ☁️ Personalized Coaching · Cloud + Offline Sync
         </div>
-        <h2 class="text-xl sm:text-2xl font-black text-qtext tracking-tight">Sign In to Unlock Your Personal Ukulele Coach</h2>
+        <h2 id="learnAuthGateTitle" class="text-xl sm:text-2xl font-black text-qtext tracking-tight">Sign In to Unlock Your Personal Music Coach</h2>
         <p class="text-xs sm:text-sm text-qmuted max-w-xl mx-auto leading-relaxed">
           Follow a <strong>guided, step-by-step, self-paced 8-Unit Journey</strong> designed to take you from <strong>Beginner (400)</strong> all the way to <strong>Maestro (3000)</strong>—building real mastery across chords, strumming, percussion, lead melody, and live songs. Your Songbook, Stage, and Tuner are always free; sign in to save your rating and sync across all your devices (even offline!).
         </p>
         <div id="guestPlacementResultBox" class="hidden max-w-md mx-auto rounded-2xl bg-[#121212] border-2 border-amber-400/70 p-4 space-y-1.5 text-center shadow-lg">
-          <div class="text-[11px] font-mono uppercase text-amber-400 font-bold">🎯 Your Ukulele Rating Result</div>
+          <div class="text-[11px] font-mono uppercase text-amber-400 font-bold">🎯 Your Skill Rating Result</div>
           <div id="guestPlacementScoreLine" class="text-xl font-black text-qtext">Rating 800 · Strummer</div>
           <p id="guestPlacementChallengeLine" class="text-xs text-qmuted">You're one step below the next tier—sign in free to save your rating and prove you belong higher!</p>
         </div>
@@ -917,7 +917,7 @@
                 <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">👂 Hear &amp; Play Ear Quiz</span>
                 <span id="earQuizStreakBadge" class="text-[11px] font-mono font-bold text-amber-400">Streak: 0</span>
               </div>
-              <p class="text-xs text-qmuted mt-1">Listen to the strummed ukulele chord, then identify it by ear (or strum it back on your ukulele).</p>
+              <p id="earQuizDescText" class="text-xs text-qmuted mt-1">Listen to the strummed chord, then identify it by ear (or strum it back on your instrument).</p>
             </div>
             <div class="flex items-center gap-1.5">
               <select id="earQuizPoolSelect" class="px-2.5 py-1.5 rounded-xl bg-[#121212] border border-[#2C2C2E] text-xs font-mono text-qtext">
@@ -1102,7 +1102,7 @@
           <button id="btnClosePlacementModal" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qmuted text-xs font-bold">✕</button>
         </div>
 
-        <p id="placementStageDesc" class="text-xs text-qmuted">Strum each chord cleanly on your ukulele (with live mic listening) or tap below if you already play these comfortably.</p>
+        <p id="placementStageDesc" class="text-xs text-qmuted">Strum each chord cleanly on your instrument (with live mic listening) or tap below if you already play these comfortably.</p>
 
         <div id="placementChordChips" class="grid grid-cols-2 gap-2.5"></div>
 
@@ -1527,7 +1527,7 @@
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold">⋮</span>
             <div>
-              <h2 class="text-base font-extrabold text-qtext">QCoach v6.7.1 Settings &amp; Configuration</h2>
+              <h2 class="text-base font-extrabold text-qtext">QCoach v6.7.2 Settings &amp; Configuration</h2>
               <p class="text-xs text-qmuted">Coaching mode, song loader, audio mixer, and cloud sync</p>
             </div>
           </div>
@@ -4777,6 +4777,8 @@
     }
 
     function showToast(message, type = 'info') {
+      // Only show critical warnings/errors; never disturb musicians with floating toggle toasts
+      if (type !== 'warn' && type !== 'error') return;
       const container = document.getElementById('toastContainer');
       if (!container) return;
       const el = document.createElement('div');
@@ -11449,7 +11451,8 @@
           pill.textContent = errorMsg;
         } else if (srMic.active) {
           pill.className = 'text-xs font-mono font-bold text-emerald-400 truncate';
-          pill.textContent = '🎙️ Listening — pluck the note on your ukulele';
+          const instLbl = (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar') ? 'guitar' : 'ukulele';
+          pill.textContent = `🎙️ Listening — pluck the note on your ${instLbl}`;
         } else {
           pill.className = 'text-xs font-mono text-qmuted truncate';
           pill.textContent = 'Starting microphone…';
@@ -11676,7 +11679,8 @@
       const q = srState.queue[srState.qIdx];
       if (srState.mode === 'staff') {
         visual.innerHTML = buildTrebleStaffSvg(q);
-        prompt.textContent = 'Play this note on your ukulele:';
+        const instLbl = (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar') ? 'guitar' : 'ukulele';
+        prompt.textContent = `Play this note on your ${instLbl}:`;
         srState.currentAns = q.name;
         grid.innerHTML = '';
         grid.classList.add('hidden');

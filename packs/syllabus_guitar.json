@@ -9,14 +9,14 @@
     {
       "unit": 1,
       "badge": "Unit 1 · Beginner (400–799)",
-      "title": "First 4 Open Chords (G, Em, C, D) & Steady Pulse",
-      "goal": "Master open G, Em, C, and D on 6 strings with clean bass notes and steady down-strums before playing your first full worship song.",
+      "title": "First 4 Open Chords (Em, G, C, D) & Steady Pulse",
+      "goal": "Master open Em, G, C, and D on 6 strings with clean bass notes and steady down-strums before playing your first full worship song.",
       "lessonIds": [
-        "drill-ch-c",
-        "drill-ch-am",
-        "drill-st-down",
-        "drill-ch-f",
+        "drill-ch-em",
         "drill-ch-g",
+        "drill-st-down",
+        "drill-ch-c",
+        "drill-ch-d",
         "mile-1"
       ],
       "testOutId": "mile-1",
@@ -26,14 +26,14 @@
     {
       "unit": 2,
       "badge": "Unit 2 · Strummer (800–1199)",
-      "title": "Core Worship Chords (Am, E7, Fmaj7) & Island Groove",
-      "goal": "Expand your open-chord vocabulary, mute the low E string cleanly on C/D/Am, and lock into the Island Groove.",
+      "title": "A Minor (Am), Smooth Switches & Island Groove",
+      "goal": "Add open Am, lock in clean C ↔ G switches, and build flowing 3/4 Waltz and Island strumming.",
       "lessonIds": [
+        "drill-ch-am",
         "drill-st-downup",
         "drill-tr-c-g",
         "drill-st-waltz",
         "drill-st-island",
-        "drill-st-folk",
         "mile-2"
       ],
       "testOutId": "mile-2",
@@ -77,13 +77,13 @@
     {
       "unit": 5,
       "badge": "Unit 5 · Band Player (1600–1999)",
-      "title": "Barre Chord Foundations (F Major & Bm) & Capo Fluency",
-      "goal": "Build index-finger barre strength across all 6 strings for F and Bm without buzz.",
+      "title": "Barre Chord Foundations (F Major, Bm & Bb) & Band Groove",
+      "goal": "Build index-finger barre strength across all 6 strings for F Major, Bm, and Bb without buzz.",
       "lessonIds": [
-        "drill-wu-bb",
+        "drill-ch-f",
         "drill-wu-bm",
+        "drill-wu-bb",
         "drill-st-chuck",
-        "drill-st-driving16",
         "drill-tr-key-d",
         "mile-5"
       ],
@@ -146,6 +146,27 @@
   "drillLibrary": {
     "chords": [
       {
+        "id": "drill-ch-em",
+        "title": "E Minor (Em) Mastery",
+        "tier": "beginner",
+        "badge": "Step 1",
+        "desc": "Middle on A-string Fret 2, Ring on D-string Fret 2 (0-2-2-0-0-0). Strum all 6 strings with full warmth.",
+        "chords": [
+          "Em",
+          "Em",
+          "Em",
+          "Em",
+          "Em",
+          "Em",
+          "Em",
+          "Em"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 68,
+        "tip": "The easiest 2-finger open guitar chord—keep fingers close to Fret 2 for zero buzz."
+      },
+      {
         "id": "drill-ch-c",
         "title": "C Major Mastery",
         "tier": "beginner",
@@ -190,8 +211,8 @@
       {
         "id": "drill-ch-f",
         "title": "F Major Mastery",
-        "tier": "beginner",
-        "badge": "Step 3",
+        "tier": "expert",
+        "badge": "💪 Barre Step 1",
         "desc": "Full 1st-fret index barre across all 6 strings (1-3-3-2-1-1) or mini-barre on B & e strings.",
         "chords": [
           "F",
@@ -207,6 +228,27 @@
         "strumCode": "dn4",
         "bpm": 66,
         "tip": "Roll your index finger slightly onto its bony side right behind Fret 1."
+      },
+      {
+        "id": "drill-ch-d",
+        "title": "D Major Triangle",
+        "tier": "beginner",
+        "badge": "Step 4",
+        "desc": "Index on G-string Fret 2, Ring on B-string Fret 3, Middle on high e Fret 2 (×-×-0-2-3-2). Strum top 4 strings.",
+        "chords": [
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D",
+          "D"
+        ],
+        "meter": "4/4",
+        "strumCode": "dn4",
+        "bpm": 66,
+        "tip": "Aim your pick from the open D-string (4th string) downward so the bass note stays crisp."
       },
       {
         "id": "drill-ch-g",
@@ -255,7 +297,7 @@
         "title": "D Major & A Major (Keys of G/D)",
         "tier": "intermediate",
         "badge": "🎸 Level 2",
-        "desc": "Stack 3 fingers on Fret 2 for D (2-2-2-0), and open A (2-1-0-0) cleanly.",
+        "desc": "Stack 3 fingers on Fret 2 for D (×-×-0-2-3-2), and open A (×-0-2-2-2-0) cleanly.",
         "chords": [
           "D",
           "D",
@@ -276,7 +318,7 @@
         "title": "G7 & E7 Turnaround Chords",
         "tier": "intermediate",
         "badge": "🎸 Color Chords",
-        "desc": "Classic gospel turnarounds: G7 (0-2-1-2) and E7 (1-2-0-2) pull strongly back home.",
+        "desc": "Classic gospel turnarounds: G7 (3-2-0-0-0-1) and E7 (0-2-0-1-0-0) pull strongly back home.",
         "chords": [
           "G7",
           "G7",
@@ -383,7 +425,7 @@
         "title": "F ↔ G Challenge",
         "tier": "intermediate",
         "badge": "🎸 Key Milestone",
-        "desc": "Smoothly jump between F (2-0-1-0) and G (0-2-3-2) without breaking rhythm.",
+        "desc": "Smoothly jump between F (1-3-3-2-1-1) and G (3-2-0-0-0-3) without breaking rhythm.",
         "chords": [
           "F",
           "G",
@@ -547,7 +589,7 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Strum over the sweet spot where the neck meets the body for warm nylon tone."
+        "tip": "Strum over the sweet spot where the neck meets the body for warm warm acoustic tone."
       },
       {
         "id": "drill-st-waltz",
@@ -868,7 +910,7 @@
       },
       {
         "id": "drill-wu-bb",
-        "title": "Bb Partial-Barre Mastery (3-2-1-1)",
+        "title": "Bb Partial-Barre Mastery (×-1-3-3-3-1)",
         "tier": "intermediate",
         "badge": "💪 Barre Step 1",
         "desc": "Flatten your index pad across E & A strings at Fret 1—the #1 gateway barre chord.",
@@ -889,7 +931,7 @@
       },
       {
         "id": "drill-wu-bm",
-        "title": "Bm Full-Barre Mastery (4-2-2-2)",
+        "title": "Bm Full-Barre Mastery (×-2-4-4-3-2)",
         "tier": "expert",
         "badge": "💪 Barre Step 2",
         "desc": "Full index barre across Fret 2 with ring finger on G-Fret 4. Unlocks Key of D.",
@@ -977,7 +1019,7 @@
       },
       {
         "id": "drill-sc-arp",
-        "title": "4-String Worship Arpeggio",
+        "title": "6-String Worship Arpeggio",
         "tier": "expert",
         "badge": "🎼 Fingerpick",
         "desc": "C-E-G-A-C-E-A-E fingerpicking pattern for reflective prayer songs.",
