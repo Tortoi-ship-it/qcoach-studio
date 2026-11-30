@@ -5267,67 +5267,65 @@
       });
     }
 
+    const QCOACH_SCRUB_MESSY_TITLE_RE = /(worship academy|audition|lockdown choir|were a christian song|reprise \(john denver\)|flower power folk|ssaa a cappella|cover song\) -|performed by world village|carole king -|ben e\. king -|bob dylan -|irish tenor -|here comes god's son|by israel|simon & garfunkel)/i;
+    const QCOACH_SCRUB_RETIRED_TITLES = new Set([
+      'jesus christ is risen today',
+      'holy holy holy lord',
+      'create in me'
+    ]);
+
+    function scoreSongQuality(sg) {
+      if (!sg) return -1;
+      let q = 0;
+      const t = String(sg.title || '');
+      if (QCOACH_SCRUB_MESSY_TITLE_RE.test(t)) q -= 100;
+      if (sg.lyricsHydrated) q += 20;
+      if (sg.youtubeUrl && !sg.youtubeUrl.includes('HG8KVgpNJVs')) q += 15;
+      if (sg.customYtTrack && sg.customYtTrack.videoId) q += 10;
+      if (sg.musicalMeta && sg.musicalMeta.bpm && sg.musicalMeta.bpm !== 76) q += 6;
+      const secs = Array.isArray(sg.sections) ? sg.sections : [];
+      const barCount = secs.reduce((a, s) => a + (s && s.bars ? s.bars.length : 0), 0);
+      if (barCount >= 12) q += 8;
+      q += Math.min(10, Number(sg.arrangementVersion || 1));
+      return q;
+    }
+
     function mergeSongbookLists(...lists) {
-      const byId = new Map();
-      const orderedIds = [];
+      // Deduplicate by BOTH song.id AND normalized title key — always keeping the highest-quality version!
+      const byKey = new Map();
+      const orderedKeys = [];
       lists.forEach(list => {
         if (!Array.isArray(list)) return;
         list.forEach(song => {
-          if (!song || !song.id) return;
-          if (!byId.has(song.id)) {
-            orderedIds.push(song.id);
-            byId.set(song.id, song);
+          if (!song || !song.id || !song.title) return;
+          // Auto-purge old garbled YouTube-titled or retired duplicate entries left in IndexedDB
+          if (QCOACH_SCRUB_MESSY_TITLE_RE.test(song.title)) return;
+          const nk = normalizeSongTitleKey(song.title);
+          if (!nk) return;
+          if (song.isPreloaded && QCOACH_SCRUB_RETIRED_TITLES.has(nk)) return;
+
+          if (!byKey.has(nk)) {
+            orderedKeys.push(nk);
+            byKey.set(nk, song);
             return;
           }
-          const prev = byId.get(song.id);
-          const prevVer = prev.arrangementVersion || 1;
-          const nextVer = song.arrangementVersion || 1;
-          if (song.lyricsHydrated && !prev.lyricsHydrated) {
-            byId.set(song.id, song);
-          } else if (prev.lyricsHydrated && !song.lyricsHydrated) {
-            if (nextVer > prevVer) {
-              prev.arrangementVersion = nextVer;
-              if (!prev.musicalMeta.strumPatternLabel) prev.musicalMeta.strumPatternLabel = getPatternLabelForSong(prev);
+          const prev = byKey.get(nk);
+          const prevQ = scoreSongQuality(prev);
+          const nextQ = scoreSongQuality(song);
+          if (nextQ > prevQ) {
+            // Preserve user's best mastery stats when upgrading to cleaner version
+            if (prev.masteryStats && (!song.masteryStats || (prev.masteryStats.bestListenScore || 0) > (song.masteryStats.bestListenScore || 0))) {
+              song.masteryStats = prev.masteryStats;
             }
-          } else if (nextVer >= prevVer) {
-            byId.set(song.id, song);
+            byKey.set(nk, song);
+          } else {
+            if (song.masteryStats && (!prev.masteryStats || (song.masteryStats.bestListenScore || 0) > (prev.masteryStats.bestListenScore || 0))) {
+              prev.masteryStats = song.masteryStats;
+            }
           }
         });
       });
-
-      const seenPreloadedTitles = new Set();
-      const deduped = [];
-      orderedIds.forEach(id => {
-        const sg = byId.get(id);
-        if (!sg) return;
-        if (sg.isPreloaded) {
-          const nk = normalizeSongTitleKey(sg.title);
-          if (seenPreloadedTitles.has(nk)) return;
-          seenPreloadedTitles.add(nk);
-        }
-        deduped.push(sg);
-      });
-      return deduped;
-    }
-
-    const IDB_NAME = 'QCoachDB_v7';
-    const IDB_VERSION = 1;
-    let dbInstance = null;
-
-    function initIndexedDB() {
-      return new Promise((resolve) => {
-        if (!window.indexedDB) { resolve(null); return; }
-        try {
-          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', { keyPath: 'id' });
-            if (!db.objectStoreNames.contains('audioBlobs')) db.createObjectStore('audioBlobs', { keyPath: 'songId' });
-          };
-          req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
-          req.onerror = () => resolve(null);
-        } catch (err) { resolve(null); }
-      });
+      return orderedKeys.map(k => byKey.get(k));
     }
 
     async function saveSongsToIndexedDB() {
@@ -15321,7 +15319,22 @@
 
       checkSharedSetlistFromUrl();
       if (typeof initCloudAuthIfConfigured === 'function') initCloudAuthIfConfigured();
-      if (typeof autoSyncRemoteCatalogQuietly === 'function') autoSyncRemoteCatalogQuietly();
+      if (typeof autoSyncRemoteCatalogQuietly === 'function') {
+        (async () => {
+          const needsCleanScrub = localStorage.getItem('qcoach_songbook_scrub_v642') !== 'done';
+          if (needsCleanScrub) {
+            state.songs = (state.songs || []).filter(sg => sg && !sg.isImportedPackSong);
+            try {
+              localStorage.removeItem('qcoach_catalog_synced_at');
+              localStorage.removeItem('qcoach_catalog_synced_at_v2');
+              localStorage.setItem('qcoach_songbook_scrub_v642', 'done');
+            } catch (e) {}
+            await saveSongsToIndexedDB();
+            renderSongbook();
+          }
+          autoSyncRemoteCatalogQuietly(needsCleanScrub);
+        })();
+      }
 
       const bModePath = document.getElementById('btnLearnModePath');
       const bModeGym = document.getElementById('btnLearnModeGym');

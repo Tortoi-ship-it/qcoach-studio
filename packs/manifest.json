@@ -1,12 +1,12 @@
 {
   "schemaVersion": "3.0",
-  "updatedAt": "2026-11-29T15:03:41.532393+00:00",
+  "updatedAt": "2026-11-30T03:51:20.326569+00:00",
   "packs": [
     {
       "id": "catholic_and_hymns",
       "name": "Catholic & Classic Hymns",
       "language": "en",
-      "songCount": 56,
+      "songCount": 55,
       "url": "./packs/catholic_and_hymns.json"
     },
     {
@@ -41,7 +41,7 @@
       "id": "sword_of_the_spirit",
       "name": "Sword of the Spirit Worship",
       "language": "en",
-      "songCount": 23,
+      "songCount": 21,
       "url": "./packs/sword_of_the_spirit.json"
     }
   ]
