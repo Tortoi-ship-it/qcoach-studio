@@ -38,7 +38,7 @@ def normalize_song_title_key(title: str) -> str:
 def validate_packs(packs_dir: str, rebuild_manifest: bool = False) -> int:
     pack_files = sorted(
         p for p in glob.glob(os.path.join(packs_dir, "*.json"))
-        if os.path.basename(p) not in ("manifest.json", "syllabus.json")
+        if os.path.basename(p) != "manifest.json" and not os.path.basename(p).startswith("syllabus")
     )
     errors = []
     seen_keys = set()

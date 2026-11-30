@@ -1219,12 +1219,18 @@
 <div id="viewTuner" class="hidden space-y-4">
       <div class="q-card rounded-2xl p-5 max-w-2xl mx-auto space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2C2C2E] pb-3">
-          <div class="flex flex-wrap items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
             <h2 id="tunerMainHeading" class="text-xl font-black text-qtext tracking-tight">Tuner</h2>
-            <div class="inline-flex items-center gap-0.5 bg-[#121212] p-0.5 rounded-lg border border-[#2C2C2E]">
-              <button type="button" data-g-mode="high" class="tuner-g-mode-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500 text-black transition">High G</button>
-              <button type="button" data-g-mode="low" class="tuner-g-mode-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-qmuted hover:text-qtext transition">Low G</button>
+            <div id="tunerInstrumentTabs" class="inline-flex items-center gap-0.5 bg-[#121212] p-0.5 rounded-lg border border-[#2C2C2E]" role="group" aria-label="Tuner Instrument">
+              <button type="button" data-tuner-inst="guitar" class="tuner-inst-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500 text-black transition">Guitar</button>
+              <button type="button" data-tuner-inst="bass" class="tuner-inst-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-qmuted hover:text-qtext transition">Bass</button>
+              <button type="button" data-tuner-inst="ukulele" class="tuner-inst-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-qmuted hover:text-qtext transition">Ukulele</button>
             </div>
+            <div id="tunerUkeGModeWrap" class="hidden inline-flex items-center gap-0.5 bg-[#121212] p-0.5 rounded-lg border border-[#2C2C2E]">
+              <button type="button" data-g-mode="high" class="tuner-g-mode-btn px-2 py-1 rounded-md text-[11px] font-mono font-bold bg-amber-500 text-black transition">High G</button>
+              <button type="button" data-g-mode="low" class="tuner-g-mode-btn px-2 py-1 rounded-md text-[11px] font-mono font-semibold text-qmuted hover:text-qtext transition">Low G</button>
+            </div>
+            <span id="tunerTuningBadge" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-xs font-mono font-bold text-amber-400">E-A-D-G-B-E</span>
           </div>
           <button id="btnToggleMicTuner" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition shrink-0">
             🎙️ Start Tuner
@@ -1521,7 +1527,7 @@
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold">⋮</span>
             <div>
-              <h2 class="text-base font-extrabold text-qtext">QCoach v6.6.4 Settings &amp; Configuration</h2>
+              <h2 class="text-base font-extrabold text-qtext">QCoach v6.7.1 Settings &amp; Configuration</h2>
               <p class="text-xs text-qmuted">Coaching mode, song loader, audio mixer, and cloud sync</p>
             </div>
           </div>
@@ -1545,7 +1551,7 @@
           </div>
           <div id="instrumentSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
             <button type="button" data-instrument="ukulele" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow">🎸 Ukulele</button>
-            <button type="button" data-instrument="guitar" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎸 Guitar <span class="text-[9px] font-mono opacity-80">Soon</span></button>
+            <button type="button" data-instrument="guitar" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎸 Guitar</button>
             <button type="button" data-instrument="piano" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎹 Piano <span class="text-[9px] font-mono opacity-80">Soon</span></button>
             <button type="button" data-instrument="harmonium" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🪗 Harmonium <span class="text-[9px] font-mono opacity-80">Soon</span></button>
             <button type="button" data-instrument="bass" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext opacity-75">🎸 Bass <span class="text-[9px] font-mono opacity-80">Soon</span></button>
@@ -2103,6 +2109,74 @@
       { name: 'E4', hz: 329.63 },
       { name: 'A4', hz: 440.00 }
     ];
+    const GUITAR_OPEN_STRING_HZ = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63];
+    const GUITAR_TUNER_TARGETS = [
+      { name: 'E2', hz: 82.41 },
+      { name: 'A2', hz: 110.00 },
+      { name: 'D3', hz: 146.83 },
+      { name: 'G3', hz: 196.00 },
+      { name: 'B3', hz: 246.94 },
+      { name: 'E4', hz: 329.63 }
+    ];
+    const BASS_TUNER_TARGETS = [
+      { name: 'E1', hz: 41.20 },
+      { name: 'A1', hz: 55.00 },
+      { name: 'D2', hz: 73.42 },
+      { name: 'G2', hz: 98.00 }
+    ];
+    const GUITAR_CHORD_LIBRARY = {
+      'C':     { frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], notes: 'C3 · E3 · G3 · C4 · E4' },
+      'Cmaj7': { frets: [-1, 3, 2, 0, 0, 0], fingers: [0, 3, 2, 0, 0, 0], notes: 'C3 · E3 · G3 · B3 · E4' },
+      'C7':    { frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], notes: 'C3 · E3 · Bb3 · C4 · E4' },
+      'Cadd9': { frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], notes: 'C3 · E3 · G3 · D4 · G4' },
+      'G':     { frets: [3, 2, 0, 0, 0, 3],  fingers: [2, 1, 0, 0, 0, 3], notes: 'G2 · B2 · D3 · G3 · B3 · G4' },
+      'G6':    { frets: [3, 2, 0, 0, 0, 0],  fingers: [2, 1, 0, 0, 0, 0], notes: 'G2 · B2 · D3 · G3 · B3 · E4' },
+      'G7':    { frets: [3, 2, 0, 0, 0, 1],  fingers: [3, 2, 0, 0, 0, 1], notes: 'G2 · B2 · D3 · G3 · B3 · F4' },
+      'Am':    { frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], notes: 'A2 · E3 · A3 · C4 · E4' },
+      'Am7':   { frets: [-1, 0, 2, 0, 1, 0], fingers: [0, 0, 2, 0, 1, 0], notes: 'A2 · E3 · G3 · C4 · E4' },
+      'F':     { frets: [1, 3, 3, 2, 1, 1],  fingers: [1, 3, 4, 2, 1, 1], notes: 'F2 · C3 · F3 · A3 · C4 · F4' },
+      'Fmaj7': { frets: [-1, -1, 3, 2, 1, 0], fingers: [0, 0, 3, 2, 1, 0], notes: 'F3 · A3 · C4 · E4' },
+      'Dm':    { frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1], notes: 'D3 · A3 · D4 · F4' },
+      'Dm7':   { frets: [-1, -1, 0, 2, 1, 1], fingers: [0, 0, 0, 2, 1, 1], notes: 'D3 · A3 · C4 · F4' },
+      'Em':    { frets: [0, 2, 2, 0, 0, 0],  fingers: [0, 2, 3, 0, 0, 0], notes: 'E2 · B2 · E3 · G3 · B3 · E4' },
+      'Em7':   { frets: [0, 2, 2, 0, 3, 0],  fingers: [0, 1, 2, 0, 3, 0], notes: 'E2 · B2 · E3 · G3 · D4 · E4' },
+      'D':     { frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], notes: 'D3 · A3 · D4 · F#4' },
+      'D7':    { frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], notes: 'D3 · A3 · C4 · F#4' },
+      'Dsus4': { frets: [-1, -1, 0, 2, 3, 3], fingers: [0, 0, 0, 1, 2, 3], notes: 'D3 · A3 · D4 · G4' },
+      'A':     { frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], notes: 'A2 · E3 · A3 · C#4 · E4' },
+      'A7':    { frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 1, 0, 2, 0], notes: 'A2 · E3 · G3 · C#4 · E4' },
+      'E':     { frets: [0, 2, 2, 1, 0, 0],  fingers: [0, 2, 3, 1, 0, 0], notes: 'E2 · B2 · E3 · G#3 · B3 · E4' },
+      'E7':    { frets: [0, 2, 0, 1, 0, 0],  fingers: [0, 2, 0, 1, 0, 0], notes: 'E2 · B2 · D3 · G#3 · B3 · E4' },
+      'Bm':    { frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], notes: 'B2 · F#3 · B3 · D4 · F#4' },
+      'Bb':    { frets: [-1, 1, 3, 3, 3, 1], fingers: [0, 1, 2, 3, 4, 1], notes: 'Bb2 · F3 · Bb3 · D4 · F4' },
+      'F#m':   { frets: [2, 4, 4, 2, 2, 2],  fingers: [1, 3, 4, 1, 1, 1], notes: 'F#2 · C#3 · F#3 · A3 · C#4 · F#4' }
+    };
+    function getActiveOpenStringHz() {
+      return (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar')
+        ? GUITAR_OPEN_STRING_HZ
+        : OPEN_STRING_HZ;
+    }
+    let tunerInstrumentOverride = null;
+    function getDefaultTunerInstrument() {
+      try {
+        const saved = localStorage.getItem('qcoach_active_instrument_v1');
+        if (saved === 'ukulele' || saved === 'guitar' || saved === 'bass') return saved;
+        if (saved) return 'guitar'; // Piano / Harmonium / Vocals default to Guitar
+      } catch (e) {}
+      return 'guitar'; // Guest default: Guitar (most popular)
+    }
+    function getActiveTunerInstrument() {
+      return tunerInstrumentOverride || getDefaultTunerInstrument();
+    }
+    function getActiveTunerTargets() {
+      const ti = getActiveTunerInstrument();
+      if (ti === 'bass') return BASS_TUNER_TARGETS;
+      if (ti === 'ukulele') return TUNER_TARGETS;
+      return GUITAR_TUNER_TARGETS;
+    }
+    function formatFretCode(frets) {
+      return (frets || []).map(f => (f < 0 ? '×' : String(f))).join('-');
+    }
 
     const DEFAULT_SONGS = [
       {
@@ -4688,6 +4762,11 @@
 
     function getChordData(chordName) {
       const base = (chordName || 'C').replace(/(maj7|m7|7|6)$/, '');
+      if (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar') {
+        if (GUITAR_CHORD_LIBRARY[chordName]) return GUITAR_CHORD_LIBRARY[chordName];
+        if (GUITAR_CHORD_LIBRARY[base]) return GUITAR_CHORD_LIBRARY[base];
+        return GUITAR_CHORD_LIBRARY['C'];
+      }
       if (state.highChordVoicing) {
         if (HIGH_CHORD_LIBRARY[chordName]) return HIGH_CHORD_LIBRARY[chordName];
         if (HIGH_CHORD_LIBRARY[base]) return HIGH_CHORD_LIBRARY[base];
@@ -5671,17 +5750,20 @@
       if (state.musicMuted || state.musicVol <= 0.01) return;
       const ctx = ensureAudioContext();
       const chord = getChordData(chordName);
-      const indices = direction === 'U' ? [3, 2, 1, 0] : [0, 1, 2, 3];
+      const openHz = getActiveOpenStringHz();
+      const nStr = Math.min(chord.frets.length, openHz.length);
+      const indices = [];
+      for (let i = 0; i < nStr; i++) indices.push(direction === 'U' ? (nStr - 1 - i) : i);
       const now = ctx.currentTime;
-      const stagger = direction === 'U' ? 0.014 : 0.022;
+      const stagger = direction === 'U' ? 0.014 : 0.020;
 
       indices.forEach((stringIdx, orderIdx) => {
         const fret = chord.frets[stringIdx];
-        if (fret < 0) return;
-        const baseHz = OPEN_STRING_HZ[stringIdx];
+        if (fret === undefined || fret < 0) return;
+        const baseHz = openHz[stringIdx];
         const freq = baseHz * Math.pow(2, fret / 12);
         const startAt = now + orderIdx * stagger;
-        const vel = (direction === 'U' ? 0.72 : 0.95) * (1 - orderIdx * 0.05);
+        const vel = (direction === 'U' ? 0.72 : 0.95) * (1 - orderIdx * 0.04);
         playRealisticNote(freq, startAt, Math.max(0.7, durationSec), vel);
       });
     }
@@ -5696,7 +5778,8 @@
     }
 
     function playSingleStringTone(stringName) {
-      const target = TUNER_TARGETS.find(t => t.name === stringName) || TUNER_TARGETS[3];
+      const targets = getActiveTunerTargets();
+      const target = targets.find(t => t.name === stringName) || targets[targets.length - 1];
       const ctx = ensureAudioContext();
       const now = ctx.currentTime;
       const buf = getPluckedStringBuffer(ctx, target.hz, 1.6, false);
@@ -6764,7 +6847,8 @@
     function playSingleFretNote(stringIdx, fret, durationSec = 0.72) {
       if (state.musicMuted || state.musicVol <= 0.01) return;
       const ctx = ensureAudioContext();
-      const freq = OPEN_STRING_HZ[stringIdx] * Math.pow(2, fret / 12);
+      const openHz = getActiveOpenStringHz();
+      const freq = (openHz[stringIdx] || openHz[0]) * Math.pow(2, fret / 12);
       playRealisticNote(freq, ctx.currentTime, Math.max(0.65, durationSec), 1.0);
     }
 
@@ -6819,8 +6903,11 @@
       const chord = getChordData(chordName);
       const frets = chord.frets;
       const fingers = chord.fingers;
-      const strings = ['G', 'C', 'E', 'A'];
-      const xPositions = [26, 56, 86, 116];
+      const isGuitar = frets.length === 6;
+      const numStrings = isGuitar ? 6 : 4;
+      const strings = isGuitar ? ['E', 'A', 'D', 'G', 'B', 'e'] : ['G', 'C', 'E', 'A'];
+      const xPositions = isGuitar ? [24, 51, 78, 105, 132, 159] : [26, 56, 86, 116];
+      const viewW = isGuitar ? 183 : 142;
       const topY = 34;
       const fretSpacing = 28;
       const maxFret = Math.max(...frets);
@@ -6830,12 +6917,12 @@
       const numFrets = 4;
       const bottomY = topY + numFrets * fretSpacing;
 
-      let svg = `<svg viewBox="0 0 142 165" class="${sizeClass} h-auto select-none">`;
+      let svg = `<svg viewBox="0 0 ${viewW} 165" class="${sizeClass} h-auto select-none">`;
       if (baseFret > 1) {
-        svg += `<text x="6" y="${topY + 18}" fill="#F59E0B" font-size="10" font-family="JetBrains Mono" font-weight="800">${baseFret}fr</text>`;
+        svg += `<text x="5" y="${topY + 18}" fill="#F59E0B" font-size="10" font-family="JetBrains Mono" font-weight="800">${baseFret}fr</text>`;
       }
 
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < numStrings; i++) {
         const x = xPositions[i];
         svg += `<text x="${x}" y="13" text-anchor="middle" fill="#A1A1AA" font-size="10" font-family="JetBrains Mono" font-weight="700">${strings[i]}</text>`;
         if (frets[i] === 0) {
@@ -6845,20 +6932,21 @@
         }
       }
 
-      svg += `<line x1="${xPositions[0]}" y1="${topY}" x2="${xPositions[3]}" y2="${topY}" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round" />`;
+      svg += `<line x1="${xPositions[0]}" y1="${topY}" x2="${xPositions[numStrings - 1]}" y2="${topY}" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round" />`;
 
       for (let f = 1; f <= numFrets; f++) {
         const y = topY + f * fretSpacing;
-        svg += `<line x1="${xPositions[0]}" y1="${y}" x2="${xPositions[3]}" y2="${y}" stroke="#2C2C2E" stroke-width="2" />`;
+        svg += `<line x1="${xPositions[0]}" y1="${y}" x2="${xPositions[numStrings - 1]}" y2="${y}" stroke="#2C2C2E" stroke-width="2" />`;
       }
 
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < numStrings; i++) {
         const x = xPositions[i];
-        const strokeW = i === 1 ? '2.2' : '1.6';
+        const strokeW = isGuitar ? (2.6 - i * 0.28).toFixed(2) : (i === 1 ? '2.2' : '1.6');
         svg += `<line x1="${x}" y1="${topY}" x2="${x}" y2="${bottomY}" stroke="#71717A" stroke-width="${strokeW}" />`;
       }
 
-      for (let i = 0; i < 4; i++) {
+      const dotR = isGuitar ? 9.5 : 11;
+      for (let i = 0; i < numStrings; i++) {
         const fret = frets[i];
         if (fret > 0) {
           const x = xPositions[i];
@@ -6866,8 +6954,8 @@
           const cy = topY + (relFret - 0.5) * fretSpacing;
           const fingerNum = fingers[i] || '';
           svg += `
-            <circle cx="${x}" cy="${cy}" r="11" fill="${accentColor}" stroke="#121212" stroke-width="2" />
-            <text x="${x}" y="${cy + 4}" text-anchor="middle" fill="#121212" font-size="11" font-family="JetBrains Mono" font-weight="900">${fingerNum}</text>
+            <circle cx="${x}" cy="${cy}" r="${dotR}" fill="${accentColor}" stroke="#121212" stroke-width="2" />
+            <text x="${x}" y="${cy + 3.8}" text-anchor="middle" fill="#121212" font-size="${isGuitar ? 10 : 11}" font-family="JetBrains Mono" font-weight="900">${fingerNum}</text>
           `;
         }
       }
@@ -7090,12 +7178,12 @@
         if (contourHdr) contourHdr.textContent = '🎼 Melody Pitch Contour + Strum Beat Track';
 
         document.getElementById('nowChordName').textContent = nowChordName;
-        document.getElementById('nowFretCode').textContent = `Frets: ${nowData.frets.join('-')}`;
+        document.getElementById('nowFretCode').textContent = `Frets: ${formatFretCode(nowData.frets)}`;
         document.getElementById('nowChordNotes').textContent = nowData.notes;
         document.getElementById('nowFretboardSvgWrap').innerHTML = renderUkuleleFretboardSvg(nowChordName, '#F59E0B', 'w-28 sm:w-40');
 
         document.getElementById('nextChordName').textContent = nextChordName;
-        document.getElementById('nextFretCode').textContent = nextData.frets.join('-');
+        document.getElementById('nextFretCode').textContent = formatFretCode(nextData.frets);
       }
 
       const optRow = document.getElementById('optionalNextFretboardRow');
@@ -10518,11 +10606,26 @@
   }
 ];
 
-    // Dynamically load hosted packs/syllabus.json when served over HTTP(S) (GitHub Pages / Cloudflare Pages)
+    const EMBEDDED_UKULELE_SYLLABUS_BACKUP = {
+      drillLibrary: JSON.parse(JSON.stringify(QCOACH_DRILL_LIBRARY)),
+      guidedUnits: JSON.parse(JSON.stringify(QCOACH_GUIDED_UNITS))
+    };
+
+    // Dynamically load hosted syllabus for the active instrument (Ukulele or Acoustic Guitar)
     async function loadExternalSyllabusIfAvailable() {
       try {
-        if (location.protocol === 'file:' || location.protocol === 'about:' || location.protocol === 'data:') return;
-        const res = await fetch('./packs/syllabus.json', { cache: 'no-store' });
+        const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+        const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined' && QCOACH_INSTRUMENT_PROFILES[inst]) ? QCOACH_INSTRUMENT_PROFILES[inst] : null;
+        const url = (prof && prof.syllabusUrl) ? prof.syllabusUrl : './packs/syllabus.json';
+        if (location.protocol === 'file:' || location.protocol === 'about:' || location.protocol === 'data:') {
+          if (inst === 'ukulele') {
+            QCOACH_DRILL_LIBRARY = JSON.parse(JSON.stringify(EMBEDDED_UKULELE_SYLLABUS_BACKUP.drillLibrary));
+            QCOACH_GUIDED_UNITS = JSON.parse(JSON.stringify(EMBEDDED_UKULELE_SYLLABUS_BACKUP.guidedUnits));
+            if (typeof renderLearnPathView === 'function') renderLearnPathView();
+          }
+          return;
+        }
+        const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.drillLibrary && Array.isArray(data.guidedUnits) && data.guidedUnits.length) {
@@ -10552,12 +10655,13 @@
         const prevVol = state.musicVol;
         state.musicMuted = false;
         if (state.musicVol < 0.35) state.musicVol = 0.65;
-        [0, 1, 2, 3].forEach((sIdx, idx) => {
+        ch.frets.forEach((f, sIdx) => {
+          if (f < 0) return;
           setTimeout(() => {
             if (typeof playSingleFretNote === 'function') {
-              playSingleFretNote(sIdx, Math.max(0, ch.frets[sIdx] || 0), 1.15);
+              playSingleFretNote(sIdx, f, 1.15);
             }
-          }, idx * 38);
+          }, sIdx * 34);
         });
         setTimeout(() => {
           state.musicMuted = prevMuted;
@@ -10633,7 +10737,7 @@
     // 🎸 Multi-Instrument Architecture Foundation (v6.5 — Ukulele live; Guitar/Piano/Harmonium/Bass/Vocals ready to plug in)
     const QCOACH_INSTRUMENT_PROFILES = {
       ukulele:   { id: 'ukulele',   label: 'Concert Ukulele', status: 'active',  tuning: ['G4','C4','E4','A4'], minHz: 185, maxHz: 1050, syllabusUrl: './packs/syllabus.json' },
-      guitar:    { id: 'guitar',    label: 'Acoustic Guitar', status: 'planned', tuning: ['E2','A2','D3','G3','B3','E4'], minHz: 75, maxHz: 1200, syllabusUrl: './packs/syllabus_guitar.json' },
+      guitar:    { id: 'guitar',    label: 'Acoustic Guitar', status: 'active',  tuning: ['E2','A2','D3','G3','B3','E4'], minHz: 70, maxHz: 1200, syllabusUrl: './packs/syllabus_guitar.json' },
       piano:     { id: 'piano',     label: 'Worship Piano',   status: 'planned', tuning: ['C2','C6'], minHz: 60, maxHz: 2100, syllabusUrl: './packs/syllabus_piano.json' },
       harmonium: { id: 'harmonium', label: 'Harmonium',       status: 'planned', tuning: ['C3','C6'], minHz: 120, maxHz: 1500, syllabusUrl: './packs/syllabus_harmonium.json' },
       bass:      { id: 'bass',      label: '4-String Bass',   status: 'planned', tuning: ['E1','A1','D2','G2'], minHz: 38, maxHz: 420, syllabusUrl: './packs/syllabus_bass.json' },
@@ -13577,9 +13681,14 @@
       rms = Math.sqrt(rms / size);
       if (rms < 0.010) return { hz: -1, clarity: 0, rms };
 
-      // Restrict lag search strictly to Ukulele range: 145 Hz (flat Low G) to 720 Hz (up to E5/F5 sight-reading)
-      const minLag = Math.max(16, Math.floor(sampleRate / 720));
-      const maxLag = Math.min(Math.floor(size / 2), Math.ceil(sampleRate / 145));
+      // Restrict lag search to active tuner/instrument range (Bass: 36–420 Hz; Guitar: 70–1100 Hz; Ukulele: 145–720 Hz)
+      const activeTunerInst = (state.activeTab === 'tuner' && typeof getActiveTunerInstrument === 'function')
+        ? getActiveTunerInstrument()
+        : (typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele');
+      const minHz = activeTunerInst === 'bass' ? 36 : (activeTunerInst === 'guitar' ? 70 : 145);
+      const maxHz = activeTunerInst === 'bass' ? 420 : (activeTunerInst === 'guitar' ? 1100 : 720);
+      const minLag = Math.max(16, Math.floor(sampleRate / maxHz));
+      const maxLag = Math.min(Math.floor(size / 2), Math.ceil(sampleRate / minHz));
 
       const nsdf = new Float32Array(maxLag + 2);
       let globalMax = -1;
@@ -13653,11 +13762,12 @@
 
     function updateTunerDisplayWithHz(detectedHz, opts = {}) {
       const { isHeld = false } = opts;
-      let closest = TUNER_TARGETS[0];
+      const activeTargets = getActiveTunerTargets();
+      let closest = activeTargets[0];
       let minCentsAbs = Infinity;
       let signedCents = 0;
 
-      TUNER_TARGETS.forEach(t => {
+      activeTargets.forEach(t => {
         const cents = 1200 * Math.log2(detectedHz / t.hz);
         if (Math.abs(cents) < minCentsAbs) {
           minCentsAbs = Math.abs(cents);
@@ -13730,7 +13840,8 @@
 
     function updateTunerSimFrequency() {
       if (!state.tunerSimOsc || !state.audioCtx) return;
-      const target = TUNER_TARGETS.find(t => t.name === state.tunerSimString) || TUNER_TARGETS[3];
+      const targets = getActiveTunerTargets();
+      const target = targets.find(t => t.name === state.tunerSimString) || targets[0];
       const cents = Number(state.tunerSimCentsOffset || 0);
       const liveHz = target.hz * Math.pow(2, cents / 1200);
       state.tunerSimOsc.frequency.setValueAtTime(liveHz, state.audioCtx.currentTime);
@@ -15884,6 +15995,35 @@
       document.querySelectorAll('.settings-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchSettingsTab(btn.getAttribute('data-settings-tab')));
       });
+      function syncInstrumentUi(reloadSyllabus = false) {
+        const activeId = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+        const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined' && QCOACH_INSTRUMENT_PROFILES[activeId])
+          ? QCOACH_INSTRUMENT_PROFILES[activeId]
+          : { id: 'ukulele', label: 'Concert Ukulele' };
+        const rEl = document.getElementById('activeInstrumentReadout');
+        if (rEl) rEl.textContent = prof.label;
+
+        document.querySelectorAll('.instrument-select-btn').forEach(b => {
+          const bid = b.getAttribute('data-instrument');
+          const bp = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined') ? QCOACH_INSTRUMENT_PROFILES[bid] : null;
+          const isSel = bid === activeId;
+          const isPlanned = bp && bp.status !== 'active';
+          b.className = isSel
+            ? 'instrument-select-btn py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow'
+            : `instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext${isPlanned ? ' opacity-75' : ''}`;
+        });
+
+        tunerInstrumentOverride = null;
+        if (typeof syncTunerInstrumentUi === 'function') syncTunerInstrumentUi();
+
+        if (typeof renderFretboardStage === 'function') renderFretboardStage();
+        if (reloadSyllabus && typeof loadExternalSyllabusIfAvailable === 'function') {
+          loadExternalSyllabusIfAvailable();
+        } else if (typeof renderLearnPathView === 'function') {
+          renderLearnPathView();
+        }
+      }
+
       document.querySelectorAll('.instrument-select-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const instId = btn.getAttribute('data-instrument');
@@ -15894,11 +16034,45 @@
             return;
           }
           try { localStorage.setItem('qcoach_active_instrument_v1', instId); } catch (e) {}
-          const rEl = document.getElementById('activeInstrumentReadout');
-          if (rEl) rEl.textContent = prof.label;
-          showToast(`Instrument set to ${prof.label}`, 'success');
+          syncInstrumentUi(true);
+          showToast(`Switched to ${prof.label}`, 'success');
         });
       });
+      function syncTunerInstrumentUi() {
+        const ti = getActiveTunerInstrument();
+        document.querySelectorAll('.tuner-inst-btn').forEach(b => {
+          const isSel = b.getAttribute('data-tuner-inst') === ti;
+          b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+          b.className = isSel
+            ? 'tuner-inst-btn px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500 text-black transition'
+            : 'tuner-inst-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold text-qmuted hover:text-qtext transition';
+        });
+        document.getElementById('tunerUkeGModeWrap')?.classList.toggle('hidden', ti !== 'ukulele');
+        const badge = document.getElementById('tunerTuningBadge');
+        if (badge) {
+          badge.classList.toggle('hidden', ti === 'ukulele');
+          badge.textContent = ti === 'bass' ? 'E-A-D-G' : 'E-A-D-G-B-E';
+        }
+        const detStr = document.getElementById('tunerDetectedString');
+        if (detStr && !state.tunerActive) {
+          detStr.textContent = ti === 'bass' ? 'E1' : (ti === 'ukulele' ? 'G4' : 'E2');
+        }
+        if (typeof tunerPluckState !== 'undefined') {
+          tunerPluckState.isHolding = false;
+          tunerPluckState.samples = [];
+          tunerPluckState.smoothedHz = 0;
+        }
+      }
+
+      document.querySelectorAll('.tuner-inst-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tunerInstrumentOverride = btn.getAttribute('data-tuner-inst');
+          syncTunerInstrumentUi();
+        });
+      });
+
+      syncInstrumentUi(false);
+      syncTunerInstrumentUi();
       document.getElementById('btnCloseSettingsDrawer').addEventListener('click', () => {
         settingsModal.classList.add('hidden');
       });
