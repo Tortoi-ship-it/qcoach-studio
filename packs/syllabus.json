@@ -8,7 +8,7 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Grade 1 · Foundation (RSL / VCM)",
+      "badge": "Grade 1 · Novice",
       "title": "Open Chords (C, Am, F, G), Down-Strum Pulse & C Major Scale",
       "goal": "Establish clean 1–3 finger open chords, steady quarter-note down-strums, and a 1-octave C Major scale.",
       "lessonIds": [
@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Strummer (RSL / VCM)",
+      "badge": "Grade 2 · Groove Builder",
       "title": "G Major Triangle, 8th-Note Strumming, 3/4 Waltz & Island Groove",
       "goal": "Lock in the 3-finger G triangle, anchor switches (C ↔ G), 8th-note down-up motion, 3/4 Waltz, and Island groove.",
       "lessonIds": [
@@ -42,7 +42,7 @@
     },
     {
       "unit": 3,
-      "badge": "Grade 3 · Rhythm Player (RSL / VCM)",
+      "badge": "Grade 3 · Rhythm Player",
       "title": "Minor & 7th Chords (Dm, Em, D, A, G7), Key of G & Pentatonic Melody",
       "goal": "Expand into Keys of G and D, ballad syncopation, split-bar changes, and pentatonic melodic phrasing.",
       "lessonIds": [
@@ -59,7 +59,7 @@
     },
     {
       "unit": 4,
-      "badge": "Grade 4 · Groove Specialist (RSL / VCM)",
+      "badge": "Grade 4 · Groove Specialist",
       "title": "Compound 6/8 Meter, Keherwa, Dadra & Split-Bar Fluency",
       "goal": "Command 6/8 compound grooves, Indian worship taals (Keherwa & Dadra), and 2-chords-per-bar transitions.",
       "lessonIds": [
@@ -76,7 +76,7 @@
     },
     {
       "unit": 5,
-      "badge": "Grade 5 · Band Player (RSL / VCM)",
+      "badge": "Grade 5 · Band Player",
       "title": "Partial & Full Barre Chords (Bb, Bm), Key of D & Percussive Chucks",
       "goal": "Master buzz-free Bb and Bm barre shapes, percussive palm chucks, and driving 16th-note band energy.",
       "lessonIds": [
@@ -93,7 +93,7 @@
     },
     {
       "unit": 6,
-      "badge": "Grade 6 · Worship Leader (RSL / VCM)",
+      "badge": "Grade 6 · Worship Leader",
       "title": "4-String Arpeggios, Travis/PIMA Fingerpicking & Live Transposition",
       "goal": "Play fluent 4-string arpeggios, Travis fingerpicking, ear-guided cadences, and live 3-key transposition.",
       "lessonIds": [
@@ -110,7 +110,7 @@
     },
     {
       "unit": 7,
-      "badge": "Grade 7 · Concert Virtuoso (RSL / VCM)",
+      "badge": "Grade 7 · Worship Arranger",
       "title": "Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
       "goal": "Combine harmony and vocal melody in solo chord-melody style while sight-reading treble staff notation.",
       "lessonIds": [
@@ -127,7 +127,7 @@
     },
     {
       "unit": 8,
-      "badge": "Grade 8 · Maestro / Diploma (RSL / VCM)",
+      "badge": "Grade 8 · Maestro",
       "title": "Syncopated Riffs, Extended Color Voicings, Modulation & Full Notation",
       "goal": "Deliver concert-grade worship arrangements with extended voicings, live modulations, and full notation literacy.",
       "lessonIds": [
@@ -1087,7 +1087,7 @@
       },
       {
         "id": "drill-sc-waltz-riff",
-        "title": "3/4 Waltz Melody Riff (Virtuoso)",
+        "title": "3/4 Waltz Melody Riff (Worship Arranger)",
         "tier": "expert",
         "badge": "🏆 Level 7",
         "desc": "Weave single-note melody fills between 3/4 worship chords in concert timing.",
@@ -1205,7 +1205,7 @@
         "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff for Concert Ukulele (score ≥ 90% to unlock Concert Virtuoso).",
+        "desc": "Read real notes on the 5-line treble clef staff for Concert Ukulele (score ≥ 90% to unlock Worship Arranger).",
         "chords": [
           "C",
           "F",
@@ -1314,7 +1314,7 @@
         "title": "Milestone 7: How Great Thou Art (Concert)",
         "tier": "expert",
         "badge": "Unit 7 Exam",
-        "desc": "Concert Virtuoso exam combining dynamic ballad phrasing, clean switches, and melodic control.",
+        "desc": "Worship Arranger exam combining dynamic ballad phrasing, clean switches, and melodic control.",
         "bpm": 76,
         "tip": "Build gently from verse into a full, resonant chorus without rushing Beat 1."
       },
@@ -1330,5 +1330,5 @@
       }
     ]
   },
-  "standardRef": "RSL / VCM / Trinity Graded Ukulele (Grades 1–8)"
+  "standardRef": "/ / Graded Ukulele (Grades 1–8)"
 }

@@ -8,7 +8,7 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Grade 1 · Initial / Foundation (Trinity / ABRSM)",
+      "badge": "Grade 1 · Novice",
       "title": "C Major Scale (1-Octave), White-Key Triads (C, Am, F, G) & Pulse",
       "goal": "Master 5-finger thumb-under C Major scale, root-position white-key triads, and steady quarter-note pulse.",
       "lessonIds": [
@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Elementary (Trinity / ABRSM)",
+      "badge": "Grade 2 · Groove Builder",
       "title": "Chord Inversions, Sustain Pedal Control, 3/4 Waltz & Smooth Voice-Leading",
       "goal": "Connect C, G, F, and Am smoothly with 1st/2nd inversions, clean pedal refreshes, and flowing 3/4 accompaniment.",
       "lessonIds": [
@@ -42,7 +42,7 @@
     },
     {
       "unit": 3,
-      "badge": "Grade 3 · Lower Intermediate (Trinity / ABRSM)",
+      "badge": "Grade 3 · Rhythm Player",
       "title": "First Sharp Keys (G & D Major), Minor Triads, Broken Chords & 8th-Note Flow",
       "goal": "Navigate F# and C# black keys cleanly, master Dm/Em/D/A triads, broken-chord arpeggios, and pentatonic phrasing.",
       "lessonIds": [
@@ -59,7 +59,7 @@
     },
     {
       "unit": 4,
-      "badge": "Grade 4 · Intermediate (Trinity / ABRSM)",
+      "badge": "Grade 4 · Groove Specialist",
       "title": "Syncopated Worship Comping, Dominant 7ths & Compound 6/8 Meter",
       "goal": "Master dominant 7th turnarounds (G7, E7), ballad syncopation, Keherwa 8-beat, and rolling 6/8 Dadra flow.",
       "lessonIds": [
@@ -76,7 +76,7 @@
     },
     {
       "unit": 5,
-      "badge": "Grade 5 · Upper Intermediate (Trinity / ABRSM)",
+      "badge": "Grade 5 · Band Player",
       "title": "Flat & Sharp Keys (Bb, Bm), Left-Hand Octaves & Two-Hand Arpeggios",
       "goal": "Command flat/sharp key signatures (Bb, Bm), full left-hand 1-5-8 arpeggios, and tight staccato band comping.",
       "lessonIds": [
@@ -93,7 +93,7 @@
     },
     {
       "unit": 6,
-      "badge": "Grade 6 · Advanced I (Trinity / ABRSM)",
+      "badge": "Grade 6 · Worship Leader",
       "title": "Two-Hand Independence, Ear Cadences, Driving 16ths & Live Transposition",
       "goal": "Combine alternating two-hand patterns, driving band comping, ear-training cadences, and live 3-key transposition.",
       "lessonIds": [
@@ -110,7 +110,7 @@
     },
     {
       "unit": 7,
-      "badge": "Grade 7 · Advanced II (Trinity / ABRSM)",
+      "badge": "Grade 7 · Worship Arranger",
       "title": "Right-Hand Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
       "goal": "Voice vocal melodies on the top finger over inner harmony while sight-reading treble staff notation fluently.",
       "lessonIds": [
@@ -127,7 +127,7 @@
     },
     {
       "unit": 8,
-      "badge": "Grade 8 · Diploma / Maestro (Trinity / ABRSM)",
+      "badge": "Grade 8 · Maestro",
       "title": "Extended Jazz-Worship Voicings (maj7/add9), Modulation & Full Notation",
       "goal": "Perform concert-grade worship piano with lush 7th/9th voicings, live modulations, 6/8 sweeps, and full notation.",
       "lessonIds": [
@@ -1039,7 +1039,7 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep your left hand sustaining the chord foundation while the right hand adds gentle motion."
+        "tip": "Keep your left hand sustaining the chord Novice while the right hand adds gentle motion."
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1087,7 +1087,7 @@
       },
       {
         "id": "drill-sc-waltz-riff",
-        "title": "3/4 Waltz Melody Riff (Virtuoso)",
+        "title": "3/4 Waltz Melody Riff (Worship Arranger)",
         "tier": "expert",
         "badge": "🏆 Level 7",
         "desc": "Weave single-note melody fills between 3/4 worship chords in concert timing.",
@@ -1205,7 +1205,7 @@
         "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff on Worship Piano (score ≥ 90% to unlock Concert Pianist).",
+        "desc": "Read real notes on the 5-line treble clef staff on Worship Piano (score ≥ 90% to unlock Worship Arranger).",
         "chords": [
           "C",
           "F",
@@ -1314,7 +1314,7 @@
         "title": "Milestone 7: How Great Thou Art (Concert)",
         "tier": "expert",
         "badge": "Unit 7 Exam",
-        "desc": "Concert Virtuoso exam combining dynamic ballad phrasing, clean switches, and melodic control.",
+        "desc": "Worship Arranger exam combining dynamic ballad phrasing, clean switches, and melodic control.",
         "bpm": 76,
         "tip": "Build gently from verse into a full, resonant chorus without rushing Beat 1."
       },
@@ -1331,5 +1331,5 @@
     ]
   },
   "instrument": "piano",
-  "standardRef": "Trinity College London / ABRSM Graded Piano (Grades 1–8)"
+  "standardRef": "College London / Graded Piano (Grades 1–8)"
 }

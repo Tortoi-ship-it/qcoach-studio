@@ -8,7 +8,7 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Grade 1 · Foundation (Diatonic Level 1)",
+      "badge": "Grade 1 · Novice",
       "title": "Diaphragm Breathing, Blow C (+4+5+6), Draw G (-2-3-4) & Single-Note Purity",
       "goal": "Develop relaxed diaphragm airflow, warm Blow/Draw chords, quarter-note pulse, and clean single-hole tone.",
       "lessonIds": [
@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Elementary (Diatonic Level 2)",
+      "badge": "Grade 2 · Groove Builder",
       "title": "C Major Scale (+4 to +7), Smooth Blow/Draw Switches & 3/4 Hymn Flow",
       "goal": "Master the full middle-octave C Major scale (including the Hole 7 reversal), Blow/Draw switches, and 3/4 Waltz.",
       "lessonIds": [
@@ -42,7 +42,7 @@
     },
     {
       "unit": 3,
-      "badge": "Grade 3 · Intermediate I (Diatonic Level 3)",
+      "badge": "Grade 3 · Rhythm Player",
       "title": "Pentatonic Worship Melodies, Minor Moods (Dm, Em) & 8th-Note Breath Motion",
       "goal": "Shape lyrical worship pentatonic phrases, alternate Draw Dm and Blow Em smoothly, and articulate 8th-note motion.",
       "lessonIds": [
@@ -59,7 +59,7 @@
     },
     {
       "unit": 4,
-      "badge": "Grade 4 · Intermediate II (Diatonic Level 4)",
+      "badge": "Grade 4 · Groove Specialist",
       "title": "Rhythmic Chugging, Keherwa 8-Beat, 6/8 Dadra & Ballad Syncopation",
       "goal": "Use crisp tongue-articulated chugging and flowing 6/8 breath waves for Indian gospel and contemporary worship.",
       "lessonIds": [
@@ -76,7 +76,7 @@
     },
     {
       "unit": 5,
-      "badge": "Grade 5 · Upper Intermediate (Diatonic Level 5)",
+      "badge": "Grade 5 · Band Player",
       "title": "Expressive Draw Control, Upper Register (Holes 6–8) & Cross-Harp Feel",
       "goal": "Control sustained Draw intonation, navigate upper-register Blow/Draw reversals, and drive band chugging.",
       "lessonIds": [
@@ -93,7 +93,7 @@
     },
     {
       "unit": 6,
-      "badge": "Grade 6 · Advanced I (Diatonic Level 6)",
+      "badge": "Grade 6 · Worship Leader",
       "title": "Blow/Draw Arpeggios, Alternating Chord-Melody & Ear Mastery",
       "goal": "Play fluent broken-chord runs, blend single-hole melodies with 2-hole harmonies, and adapt keys by ear.",
       "lessonIds": [
@@ -110,7 +110,7 @@
     },
     {
       "unit": 7,
-      "badge": "Grade 7 · Advanced II (Diatonic Level 7)",
+      "badge": "Grade 7 · Worship Arranger",
       "title": "Lyrical Melodic Fills, Solo Harmonica Style & Treble Staff Sight-Reading",
       "goal": "Weave expressive single-hole fills into solo worship arrangements while sight-reading treble staff notation.",
       "lessonIds": [
@@ -127,7 +127,7 @@
     },
     {
       "unit": 8,
-      "badge": "Grade 8 · Diploma / Maestro (Diatonic Level 8)",
+      "badge": "Grade 8 · Maestro",
       "title": "Maestro Breath Grooves, Cupped Vibrato Voicings & Full Notation",
       "goal": "Perform concert-grade worship harmonica with dynamic hand vibrato, live key adaptation, and full notation.",
       "lessonIds": [
@@ -1087,7 +1087,7 @@
       },
       {
         "id": "drill-sc-waltz-riff",
-        "title": "3/4 Waltz Melody Riff (Virtuoso)",
+        "title": "3/4 Waltz Melody Riff (Worship Arranger)",
         "tier": "expert",
         "badge": "🏆 Level 7",
         "desc": "Weave lyrical single-hole fills between 3/4 worship chords in concert timing.",
@@ -1205,7 +1205,7 @@
         "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff for Concert Harmonica (score ≥ 90% to unlock Concert Virtuoso).",
+        "desc": "Read real notes on the 5-line treble clef staff for Concert Harmonica (score ≥ 90% to unlock Worship Arranger).",
         "chords": [
           "C",
           "F",
@@ -1314,7 +1314,7 @@
         "title": "Milestone 7: How Great Thou Art (Concert)",
         "tier": "expert",
         "badge": "Unit 7 Exam",
-        "desc": "Concert Virtuoso exam combining dynamic ballad phrasing, clean switches, and melodic control.",
+        "desc": "Worship Arranger exam combining dynamic ballad phrasing, clean switches, and melodic control.",
         "bpm": 76,
         "tip": "Build gently from verse into a full, resonant chorus without rushing Beat 1."
       },

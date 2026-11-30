@@ -8,7 +8,7 @@
   "guidedUnits": [
     {
       "unit": 1,
-      "badge": "Grade 1 · Foundation (Trinity / RSL)",
+      "badge": "Grade 1 · Novice",
       "title": "First Open Chords (Em, G, C, D), Quarter-Note Pulse & Open C Scale",
       "goal": "Play clean 6-string open chords (Em, G, C, D), steady down-strums, and a 1-octave open C Major scale.",
       "lessonIds": [
@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Elementary (Trinity / RSL)",
+      "badge": "Grade 2 · Groove Builder",
       "title": "Open D, Am & 8th-Note Strumming, 3/4 Waltz & C ↔ G Switches",
       "goal": "Master open D and Am, fluid 8th-note down-up strumming, 3/4 Waltz, and clean chord transitions.",
       "lessonIds": [
@@ -42,7 +42,7 @@
     },
     {
       "unit": 3,
-      "badge": "Grade 3 · Intermediate I (Trinity / RSL)",
+      "badge": "Grade 3 · Rhythm Player",
       "title": "Keys of G & D (Dm, A, G7), Island Syncopation & Pentatonic Melody",
       "goal": "Control syncopated Island/Ballad strumming, Keys of G & D open chords, split bars, and pentatonic lead lines.",
       "lessonIds": [
@@ -59,7 +59,7 @@
     },
     {
       "unit": 4,
-      "badge": "Grade 4 · Intermediate II (Trinity / RSL)",
+      "badge": "Grade 4 · Groove Specialist",
       "title": "First Barre Foundations (F Major), 6/8 Feel & Percussive Palm-Mute",
       "goal": "Introduce full 6-string F barre mechanics, compound 6/8 rolling grooves, and Keherwa/Dadra percussive feel.",
       "lessonIds": [
@@ -76,7 +76,7 @@
     },
     {
       "unit": 5,
-      "badge": "Grade 5 · Upper Intermediate (Trinity / RSL)",
+      "badge": "Grade 5 · Band Player",
       "title": "A-Shape & Minor Barres (Bb, Bm), Driving Chucks & Key of D",
       "goal": "Achieve buzz-free A-shape and minor barre fluency (Bb, Bm), tight 16th-note chucks, and Key of D control.",
       "lessonIds": [
@@ -93,7 +93,7 @@
     },
     {
       "unit": 6,
-      "badge": "Grade 6 · Advanced I (Trinity / RSL)",
+      "badge": "Grade 6 · Worship Leader",
       "title": "Fingerstyle P-I-M-A Arpeggios, Travis Picking & Live Transposition",
       "goal": "Coordinate alternating thumb bass (E-A-D) with treble melody strings (G-B-e) and transpose live across 3 keys.",
       "lessonIds": [
@@ -110,7 +110,7 @@
     },
     {
       "unit": 7,
-      "badge": "Grade 7 · Advanced II (Trinity / RSL)",
+      "badge": "Grade 7 · Worship Arranger",
       "title": "Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
       "goal": "Weave single-note fills into acoustic accompaniment, play solo chord-melody, and sight-read treble staff notation.",
       "lessonIds": [
@@ -127,7 +127,7 @@
     },
     {
       "unit": 8,
-      "badge": "Grade 8 · Diploma / Maestro (Trinity / RSL)",
+      "badge": "Grade 8 · Maestro",
       "title": "Concert Fingerstyle, Extended Voicings, Modulation & Full Notation",
       "goal": "Deliver stage-ready acoustic arrangements with extended voicings, live key modulations, and full notation fluency.",
       "lessonIds": [
@@ -1129,7 +1129,7 @@
       },
       {
         "id": "drill-sc-waltz-riff",
-        "title": "3/4 Waltz Melody Riff (Virtuoso)",
+        "title": "3/4 Waltz Melody Riff (Worship Arranger)",
         "tier": "expert",
         "badge": "🏆 Level 7",
         "desc": "Weave single-note melody fills between 3/4 worship chords in concert timing.",
@@ -1247,7 +1247,7 @@
         "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff for Acoustic Guitar (score ≥ 90% to unlock Concert Virtuoso).",
+        "desc": "Read real notes on the 5-line treble clef staff for Acoustic Guitar (score ≥ 90% to unlock Worship Arranger).",
         "chords": [
           "C",
           "F",
@@ -1356,7 +1356,7 @@
         "title": "Milestone 7: How Great Thou Art (Concert)",
         "tier": "expert",
         "badge": "Unit 7 Exam",
-        "desc": "Concert Virtuoso exam combining dynamic ballad phrasing, clean switches, and melodic control.",
+        "desc": "Worship Arranger exam combining dynamic ballad phrasing, clean switches, and melodic control.",
         "bpm": 76,
         "tip": "Build gently from verse into a full, resonant chorus without rushing Beat 1."
       },
@@ -1373,5 +1373,5 @@
     ]
   },
   "instrument": "guitar",
-  "standardRef": "Trinity College London / RSL Acoustic Guitar (Grades 1–8)"
+  "standardRef": "College London / Acoustic Guitar (Grades 1–8)"
 }
