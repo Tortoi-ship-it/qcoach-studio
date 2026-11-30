@@ -5328,7 +5328,27 @@
       return orderedKeys.map(k => byKey.get(k));
     }
 
-    async function saveSongsToIndexedDB() {
+    const IDB_NAME = 'QCoachDB_v7';
+    const IDB_VERSION = 1;
+    let dbInstance = null;
+
+    function initIndexedDB() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('songs')) db.createObjectStore('songs', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('audioBlobs')) db.createObjectStore('audioBlobs', { keyPath: 'songId' });
+          };
+          req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+          req.onerror = () => resolve(null);
+        } catch (err) { resolve(null); }
+      });
+    }
+
+    async function saveSongsToIndexedDB(replaceAll = false) {
       const startTime = performance.now();
       try {
         localStorage.setItem('qcoach_songs_backup_v7', JSON.stringify(state.songs));
@@ -5339,6 +5359,7 @@
       try {
         const tx = dbInstance.transaction(['songs'], 'readwrite');
         const store = tx.objectStore('songs');
+        if (replaceAll) store.clear();
         state.songs.forEach(song => store.put(song));
         tx.oncomplete = () => {
           const elapsed = Math.round(performance.now() - startTime);
@@ -15329,7 +15350,7 @@
               localStorage.removeItem('qcoach_catalog_synced_at_v2');
               localStorage.setItem('qcoach_songbook_scrub_v642', 'done');
             } catch (e) {}
-            await saveSongsToIndexedDB();
+            await saveSongsToIndexedDB(true);
             renderSongbook();
           }
           autoSyncRemoteCatalogQuietly(needsCleanScrub);
