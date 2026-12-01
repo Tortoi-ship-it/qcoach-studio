@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "6.8.3",
-  "updatedAt": "2026-11-30",
+  "schemaVersion": "7.0.0",
+  "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
     "expertStars": 70
@@ -111,8 +111,8 @@
     {
       "unit": 7,
       "badge": "Grade 7 · Worship Arranger",
-      "title": "Right-Hand Melodic Fills, Solo Chord-Melody & Treble Staff Sight-Reading",
-      "goal": "Voice vocal melodies on the top finger over inner harmony while sight-reading treble staff notation fluently.",
+      "title": "Right-Hand Melodic Fills, Solo Chord-Melody & Grand Staff Sight-Reading",
+      "goal": "Voice vocal melodies on the top finger over inner harmony while sight-reading Grand Staff (Treble + Bass) notation.",
       "lessonIds": [
         "drill-sc-melodic-fill",
         "drill-sc-chord-melody",
@@ -233,7 +233,7 @@
         "id": "drill-ch-dm",
         "title": "D Minor & E Minor Triads",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎹 Level 2",
         "desc": "Alternate all-white-key minor chords: Dm (D–F–A) and Em (E–G–B) with steady left-hand roots.",
         "chords": [
           "Dm",
@@ -254,7 +254,7 @@
         "id": "drill-ch-d-a",
         "title": "D Major & A Major (First Black Keys)",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎹 Level 2",
         "desc": "Introduce F# in D Major (D–F#–A) and C# in A Major (A–C#–E) with smooth wrist alignment.",
         "chords": [
           "D",
@@ -275,7 +275,7 @@
         "id": "drill-ch-g7",
         "title": "G7 & E7 Dominant Turnarounds",
         "tier": "intermediate",
-        "badge": "🎸 Color Chords",
+        "badge": "🎹 Color Chords",
         "desc": "Add the 7th color tone: G7 (G–B–D–F) pulling to C, and E7 (E–G#–B–D) pulling to Am.",
         "chords": [
           "G7",
@@ -382,7 +382,7 @@
         "id": "drill-tr-f-g",
         "title": "F ↔ G Worship Lift",
         "tier": "intermediate",
-        "badge": "🎸 Key Milestone",
+        "badge": "🎹 Key Milestone",
         "desc": "Shift cleanly up one whole step between F (F–A–C) and G (G–B–D) with bold left-hand bass roots.",
         "chords": [
           "F",
@@ -403,7 +403,7 @@
         "id": "drill-tr-4chord",
         "title": "C → G → Am → F Worship Anthem",
         "tier": "intermediate",
-        "badge": "🎸 4-Chord Loop",
+        "badge": "🎹 4-Chord Loop",
         "desc": "The universal 4-chord worship progression used in 100+ songs in QCoach.",
         "chords": [
           "C",
@@ -503,7 +503,7 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 80,
-        "tip": "Roll your index finger slightly onto its bony side edge so Bm rings clearly."
+        "tip": "Slide slightly forward toward the black keys so F# (in D and Bm) and C# (in A) fall naturally under finger 3."
       },
       {
         "id": "drill-tr-modulation",
@@ -927,7 +927,7 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Release thumb squeeze for a split second during every chord switch so your hand stays fresh."
+        "tip": "Keep your wrist buoyant and let your hand shift smoothly inward for Bb—never twist your wrist outward."
       }
     ],
     "scales": [
@@ -1067,7 +1067,7 @@
         "id": "drill-sc-arp6-master",
         "title": "6/8 Concert Piano Arpeggio Flow",
         "tier": "expert",
-        "badge": "Concert Pick",
+        "badge": "🎹 Concert Flow",
         "desc": "Liquid 6/8 sweeping arpeggios across two octaves for ballads, hymns, and Indian Dadra.",
         "chords": [
           "G",
@@ -1202,10 +1202,10 @@
       },
       {
         "id": "drill-sr-treble",
-        "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
+        "title": "🎼 Sight-Reading: Grand Staff (Treble + Bass Clef)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff on Worship Piano (score ≥ 90% to unlock Worship Arranger).",
+        "desc": "Read real notes across both Treble (RH) and Bass (LH) clefs on Worship Piano (score ≥ 90% to unlock Worship Arranger).",
         "chords": [
           "C",
           "F",
@@ -1216,7 +1216,7 @@
         "strumCode": "arp4",
         "bpm": 72,
         "sightReadingMode": "staff",
-        "tip": "Lines from bottom to top: E–G–B–D–F. Spaces: F–A–C–E. Middle C sits on the ledger line below."
+        "tip": "Treble lines: E–G–B–D–F (spaces F–A–C–E). Bass lines: G–B–D–F–A (spaces A–C–E–G). Middle C bridges both staves."
       },
       {
         "id": "drill-sr-rhythm-keys",
@@ -1253,7 +1253,7 @@
         "songKey": "amazing grace",
         "title": "Milestone 2: Amazing Grace",
         "tier": "beginner",
-        "badge": "🎸 Unit 2 Exam",
+        "badge": "🎹 Unit 2 Exam",
         "desc": "Score ≥75% in 3/4 Waltz using C, F, and G with live mic listening.",
         "bpm": 70,
         "tip": "Focus on smooth C → F → G transitions right on Beat 1."

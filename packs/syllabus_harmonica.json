@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "6.8.3",
-  "updatedAt": "2026-11-30",
+  "schemaVersion": "7.0.0",
+  "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
     "expertStars": 70
@@ -233,7 +233,7 @@
         "id": "drill-ch-dm",
         "title": "D Minor (-4-5-6) & E Minor (+5+6)",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎵 Level 2",
         "desc": "Alternate Draw 4-5-6 (Dm) and Blow 5-6 (Em) cleanly for expressive worship ballads.",
         "chords": [
           "Dm",
@@ -254,7 +254,7 @@
         "id": "drill-ch-d-a",
         "title": "D (-4) & A (-6) Draw Focus",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎵 Level 2",
         "desc": "Isolate clean Draw -4 (D) and Draw -6 (A) single notes with steady pitch and warm tone.",
         "chords": [
           "D",
@@ -275,7 +275,7 @@
         "id": "drill-ch-g7",
         "title": "G7 (-2-3-4-5) & E7 Turnaround",
         "tier": "intermediate",
-        "badge": "🎸 Color Chords",
+        "badge": "🎵 Color Chords",
         "desc": "Add Hole 5 to your G Draw chord (-2-3-4-5) to create the classic G7 pull back to C (+4+5+6).",
         "chords": [
           "G7",
@@ -382,7 +382,7 @@
         "id": "drill-tr-f-g",
         "title": "F (-5-6) ↔ G (-2-3-4) Draw Glide",
         "tier": "intermediate",
-        "badge": "🎸 Key Milestone",
+        "badge": "🎵 Key Milestone",
         "desc": "Slide smoothly across draw holes from Holes 5-6 down to Holes 2-3-4 on Beat 1.",
         "chords": [
           "F",
@@ -403,7 +403,7 @@
         "id": "drill-tr-4chord",
         "title": "C → G → Am → F Worship Loop",
         "tier": "intermediate",
-        "badge": "🎸 4-Chord Loop",
+        "badge": "🎵 4-Chord Loop",
         "desc": "The universal 4-chord progression played with smooth Blow/Draw breath balance.",
         "chords": [
           "C",
@@ -979,7 +979,7 @@
         "id": "drill-sc-arp",
         "title": "Blow/Draw Worship Arpeggio",
         "tier": "expert",
-        "badge": "🎼 Fingerpick",
+        "badge": "🎵 Breath Flow",
         "desc": "Step smoothly across chord tones (+4, +5, +6, +7) for reflective prayer moments.",
         "chords": [
           "C",
@@ -1001,7 +1001,7 @@
         "id": "drill-sc-travis",
         "title": "Alternating Melody & Chord Flow",
         "tier": "expert",
-        "badge": "🔥 Fingerpick Pro",
+        "badge": "🔥 Reed Flow Pro",
         "desc": "Weave single-hole melody notes with warm 2-hole harmonies for acoustic worship intros.",
         "chords": [
           "G",
@@ -1067,7 +1067,7 @@
         "id": "drill-sc-arp6-master",
         "title": "6/8 Concert Harmonica Arpeggio Flow",
         "tier": "expert",
-        "badge": "Concert Pick",
+        "badge": "🎵 Concert Breath",
         "desc": "Liquid 6/8 sweeping arpeggios across Holes 4–7 for ballads, hymns, and Indian Dadra.",
         "chords": [
           "G",
@@ -1253,7 +1253,7 @@
         "songKey": "amazing grace",
         "title": "Milestone 2: Amazing Grace",
         "tier": "beginner",
-        "badge": "🎸 Unit 2 Exam",
+        "badge": "🎵 Unit 2 Exam",
         "desc": "Score ≥75% in 3/4 Waltz using C, F, and G with live mic listening.",
         "bpm": 70,
         "tip": "Focus on smooth C → F → G transitions right on Beat 1."

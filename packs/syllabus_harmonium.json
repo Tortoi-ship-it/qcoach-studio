@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "6.8.3",
+  "schemaVersion": "7.0.0",
   "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
@@ -233,7 +233,7 @@
         "id": "drill-ch-dm",
         "title": "D Minor & E Minor Triads",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎹 Level 2",
         "desc": "Alternate all-white-key minor chords: Dm (D–F–A) and Em (E–G–B) with steady left-hand bellows support.",
         "chords": [
           "Dm",
@@ -254,7 +254,7 @@
         "id": "drill-ch-d-a",
         "title": "D Major & A Major (First Black Keys)",
         "tier": "intermediate",
-        "badge": "🎸 Level 2",
+        "badge": "🎹 Level 2",
         "desc": "Introduce F# in D Major (D–F#–A) and C# in A Major (A–C#–E) with smooth wrist alignment.",
         "chords": [
           "D",
@@ -275,7 +275,7 @@
         "id": "drill-ch-g7",
         "title": "G7 & E7 Dominant Turnarounds",
         "tier": "intermediate",
-        "badge": "🎸 Color Chords",
+        "badge": "🎹 Color Chords",
         "desc": "Add the 7th color tone: G7 (G–B–D–F) pulling to C, and E7 (E–G#–B–D) pulling to Am.",
         "chords": [
           "G7",
@@ -382,7 +382,7 @@
         "id": "drill-tr-f-g",
         "title": "F ↔ G Worship Lift",
         "tier": "intermediate",
-        "badge": "🎸 Key Milestone",
+        "badge": "🎹 Key Milestone",
         "desc": "Shift cleanly up one whole step between F (F–A–C) and G (G–B–D) with warm, resonant bellows phrasing.",
         "chords": [
           "F",
@@ -403,7 +403,7 @@
         "id": "drill-tr-4chord",
         "title": "C → G → Am → F Worship Anthem",
         "tier": "intermediate",
-        "badge": "🎸 4-Chord Loop",
+        "badge": "🎹 4-Chord Loop",
         "desc": "The universal 4-chord worship progression used in 100+ songs in QCoach.",
         "chords": [
           "C",
@@ -503,7 +503,7 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 80,
-        "tip": "Roll your index finger slightly onto its bony side edge so Bm rings clearly."
+        "tip": "Use classic Indian harmonium fingering: keep your thumb on white keys and fingers 2–3 on F# and C# black keys."
       },
       {
         "id": "drill-tr-modulation",
@@ -826,10 +826,10 @@
     "warmup": [
       {
         "id": "drill-wu-spider",
-        "title": "5-Finger Independence Warm-Up",
+        "title": "Sargam Alankar Pattern Warm-Up (Sa–Re–Ga)",
         "tier": "beginner",
         "badge": "💪 60s Warm-Up",
-        "desc": "Warm up all five fingers across C–Am–F–G–Dm–Em shapes with relaxed wrists and even touch.",
+        "desc": "Play flowing 3-note Sargam alankar groups (Sa-Re-Ga, Re-Ga-Ma, Ga-Ma-Pa) with steady left-hand bellows.",
         "chords": [
           "C",
           "Am",
@@ -843,7 +843,7 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 62,
-        "tip": "Keep unused fingers resting gently on the keys—never curl them tightly into your palm."
+        "tip": "Keep bellows pressure completely even across every reed—no volume surges when reversing the bellows."
       },
       {
         "id": "drill-wu-buzz",
@@ -927,16 +927,16 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Release thumb squeeze for a split second during every chord switch so your hand stays fresh."
+        "tip": "Keep bellows airflow smooth and let your index/middle fingers land naturally on Bb without stiffening your wrist."
       }
     ],
     "scales": [
       {
         "id": "drill-sc-cmaj",
-        "title": "C Major Scale (C4–C5 Thumb-Under)",
+        "title": "Bilawal Thaat / Sargam Scale (Sa–Re–Ga–Ma–Pa–Dha–Ni–Sa)",
         "tier": "beginner",
         "badge": "🎼 Melody 1",
-        "desc": "Play the C Major scale cleanly using classic 1-2-3-1-2-3-4-5 right-hand fingering.",
+        "desc": "Play the full Bilawal Thaat (Shuddha Sargam) ascending and descending with steady bellows support.",
         "chords": [
           "C",
           "F",
@@ -951,14 +951,14 @@
         "strumCode": "dn4",
         "bpm": 68,
         "playMode": "scale",
-        "tip": "Tuck your thumb smoothly under finger 3 (E → F) without popping your elbow outward."
+        "tip": "Use smooth Indian harmonium fingering (thumb on white keys, fingers 2–3–4 flowing seamlessly across the octave)."
       },
       {
         "id": "drill-sc-pent",
-        "title": "Worship Pentatonic Melody (C–D–E–G–A)",
+        "title": "Bhupali / Worship Pentatonic Alankar (Sa–Re–Ga–Pa–Dha)",
         "tier": "intermediate",
         "badge": "🎼 Melody 2",
-        "desc": "Build fluid melodic phrasing across the 5-note worship pentatonic scale on the keyboard.",
+        "desc": "Build expressive bhajan and Marathi/Hindi gospel phrasing using the timeless 5-note Bhupali scale.",
         "chords": [
           "Am",
           "G",
@@ -973,7 +973,7 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Keep smooth, continuous bellows airflow so every right-hand melody note sings clearly."
+        "tip": "Sustain each swara cleanly with smooth bellows airflow so the reeds sing like a human voice."
       },
       {
         "id": "drill-sc-arp",
@@ -999,10 +999,10 @@
       },
       {
         "id": "drill-sc-travis",
-        "title": "Alternating Bellows & Key Worship Flow",
+        "title": "Sa–Pa Drone + Vocal Shadowing Flow",
         "tier": "expert",
         "badge": "🔥 Bellows & Key Pro",
-        "desc": "Weave alternating lower-register chord tones with upper-register melody notes.",
+        "desc": "Sustain a warm Sa–Pa drone foundation while shadowing congregational worship melody lines in the upper octave.",
         "chords": [
           "G",
           "Em",
@@ -1017,7 +1017,7 @@
         "strumCode": "trv4",
         "bpm": 74,
         "playMode": "chord",
-        "tip": "Let steady bellows breathing support an unhurried, vocal-like right-hand melody."
+        "tip": "Hold steady bellows pressure and anticipate the singer’s next phrase by a fraction of a beat."
       },
       {
         "id": "drill-sc-melodic-fill",
@@ -1067,7 +1067,7 @@
         "id": "drill-sc-arp6-master",
         "title": "6/8 Concert Harmonium Arpeggio Flow",
         "tier": "expert",
-        "badge": "Concert Pick",
+        "badge": "🎹 Concert Flow",
         "desc": "Liquid 6/8 sweeping arpeggios across two octaves for ballads, hymns, and Indian Dadra.",
         "chords": [
           "G",
@@ -1202,10 +1202,10 @@
       },
       {
         "id": "drill-sr-treble",
-        "title": "🎼 Sight-Reading: Treble Staff Notes (C4–A5)",
+        "title": "🎼 Sight-Reading: Treble Staff & Sargam Mapping (Sa–Ni)",
         "tier": "expert",
         "badge": "🎼 Level 7",
-        "desc": "Read real notes on the 5-line treble clef staff on Worship Harmonium (score ≥ 90% to unlock Worship Arranger).",
+        "desc": "Connect 5-line Treble Staff notes directly to Sargam (Sa–Re–Ga–Ma–Pa–Dha–Ni) on Worship Harmonium (score ≥ 90%).",
         "chords": [
           "C",
           "F",
@@ -1216,7 +1216,7 @@
         "strumCode": "arp4",
         "bpm": 72,
         "sightReadingMode": "staff",
-        "tip": "Lines from bottom to top: E–G–B–D–F. Spaces: F–A–C–E. Middle C sits on the ledger line below."
+        "tip": "Use the Stage Sa selector (White 1 / Kali 1) to practice reading Western notation alongside movable Sargam."
       },
       {
         "id": "drill-sr-rhythm-keys",
@@ -1253,7 +1253,7 @@
         "songKey": "amazing grace",
         "title": "Milestone 2: Amazing Grace",
         "tier": "beginner",
-        "badge": "🎸 Unit 2 Exam",
+        "badge": "🎹 Unit 2 Exam",
         "desc": "Score ≥75% in 3/4 Waltz using C, F, and G with live mic listening.",
         "bpm": 70,
         "tip": "Focus on smooth C → F → G transitions right on Beat 1."

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v6-9-7';
+const CACHE_NAME = 'qcoach-studio-v7-0-0';
 const CORE_ASSETS = [
   './',
   './index.html',

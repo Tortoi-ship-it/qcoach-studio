@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "6.8.3",
-  "updatedAt": "2026-11-28",
+  "schemaVersion": "7.0.0",
+  "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
     "expertStars": 70
