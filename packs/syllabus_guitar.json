@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "7.0.0",
+  "schemaVersion": "7.0.5",
   "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
@@ -336,10 +336,10 @@
       },
       {
         "id": "drill-ch-jazz-worship",
-        "title": "Lush Color Chords (Cmaj7, Fmaj7, G6, Am7)",
+        "title": "Modern Worship Voicings (G · Cadd9 · Dsus4 · Em7)",
         "tier": "expert",
         "badge": "Color Voicings",
-        "desc": "Upgrade basic triads into studio-grade worship voicings used by pro arrangers.",
+        "desc": "Lock your Ring & Pinky fingers on B-3 and e-3 to glide effortlessly through modern acoustic worship chords.",
         "chords": [
           "Cmaj7",
           "Am7",
@@ -353,7 +353,7 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 72,
-        "tip": "Let every open string shimmer cleanly—avoid muting the A-string on Fmaj7."
+        "tip": "Keep Ring (B-3) and Pinky (e-3) anchored down across all 4 chords for lush, ringing acoustic sustain."
       }
     ],
     "transitions": [
@@ -1019,10 +1019,10 @@
       },
       {
         "id": "drill-sc-arp",
-        "title": "6-String Worship Arpeggio",
+        "title": "Alternating Bass-Strum & 6-String Worship Arpeggio",
         "tier": "expert",
         "badge": "🎼 Fingerpick",
-        "desc": "Bass (E/A/D) - G - B - e fingerpicking pattern for reflective prayer songs.",
+        "desc": "Pluck the chord root bass note (Low E / A / D) on Beat 1, then roll cleanly across G–B–e treble strings.",
         "chords": [
           "C",
           "Am",
@@ -1037,7 +1037,7 @@
         "strumCode": "arp4",
         "bpm": 70,
         "playMode": "chord",
-        "tip": "Assign Thumb (P) to E/A/D bass strings, Index (I) to G, Middle (M) to B, and Ring (A) to high e so your hand stays steady."
+        "tip": "Let your thumb own the 3 wound bass strings (E–A–D) while Index, Middle, and Ring own G, B, and high e."
       },
       {
         "id": "drill-sc-travis",
@@ -1152,10 +1152,10 @@
     "earkeys": [
       {
         "id": "drill-ek-transpose",
-        "title": "Same Song, 3 Keys (C → G → D)",
+        "title": "Capo & 3-Key Worship Transposition (C → G → D)",
         "tier": "expert",
         "badge": "🎹 Transposition",
-        "desc": "Play the classic I–V–vi–IV progression seamlessly across Key of C, Key of G, and Key of D.",
+        "desc": "Play I–V–vi–IV smoothly across C, G, and D shapes—then use the Stage Capo tool to match any vocalist.",
         "chords": [
           "C",
           "G",
@@ -1173,7 +1173,7 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 74,
-        "tip": "Listen to how the emotional color stays identical even as the pitch shifts up to fit any singer!"
+        "tip": "Capo 2 with G shapes sounds in Key of A; Capo 5 with G shapes sounds in Key of C with bright open resonance!"
       },
       {
         "id": "drill-ek-maj-min",
