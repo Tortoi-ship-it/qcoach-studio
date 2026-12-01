@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Groove Builder",
+      "badge": "Grade 2 · Apprentice",
       "title": "C Major Scale (+4 to +7), Smooth Blow/Draw Switches & 3/4 Hymn Flow",
       "goal": "Master the full middle-octave C Major scale (including the Hole 7 reversal), Blow/Draw switches, and 3/4 Waltz.",
       "lessonIds": [
@@ -488,7 +488,7 @@
         "id": "drill-tr-key-d",
         "title": "Key of D Flow (D → A → Bm → G)",
         "tier": "expert",
-        "badge": "🔥 Barre Key",
+        "badge": "🔥 Key of D",
         "desc": "Navigate Draw -4 (D), Draw -6 (A), and Draw -7 (B) cleanly across the middle octave.",
         "chords": [
           "D",
@@ -700,7 +700,7 @@
         "id": "drill-st-downup",
         "title": "Steady 8th-Note Breath Motion (C ↔ F)",
         "tier": "beginner",
-        "badge": "Strum 2",
+        "badge": "Breath 2",
         "desc": "Articulate smooth, continuous 8th-note pulses across Blow C and Draw F.",
         "chords": [
           "C",
@@ -721,7 +721,7 @@
         "id": "drill-st-folk",
         "title": "Driving Folk Harmonica Groove (C–G–Am–F)",
         "tier": "beginner",
-        "badge": "Strum 4",
+        "badge": "Breath 4",
         "desc": "Build steady forward momentum with warm acoustic folk breath accents.",
         "chords": [
           "C",
@@ -742,7 +742,7 @@
         "id": "drill-st-ballad-sync",
         "title": "Ballad Syncopation (Worship Swell)",
         "tier": "intermediate",
-        "badge": "Strum 5",
+        "badge": "Breath 5",
         "desc": "Master expressive worship ballad phrasing with gentle syncopated lifts on Beats 3 and 4.",
         "chords": [
           "G",
@@ -870,7 +870,7 @@
         "id": "drill-wu-bb",
         "title": "Expressive Draw Control (Hole 3–6)",
         "tier": "intermediate",
-        "badge": "💪 Barre Step 1",
+        "badge": "💪 Draw Control 1",
         "desc": "Build smooth pitch stability and breath control on sustained Draw notes.",
         "chords": [
           "Bb",
@@ -891,7 +891,7 @@
         "id": "drill-wu-bm",
         "title": "Upper-Octave Clarity (Holes 6–8)",
         "tier": "expert",
-        "badge": "💪 Barre Step 2",
+        "badge": "💪 Upper Register 2",
         "desc": "Master clean Blow/Draw transitions in the upper register (notice Hole 7 reverses Blow/Draw!).",
         "chords": [
           "Bm",
@@ -1331,5 +1331,5 @@
     ]
   },
   "instrument": "harmonica",
-  "standardRef": "Graded 10-Hole Diatonic Harmonica (Levels 1–8 · Key of C)"
+  "standardRef": "QCoach Graded 10-Hole Diatonic Harmonica (Grades 1–8 · Key of C)"
 }

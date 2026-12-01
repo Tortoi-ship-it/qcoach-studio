@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Groove Builder",
+      "badge": "Grade 2 · Apprentice",
       "title": "G Major Triangle, 8th-Note Strumming, 3/4 Waltz & Island Groove",
       "goal": "Lock in the 3-finger G triangle, anchor switches (C ↔ G), 8th-note down-up motion, 3/4 Waltz, and Island groove.",
       "lessonIds": [
@@ -1330,5 +1330,5 @@
       }
     ]
   },
-  "standardRef": "/ / Graded Ukulele (Grades 1–8)"
+  "standardRef": "QCoach Graded Ukulele (Grades 1–8)"
 }

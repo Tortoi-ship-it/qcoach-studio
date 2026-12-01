@@ -47,5 +47,6 @@
   ],
   "syllabus_piano": "syllabus_piano.json",
   "syllabus_bass": "syllabus_bass.json",
-  "syllabus_harmonica": "syllabus_harmonica.json"
+  "syllabus_harmonica": "syllabus_harmonica.json",
+  "syllabus_harmonium": "syllabus_harmonium.json"
 }

@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Groove Builder",
+      "badge": "Grade 2 · Apprentice",
       "title": "Chord Inversions, Sustain Pedal Control, 3/4 Waltz & Smooth Voice-Leading",
       "goal": "Connect C, G, F, and Am smoothly with 1st/2nd inversions, clean pedal refreshes, and flowing 3/4 accompaniment.",
       "lessonIds": [
@@ -488,7 +488,7 @@
         "id": "drill-tr-key-d",
         "title": "Key of D Loop (D → A → Bm → G)",
         "tier": "expert",
-        "badge": "🔥 Barre Key",
+        "badge": "🔥 Sharp Key",
         "desc": "Bright congregational key combining D, A, and the Bm full black-key.",
         "chords": [
           "D",
@@ -617,7 +617,7 @@
         "title": "6/8 Dadra Rolling Groove",
         "tier": "intermediate",
         "badge": "🪘 Indian Taal",
-        "desc": "D - D U D U in 6/8 for Khrist Guru Mauli, Kiti God, & Living Sacrifice.",
+        "desc": "Flowing 6/8 worship piano sway (1-2-3, 4-5-6) for Khrist Guru Mauli, Kiti God, & Living Sacrifice.",
         "chords": [
           "C",
           "C",
@@ -680,7 +680,7 @@
         "title": "Driving 16th Worship Energy",
         "tier": "expert",
         "badge": "🔥 Chorus Lift",
-        "desc": "D U X U D U X U — high-energy praise groove for upbeat choruses.",
+        "desc": "High-energy 16th-note worship band comping for upbeat choruses with crisp Beats 2 & 4 lifts.",
         "chords": [
           "G",
           "D",
@@ -694,7 +694,7 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 92,
-        "tip": "Stay loose in the wrist—use small, brisk strokes instead of swinging your whole elbow."
+        "tip": "Stay loose in your wrists—use light, crisp chord pulses instead of pounding the keys."
       },
       {
         "id": "drill-st-downup",
@@ -870,7 +870,7 @@
         "id": "drill-wu-bb",
         "title": "Bb Major Voicing Mastery (Bb–D–F)",
         "tier": "intermediate",
-        "badge": "💪 Barre Step 1",
+        "badge": "💪 Flat Key 1",
         "desc": "Master the Key of F / Bb black-key thumb-and-finger positioning cleanly.",
         "chords": [
           "Bb",
@@ -891,7 +891,7 @@
         "id": "drill-wu-bm",
         "title": "Bm Voicing Mastery (B–D–F#)",
         "tier": "expert",
-        "badge": "💪 Barre Step 2",
+        "badge": "💪 Sharp Key 2",
         "desc": "Lock in B Minor (B–D–F#) with clean F# placement—unlocks the bright Key of D.",
         "chords": [
           "Bm",
@@ -1039,7 +1039,7 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep your left hand sustaining the chord Novice while the right hand adds gentle motion."
+        "tip": "Keep your left hand sustaining the chord foundation while the right hand adds gentle motion."
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1331,5 +1331,5 @@
     ]
   },
   "instrument": "piano",
-  "standardRef": "College London / Graded Piano (Grades 1–8)"
+  "standardRef": "QCoach Graded Worship Piano (Grades 1–8)"
 }

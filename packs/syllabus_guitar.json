@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Groove Builder",
+      "badge": "Grade 2 · Apprentice",
       "title": "Open D, Am & 8th-Note Strumming, 3/4 Waltz & C ↔ G Switches",
       "goal": "Master open D and Am, fluid 8th-note down-up strumming, 3/4 Waltz, and clean chord transitions.",
       "lessonIds": [
@@ -1373,5 +1373,5 @@
     ]
   },
   "instrument": "guitar",
-  "standardRef": "College London / Acoustic Guitar (Grades 1–8)"
+  "standardRef": "QCoach Graded Acoustic Guitar (Grades 1–8)"
 }

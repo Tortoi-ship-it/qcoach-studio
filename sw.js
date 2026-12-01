@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v6-9-2';
+const CACHE_NAME = 'qcoach-studio-v6-9-7';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const CORE_ASSETS = [
   './packs/syllabus.json',
   './packs/syllabus_guitar.json',
   './packs/syllabus_piano.json',
+  './packs/syllabus_harmonium.json',
   './packs/syllabus_bass.json',
   './packs/syllabus_harmonica.json'
 ];

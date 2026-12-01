@@ -25,7 +25,7 @@
     },
     {
       "unit": 2,
-      "badge": "Grade 2 · Groove Builder",
+      "badge": "Grade 2 · Apprentice",
       "title": "Root–Fifth Grooves, 8th-Note Drive, 3/4 Waltz & Smooth Neck Shifts",
       "goal": "Add the 5th on Beat 3, maintain even 8th-note drive across C, F, and G, and lock into 3/4 worship waltz.",
       "lessonIds": [
@@ -192,7 +192,7 @@
         "title": "F Root & Fifth Mastery (E:1 / A:3)",
         "tier": "beginner",
         "badge": "Step 3",
-        "desc": "Fret F on E-string Fret 1 (Root) and C on A-string Fret 3 (5th)—essential worship bass Novice.",
+        "desc": "Fret F on E-string Fret 1 (Root) and C on A-string Fret 3 (5th)—essential worship bass foundation.",
         "chords": [
           "F",
           "F",
@@ -488,7 +488,7 @@
         "id": "drill-tr-key-d",
         "title": "Key of D Loop (D → A → Bm → G)",
         "tier": "expert",
-        "badge": "🔥 Barre Key",
+        "badge": "🔥 Key of D",
         "desc": "Bright congregational key combining D, A, and the Bm full box-shape.",
         "chords": [
           "D",
@@ -554,7 +554,7 @@
         "title": "3/4 Worship Waltz",
         "tier": "beginner",
         "badge": "3/4 Meter",
-        "desc": "D - D U D U (1 - 2 & 3 &) for Amazing Grace & traditional Catholic hymns.",
+        "desc": "Root on Beat 1, 5th on Beat 2, Root/Octave on Beat 3 for Amazing Grace & traditional Catholic hymns.",
         "chords": [
           "C",
           "C",
@@ -596,7 +596,7 @@
         "title": "Keherwa Worship (8-Beat)",
         "tier": "intermediate",
         "badge": "🪘 Indian Taal",
-        "desc": "D - D U X U D U — authentic Indian gospel groove with crisp chuck on beat 3.",
+        "desc": "8-beat Indian gospel bass pocket—lock Beat 1 Root with a muted ghost-note thump on Beat 3.",
         "chords": [
           "C",
           "C",
@@ -610,14 +610,14 @@
         "meter": "4/4",
         "strumCode": "keh4",
         "bpm": 86,
-        "tip": "Mute the strings lightly with the edge of your palm on the X chuck for tabla-like snap."
+        "tip": "Relax your fretting finger lightly on the muted Beat 3 ghost-note for a tight tabla-like lock."
       },
       {
         "id": "drill-st-dadra",
         "title": "6/8 Dadra Rolling Groove",
         "tier": "intermediate",
         "badge": "🪘 Indian Taal",
-        "desc": "D - D U D U in 6/8 for Khrist Guru Mauli, Kiti God, & Living Sacrifice.",
+        "desc": "Flowing 6/8 bass sway (Root on 1, 5th on 4) for Khrist Guru Mauli, Kiti God, & Living Sacrifice.",
         "chords": [
           "C",
           "C",
@@ -638,7 +638,7 @@
         "title": "Dadra 6/8 Chuck Accent",
         "tier": "intermediate",
         "badge": "🪘 Marathi Groove",
-        "desc": "D - D U X U in 6/8 — adds a lively dholak snap on beat 5.",
+        "desc": "6/8 Indian worship groove—Root on Beat 1 with a crisp muted ghost-note snap on Beat 5.",
         "chords": [
           "Am",
           "Am",
@@ -652,11 +652,11 @@
         "meter": "6/8",
         "strumCode": "dad6",
         "bpm": 84,
-        "tip": "Keep the X chuck crisp and light so the gentle 6/8 sway never rushes."
+        "tip": "Keep the Beat 5 ghost-note crisp and light so the gentle 6/8 sway never rushes."
       },
       {
         "id": "drill-st-chuck",
-        "title": "Percussive Island Chuck",
+        "title": "Percussive Ghost-Note Pocket",
         "tier": "expert",
         "badge": "🔥 Dynamic Control",
         "desc": "Master crisp muted bass ghost-notes (X) on Beats 2 & 4 to lock in tightly with the drums.",
@@ -680,7 +680,7 @@
         "title": "Driving 16th Worship Energy",
         "tier": "expert",
         "badge": "🔥 Chorus Lift",
-        "desc": "D U X U D U X U — high-energy praise groove for upbeat choruses.",
+        "desc": "High-energy 16th-note bass drive with muted ghost-notes for upbeat praise choruses.",
         "chords": [
           "G",
           "D",
@@ -694,13 +694,13 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 92,
-        "tip": "Stay loose in the wrist—use small, brisk strokes instead of swinging your whole elbow."
+        "tip": "Keep alternating index-middle plucking compact and relaxed near the pickup."
       },
       {
         "id": "drill-st-downup",
         "title": "Steady 8th-Note Bass Drive (C ↔ F)",
         "tier": "beginner",
-        "badge": "Strum 2",
+        "badge": "Groove 2",
         "desc": "Keep your alternating index-middle plucking smooth and even across C (A:3) and F (E:1).",
         "chords": [
           "C",
@@ -721,8 +721,8 @@
         "id": "drill-st-folk",
         "title": "Driving Folk Pluck (C–G–Am–F)",
         "tier": "beginner",
-        "badge": "Strum 4",
-        "desc": "Build steady forward momentum with the classic Folk Drive pattern (D - D U D U D U).",
+        "badge": "Groove 4",
+        "desc": "Build steady forward momentum with an even 8th-note Root–Fifth folk bassline.",
         "chords": [
           "C",
           "G",
@@ -740,9 +740,9 @@
       },
       {
         "id": "drill-st-ballad-sync",
-        "title": "Ballad Syncopation (D - D - D U D U)",
+        "title": "Ballad Syncopation (Worship Push)",
         "tier": "intermediate",
-        "badge": "Strum 5",
+        "badge": "Groove 5",
         "desc": "Master expressive worship ballad basslines with syncopated pushes into Beat 1 and Beat 3.",
         "chords": [
           "G",
@@ -764,7 +764,7 @@
         "title": "Driving 16th-Note Percussive Chuck",
         "tier": "expert",
         "badge": "Percussion 2",
-        "desc": "High-energy band groove combining continuous D-U motion with crisp palm chucks on 2 & 4.",
+        "desc": "High-energy band bassline combining steady 8th/16th plucking with crisp ghost-notes on Beats 2 & 4.",
         "chords": [
           "C",
           "G",
@@ -778,14 +778,14 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 96,
-        "tip": "Mute the strings with the heel of your right palm the exact instant your fingers strike X."
+        "tip": "Dampen the string lightly with your fretting hand on Beats 2 & 4 for a punchy pocket."
       },
       {
         "id": "drill-st-waltz-chuck",
         "title": "3/4 Waltz Percussive Chuck",
         "tier": "intermediate",
         "badge": "Percussion 3",
-        "desc": "Elevate 3/4 hymns with a subtle percussive chuck on beat 3 (D - D U X U).",
+        "desc": "Elevate 3/4 hymns with a subtle muted ghost-note on Beat 3 between Root and 5th.",
         "chords": [
           "G",
           "C",
@@ -799,7 +799,7 @@
         "meter": "3/4",
         "strumCode": "wch3",
         "bpm": 78,
-        "tip": "Keep the chuck crisp and quiet—it should feel like a soft snare brush."
+        "tip": "Keep the Beat 3 ghost-note soft and percussive—like a gentle snare brush."
       },
       {
         "id": "drill-st-sync-riff",
@@ -870,7 +870,7 @@
         "id": "drill-wu-bb",
         "title": "Bb Box-Shape Mastery (A:1 / E:1)",
         "tier": "intermediate",
-        "badge": "💪 Barre Step 1",
+        "badge": "💪 Box Step 1",
         "desc": "Lock onto Bb on A-string Fret 1 and F on E-string Fret 1 cleanly without hand tension.",
         "chords": [
           "Bb",
@@ -891,7 +891,7 @@
         "id": "drill-wu-bm",
         "title": "Bm Box-Shape Mastery (A:2 / D:4)",
         "tier": "expert",
-        "badge": "💪 Barre Step 2",
+        "badge": "💪 Box Step 2",
         "desc": "Play B on A-string Fret 2 (Root) and F# on D-string Fret 4 (5th)—unlocks the bright Key of D.",
         "chords": [
           "Bm",
@@ -936,7 +936,7 @@
         "title": "C Major Scale (Do-Re-Mi)",
         "tier": "beginner",
         "badge": "🎼 Melody 1",
-        "desc": "Pluck single notes cleanly across C, E, and A strings in Melody View.",
+        "desc": "Pluck the 1-octave C Major scale cleanly across the A, D, and G strings in Melody View.",
         "chords": [
           "C",
           "F",
@@ -951,7 +951,7 @@
         "strumCode": "dn4",
         "bpm": 68,
         "playMode": "scale",
-        "tip": "Use your thumb for C/E strings and index finger for the G-string."
+        "tip": "Use one finger per fret (Middle=A:3, Pinky=A:5) and alternate index-middle plucking."
       },
       {
         "id": "drill-sc-pent",
@@ -995,7 +995,7 @@
         "strumCode": "arp4",
         "bpm": 70,
         "playMode": "chord",
-        "tip": "Assign Thumb to G/C, Index to E, and Middle finger to A so your hand stays steady."
+        "tip": "Anchor your thumb on the pickup or E-string while alternating index and middle fingers across E–A–D–G."
       },
       {
         "id": "drill-sc-travis",
@@ -1017,7 +1017,7 @@
         "strumCode": "trv4",
         "bpm": 74,
         "playMode": "chord",
-        "tip": "Anchor your pinky gently on the soundboard below the G-string for steady spacing."
+        "tip": "Rest your thumb lightly on the E-string when plucking A, D, and G strings for clean muting."
       },
       {
         "id": "drill-sc-melodic-fill",
@@ -1039,7 +1039,7 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep the thumb steady on G/C strings while your index and middle fingers sing the melody."
+        "tip": "Keep your Beat 1 root note solid on E/A before stepping up to D and G strings for melodic fills."
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1083,7 +1083,7 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Assign one finger per string (Thumb=G/C, Index=E, Middle=A) for effortless speed."
+        "tip": "Use smooth raking across G–D–A–E strings on descending 6/8 arpeggios for effortless flow."
       },
       {
         "id": "drill-sc-waltz-riff",
@@ -1331,5 +1331,5 @@
     ]
   },
   "instrument": "bass",
-  "standardRef": "Rock & Pop / 4-String Bass (Grades 1–8)"
+  "standardRef": "QCoach Graded 4-String Bass (Grades 1–8)"
 }
