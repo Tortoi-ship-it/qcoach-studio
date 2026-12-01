@@ -9113,6 +9113,7 @@
     async function selectSongById(songId) {
       stopPlayback();
       state.activeDrillMeta = null;
+      if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
       if (typeof updateStageLessonGoalBanner === 'function') updateStageLessonGoalBanner();
       state.currentSongId = songId;
       state.activeSectionIndex = -1;
@@ -12078,10 +12079,129 @@
       } catch (e) { return 'ukulele'; }
     }
 
-    function getActiveUserScopePrefix() {
-      const uid = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id)
+    function getLocalDateKey(dateObj) {
+      const d = (dateObj instanceof Date) ? dateObj : (dateObj !== undefined ? new Date(dateObj) : new Date());
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getPreviousLocalDateKey(dateKeyOrDate) {
+      let d;
+      if (typeof dateKeyOrDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateKeyOrDate)) {
+        const parts = dateKeyOrDate.split('-').map(Number);
+        d = new Date(parts[0], parts[1] - 1, parts[2]);
+      } else {
+        const src = (dateKeyOrDate instanceof Date) ? dateKeyOrDate : (dateKeyOrDate !== undefined ? new Date(dateKeyOrDate) : new Date());
+        d = new Date(src.getFullYear(), src.getMonth(), src.getDate());
+      }
+      d.setDate(d.getDate() - 1);
+      return getLocalDateKey(d);
+    }
+
+    function getActiveAccountScopeId() {
+      return (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id)
         ? qcoachCloudUser.id
         : 'guest';
+    }
+
+    function getAccountStreakKeys(accountId) {
+      const scope = accountId || getActiveAccountScopeId();
+      return {
+        countKey: `qcoach_acct_${scope}_streak_count_v1`,
+        lastDateKey: `qcoach_acct_${scope}_streak_last_date_v1`
+      };
+    }
+
+    function migrateLegacyGlobalStreakOnce() {
+      try {
+        if (localStorage.getItem('qcoach_legacy_streak_migrated_v1') === '1') return;
+        const legacyCount = localStorage.getItem('qcoach_streak_count');
+        const legacyDate = localStorage.getItem('qcoach_streak_last_date');
+        if (legacyCount !== null || legacyDate !== null) {
+          const guestKeys = getAccountStreakKeys('guest');
+          if (localStorage.getItem(guestKeys.countKey) === null && legacyCount !== null) {
+            localStorage.setItem(guestKeys.countKey, legacyCount);
+          }
+          if (localStorage.getItem(guestKeys.lastDateKey) === null && legacyDate !== null) {
+            localStorage.setItem(guestKeys.lastDateKey, legacyDate);
+          }
+          localStorage.removeItem('qcoach_streak_count');
+          localStorage.removeItem('qcoach_streak_last_date');
+        }
+        localStorage.setItem('qcoach_legacy_streak_migrated_v1', '1');
+      } catch (e) {}
+    }
+
+    function getAccountStreakData(accountId) {
+      migrateLegacyGlobalStreakOnce();
+      try {
+        const keys = getAccountStreakKeys(accountId);
+        return {
+          count: Number(localStorage.getItem(keys.countKey) || 0),
+          lastDate: localStorage.getItem(keys.lastDateKey) || ''
+        };
+      } catch (e) { return { count: 0, lastDate: '' }; }
+    }
+
+    function setAccountStreakData(count, lastDate, accountId) {
+      migrateLegacyGlobalStreakOnce();
+      try {
+        const keys = getAccountStreakKeys(accountId);
+        localStorage.setItem(keys.countKey, String(Math.max(0, Number(count) || 0)));
+        if (lastDate) localStorage.setItem(keys.lastDateKey, String(lastDate));
+        else localStorage.removeItem(keys.lastDateKey);
+      } catch (e) {}
+    }
+
+    function getDailyPlanStorageKey(dateStr) {
+      return getActiveUserScopePrefix() + 'plan_done_' + (dateStr || getLocalDateKey());
+    }
+
+    function setPendingPracticePlanContext(blockKey, expectedDrillId) {
+      if (!blockKey || !expectedDrillId) {
+        state.pendingPlanContext = null;
+        return;
+      }
+      state.pendingPlanContext = {
+        blockKey: String(blockKey),
+        date: getLocalDateKey(),
+        accountScope: getActiveAccountScopeId(),
+        instrument: getActiveInstrument(),
+        expectedDrillId: String(expectedDrillId)
+      };
+    }
+
+    function clearPendingPracticePlanContext() {
+      state.pendingPlanContext = null;
+    }
+
+    function completePendingPracticePlanIfMatched(completedDrillId) {
+      const ctx = state.pendingPlanContext;
+      if (!ctx || !completedDrillId) return false;
+      const cid = String(completedDrillId);
+      const matchesDrill = (cid === ctx.expectedDrillId) || (cid === ('gym:' + ctx.expectedDrillId));
+      if (!matchesDrill) return false;
+      if (ctx.date !== getLocalDateKey()) { clearPendingPracticePlanContext(); return false; }
+      if (ctx.accountScope !== getActiveAccountScopeId()) { clearPendingPracticePlanContext(); return false; }
+      if (ctx.instrument !== getActiveInstrument()) { clearPendingPracticePlanContext(); return false; }
+      try {
+        const todayKey = getDailyPlanStorageKey(ctx.date);
+        let doneMap = {};
+        try { doneMap = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch (e) {}
+        if (!doneMap[ctx.blockKey]) {
+          doneMap[ctx.blockKey] = true;
+          localStorage.setItem(todayKey, JSON.stringify(doneMap));
+        }
+      } catch (e) {}
+      clearPendingPracticePlanContext();
+      if (typeof renderWeeklyPracticePlan === 'function') renderWeeklyPracticePlan();
+      return true;
+    }
+
+    function getActiveUserScopePrefix() {
+      const uid = getActiveAccountScopeId();
       const inst = getActiveInstrument();
       return inst === 'ukulele' ? `qcoach_u_${uid}_` : `qcoach_u_${uid}_${inst}_`;
     }
@@ -12116,7 +12236,7 @@
 
     function getTodayLessonsCompleted() {
       try {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalDateKey();
         const pfx = getActiveUserScopePrefix();
         if (localStorage.getItem(pfx + 'today_date_v1') !== today) return 0;
         return Number(localStorage.getItem(pfx + 'today_lessons_v1') || 0);
@@ -12125,7 +12245,7 @@
 
     function incrementTodayLessonsCompleted() {
       try {
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getLocalDateKey();
         const pfx = getActiveUserScopePrefix();
         const cur = getTodayLessonsCompleted();
         localStorage.setItem(pfx + 'today_date_v1', today);
@@ -12313,6 +12433,7 @@
           passed: !!(prev.passed || passedNow),
           attempt_count: Number(prev.attempt_count || 0) + 1,
           consecutive_fails: passedNow ? 0 : (state.smartDrillActive ? Number(prev.consecutive_fails || 0) : (Number(prev.consecutive_fails || 0) + 1)),
+          verification_status: prev.verification_status || 'client_reported',
           first_attempted_at: prev.first_attempted_at || nowIso,
           passed_at: prev.passed_at || (passedNow ? nowIso : null),
           updated_at: nowIso
@@ -12325,7 +12446,10 @@
           m[drillId] = nextCard.best_score;
           localStorage.setItem(getActiveUserScopePrefix() + 'drill_scores_v4', JSON.stringify(m));
         }
-        if (typeof upsertDrillScorecardToServer === 'function') upsertDrillScorecardToServer(nextCard);
+        if (typeof completePendingPracticePlanIfMatched === 'function') completePendingPracticePlanIfMatched(drillId);
+        if (nextCard.verification_status !== 'server_verified' && typeof upsertDrillScorecardToServer === 'function') {
+          upsertDrillScorecardToServer(nextCard);
+        }
         if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
       } catch (e) {}
     }
@@ -12334,6 +12458,7 @@
       try {
         const sb = await ensureSupabaseClient();
         if (!sb || !qcoachCloudUser || !navigator.onLine || !card || !card.drill_id) return;
+        if (card.verification_status === 'server_verified') return;
         await sb.from('drill_scorecards').upsert({
           user_id: qcoachCloudUser.id,
           instrument: getActiveInstrument(),
@@ -12378,23 +12503,21 @@
       } catch (e) {}
     }
 
-    function recordDailyPracticeStreak() {
+    function recordDailyPracticeStreak(nowDate) {
       try {
-        const today = new Date().toISOString().slice(0, 10);
-        const last = localStorage.getItem('qcoach_streak_last_date') || '';
-        let count = Number(localStorage.getItem('qcoach_streak_count') || 0);
-        if (last === today) return count;
-        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        count = (last === yesterday) ? (count + 1) : 1;
-        localStorage.setItem('qcoach_streak_last_date', today);
-        localStorage.setItem('qcoach_streak_count', String(count));
-        return count;
+        const today = getLocalDateKey(nowDate);
+        const cur = getAccountStreakData();
+        if (cur.lastDate === today) return cur.count;
+        const yesterday = getPreviousLocalDateKey(today);
+        const nextCount = (cur.lastDate === yesterday) ? (cur.count + 1) : 1;
+        setAccountStreakData(nextCount, today);
+        return nextCount;
       } catch (e) { return 1; }
     }
 
     function getLearnStats() {
       let streak = 0;
-      try { streak = Number(localStorage.getItem('qcoach_streak_count') || 0); } catch (e) {}
+      try { streak = getAccountStreakData().count; } catch (e) {}
       let totalStars = 0;
       const drillScores = getDrillScoresMap();
       Object.entries(drillScores).forEach(([k, sc]) => {
@@ -12525,7 +12648,7 @@
       // Axis 2: Award Effort Points (quality-multiplied) & advance Daily Ring (3 runs/day)
       const effortEarned = Math.round(25 * att.mult);
       prof.effortPoints = (Number(prof.effortPoints) || 0) + effortEarned;
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getLocalDateKey();
       if (prof.dailyRunsDate !== todayIso) {
         prof.dailyRunsDate = todayIso;
         prof.dailyRunsCount = 1;
@@ -12596,7 +12719,7 @@
       const nextSpec = QCOACH_GRADE_SPECS[Math.min(8, g + 1)];
       const crBest = Number(localStorage.getItem(getActiveUserScopePrefix() + 'chord_rush_best_v1') || 0);
       const cleanRuns = Number((prof.gradeCleanRuns && prof.gradeCleanRuns[String(g)]) || 0);
-      const todayIso = new Date().toISOString().slice(0, 10);
+      const todayIso = getLocalDateKey();
       const dailyRuns = prof.dailyRunsDate === todayIso ? (Number(prof.dailyRunsCount) || 0) : 0;
 
       // Compute Exam Readiness % (50% subject proficiency readiness + 50% coursework grind reps)
@@ -13215,6 +13338,7 @@
     }
 
     function launchInteractiveDrill(drill, isAutoRamp = false) {
+      if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
       if (drill && drill.sightReadingMode) {
         openSightReadingTrainer(drill);
         return;
@@ -13224,7 +13348,6 @@
       if (!(drill && drill.isSkillGym)) { try { localStorage.setItem(getActiveUserScopePrefix() + 'started_guided_v1', '1'); } catch (e) {} }
       const u0Now = document.getElementById('unit0AbsoluteBeginnerCard');
       if (u0Now) { delete u0Now.dataset.userToggled; u0Now.removeAttribute('open'); }
-      recordDailyPracticeStreak();
       const examDrawnSong = (drill && QCOACH_EXAM_POOLS[drill.id]) ? pickRandomExamSongForDrill(drill) : null;
       const activeMeta = examDrawnSong
         ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title }
@@ -13448,7 +13571,9 @@
 
     
     // === PHASE 2 & 3 ENGINE: WAIT MODE, PLACEMENT CHECK & ADAPTIVE WEAK-SPOT COACH ===
-    const QCOACH_SUPABASE_SCHEMA_SQL = "-- QCoach Studio v4.15 Cloud Sync, Dynamic Admin Roles & Song Request Pipeline\n-- Safe to run / re-run in Supabase SQL Editor.\n\ncreate table if not exists public.profiles (\n  id uuid primary key references auth.users(id) on delete cascade,\n  display_name text,\n  skill_level text default 'beginner' check (skill_level in ('beginner','intermediate','expert')),\n  role text default 'user' check (role in ('user','admin')),\n  subscription_tier text default 'free' check (subscription_tier in ('free','pro')),\n  daily_streak int default 0,\n  last_practice_date date,\n  learning_state jsonb default '{}'::jsonb,\n  created_at timestamptz default now()\n);\n\nalter table public.profiles add column if not exists role text default 'user';\nalter table public.profiles add column if not exists subscription_tier text default 'free';\nalter table public.profiles add column if not exists learning_state jsonb default '{}'::jsonb;\n\ncreate or replace function public.is_admin()\nreturns boolean\nlanguage sql\nsecurity definer\nstable\nas $$\n  select exists (\n    select 1 from public.profiles\n    where id = auth.uid() and role = 'admin'\n  );\n$$;\n\ncreate table if not exists public.song_progress (\n  id uuid primary key default gen_random_uuid(),\n  user_id uuid references public.profiles(id) on delete cascade,\n  song_norm_key text not null,\n  best_listen_score int default 0,\n  stars int default 0 check (stars between 0 and 3),\n  loops_completed int default 0,\n  max_clean_bpm int default 72,\n  updated_at timestamptz default now(),\n  unique (user_id, song_norm_key)\n);\n\ncreate table if not exists public.community_song_submissions (\n  id uuid primary key default gen_random_uuid(),\n  submitted_by uuid references public.profiles(id) on delete set null,\n  title text not null,\n  artist text,\n  language text default 'en',\n  youtube_url text,\n  payload jsonb not null default '{}'::jsonb,\n  status text default 'pending' check (status in ('pending','approved','published','rejected')),\n  created_at timestamptz default now()\n);\n\nalter table public.community_song_submissions drop constraint if exists community_song_submissions_status_check;\nalter table public.community_song_submissions\n  add constraint community_song_submissions_status_check\n  check (status in ('pending','approved','published','rejected'));\n\nalter table public.profiles enable row level security;\nalter table public.song_progress enable row level security;\nalter table public.community_song_submissions enable row level security;\n\ndrop policy if exists \"Users manage own profile\" on public.profiles;\ncreate policy \"Users manage own profile\" on public.profiles\n  for all using (auth.uid() = id) with check (auth.uid() = id);\n\ndrop policy if exists \"Users manage own progress\" on public.song_progress;\ncreate policy \"Users manage own progress\" on public.song_progress\n  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);\n\ndrop policy if exists \"Users submit and read own submissions\" on public.community_song_submissions;\ncreate policy \"Users submit and read own submissions\" on public.community_song_submissions\n  for all using (auth.uid() = submitted_by) with check (auth.uid() = submitted_by);\n\ndrop policy if exists \"Admins manage all song submissions\" on public.community_song_submissions;\ncreate policy \"Admins manage all song submissions\" on public.community_song_submissions\n  for all using (public.is_admin()) with check (public.is_admin());\n\ngrant usage on schema public to anon, authenticated;\ngrant select, insert, update, delete on public.profiles, public.song_progress, public.community_song_submissions to authenticated;\ngrant execute on function public.is_admin() to authenticated;\n\nupdate public.profiles set role = 'admin' where lower(display_name) = 'joy.tuscano@gmail.com';\n";
+    // Canonical Supabase schema & M0 migration live in supabase/schema.sql and supabase/migrations/.
+    const QCOACH_SUPABASE_SCHEMA_PATH = './supabase/schema.sql';
+    const QCOACH_SUPABASE_MIGRATION_PATH = './supabase/migrations/20261201120000_m0_security_hardening.sql';
     const CHORD_HISTORY_KEY = 'qcoach_chord_history_v1';
 
     function updateWaitModeButtonUi() {
@@ -13699,7 +13824,7 @@
       const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : { verifiedGrade: 1, samples: 0, precision: 0, timing: 0, fluency: 0, reading: 0 };
       const scorecards = (typeof getDrillScorecardsMap === 'function') ? getDrillScorecardsMap() : {};
       const weak = getWeakestChordsList(3);
-      const streakDays = (() => { try { return Number(localStorage.getItem('qcoach_streak_count') || 0); } catch (e) { return 0; } })();
+      const streakDays = (() => { try { return getAccountStreakData().count; } catch (e) { return 0; } })();
 
       // 🧠 Unified Read-Only Coach Telemetry: reads BOTH Guided Path + Skill Gym ('gym:*') without ever mutating Guided Path progression
       const gymCards = Object.values(scorecards || {}).filter(sc => sc && String(sc.drill_id || '').startsWith('gym:'));
@@ -14574,7 +14699,7 @@
       const mileItem = findDrillById(mileId) || findDrillById('mile-1');
       const warmItem = findDrillById('drill-wu-spider');
 
-      const todayKey = getActiveUserScopePrefix() + 'plan_done_' + new Date().toISOString().slice(0, 10);
+      const todayKey = getDailyPlanStorageKey();
       let doneMap = {};
       try { doneMap = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch (e) {}
 
@@ -14584,21 +14709,39 @@
           tag: '2 MIN · WARM-UP',
           title: warmItem ? warmItem.title : '1-2-3-4 Finger Warm-Up',
           sub: 'Loosen fingers & check clean fret tone',
-          onClick: () => { doneMap.warmup = true; localStorage.setItem(todayKey, JSON.stringify(doneMap)); if (warmItem) launchInteractiveDrill(warmItem, false); }
+          onClick: () => {
+            if (warmItem) {
+              launchInteractiveDrill(warmItem, false);
+              setPendingPracticePlanContext('warmup', warmItem.id);
+            }
+          }
         },
         {
           key: 'focus',
           tag: weak.length ? '4 MIN · WEAK-SPOT FIX' : '4 MIN · PATH LESSON',
           title: weak.length ? `Fix ${weak.map(w => w.chord).join(' ↔ ')}` : (nextStep ? nextStep.item.title : 'C Major Mastery'),
           sub: weak.length ? 'Targeted Wait-Mode reps on weakest chords' : 'Your next guided syllabus step',
-          onClick: () => { doneMap.focus = true; localStorage.setItem(todayKey, JSON.stringify(doneMap)); if (weak.length) launchWeakSpotAutoDrill(true); else if (nextStep) launchInteractiveDrill(nextStep.item, false); }
+          onClick: () => {
+            if (weak.length) {
+              launchWeakSpotAutoDrill(true);
+              setPendingPracticePlanContext('focus', 'drill-auto-weakspot');
+            } else if (nextStep && nextStep.item) {
+              launchInteractiveDrill(nextStep.item, false);
+              setPendingPracticePlanContext('focus', nextStep.item.id);
+            }
+          }
         },
         {
           key: 'song',
           tag: '4 MIN · SONG MILESTONE',
           title: mileItem ? mileItem.title : 'Amazing Grace',
           sub: 'Apply your skills in a real worship song',
-          onClick: () => { doneMap.song = true; localStorage.setItem(todayKey, JSON.stringify(doneMap)); if (mileItem) launchInteractiveDrill(mileItem, false); }
+          onClick: () => {
+            if (mileItem) {
+              launchInteractiveDrill(mileItem, false);
+              setPendingPracticePlanContext('song', mileItem.id);
+            }
+          }
         }
       ];
 
@@ -15302,25 +15445,39 @@
     // =========================================================================
     const QCOACH_SUPABASE_DEFAULT = { url: 'https://ismsbmehuzzgypdovawu.supabase.co', anonKey: 'sb_publishable_CWhJ53WEYYBF090QgZkXgw_qun67IqC' };
     const QCOACH_CACHED_USER_KEY = 'qcoach_cached_cloud_user_v1';
-    const QCOACH_ADMIN_BOOTSTRAP_EMAILS = ['joy.tuscano@gmail.com'];
-    let qcoachCloudRole = null;
-    function getCachedCloudRole() {
-      try { return localStorage.getItem('qcoach_cached_cloud_role_v1') || 'user'; } catch (e) { return 'user'; }
+    // Backend-confirmed administrator state (volatile in-memory only; never trusted from localStorage or hard-coded emails)
+    let qcoachVerifiedRole = null;
+    let qcoachVerifiedRoleUserId = null;
+    function resetVerifiedAdminState() {
+      qcoachVerifiedRole = null;
+      qcoachVerifiedRoleUserId = null;
+      try { localStorage.removeItem('qcoach_cached_cloud_role_v1'); } catch (e) {}
     }
-    function setCachedCloudRole(r) {
-      qcoachCloudRole = r || 'user';
-      try {
-        if (r) localStorage.setItem('qcoach_cached_cloud_role_v1', r);
-        else localStorage.removeItem('qcoach_cached_cloud_role_v1');
-      } catch (e) {}
+    function setVerifiedCloudRole(role, userId) {
+      if (userId && (role === 'admin' || role === 'user')) {
+        qcoachVerifiedRole = role;
+        qcoachVerifiedRoleUserId = userId;
+      } else {
+        resetVerifiedAdminState();
+      }
+      try { localStorage.removeItem('qcoach_cached_cloud_role_v1'); } catch (e) {}
     }
     function isCurrentUserAdmin() {
-      const u = qcoachCloudUser || getCachedCloudUser();
-      if (!u) return false;
-      const role = qcoachCloudRole || getCachedCloudRole();
-      if (role === 'admin') return true;
-      const em = (u.email ? String(u.email) : '').trim().toLowerCase();
-      return !!em && QCOACH_ADMIN_BOOTSTRAP_EMAILS.includes(em);
+      if (typeof navigator !== 'undefined' && !navigator.onLine) return false;
+      if (!qcoachCloudUser || !qcoachCloudUser.id) return false;
+      return qcoachVerifiedRole === 'admin' && qcoachVerifiedRoleUserId === qcoachCloudUser.id;
+    }
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('offline', () => {
+        if (typeof updateAdminUiVisibility === 'function') updateAdminUiVisibility();
+      });
+      window.addEventListener('online', () => {
+        if (qcoachCloudUser && typeof pullAndMergeCloudProgress === 'function') {
+          pullAndMergeCloudProgress().then(() => {
+            if (typeof updateCloudAuthUi === 'function') updateCloudAuthUi();
+          });
+        }
+      });
     }
     function updateAdminUiVisibility() {
       const isAdmin = isCurrentUserAdmin();
@@ -15383,6 +15540,10 @@
         const u = (session && session.user) || null;
         if (u) {
           const isNew = !qcoachCloudUser || qcoachCloudUser.id !== u.id;
+          if (isNew) {
+            resetVerifiedAdminState();
+            if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
+          }
           qcoachCloudUser = u;
           setCachedCloudUser(u);
           document.getElementById('cloudAuthModalBackdrop')?.classList.add('hidden');
@@ -15393,10 +15554,11 @@
           }
           updateCloudAuthUi();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
-        } else if (event === 'SIGNED_OUT') {
+        } else if (event === 'SIGNED_OUT' || !u) {
           qcoachCloudUser = null;
           setCachedCloudUser(null);
-          setCachedCloudRole(null);
+          resetVerifiedAdminState();
+          if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
           updateCloudAuthUi();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
         }
@@ -15440,8 +15602,13 @@
         if (!sb || !qcoachCloudUser || !navigator.onLine) return;
         const uid = qcoachCloudUser.id;
 
-        // 0. Hydrate profile first so saved activeInstrument is applied before loading instrument-scoped scorecards
-        const { data: prof } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+        // 0. Hydrate profile first so backend-confirmed role and activeInstrument are applied safely
+        const { data: prof, error: profErr } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+        if (profErr || !prof) {
+          resetVerifiedAdminState();
+        } else {
+          setVerifiedCloudRole(prof.role === 'admin' ? 'admin' : 'user', uid);
+        }
         let instrumentChangedFromCloud = false;
         if (prof && prof.learning_state && prof.learning_state.activeInstrument) {
           const cloudInst = prof.learning_state.activeInstrument;
@@ -15454,7 +15621,7 @@
           }
         }
 
-        // 1. Server is the SINGLE SOURCE OF TRUTH for verified drill scorecards
+        // 1. Hydrate cloud-synced drill scorecards (client_reported by default; server_verified reserved for backend assessment)
         const { data: scRows, error: scErr } = await sb
           .from('drill_scorecards')
           .select('*')
@@ -15476,6 +15643,7 @@
               grade_award: r.grade_award || 'Practice',
               passed: !!r.passed,
               attempt_count: Number(r.attempt_count || 1),
+              verification_status: r.verification_status || 'client_reported',
               first_attempted_at: r.first_attempted_at || null,
               passed_at: r.passed_at || null,
               updated_at: r.updated_at || null
@@ -15488,16 +15656,14 @@
 
         // 2. Hydrate profile & Worship proficiency strictly from Supabase
         if (prof) {
-          if (prof.role) setCachedCloudRole(prof.role);
-          localStorage.setItem('qcoach_streak_count', String(prof.daily_streak || 0));
-          if (prof.last_practice_date) localStorage.setItem('qcoach_streak_last_date', prof.last_practice_date);
+          setAccountStreakData(Number(prof.daily_streak || 0), prof.last_practice_date || '', uid);
           if (prof.skill_level) localStorage.setItem('qcoach_skill_level', prof.skill_level);
           const ls = prof.learning_state || {};
           if (ls.proficiency && typeof ls.proficiency === 'object') {
             saveProficiencyProfile(ls.proficiency);
           }
           savePersistentChordHistory((ls.chordHistory && typeof ls.chordHistory === 'object') ? ls.chordHistory : {});
-          const today = new Date().toISOString().slice(0, 10);
+          const today = getLocalDateKey();
           const pfxSync = getActiveUserScopePrefix();
           if (ls.todayDate === today) {
             localStorage.setItem(pfxSync + 'today_date_v1', today);
@@ -15546,7 +15712,8 @@
         const sb = await ensureSupabaseClient();
         if (!sb || !qcoachCloudUser || !navigator.onLine) return;
         const stats = getLearnStats();
-        const today = new Date().toISOString().slice(0, 10);
+        const streakData = getAccountStreakData();
+        const today = getLocalDateKey();
         const learningState = {
           proficiency: (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : {},
           drillScores: getDrillScoresMap(),
@@ -15563,8 +15730,8 @@
           id: qcoachCloudUser.id,
           display_name: qcoachCloudUser.email || 'Ukulele Player',
           skill_level: getEffectiveDifficultyMode(),
-          daily_streak: stats.streak,
-          last_practice_date: localStorage.getItem('qcoach_streak_last_date') || today,
+          daily_streak: streakData.count,
+          last_practice_date: streakData.lastDate || null,
           learning_state: learningState
         });
         const rows = [];
@@ -17476,11 +17643,15 @@
       const btnCopySql = document.getElementById('btnCopySupabaseSchema');
       if (btnCopySql) btnCopySql.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(QCOACH_SUPABASE_SCHEMA_SQL);
-          showToast('📋 Copied supabase/schema.sql! Paste it into Supabase SQL Editor → Run.', 'success');
-        } catch (e) {
-          showToast('Open supabase/schema.sql in your GitHub repo to copy.', 'info');
-        }
+          const res = await fetch(QCOACH_SUPABASE_SCHEMA_PATH, { cache: 'no-store' });
+          if (res && res.ok) {
+            const canonicalSql = await res.text();
+            await navigator.clipboard.writeText(canonicalSql);
+            showToast('📋 Copied canonical supabase/schema.sql! For existing databases, apply supabase/migrations/20261201120000_m0_security_hardening.sql.', 'success');
+            return;
+          }
+        } catch (e) {}
+        showToast('Open supabase/schema.sql (fresh install) or supabase/migrations/20261201120000_m0_security_hardening.sql (upgrade) in your repository.', 'info');
       });
       // Wire Phase 3, 4 & 5 Controls
       const btnTabTog = document.getElementById('btnToggleTabHighway');
@@ -17655,13 +17826,29 @@
           }).join('');
           listEl.querySelectorAll('[data-req-approve]').forEach(b => b.addEventListener('click', async () => {
             const id = b.getAttribute('data-req-approve');
-            await sb.from('community_song_submissions').update({ status: 'approved' }).eq('id', id);
+            const { data: updatedRows, error } = await sb
+              .from('community_song_submissions')
+              .update({ status: 'approved' })
+              .eq('id', id)
+              .select('id, status');
+            if (error || !Array.isArray(updatedRows) || updatedRows.length === 0) {
+              showToast(`❌ Could not approve song: ${(error && error.message) || 'Permission denied or record not found.'}`, 'warn');
+              return;
+            }
             showToast('✅ Song approved — ready for Auto-Publish!', 'success');
             loadAdminSongRequests();
           }));
           listEl.querySelectorAll('[data-req-reject]').forEach(b => b.addEventListener('click', async () => {
             const id = b.getAttribute('data-req-reject');
-            await sb.from('community_song_submissions').update({ status: 'rejected' }).eq('id', id);
+            const { data: updatedRows, error } = await sb
+              .from('community_song_submissions')
+              .update({ status: 'rejected' })
+              .eq('id', id)
+              .select('id, status');
+            if (error || !Array.isArray(updatedRows) || updatedRows.length === 0) {
+              showToast(`❌ Could not reject song: ${(error && error.message) || 'Permission denied or record not found.'}`, 'warn');
+              return;
+            }
             showToast('Request dismissed.', 'info');
             loadAdminSongRequests();
           }));
@@ -17996,9 +18183,10 @@
         } catch (e) {}
         qcoachCloudUser = null;
         setCachedCloudUser(null);
-        setCachedCloudRole(null);
-        // Clear user-specific local progress so another user on this device starts cleanly
-        ['qcoach_drill_scores_v3', 'qcoach_proficiency_v6', 'qcoach_proficiency_v2',
+        resetVerifiedAdminState();
+        if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
+        // Remove only legacy unscoped keys; preserve per-account scoped progress (qcoach_u_* & qcoach_acct_*)
+        ['qcoach_cached_cloud_role_v1', 'qcoach_drill_scores_v3', 'qcoach_proficiency_v6', 'qcoach_proficiency_v2',
          'qcoach_streak_count', 'qcoach_streak_last_date',
          'qcoach_today_lessons', 'qcoach_today_date', 'qcoach_chord_history_v1',
          'qcoach_group_setlist_v1', 'qcoach_chord_rush_best_v1'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });

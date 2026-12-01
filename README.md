@@ -1,4 +1,4 @@
-# QCoach Studio — Concert Ukulele Conservatory Coach & Worship Songbook
+# QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)
 
@@ -17,8 +17,8 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 ---
 
 ## Key Features
-- **Two-Axis Conservatory Coach (Grade 1–8 · Pass / Merit / Distinction):** Multi-subject proficiency tracking (**Precision**, **Timing**, **Fluency**, and **Reading** for Grades 6–8), Gate-Pass Exams, and Duolingo-style **⚡ Jump Here** unit exams.
+- **Six-Instrument Conservatory Coach (Grade 1–8 · Pass / Merit / Distinction):** Equal support for Ukulele, Guitar, Piano, Bass, Harmonica, and Harmonium with multi-subject proficiency tracking (**Precision**, **Timing**, **Fluency**, and **Reading** for Grades 6–8), Gate-Pass Exams, and Duolingo-style **⚡ Jump Here** unit exams.
 - **Interactive Stage & Real-Time Mic Listening:** Live chord detection, adaptive noise gate, High-G / Low-G precision Tuner, Wait-for-Me mode, and bar-by-bar post-play diagnosis.
 - **Fuzzy & Romanized Devanagari Songbook Search:** Search by title, artist/band, or lyrics with typo tolerance and Hindi/Marathi transliteration matching.
-- **Offline-First PWA with Cloud Sync:** Works offline via Service Worker + IndexedDB, with optional Supabase sync for server-verified drill scorecards (`drill_scorecards`), song mastery, and community song requests.
+- **Offline-First PWA with Cloud Sync:** Works offline via Service Worker + IndexedDB, with optional Supabase sync for cloud-synced drill scorecards (`drill_scorecards`, stored as `client_reported` by default while reserving `server_verified` for future trusted server-side assessment), song mastery, and moderated community song requests.
 - **Fail-Safe Copyright Policy:** Only verified Public Domain works store full lyrics; copyrighted works default automatically to chords + time-synced cues + YouTube reference.
