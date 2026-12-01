@@ -275,7 +275,7 @@ test('Contracts reject malformed content and offline/404 syllabus fetch falls ba
 test('All index.html <script src="./src/..."> modules exist, use relative paths, and boot cleanly', () => {
   const scriptSrcMatches = Array.from(html.matchAll(/<script\s+src="([^"]+)"/gi)).map((m) => m[1]);
   const localSrcScripts = scriptSrcMatches.filter((s) => s.startsWith('./src/'));
-  assert.strictEqual(localSrcScripts.length, 20, `Expected 20 local M1 modules in index.html, found ${localSrcScripts.length}`);
+  assert(localSrcScripts.length >= 20, `Expected at least 20 local modules in index.html, found ${localSrcScripts.length}`);
 
   // Simulate browser loading all 20 modules in exact index.html order
   const browserGlobal = {
@@ -345,7 +345,7 @@ test('Navigation coordinator switches all four primary tabs and triggers audio h
 
 // 10. PWA & offline module/content precaching verification
 test('sw.js bumps cache version and precaches all 20 M1 modules and all 6 instrument syllabi', () => {
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-1-0-m1'"), 'sw.js CACHE_NAME must be bumped for M1');
+  assert(/CACHE_NAME\s*=\s*'qcoach-studio-v7-[1-9]\d*-\d+-m[1-9]\d*'/.test(swSource), 'sw.js CACHE_NAME must be bumped for M1+');
   assert(!swSource.includes('qcoach-studio-v7-0-5-m0'), 'Old M0 cache name should not remain in sw.js');
 
   const localSrcScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);

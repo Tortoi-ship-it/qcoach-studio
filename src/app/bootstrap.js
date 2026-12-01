@@ -1,5 +1,5 @@
 /**
- * QCoach Studio — Application Shell Bootstrapper (M1.2 / M1.5)
+ * QCoach Studio — Application Shell Bootstrapper (M1.2 / M1.5 / M2)
  * Verifies module readiness, installs global diagnostics hooks, registers the
  * PWA service worker cleanly (without injecting a duplicate data: manifest),
  * and exposes a structured health snapshot at window.QCoach.bootstrap.
@@ -25,6 +25,13 @@
       'practiceSession',
       'contentLoader',
       'ui',
+      'onboarding',
+      'dashboard',
+      'progressMigration',
+      'planCatalogue',
+      'entitlements',
+      'billingBoundary',
+      'cloudSync',
       'instruments'
     ];
 
@@ -81,7 +88,7 @@
     if (!status.ok && QCoach.diagnostics) {
       QCoach.diagnostics.error('bootstrap', 'Architecture verification reported missing modules', status);
     } else if (QCoach.diagnostics) {
-      QCoach.diagnostics.info('bootstrap', 'QCoach Studio M1 modular shell initialized', {
+      QCoach.diagnostics.info('bootstrap', 'QCoach Studio M2 modular shell initialized', {
         version: QCoach.config && QCoach.config.APP_META ? QCoach.config.APP_META.version : 'unknown',
         instruments: status.registeredInstruments
       });

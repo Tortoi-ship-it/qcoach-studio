@@ -1,10 +1,10 @@
 /**
- * QCoach Studio — Core Configuration & Constants (M1.2)
+ * QCoach Studio — Core Configuration & Constants (M1.2 / M2)
  * Centralizes non-secret application metadata, storage key conventions,
  * canonical six-instrument ordering, and public Supabase endpoint defaults.
  *
- * Security invariant (M0/M1): Never place service_role keys, secret API keys,
- * or hard-coded administrator email allow-lists in browser-accessible files.
+ * Security invariant (M0/M1/M2): Never place service_role keys, secret API keys,
+ * payment secrets, or hard-coded administrator email allow-lists in browser-accessible files.
  */
 (function (root) {
   'use strict';
@@ -13,8 +13,8 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
-    version: '7.1.0-m1',
-    milestone: 'M1',
+    version: '7.2.3-m2',
+    milestone: 'M2',
     arrangementVersion: 43,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
@@ -37,18 +37,23 @@
     harmoniumLabelMode: 'qcoach_harmonium_label_mode_v1',
     harmoniumSaPc: 'qcoach_harmonium_sa_pc_v1',
     setlist: 'qcoach_group_setlist_v1',
+    skillLevel: 'qcoach_skill_level',
     legacyStreakCount: 'qcoach_streak_count',
     legacyStreakLastDate: 'qcoach_streak_last_date',
     legacyStreakMigrated: 'qcoach_legacy_streak_migrated_v1',
     ytCaptionWorker: 'qcoach_yt_caption_worker_url_v1',
-    ytBarMapPrefix: 'qcoach_yt_barmap_v1_'
+    ytBarMapPrefix: 'qcoach_yt_barmap_v1_',
+    // M2 storage keys
+    onboardingState: 'qcoach_onboarding_state_v2',
+    guestSnapshot: 'qcoach_guest_snapshot_v1',
+    guestMigrationStatusPrefix: 'qcoach_guest_migration_v1_'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({
     url: 'https://ismsbmehuzzgypdovawu.supabase.co',
     publishableKey: 'sb_publishable_q60o_c6oD5fN7u70bB1oBQ_2a3V8r8u',
     schemaPath: './supabase/schema.sql',
-    migrationPath: './supabase/migrations/20261201120000_m0_security_hardening.sql'
+    migrationPath: './supabase/migrations/20261201180000_m2_progress_and_entitlements.sql'
   });
 
   const CONTENT_PATHS = Object.freeze({

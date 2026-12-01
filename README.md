@@ -1,7 +1,7 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
-**Release:** v7.1.0-m1 (Milestone 1 — Modular Architecture & Six-Instrument Foundation)
+**Release:** v7.2.3-m2 (Milestone 2 — UX, Onboarding, Six-Instrument Progress Migration & Server-Authoritative Entitlements — Targeted Remediation)
 
 ---
 
@@ -30,13 +30,13 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 ## Project Layout
 
 - `index.html` — Application shell, stage/songbook/learn/tuner views, and compatibility wiring.
-- `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components`).
+- `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components`, `onboarding`, `dashboard`, `progress-migration`, `plan-catalogue`, `entitlements`, `billing-boundary`, `cloud-sync`).
 - `src/instruments/` — Instrument registry (`registry.js`), six dedicated instrument modules (`ukulele.js`, `guitar.js`, `piano.js`, `bass.js`, `harmonica.js`, `harmonium.js`), and registration entrypoint (`index.js`).
 - `src/app/bootstrap.js` — Application shell startup verification and service worker registration.
 - `packs/` — Six instrument syllabi (`syllabus*.json`), six song packs, and `manifest.json`.
-- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-1-0-m1`) and six-instrument web app manifest.
+- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-2-3-m2`) and six-instrument web app manifest.
 - `supabase/` — Canonical M0 hardened database schema, historical M0 migrations (authorised post-deployment overlay preserved intact), pgTAP security tests, and updated migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
-- `tests/` — Automated M0 (`tests/m0_app_regression.test.js`) and M1 (`tests/m1_architecture_and_instruments.test.js`) test suites.
+- `tests/` — Automated M0 (`m0_app_regression.test.js`), M1 (`m1_architecture_and_instruments.test.js`), M2 (`m2_ux_migration_and_entitlements.test.js`), and M2 remediation integration (`m2_remediation_integration.test.js`) test suites.
 - `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` — M1 architecture map and data contracts.
 
 ---
@@ -48,6 +48,9 @@ python3 scripts/validate_and_build_packs.py --packs-dir packs --check
 python3 scripts/check_syntax_and_secrets.py
 node tests/m0_app_regression.test.js
 node tests/m1_architecture_and_instruments.test.js
+node tests/m2_ux_migration_and_entitlements.test.js
+node tests/m2_remediation_integration.test.js
+node tests/m2_final_remediation_v722.test.js
 ```
 
 ---

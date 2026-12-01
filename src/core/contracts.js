@@ -236,6 +236,112 @@
     return result(errors.length === 0, errors, warnings);
   }
 
+
+  /**
+   * 9. M2 Onboarding state contract
+   */
+  function validateOnboardingState(obj) {
+    const errors = [];
+    const warnings = [];
+    if (!obj || typeof obj !== 'object') {
+      return result(false, ['Onboarding state must be an object'], warnings);
+    }
+    if (typeof obj.schemaVersion !== 'number' || obj.schemaVersion < 1) {
+      errors.push('Onboarding state requires numeric schemaVersion >= 1');
+    }
+    if (typeof obj.completed !== 'boolean') errors.push('Onboarding state requires boolean completed');
+    if (typeof obj.dismissed !== 'boolean') errors.push('Onboarding state requires boolean dismissed');
+    if (obj.competencyClaim && obj.competencyClaim !== 'self_reported_preference_only') {
+      errors.push('Onboarding state must not claim verified competency');
+    }
+    return result(errors.length === 0, errors, warnings);
+  }
+
+  /**
+   * 10. M2 Next-action recommendation contract
+   */
+  function validateNextActionRecommendation(obj) {
+    const errors = [];
+    const warnings = [];
+    if (!obj || typeof obj !== 'object') {
+      return result(false, ['Next action must be an object'], warnings);
+    }
+    if (typeof obj.reasonCode !== 'string' || !obj.reasonCode.trim()) errors.push('Next action requires reasonCode');
+    if (typeof obj.ctaLabel !== 'string' || !obj.ctaLabel.trim()) errors.push('Next action requires ctaLabel');
+    if (typeof obj.title !== 'string' || !obj.title.trim()) errors.push('Next action requires title');
+    if (!['drill', 'song', 'tab'].includes(obj.actionType)) errors.push(`Invalid next actionType: ${obj.actionType}`);
+    if (!['home', 'stage', 'songbook', 'learn', 'tuner'].includes(obj.targetTab)) errors.push(`Invalid targetTab: ${obj.targetTab}`);
+    return result(errors.length === 0, errors, warnings);
+  }
+
+  /**
+   * 11. M2 Guest snapshot contract
+   */
+  function validateGuestSnapshot(obj) {
+    const errors = [];
+    const warnings = [];
+    if (!obj || typeof obj !== 'object') {
+      return result(false, ['Guest snapshot must be an object'], warnings);
+    }
+    if (typeof obj.schemaVersion !== 'number' || obj.schemaVersion < 1) errors.push('Guest snapshot requires schemaVersion >= 1');
+    if (typeof obj.snapshotId !== 'string' || !obj.snapshotId.startsWith('mig_v1_')) errors.push('Guest snapshot requires deterministic snapshotId');
+    if (obj.sourceScope !== 'guest') errors.push('Guest snapshot sourceScope must be "guest"');
+    if (!obj.instruments || typeof obj.instruments !== 'object') {
+      errors.push('Guest snapshot requires instruments map');
+    } else {
+      for (const inst of ['ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium']) {
+        if (!obj.instruments[inst]) errors.push(`Guest snapshot missing instrument scope: ${inst}`);
+      }
+    }
+    return result(errors.length === 0, errors, warnings);
+  }
+
+  /**
+   * 12. M2 Plan catalogue contract (integer minor units, no unapproved live paid pricing)
+   */
+  function validatePlanCatalogue(cat) {
+    const errors = [];
+    const warnings = [];
+    if (!cat || typeof cat !== 'object') {
+      return result(false, ['Plan catalogue must be an object'], warnings);
+    }
+    if (typeof cat.catalogueVersion !== 'string' || !cat.catalogueVersion.trim()) {
+      errors.push('Plan catalogue requires catalogueVersion');
+    }
+    if (!Array.isArray(cat.plans) || cat.plans.length === 0) {
+      errors.push('Plan catalogue requires non-empty plans array');
+    } else {
+      for (const p of cat.plans) {
+        if (!p || typeof p.id !== 'string' || !p.id.trim()) errors.push('Plan missing id');
+        if (typeof p.active !== 'boolean' || typeof p.visible !== 'boolean') errors.push(`Plan ${p && p.id} missing boolean active/visible`);
+        if (p.priceMinorUnits !== null && p.priceMinorUnits !== undefined) {
+          if (!Number.isInteger(p.priceMinorUnits) || p.priceMinorUnits < 0) {
+            errors.push(`Plan ${p.id} priceMinorUnits must be a non-negative integer or null`);
+          }
+        }
+        if (!Array.isArray(p.entitlements)) errors.push(`Plan ${p && p.id} requires entitlements array`);
+      }
+    }
+    return result(errors.length === 0, errors, warnings);
+  }
+
+  /**
+   * 13. M2 Entitlement snapshot contract
+   */
+  function validateEntitlementSnapshot(snap) {
+    const errors = [];
+    const warnings = [];
+    if (!snap || typeof snap !== 'object') {
+      return result(false, ['Entitlement snapshot must be an object'], warnings);
+    }
+    if (!['server', 'fail_closed_default'].includes(snap.source)) {
+      errors.push(`Invalid entitlement source: ${snap.source}`);
+    }
+    if (typeof snap.planId !== 'string' || !snap.planId.trim()) errors.push('Entitlement snapshot requires planId');
+    if (!Array.isArray(snap.capabilities)) errors.push('Entitlement snapshot requires capabilities array');
+    return result(errors.length === 0, errors, warnings);
+  }
+
   const contractsModule = Object.freeze({
     VALID_INSTRUMENT_FAMILIES,
     VALID_VERIFICATION_STATUSES,
@@ -247,7 +353,12 @@
     validatePackManifest,
     validateScorecard,
     validateLearnerProgressScope,
-    validateAssetReference
+    validateAssetReference,
+    validateOnboardingState,
+    validateNextActionRecommendation,
+    validateGuestSnapshot,
+    validatePlanCatalogue,
+    validateEntitlementSnapshot
   });
 
   QCoach.contracts = contractsModule;

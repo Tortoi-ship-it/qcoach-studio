@@ -1,15 +1,16 @@
 /**
- * QCoach Studio — Navigation & Screen Coordination Module (M1.2)
- * Coordinates top-level tabs (stage, songbook, learn, tuner) and Settings
- * sub-tabs while preserving audio/mic handoff hooks.
+ * QCoach Studio — Navigation & Screen Coordination Module (M1.2 / M2)
+ * Coordinates top-level tabs (home, stage, songbook, learn, tuner) and Settings
+ * sub-tabs while preserving audio/mic handoff hooks and full M1 compatibility.
  */
 (function (root) {
   'use strict';
 
   const QCoach = (root.QCoach = root.QCoach || {});
 
-  const VALID_TABS = Object.freeze(['stage', 'songbook', 'learn', 'tuner']);
+  const VALID_TABS = Object.freeze(['home', 'stage', 'songbook', 'learn', 'tuner']);
   const TAB_VIEW_IDS = Object.freeze({
+    home: 'viewHome',
     stage: 'viewStage',
     songbook: 'viewSongbook',
     learn: 'viewLearnPath',
@@ -24,6 +25,10 @@
 
     if (appState && typeof appState === 'object') {
       appState.activeTab = resolvedTab;
+    }
+
+    if (resolvedTab === 'home' && typeof options.onHomeTab === 'function') {
+      options.onHomeTab();
     }
 
     if (resolvedTab === 'learn' && typeof options.onLearnTab === 'function') {
@@ -43,6 +48,9 @@
           btn.className = isCur
             ? 'nav-tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-black transition'
             : 'nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition';
+          if (typeof btn.setAttribute === 'function') {
+            btn.setAttribute('aria-current', isCur ? 'page' : 'false');
+          }
         });
       }
     }

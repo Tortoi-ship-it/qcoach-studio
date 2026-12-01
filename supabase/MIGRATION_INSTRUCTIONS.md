@@ -93,3 +93,36 @@ Also run `supabase/admin_audit.sql` (read-only) to confirm privileged accounts.
 - **Do NOT roll back M0 security fixes** in production: doing so re-opens privilege escalation (`role`/`subscription_tier`), self-approval of community song submissions, and exposure of admin analytics views.
 - **Do NOT drop tables or delete user data** during any recovery procedure. If a client query hits an unexpected permission error, inspect `Logs -> Postgres` / `API` and prepare a targeted forward patch rather than restoring `FOR ALL` policies.
 - **Free-Plan Backup Limitation:** Supabase Free projects do not provide automatic daily backups or dashboard-downloadable backups. Before any future production schema change (beyond M1), create and verify an off-site logical export using `supabase db dump` or `pg_dump`. Row-count checks are a verification aid, not a restorable backup.
+
+---
+
+## 6. Proposed M2 Forward Migration & Entitlement Edge Function (SOURCE ONLY — NOT APPLIED)
+
+**GOVERNANCE STOP:** Do **NOT** apply the M2 migration or deploy the Edge Function to production `qcoach-studio` (`ismsbmehuzzgypdovawu`) without explicit owner approval AND a verified, restorable off-site backup (`pg_dump` / `supabase db dump`).
+
+### 6.1 Proposed Migration File
+- **File:** `supabase/migrations/20261201180000_m2_progress_and_entitlements.sql`
+- **Prerequisite:** Live M0-hardened database (versions `20261201094238` and `20261201094402` already applied).
+- **Prechecks built into SQL:** Verifies `public.profiles`, `public.song_progress`, `public.drill_scorecards`, and `public.is_admin()` exist before mutating anything.
+- **Impact Analysis & Backfill:**
+  1. `public.song_progress`: Adds `instrument text not null default 'ukulele'` with 6-instrument CHECK constraint; deterministically backfills all existing rows to `'ukulele'`; replaces unique key `(user_id, song_norm_key)` with `(user_id, instrument, song_norm_key)` so all six instruments are isolated without losing any legacy song records.
+  2. `public.instrument_learning_states`: Adds per-user, per-instrument cloud learning state table with strict owner-only RLS (`(select auth.uid()) = user_id`). Contains zero role, subscription, payment, entitlement, or server-verification columns.
+  3. `public.guest_progress_migrations`: Adds idempotent guest-to-account migration ledger (`unique (user_id, migration_id)`) with owner-only RLS.
+  4. `public.subscription_plans`: Adds versioned plan catalogue table (`price_minor_units int`). Seeds `free` (`active=true, visible=true, price_minor_units=0`) and `pro` (`active=false, visible=false, price_minor_units=null` — disabled placeholder). Zero client write grants.
+  5. `public.user_subscriptions`: Adds server-authoritative subscription lifecycle table. Users can `SELECT` only their own rows; ZERO `INSERT`/`UPDATE`/`DELETE` grants for `anon` or `authenticated` (`service_role` only).
+  6. `public.get_my_entitlements()`: Adds `SECURITY DEFINER` (`set search_path = ''`) RPC returning default-deny, fail-closed entitlements scoped strictly to `auth.uid()`.
+- **M0 Preservation:** All existing M0 policies, column-level grants on `profiles.role` and `profiles.subscription_tier`, `drill_scorecards.verification_status` guards, and `v_insights_*` views remain completely untouched.
+
+### 6.2 Proposed Edge Function (Source Only — Not Deployed)
+- **File:** `supabase/functions/entitlements/index.ts`
+- **Required server-side environment variable names (NEVER commit values):**
+  - `SUPABASE_URL`
+  - `SUPABASE_ANON_KEY`
+- **Behaviour:** Verifies caller Bearer JWT via Supabase Auth and invokes `public.get_my_entitlements()`. Fails closed on missing/invalid JWT (HTTP 401) or backend error.
+
+### 6.3 M2 pgTAP Verification Suite
+- **File:** `supabase/tests/m2_progress_and_entitlements.pgtap.sql` (22 assertions covering fresh schema + M0-hardened upgrade, 6-instrument `song_progress` isolation, RLS cross-user isolation, negative client write checks, M0 `subscription_tier` protection, and fail-closed expired subscription checks).
+
+### 6.4 Rollback & Recovery Notes
+- Take a full logical dump (`pg_dump` / `supabase db dump`) before ever running M2 migration on staging or production.
+- If rollback is required: drop `public.get_my_entitlements()`, `public.user_subscriptions`, `public.subscription_plans`, `public.guest_progress_migrations`, and `public.instrument_learning_states`. Keep `song_progress.instrument` (backward compatible) or restore from pre-migration dump if needed. Never roll back M0 security controls.
