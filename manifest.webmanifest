@@ -1,11 +1,11 @@
 {
-  "name": "QCoach Studio \u2014 Concert Ukulele Coach & Worship Songbook",
+  "name": "QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook",
   "short_name": "QCoach Studio",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b0b0c",
   "theme_color": "#f59e0b",
-  "description": "Offline-first Concert Ukulele Coach with Guided Path, Wait Mode, TAB Highway, and 221 Worship Songs.",
+  "description": "Offline-first Six-Instrument Music Coach (Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium) with Guided Path, Wait Mode, TAB Highway, and Worship Songbook.",
   "icons": [
     {
       "src": "./icons/icon-192.png",

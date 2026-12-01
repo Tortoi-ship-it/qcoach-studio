@@ -1,50 +1,95 @@
-# QCoach Studio M0 — Supabase Migration & Rollback Instructions
+# QCoach Studio — Supabase Migration, Fresh Install & Safety Instructions
 
-## 1. Pre-Migration Checks
-Before applying the M0 migration to your production Supabase project:
+**Applies to:** QCoach Studio M0 live-hardened database and M1 (`v7.1.0-m1`) application release  
+**Production Supabase project:** `qcoach-studio` (`ismsbmehuzzgypdovawu`, PostgreSQL 17, region `ap-northeast-1`)  
 
-1. **Take a database backup / snapshot** in Supabase Dashboard (`Database -> Backups`).
-2. **Confirm PostgreSQL version >= 15** (required for `WITH (security_invoker = true)` on views):
+---
+
+## 1. Existing Production Installation — DO NOT RE-RUN MIGRATIONS
+
+**STOP: Both M0 database migrations have ALREADY been applied and verified on the live production `qcoach-studio` Supabase project.**
+
+- **Do NOT execute** `supabase/migrations/20261201120000_m0_security_hardening.sql` again against production.
+- **Do NOT execute** `supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql` again against production.
+- **Do NOT run** `supabase/schema.sql` against the existing production database.
+- **M1 (`v7.1.0-m1`) requires NO production database migration** and NO changes to production Supabase tables, RLS policies, grants, views, or migration history.
+
+### Recorded Production Migration History (Authoritative State)
+
+| Application Order | Recorded Supabase Version | Recorded Migration Name | Repository Source File |
+|---:|---|---|---|
+| **1st** | `20261201094238` | `20261201120000_m0_security_hardening` | `supabase/migrations/20261201120000_m0_security_hardening.sql` |
+| **2nd** | `20261201094402` | `m0_role_constraint_and_rls_policy_optimization` | `supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql` |
+
+---
+
+## 2. Historical Migration Ordering & Reconciliation Warning (Critical)
+
+**WARNING: Do NOT blindly execute files in `supabase/migrations/` in alphabetical/filename order (e.g., via an automated `ls | sort` runner or naive CLI replay).**
+
+### Why Filename Order Differs from Actual Execution Order
+1. `20261201120000_m0_security_hardening.sql` carries timestamp `20261201120000` in its filename, but it was **applied FIRST** in production (recorded as version `20261201094238`). It creates the granular M0 RLS policies (`"Users read own profile"`, `"Users insert own profile"`, etc.), adds `drill_scorecards.verification_status`, hardens `public.is_admin()`, applies least-privilege column grants, and recreates the `v_insights_*` views with `security_invoker = true`.
+2. `20261201094402_m0_role_constraint_and_rls_policy_optimization.sql` carries an **earlier** timestamp (`20261201094402`) in its filename, but it was **applied SECOND** in production (recorded as version `20261201094402`). It adds `profiles_role_check` and runs `ALTER POLICY` on the granular M0 policies to wrap `auth.uid()` and `public.is_admin()` in scalar subqueries.
+3. Because `20261201094402_...` sorts *before* `20261201120000_...` lexicographically, executing migrations strictly in filename order against a pre-M0 database will fail when `ALTER POLICY` references granular policies that have not been created yet.
+
+### Reconciling Migration History on an Existing Installation
+If you are auditing or reconciling an existing Supabase project (or connecting Supabase CLI to the live project):
+1. **Inspect** `supabase_migrations.schema_migrations` first (read-only):
+   ```sql
+   select version, name
+   from supabase_migrations.schema_migrations
+   order by version;
+   ```
+2. **Preserve** the recorded production versions (`20261201094238` and `20261201094402`) as-is. Do **not** delete, rename, or rewrite existing rows in `supabase_migrations.schema_migrations`, and do **not** rename the historical files in `supabase/migrations/`.
+3. If migrating a **legacy pre-M0 (v7.0.5)** non-production staging/clone database that has **neither** migration applied:
+   - Take a restorable logical dump first (`pg_dump` or `supabase db dump`).
+   - Run `supabase/admin_audit.sql` and record row counts across all 5 tables.
+   - Apply **Step 1:** `supabase/migrations/20261201120000_m0_security_hardening.sql` first.
+   - Apply **Step 2:** `supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql` second.
+   - Verify row counts, `profiles_role_check`, RLS policies, and `verification_status` counts (Section 4).
+
+---
+
+## 3. Fresh Installation (New Empty Supabase Project Only)
+
+For a brand-new, empty Supabase project (PostgreSQL 15+ required for `WITH (security_invoker = true)`):
+
+1. **Use the canonical schema file:** `supabase/schema.sql`.
+   - `supabase/schema.sql` represents the **complete, final M0 hardened state**, including the `profiles` role check constraint (`role in ('user', 'admin')`), `drill_scorecards.verification_status`, hardened `public.is_admin()`, least-privilege column grants, `security_invoker = true` analytics views, and the scalar-subquery RLS optimizations (`(select auth.uid())`, `(select public.is_admin())`).
+   - The two files in `supabase/migrations/` are **historical upgrade scripts** for pre-M0 (v7.0.5) databases. **Do NOT run the historical migrations after applying `supabase/schema.sql`.**
+2. Open the new Supabase project -> **SQL Editor** -> **New query**.
+3. Confirm PostgreSQL version >= 15:
    ```sql
    select version();
    ```
-3. **Audit existing privileged accounts** by running `supabase/admin_audit.sql` in Supabase SQL Editor and recording every legitimate `admin` and `pro` UUID.
-4. **Verify row counts** before migration so you can confirm zero data loss afterward:
-   ```sql
-   select 'profiles' as tbl, count(*) from public.profiles
-   union all select 'drill_scorecards', count(*) from public.drill_scorecards
-   union all select 'song_progress', count(*) from public.song_progress
-   union all select 'practice_events', count(*) from public.practice_events
-   union all select 'community_song_submissions', count(*) from public.community_song_submissions;
-   ```
+4. Execute the complete contents of `supabase/schema.sql`.
+5. After the first admin user signs up via Supabase Auth, promote that account manually by verified Auth UUID using `supabase/admin_bootstrap_example.sql` (never by mutable display name or email).
+6. Run `supabase/admin_audit.sql` to verify only intended administrator accounts have `role = 'admin'`.
 
-## 2. Manual Application Steps (Supabase SQL Editor)
-1. Open your Supabase project -> **SQL Editor** -> **New query**.
-2. Copy the entire contents of `supabase/migrations/20261201120000_m0_security_hardening.sql`.
-3. Paste into the SQL Editor and click **Run**.
-4. Confirm the script completes cleanly (`Success. No rows returned`).
-   - The migration is idempotent and safe to re-run if needed.
-   - No tables are dropped and no user progress, songs, or accounts are deleted.
+---
 
-## 3. Post-Migration Verification
-1. Re-run the row-count query above and confirm all counts match pre-migration values.
-2. Run `supabase/admin_audit.sql` and verify that:
-   - Your intended administrator account(s) have `role = 'admin'`.
-   - No unauthorized account has `role = 'admin'` or `subscription_tier <> 'free'`.
-   - If your admin account does not yet have `role = 'admin'`, promote it manually using its verified Auth UUID via `supabase/admin_bootstrap_example.sql`.
-3. Verify all existing scorecards are classified as `client_reported`:
-   ```sql
-   select verification_status, count(*) from public.drill_scorecards group by 1;
-   ```
-4. Deploy the updated frontend (`index.html`, `sw.js`, `README.md`) and verify:
-   - Regular users can sign in, practice, sync progress, and submit pending song requests.
-   - Administrators see the Admin tab only when signed in online with a backend-confirmed `admin` profile, and can approve/reject community song submissions.
-   - The GitHub Actions `Sync Approved Songs to Songbook` workflow continues to run using `SUPABASE_SERVICE_ROLE_KEY`.
+## 4. Read-Only Verification Queries (Safe on Production & Staging)
 
-## 4. Rollback & Recovery Notes
-- **Do NOT roll back M0 security fixes** in production, as doing so re-opens critical privilege escalation (self-promotion to `admin`/`pro`), self-approval of community song submissions, and public exposure of admin analytics views.
-- **Do NOT drop tables or delete user data** during any recovery procedure.
-- If a specific client query encounters an unexpected permission error after migration:
-  1. Inspect the exact PostgreSQL error in Supabase Logs (`Logs -> Postgres` / `API`).
-  2. Restore from your pre-migration snapshot ONLY in a staging/recovery branch if needed, or apply a targeted forward patch that grants the exact missing non-privileged column rather than restoring `FOR ALL` policies.
-  3. The `verification_status` column on `public.drill_scorecards` is strictly additive and backwards-compatible with older clients that do not select or insert it.
+These read-only queries never modify data or schema:
+
+```sql
+-- 1. Table row counts
+select 'profiles' as tbl, count(*) from public.profiles
+union all select 'drill_scorecards', count(*) from public.drill_scorecards
+union all select 'song_progress', count(*) from public.song_progress
+union all select 'practice_events', count(*) from public.practice_events
+union all select 'community_song_submissions', count(*) from public.community_song_submissions;
+
+-- 2. Scorecard verification classification
+select verification_status, count(*) from public.drill_scorecards group by 1;
+```
+
+Also run `supabase/admin_audit.sql` (read-only) to confirm privileged accounts.
+
+---
+
+## 5. Rollback, Recovery & Free-Plan Backup Limitation
+
+- **Do NOT roll back M0 security fixes** in production: doing so re-opens privilege escalation (`role`/`subscription_tier`), self-approval of community song submissions, and exposure of admin analytics views.
+- **Do NOT drop tables or delete user data** during any recovery procedure. If a client query hits an unexpected permission error, inspect `Logs -> Postgres` / `API` and prepare a targeted forward patch rather than restoring `FOR ALL` policies.
+- **Free-Plan Backup Limitation:** Supabase Free projects do not provide automatic daily backups or dashboard-downloadable backups. Before any future production schema change (beyond M1), create and verify an off-site logical export using `supabase db dump` or `pg_dump`. Row-count checks are a verification aid, not a restorable backup.

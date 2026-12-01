@@ -3,7 +3,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>QCoach — Performance-Ready Ukulele Rhythm, Vocal &amp; Chord Coach</title>
+  <title>QCoach Studio — Six-Instrument Conservatory Coach &amp; Worship Songbook</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2174,87 +2174,43 @@
   <!-- Hidden HTML5 Audio Element for MP3 / Local Audio Playback -->
   <audio id="hiddenAudioPlayer" class="hidden"></audio>
   <script id="embeddedSongbookData" type="application/json">[]</script>
+  <!-- QCoach Studio M1 Modular Architecture (Core + Six-Instrument Registry + Bootstrap) -->
+  <script src="./src/core/config.js"></script>
+  <script src="./src/core/diagnostics.js"></script>
+  <script src="./src/core/date-utils.js"></script>
+  <script src="./src/core/contracts.js"></script>
+  <script src="./src/core/storage.js"></script>
+  <script src="./src/core/state.js"></script>
+  <script src="./src/core/navigation.js"></script>
+  <script src="./src/core/supabase-auth.js"></script>
+  <script src="./src/core/practice-session.js"></script>
+  <script src="./src/core/content-loader.js"></script>
+  <script src="./src/core/ui-components.js"></script>
+  <script src="./src/instruments/registry.js"></script>
+  <script src="./src/instruments/ukulele.js"></script>
+  <script src="./src/instruments/guitar.js"></script>
+  <script src="./src/instruments/piano.js"></script>
+  <script src="./src/instruments/bass.js"></script>
+  <script src="./src/instruments/harmonica.js"></script>
+  <script src="./src/instruments/harmonium.js"></script>
+  <script src="./src/instruments/index.js"></script>
+  <script src="./src/app/bootstrap.js"></script>
   <script>
     /*************************************************************************
      * QCoach v2.1 — Performance-First Streamlined Edition
      * Concert Ukulele (G4 - C4 - E4 - A4 Standard Re-entrant Tuning)
      *************************************************************************/
 
-    const CHORD_LIBRARY = {
-      'C':     { frets: [0, 0, 0, 3], fingers: [0, 0, 0, 3], notes: 'G4 · C4 · E4 · C5' },
-      'Cmaj7': { frets: [0, 0, 0, 2], fingers: [0, 0, 0, 2], notes: 'G4 · C4 · E4 · B4' },
-      'C7':    { frets: [0, 0, 0, 1], fingers: [0, 0, 0, 1], notes: 'G4 · C4 · E4 · Bb4' },
-      'G':     { frets: [0, 2, 3, 2], fingers: [0, 1, 3, 2], notes: 'G4 · D4 · G4 · B4' },
-      'G6':    { frets: [0, 2, 0, 2], fingers: [0, 1, 0, 2], notes: 'G4 · D4 · E4 · B4' },
-      'G7':    { frets: [0, 2, 1, 2], fingers: [0, 2, 1, 3], notes: 'G4 · D4 · F4 · B4' },
-      'Am':    { frets: [2, 0, 0, 0], fingers: [2, 0, 0, 0], notes: 'A4 · C4 · E4 · A4' },
-      'Am7':   { frets: [0, 0, 0, 0], fingers: [0, 0, 0, 0], notes: 'G4 · C4 · E4 · A4' },
-      'F':     { frets: [2, 0, 1, 0], fingers: [2, 0, 1, 0], notes: 'A4 · C4 · F4 · A4' },
-      'Fmaj7': { frets: [2, 4, 1, 3], fingers: [2, 4, 1, 3], notes: 'A4 · E4 · F4 · C5' },
-      'Dm':    { frets: [2, 2, 1, 0], fingers: [2, 3, 1, 0], notes: 'A4 · D4 · F4 · A4' },
-      'Dm7':   { frets: [2, 2, 1, 3], fingers: [2, 3, 1, 4], notes: 'A4 · D4 · F4 · C5' },
-      'Em':    { frets: [0, 4, 3, 2], fingers: [0, 3, 2, 1], notes: 'G4 · E4 · G4 · B4' },
-      'Em7':   { frets: [0, 2, 0, 2], fingers: [0, 1, 0, 2], notes: 'G4 · D4 · E4 · B4' },
-      'D':     { frets: [2, 2, 2, 0], fingers: [1, 2, 3, 0], notes: 'A4 · D4 · F#4 · A4' },
-      'D7':    { frets: [2, 2, 2, 3], fingers: [1, 1, 1, 2], notes: 'A4 · D4 · F#4 · C5' },
-      'A':     { frets: [2, 1, 0, 0], fingers: [2, 1, 0, 0], notes: 'A4 · C#4 · E4 · A4' },
-      'A7':    { frets: [0, 1, 0, 0], fingers: [0, 1, 0, 0], notes: 'G4 · C#4 · E4 · A4' },
-      'E7':    { frets: [1, 2, 0, 2], fingers: [1, 2, 0, 3], notes: 'G#4 · D4 · E4 · B4' },
-      'Bm':    { frets: [4, 2, 2, 2], fingers: [3, 1, 1, 1], notes: 'B4 · D4 · F#4 · B4' },
-      'Bb':    { frets: [3, 2, 1, 1], fingers: [3, 2, 1, 1], notes: 'Bb4 · D4 · F4 · Bb4' }
-    };
-
-    const PITCH_CLASSES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
-    const ENHARMONIC_MAP = { 'Db': 'C#', 'Eb': 'D#', 'Gb': 'F#', 'Ab': 'G#', 'A#': 'Bb' };
-    const OPEN_STRING_HZ = [392.00, 261.63, 329.63, 440.00];
-    const TUNER_TARGETS = [
-      { name: 'G4', hz: 392.00 },
-      { name: 'C4', hz: 261.63 },
-      { name: 'E4', hz: 329.63 },
-      { name: 'A4', hz: 440.00 }
-    ];
-    const GUITAR_OPEN_STRING_HZ = [82.41, 110.00, 146.83, 196.00, 246.94, 329.63];
-    const GUITAR_TUNER_TARGETS = [
-      { name: 'E2', hz: 82.41 },
-      { name: 'A2', hz: 110.00 },
-      { name: 'D3', hz: 146.83 },
-      { name: 'G3', hz: 196.00 },
-      { name: 'B3', hz: 246.94 },
-      { name: 'E4', hz: 329.63 }
-    ];
-    const BASS_TUNER_TARGETS = [
-      { name: 'E1', hz: 41.20 },
-      { name: 'A1', hz: 55.00 },
-      { name: 'D2', hz: 73.42 },
-      { name: 'G2', hz: 98.00 }
-    ];
-    const GUITAR_CHORD_LIBRARY = {
-      'C':     { frets: [-1, 3, 2, 0, 1, 0], fingers: [0, 3, 2, 0, 1, 0], notes: 'C3 · E3 · G3 · C4 · E4' },
-      'Cmaj7': { frets: [-1, 3, 2, 0, 0, 0], fingers: [0, 3, 2, 0, 0, 0], notes: 'C3 · E3 · G3 · B3 · E4' },
-      'C7':    { frets: [-1, 3, 2, 3, 1, 0], fingers: [0, 3, 2, 4, 1, 0], notes: 'C3 · E3 · Bb3 · C4 · E4' },
-      'Cadd9': { frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], notes: 'C3 · E3 · G3 · D4 · G4' },
-      'G':     { frets: [3, 2, 0, 0, 0, 3],  fingers: [2, 1, 0, 0, 0, 3], notes: 'G2 · B2 · D3 · G3 · B3 · G4' },
-      'G6':    { frets: [3, 2, 0, 0, 0, 0],  fingers: [2, 1, 0, 0, 0, 0], notes: 'G2 · B2 · D3 · G3 · B3 · E4' },
-      'G7':    { frets: [3, 2, 0, 0, 0, 1],  fingers: [3, 2, 0, 0, 0, 1], notes: 'G2 · B2 · D3 · G3 · B3 · F4' },
-      'Am':    { frets: [-1, 0, 2, 2, 1, 0], fingers: [0, 0, 2, 3, 1, 0], notes: 'A2 · E3 · A3 · C4 · E4' },
-      'Am7':   { frets: [-1, 0, 2, 0, 1, 0], fingers: [0, 0, 2, 0, 1, 0], notes: 'A2 · E3 · G3 · C4 · E4' },
-      'F':     { frets: [1, 3, 3, 2, 1, 1],  fingers: [1, 3, 4, 2, 1, 1], notes: 'F2 · C3 · F3 · A3 · C4 · F4' },
-      'Fmaj7': { frets: [-1, -1, 3, 2, 1, 0], fingers: [0, 0, 3, 2, 1, 0], notes: 'F3 · A3 · C4 · E4' },
-      'Dm':    { frets: [-1, -1, 0, 2, 3, 1], fingers: [0, 0, 0, 2, 3, 1], notes: 'D3 · A3 · D4 · F4' },
-      'Dm7':   { frets: [-1, -1, 0, 2, 1, 1], fingers: [0, 0, 0, 2, 1, 1], notes: 'D3 · A3 · C4 · F4' },
-      'Em':    { frets: [0, 2, 2, 0, 0, 0],  fingers: [0, 2, 3, 0, 0, 0], notes: 'E2 · B2 · E3 · G3 · B3 · E4' },
-      'Em7':   { frets: [0, 2, 2, 0, 3, 0],  fingers: [0, 1, 2, 0, 3, 0], notes: 'E2 · B2 · E3 · G3 · D4 · E4' },
-      'D':     { frets: [-1, -1, 0, 2, 3, 2], fingers: [0, 0, 0, 1, 3, 2], notes: 'D3 · A3 · D4 · F#4' },
-      'D7':    { frets: [-1, -1, 0, 2, 1, 2], fingers: [0, 0, 0, 2, 1, 3], notes: 'D3 · A3 · C4 · F#4' },
-      'Dsus4': { frets: [-1, -1, 0, 2, 3, 3], fingers: [0, 0, 0, 1, 2, 3], notes: 'D3 · A3 · D4 · G4' },
-      'A':     { frets: [-1, 0, 2, 2, 2, 0], fingers: [0, 0, 1, 2, 3, 0], notes: 'A2 · E3 · A3 · C#4 · E4' },
-      'A7':    { frets: [-1, 0, 2, 0, 2, 0], fingers: [0, 0, 1, 0, 2, 0], notes: 'A2 · E3 · G3 · C#4 · E4' },
-      'E':     { frets: [0, 2, 2, 1, 0, 0],  fingers: [0, 2, 3, 1, 0, 0], notes: 'E2 · B2 · E3 · G#3 · B3 · E4' },
-      'E7':    { frets: [0, 2, 0, 1, 0, 0],  fingers: [0, 2, 0, 1, 0, 0], notes: 'E2 · B2 · D3 · G#3 · B3 · E4' },
-      'Bm':    { frets: [-1, 2, 4, 4, 3, 2], fingers: [0, 1, 3, 4, 2, 1], notes: 'B2 · F#3 · B3 · D4 · F#4' },
-      'Bb':    { frets: [-1, 1, 3, 3, 3, 1], fingers: [0, 1, 2, 3, 4, 1], notes: 'Bb2 · F3 · Bb3 · D4 · F4' },
-      'F#m':   { frets: [2, 4, 4, 2, 2, 2],  fingers: [1, 3, 4, 1, 1, 1], notes: 'F#2 · C#3 · F#3 · A3 · C#4 · F#4' }
-    };
+    // Compatibility aliases backed by QCoach M1 Instrument Registry (src/instruments/*.js)
+    const CHORD_LIBRARY = QCoach.instruments.get('ukulele').chordLibrary;
+    const PITCH_CLASSES = QCoach.config.PITCH_CLASSES;
+    const ENHARMONIC_MAP = QCoach.config.ENHARMONIC_MAP;
+    const OPEN_STRING_HZ = QCoach.instruments.get('ukulele').openStringHz;
+    const TUNER_TARGETS = QCoach.instruments.get('ukulele').tunerTargets;
+    const GUITAR_OPEN_STRING_HZ = QCoach.instruments.get('guitar').openStringHz;
+    const GUITAR_TUNER_TARGETS = QCoach.instruments.get('guitar').tunerTargets;
+    const BASS_TUNER_TARGETS = QCoach.instruments.get('bass').tunerTargets;
+    const GUITAR_CHORD_LIBRARY = QCoach.instruments.get('guitar').chordLibrary;
     function getActiveOpenStringHz() {
       return (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar')
         ? GUITAR_OPEN_STRING_HZ
@@ -2664,40 +2620,10 @@
     }
 
     // 🎸 4-STRING BASS ENGINE (E1–A1–D2–G2 Root/5th/Octave + Fretboard SVG + Deep Bass Synth)
-    const BASS_OPEN_STRING_HZ = [41.20, 55.00, 73.42, 98.00];
-    const BASS_CHORD_POSITIONS = {
-      'C':  { root: [1, 3], fifth: [2, 5], oct: [3, 5], rootNote: 'C2', fifthNote: 'G2' },
-      'C#': { root: [1, 4], fifth: [2, 6], oct: [3, 6], rootNote: 'C#2', fifthNote: 'G#2' },
-      'D':  { root: [2, 0], fifth: [1, 0], oct: [3, 7], rootNote: 'D2', fifthNote: 'A1' },
-      'Eb': { root: [2, 1], fifth: [1, 1], oct: [3, 8], rootNote: 'Eb2', fifthNote: 'Bb1' },
-      'E':  { root: [0, 0], fifth: [1, 2], oct: [2, 2], rootNote: 'E1', fifthNote: 'B1' },
-      'F':  { root: [0, 1], fifth: [1, 3], oct: [2, 3], rootNote: 'F1', fifthNote: 'C2' },
-      'F#': { root: [0, 2], fifth: [1, 4], oct: [2, 4], rootNote: 'F#1', fifthNote: 'C#2' },
-      'G':  { root: [0, 3], fifth: [1, 5], oct: [2, 5], rootNote: 'G1', fifthNote: 'D2' },
-      'Ab': { root: [0, 4], fifth: [1, 6], oct: [2, 6], rootNote: 'Ab1', fifthNote: 'Eb2' },
-      'A':  { root: [1, 0], fifth: [0, 0], oct: [2, 7], rootNote: 'A1', fifthNote: 'E1' },
-      'Bb': { root: [1, 1], fifth: [0, 1], oct: [3, 3], rootNote: 'Bb1', fifthNote: 'F1' },
-      'B':  { root: [1, 2], fifth: [0, 2], oct: [3, 4], rootNote: 'B1', fifthNote: 'F#1' }
-    };
+    const BASS_OPEN_STRING_HZ = QCoach.instruments.get('bass').openStringHz;
+    const BASS_CHORD_POSITIONS = QCoach.instruments.get('bass').chordPositions;
     function getBassChordData(chordName) {
-      const raw = String(chordName || 'C').split('/')[0].trim();
-      const m = raw.match(/^([A-G][b#]?)/);
-      const r = m ? m[1] : 'C';
-      const norm = { 'Db':'C#', 'D#':'Eb', 'Gb':'F#', 'G#':'Ab', 'A#':'Bb' }[r] || r;
-      const b = BASS_CHORD_POSITIONS[norm] || BASS_CHORD_POSITIONS['C'];
-      const strNames = ['E', 'A', 'D', 'G'];
-      const rootHz = BASS_OPEN_STRING_HZ[b.root[0]] * Math.pow(2, b.root[1] / 12);
-      const fifthHz = BASS_OPEN_STRING_HZ[b.fifth[0]] * Math.pow(2, b.fifth[1] / 12);
-      return {
-        chordName: raw,
-        rootStr: b.root[0], rootFret: b.root[1],
-        fifthStr: b.fifth[0], fifthFret: b.fifth[1],
-        rootHz, fifthHz,
-        rootTab: `${strNames[b.root[0]]}:${b.root[1]}`,
-        fifthTab: `${strNames[b.fifth[0]]}:${b.fifth[1]}`,
-        notes: `Root: ${b.rootNote} (${strNames[b.root[0]]}:${b.root[1]}) · 5th: ${b.fifthNote} (${strNames[b.fifth[0]]}:${b.fifth[1]})`,
-        shortCode: `${strNames[b.root[0]]}:${b.root[1]} / ${strNames[b.fifth[0]]}:${b.fifth[1]}`
-      };
+      return QCoach.instruments.get('bass').getChordData(chordName);
     }
 
     function renderBassFretboardSvg(chordName, accentColor = '#F59E0B', sizeClass = 'w-28 sm:w-40') {
@@ -2781,38 +2707,10 @@
     }
 
     // 🎵 10-HOLE DIATONIC HARMONICA ENGINE (Key of C — Blow '+' / Draw '-')
-    const HARMONICA_SCALE_MAP = [
-      { hole: 4, dir: 'B', tab: '+4', note: 'C4', hz: 261.63 },
-      { hole: 4, dir: 'D', tab: '-4', note: 'D4', hz: 293.66 },
-      { hole: 5, dir: 'B', tab: '+5', note: 'E4', hz: 329.63 },
-      { hole: 5, dir: 'D', tab: '-5', note: 'F4', hz: 349.23 },
-      { hole: 6, dir: 'B', tab: '+6', note: 'G4', hz: 392.00 },
-      { hole: 6, dir: 'D', tab: '-6', note: 'A4', hz: 440.00 },
-      { hole: 7, dir: 'D', tab: '-7', note: 'B4', hz: 493.88 },
-      { hole: 7, dir: 'B', tab: '+7', note: 'C5', hz: 523.25 }
-    ];
-    const HARMONICA_CHORD_MAP = {
-      'C':  { holes: [4, 5, 6], dir: 'B', tab: 'Blow 4-5-6', notes: 'C4 · E4 · G4 (Blow +)' },
-      'G':  { holes: [2, 3, 4], dir: 'D', tab: 'Draw 2-3-4', notes: 'G3 · B3 · D4 (Draw -)' },
-      'G7': { holes: [2, 3, 4, 5], dir: 'D', tab: 'Draw 2-3-4-5', notes: 'G3 · B3 · D4 · F4 (Draw -)' },
-      'Dm': { holes: [4, 5, 6], dir: 'D', tab: 'Draw 4-5-6', notes: 'D4 · F4 · A4 (Draw -)' },
-      'F':  { holes: [5, 6], dir: 'D', tab: 'Draw 5-6', notes: 'F4 · A4 (Draw -)' },
-      'Am': { holes: [6, 7], dir: 'D', tab: 'Draw 6 (A) · Blow 5 (E)', notes: 'A4 · C5 · E5' },
-      'Em': { holes: [5, 6], dir: 'B', tab: 'Blow 5-6', notes: 'E4 · G4 (Blow +)' },
-      'D':  { holes: [4, 6], dir: 'D', tab: 'Draw 4-6', notes: 'D4 · A4 (Draw -)' },
-      'Dsus4': { holes: [4, 6], dir: 'D', tab: 'Draw 4-6', notes: 'D4 · G4 · A4 (Draw -)' },
-      'A':  { holes: [6], dir: 'D', tab: 'Draw 6', notes: 'A4 Root (Draw -)' },
-      'E':  { holes: [5, 7], dir: 'B', tab: 'Blow 5 (E) · Draw 7 (B)', notes: 'E4 · B4' },
-      'E7': { holes: [5, 4], dir: 'B', tab: 'Blow 5 (E) · Draw 4 (D)', notes: 'E4 · D4 (Turnaround)' },
-      'Bb': { holes: [4, 5], dir: 'D', tab: 'Draw 4-5 (D · F)', notes: 'D4 · F4 (Bb Guide Tones)' },
-      'Bm': { holes: [3, 4], dir: 'D', tab: 'Draw 3-4 (B · D)', notes: 'B3 · D4 (Draw -)' },
-      'F#m':{ holes: [6, 5], dir: 'D', tab: 'Draw 6 (A) · Blow 5 (E)', notes: 'A4 · E4 (Guide Tones)' },
-      'Cadd9': { holes: [4, 5, 6], dir: 'B', tab: 'Blow 4-5-6', notes: 'C4 · E4 · G4 (Blow +)' }
-    };
+    const HARMONICA_SCALE_MAP = QCoach.instruments.get('harmonica').scaleMap;
+    const HARMONICA_CHORD_MAP = QCoach.instruments.get('harmonica').chordMap;
     function getHarmonicaChordData(chordName) {
-      const raw = String(chordName || 'C').split('/')[0].trim();
-      const base = raw.replace(/(maj7|m7|7|6)$/, '');
-      return HARMONICA_CHORD_MAP[raw] || HARMONICA_CHORD_MAP[base] || HARMONICA_CHORD_MAP['C'];
+      return QCoach.instruments.get('harmonica').getChordData(chordName);
     }
     function renderHarmonicaSvg(chordName, singleHoleObj = null, sizeClass = 'w-44 sm:w-56') {
       const hData = singleHoleObj ? null : getHarmonicaChordData(chordName);
@@ -5500,22 +5398,7 @@
       return transposeChordName(baseChord, relShift);
     }
 
-    const HIGH_CHORD_LIBRARY = {
-      'C':     { frets: [5, 4, 3, 3], fingers: [3, 2, 1, 1], notes: 'C5 · E4 · G4 · C5 (High)' },
-      'Cmaj7': { frets: [5, 4, 3, 2], fingers: [4, 3, 2, 1], notes: 'C5 · E4 · G4 · B4 (High)' },
-      'C7':    { frets: [3, 4, 3, 3], fingers: [1, 2, 1, 1], notes: 'Bb4 · E4 · G4 · C5 (High)' },
-      'G':     { frets: [4, 2, 3, 5], fingers: [3, 1, 2, 4], notes: 'B4 · D4 · G4 · D5 (High)' },
-      'G6':    { frets: [4, 2, 3, 2], fingers: [3, 1, 2, 1], notes: 'B4 · D4 · G4 · B4 (High)' },
-      'G7':    { frets: [4, 5, 3, 5], fingers: [2, 3, 1, 4], notes: 'B4 · F4 · G4 · D5 (High)' },
-      'Am':    { frets: [2, 4, 5, 3], fingers: [1, 3, 4, 2], notes: 'A4 · E4 · A4 · C5 (High)' },
-      'Am7':   { frets: [2, 4, 3, 3], fingers: [1, 3, 2, 2], notes: 'A4 · E4 · G4 · C5 (High)' },
-      'F':     { frets: [5, 5, 5, 8], fingers: [1, 1, 1, 4], notes: 'C5 · F4 · A4 · F5 (High)' },
-      'Fmaj7': { frets: [5, 5, 5, 7], fingers: [1, 1, 1, 3], notes: 'C5 · F4 · A4 · E5 (High)' },
-      'Dm':    { frets: [2, 2, 5, 5], fingers: [1, 1, 3, 4], notes: 'A4 · D4 · A4 · D5 (High)' },
-      'Em':    { frets: [4, 4, 3, 7], fingers: [2, 2, 1, 4], notes: 'B4 · E4 · G4 · E5 (High)' },
-      'D':     { frets: [2, 2, 2, 5], fingers: [1, 1, 1, 4], notes: 'A4 · D4 · F#4 · D5 (High)' },
-      'A':     { frets: [2, 1, 0, 4], fingers: [2, 1, 0, 4], notes: 'A4 · C#4 · E4 · C#5 (High)' }
-    };
+    const HIGH_CHORD_LIBRARY = QCoach.instruments.get('ukulele').highChordLibrary;
 
     function getChordData(chordName) {
       const base = (chordName || 'C').replace(/(maj7|m7|7|6)$/, '');
@@ -7601,26 +7484,8 @@
       return new Blob([out], { type: 'audio/wav' });
     }
 
-    const SCALE_WIRE_STEPS = [
-      { note: 'C4', stringIdx: 1, stringName: 'C', stringLabel: 'String C (3rd)', fret: 0, finger: 0 },
-      { note: 'D4', stringIdx: 1, stringName: 'C', stringLabel: 'String C (3rd)', fret: 2, finger: 2 },
-      { note: 'E4', stringIdx: 2, stringName: 'E', stringLabel: 'String E (2nd)', fret: 0, finger: 0 },
-      { note: 'F4', stringIdx: 2, stringName: 'E', stringLabel: 'String E (2nd)', fret: 1, finger: 1 },
-      { note: 'G4', stringIdx: 2, stringName: 'E', stringLabel: 'String E (2nd)', fret: 3, finger: 3 },
-      { note: 'A4', stringIdx: 3, stringName: 'A', stringLabel: 'String A (1st)', fret: 0, finger: 0 },
-      { note: 'B4', stringIdx: 3, stringName: 'A', stringLabel: 'String A (1st)', fret: 2, finger: 2 },
-      { note: 'C5', stringIdx: 3, stringName: 'A', stringLabel: 'String A (1st)', fret: 3, finger: 3 }
-    ];
-    const GUITAR_SCALE_WIRE_STEPS = [
-      { note: 'C3', stringIdx: 1, stringName: 'A', stringLabel: 'String A (5th)', fret: 3, finger: 3 },
-      { note: 'D3', stringIdx: 2, stringName: 'D', stringLabel: 'String D (4th)', fret: 0, finger: 0 },
-      { note: 'E3', stringIdx: 2, stringName: 'D', stringLabel: 'String D (4th)', fret: 2, finger: 2 },
-      { note: 'F3', stringIdx: 2, stringName: 'D', stringLabel: 'String D (4th)', fret: 3, finger: 3 },
-      { note: 'G3', stringIdx: 3, stringName: 'G', stringLabel: 'String G (3rd)', fret: 0, finger: 0 },
-      { note: 'A3', stringIdx: 3, stringName: 'G', stringLabel: 'String G (3rd)', fret: 2, finger: 2 },
-      { note: 'B3', stringIdx: 4, stringName: 'B', stringLabel: 'String B (2nd)', fret: 0, finger: 0 },
-      { note: 'C4', stringIdx: 4, stringName: 'B', stringLabel: 'String B (2nd)', fret: 1, finger: 1 }
-    ];
+    const SCALE_WIRE_STEPS = QCoach.instruments.get('ukulele').scaleWireSteps;
+    const GUITAR_SCALE_WIRE_STEPS = QCoach.instruments.get('guitar').scaleWireSteps;
     function getActiveScaleWireSteps() {
       return (typeof getActiveInstrument === 'function' && getActiveInstrument() === 'guitar')
         ? GUITAR_SCALE_WIRE_STEPS
@@ -7830,115 +7695,13 @@
 
     function getInstrumentStageSyncProfile(song, currentBar, nextBar, totalSubs) {
       const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
-      const beatsPerBar = (song && song.musicalMeta && song.musicalMeta.timeSignature && song.musicalMeta.timeSignature.beatsPerBar) || 4;
+      const mod = QCoach.instruments.get(inst);
+      if (!mod || typeof mod.getStageSyncProfile !== 'function') return null;
       const bpm = Number(song && song.musicalMeta && song.musicalMeta.bpm) || 76;
       const vocalActive = isBarVocalActive(currentBar, song);
-
-      if (inst === 'bass') {
-        const slots = totalSubs === 6
-          ? ['R', '-', '-', '5', '-', '↗']
-          : (totalSubs === 8
-            ? ['R', '-', 'R', '-', '5', '-', '8', '↗']
-            : ['R', '5', 'R', '↗']);
-        const bassMode = state.instStageRoleOverride?.bass || 'pocket';
-        const bassSlots = bassMode === 'walk'
-          ? (totalSubs === 6 ? ['R', '3', '5', '6', '5', '↗'] : ['R', '-', '3', '-', '5', '-', '6', '↗'])
-          : slots;
-        return {
-          inst,
-          role: bassMode,
-          vocalActive,
-          slots: bassSlots,
-          landLabel: bassMode === 'walk' ? '1 · WALK' : '1 · ROOT',
-          prepLabel: '4& · WALK!',
-          prepShort: 'WALK!',
-          prepPillPrefix: 'WALK →',
-          holdPillPrefix: 'POCKET',
-          badgeText: '🎸 Bass Pocket (R · 5 · 8 · ↗ Walk-Up)'
-        };
-      }
-
-      if (inst === 'harmonica') {
-        const hChord = (typeof getHarmonicaChordData === 'function' && currentBar)
-          ? getHarmonicaChordData(getBarActiveChord(currentBar, song))
-          : { dir: 'B', tab: 'Blow 4-5-6' };
-        const dirShort = hChord.dir === 'B' ? '+BLOW' : '-DRAW';
-        const harpAlwaysPlay = (state.instStageRoleOverride?.harmonica === 'play');
-        const effVocalListen = vocalActive && !harpAlwaysPlay;
-        const slots = effVocalListen
-          ? Array.from({ length: totalSubs }, (_, i) => (i === 0 ? '🤫' : '·'))
-          : (totalSubs === 6
-            ? [dirShort, '-', dirShort, '-', dirShort, '·']
-            : [dirShort, '-', dirShort, '·', dirShort, '-', dirShort, '·']);
-        return {
-          inst,
-          role: effVocalListen ? 'breathe_listen' : 'harmonica_fill',
-          vocalActive: effVocalListen,
-          slots,
-          landLabel: effVocalListen ? '1 · LISTEN' : (hChord.dir === 'B' ? '1 · BLOW (+)' : '1 · DRAW (-)'),
-          prepLabel: effVocalListen ? 'FILL NEXT!' : 'BREATHE!',
-          prepShort: effVocalListen ? 'FILL!' : 'BREATHE',
-          prepPillPrefix: effVocalListen ? 'FILL →' : 'NEXT →',
-          holdPillPrefix: effVocalListen ? 'LISTEN (VOCAL)' : 'PLAY FILL',
-          badgeText: effVocalListen
-            ? '🤫 Harmonica: Breathe & Listen (Tap pill to switch to Play Along)'
-            : `🎵 Harmonica Play: ${hChord.tab}`
-        };
-      }
-
-      if (inst === 'harmonium') {
-        const harmOverride = state.instStageRoleOverride?.harmonium;
-        const isBallad = harmOverride ? (harmOverride === 'pad') : (bpm < 78);
-        const slots = isBallad
-          ? Array.from({ length: totalSubs }, (_, i) => (i === 0 ? 'PAD' : '—'))
-          : (totalSubs === 6
-            ? ['1·P', '-', '-', '2·C', '-', '-']
-            : (totalSubs === 8
-              ? ['1·P', '-', '2·C', '-', '3·P', '-', '4·C', '-']
-              : ['1·P', '2·C', '3·P', '4·C']));
-        return {
-          inst,
-          role: isBallad ? 'pad' : 'comp',
-          vocalActive,
-          slots,
-          landLabel: isBallad ? '1 · REED' : '1 · COMP',
-          prepLabel: '4& · SHIFT',
-          prepShort: 'SHIFT',
-          prepPillPrefix: 'SHIFT →',
-          holdPillPrefix: isBallad ? 'SUSTAIN' : 'BELLOWS',
-          badgeText: isBallad
-            ? '🎹 Worship Harmonium: Steady LH Bellows + RH Sustain Chord'
-            : '🎹 Worship Harmonium: Rhythmic Bhajan / Worship Comping'
-        };
-      }
-
-      if (inst === 'piano') {
-        const pianoOverride = state.instStageRoleOverride?.piano;
-        const isBallad = pianoOverride ? (pianoOverride === 'pad') : (bpm < 78);
-        const slots = isBallad
-          ? Array.from({ length: totalSubs }, (_, i) => (i === 0 ? 'PAD' : '—'))
-          : (totalSubs === 6
-            ? ['1·P', '-', '-', '2·C', '-', '-']
-            : (totalSubs === 8
-              ? ['1·P', '-', '2·C', '-', '3·P', '-', '4·C', '-']
-              : ['1·P', '2·C', '3·P', '4·C']));
-        return {
-          inst,
-          role: isBallad ? 'pad' : 'comp',
-          vocalActive,
-          slots,
-          landLabel: isBallad ? '1 · PAD' : '1 · COMP',
-          prepLabel: '4& · PEDAL',
-          prepShort: 'PEDAL',
-          prepPillPrefix: 'PEDAL →',
-          holdPillPrefix: isBallad ? 'SUSTAIN' : 'COMP',
-          badgeText: isBallad
-            ? '🎹 Worship Piano: LH Root + RH Sustain Pad (Lift Pedal on Change)'
-            : '🎹 Worship Piano: LH + RH Rhythmic Comping'
-        };
-      }
-
-      return null; // Guitar & Ukulele use standard strumming / picking engine
+      const chordName = (currentBar && typeof getBarActiveChord === 'function') ? getBarActiveChord(currentBar, song) : 'C';
+      const roleOverride = state.instStageRoleOverride ? state.instStageRoleOverride[inst] : null;
+      return mod.getStageSyncProfile({ bpm, totalSubs, vocalActive, chordName, roleOverride });
     }
 
     function renderTopHeaderAndStickyBar() {
@@ -11932,29 +11695,15 @@
     // Immediately apply embedded instrument syllabus (0ms offline/first-run switch) + refresh from hosted pack when online
     async function loadExternalSyllabusIfAvailable() {
       const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
-      const embedded = EMBEDDED_ALL_SYLLABI_BACKUP[inst] || EMBEDDED_ALL_SYLLABI_BACKUP.ukulele;
-      if (embedded && embedded.drillLibrary && Array.isArray(embedded.guidedUnits)) {
-        QCOACH_DRILL_LIBRARY = JSON.parse(JSON.stringify(embedded.drillLibrary));
-        QCOACH_GUIDED_UNITS = JSON.parse(JSON.stringify(embedded.guidedUnits));
-        if (embedded.rankThresholds) QCOACH_RANK_THRESHOLDS = embedded.rankThresholds;
-        if (typeof renderLearnPathView === 'function') renderLearnPathView();
-      }
-      try {
-        if (location.protocol === 'file:' || location.protocol === 'about:' || location.protocol === 'data:') return;
-        const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined' && QCOACH_INSTRUMENT_PROFILES[inst]) ? QCOACH_INSTRUMENT_PROFILES[inst] : null;
-        const url = (prof && prof.syllabusUrl) ? prof.syllabusUrl : './packs/syllabus.json';
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data && data.drillLibrary && Array.isArray(data.guidedUnits) && data.guidedUnits.length) {
+      return QCoach.contentLoader.loadInstrumentSyllabus(inst, {
+        embeddedSyllabi: EMBEDDED_ALL_SYLLABI_BACKUP,
+        onApply: (data) => {
           QCOACH_DRILL_LIBRARY = data.drillLibrary;
           QCOACH_GUIDED_UNITS = data.guidedUnits;
           if (data.rankThresholds) QCOACH_RANK_THRESHOLDS = data.rankThresholds;
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
         }
-      } catch (e) {
-        // Embedded syllabus already applied above
-      }
+      });
     }
 
     // Interactive Hear & Play Mystery Chord Trainer (Ear & Keys pane)
@@ -13274,51 +13023,11 @@
       }
     }
     // 🎲 Randomized 5-Song Worship Gate-Pass Exam Pools (prevents memorizing a single fixed song)
-    const QCOACH_EXAM_POOLS = {
-      "mile-1": ["This Little Light of Mine", "Kumbaya, My Lord", "I Have Decided to Follow Jesus", "Lead Me, Guide Me", "I Am the Bread of Life"],
-      "mile-2": ["Holy God, We Praise Thy Name", "Be Not Afraid", "On Eagle's Wings", "Take and Receive (Suscipe)", "Table of Plenty"],
-      "mile-3": ["Here I Am, Lord", "The Lord Is My Hope", "Silent Night", "Hail Mary: Gentle Woman", "Away in a Manger"],
-      "mile-4": ["Khrist Guru Mauli", "Prabhu Tu Maza Rakshanhar", "Yeshu Maza Raja (Yeshu Maza Prabhu)", "Dhanyavad Prabhu (Kiti Karu Tujhe)", "Aaradhana Karu Ya (Prabhuchi)"],
-      "mile-hindi-bonus": ["Aradhana (Yeshu Tera Naam)", "Tu Hi Mera (Yeshu Tu Hai Mahan)", "Aa Pavitra Aatma (Pavitra Aatma Aa)", "Stuti Aradhana Upar Jaati Hai", "Dhanyavaad Ke Saath Stuti Gaoonga"],
-      "mile-5": ["In Christ Alone", "Seek Ye First", "Christ Be Our Light", "Mary, Did You Know?", "Abide With Me"],
-      "mile-6": ["Days of Elijah", "Forever (Give Thanks to the Lord)", "Your Grace Is Enough", "What Child Is This", "Ave Maria (Schubert)"],
-      "mile-7": ["How Great Thou Art", "Prayer of St. Francis (Make Me)", "I Could Sing of Your Love Forever", "Change My Heart, O God", "When the Saints Go Marching In"],
-      "mile-8": ["Be Thou My Vision", "Emmanuel (His Name Is Called)", "He's Got the Whole World in His Hands", "How Great Thou Art", "Prayer of St. Francis (Make Me)"]
-    };
-    const QCOACH_EXAM_POOLS_BY_INSTRUMENT = {
-      ukulele: QCOACH_EXAM_POOLS,
-      guitar: {
-        ...QCOACH_EXAM_POOLS,
-        "mile-1": ["This Little Light of Mine", "Jesus Loves Me", "Bind Us Together", "Kumbaya, My Lord", "I Have Decided to Follow Jesus"],
-        "mile-2": ["Amazing Grace (3/4 Waltz)", "Table of Plenty", "Abba, Father", "Great Is Thy Faithfulness", "Holy God, We Praise Thy Name"],
-        "mile-3": ["Here I Am, Lord", "What a Friend We Have in Jesus", "Come, Thou Fount of Every Blessing", "The Lord Is My Hope", "Away in a Manger"],
-        "mile-4": ["In Christ Alone", "Khrist Guru Mauli", "Prabhu Tu Maza Rakshanhar", "Yeshu Maza Raja (Yeshu Maza Prabhu)", "Dhanyavad Prabhu (Kiti Karu Tujhe)"],
-        "mile-5": ["Seek Ye First", "Christ Be Our Light", "Mary, Did You Know?", "Abide With Me", "Shout to the Lord"]
-      },
-      piano: {
-        ...QCOACH_EXAM_POOLS,
-        "mile-1": ["Jesus Loves Me", "This Little Light of Mine", "Kumbaya, My Lord", "Bind Us Together", "I Am the Bread of Life"],
-        "mile-2": ["Amazing Grace (3/4 Waltz)", "Great Is Thy Faithfulness", "Holy God, We Praise Thy Name", "Take and Receive (Suscipe)", "Abba, Father"],
-        "mile-3": ["Here I Am, Lord", "Lord, I Need You", "Silent Night", "Hail Mary: Gentle Woman", "What a Friend We Have in Jesus"],
-        "mile-4": ["Khrist Guru Mauli", "On Eagle's Wings", "Be Not Afraid", "Dhanyavad Prabhu (Kiti Karu Tujhe)", "Prabhu Tu Maza Rakshanhar"]
-      },
-      bass: {
-        ...QCOACH_EXAM_POOLS,
-        "mile-1": ["This Little Light of Mine", "Bind Us Together", "Kumbaya, My Lord", "I Have Decided to Follow Jesus", "Jesus Loves Me"],
-        "mile-2": ["Amazing Grace (3/4 Waltz)", "Table of Plenty", "Holy God, We Praise Thy Name", "Lead Me, Guide Me", "Be Not Afraid"],
-        "mile-3": ["Here I Am, Lord", "Lord, I Need You", "Amazing Love (You Are My King)", "The Lord Is My Hope", "Shout to the Lord"]
-      },
-      harmonica: {
-        ...QCOACH_EXAM_POOLS,
-        "mile-1": ["Kumbaya, My Lord", "This Little Light of Mine", "Jesus Loves Me", "I Have Decided to Follow Jesus", "I Am the Bread of Life"],
-        "mile-2": ["Amazing Grace (3/4 Waltz)", "Silent Night", "Away in a Manger", "Holy God, We Praise Thy Name", "Abba, Father"],
-        "mile-3": ["What a Friend We Have in Jesus", "Here I Am, Lord", "Hail Mary: Gentle Woman", "Come, Thou Fount of Every Blessing", "The Lord Is My Hope"]
-      }
-    };
+    const QCOACH_EXAM_POOLS = QCoach.instruments.DEFAULT_EXAM_POOLS;
+    const QCOACH_EXAM_POOLS_BY_INSTRUMENT = QCoach.instruments.toLegacyExamPoolsMap();
     function getExamPoolForDrill(drillId) {
       const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
-      const byInst = QCOACH_EXAM_POOLS_BY_INSTRUMENT[inst] || QCOACH_EXAM_POOLS;
-      return byInst[drillId] || QCOACH_EXAM_POOLS[drillId] || [];
+      return QCoach.instruments.getExamPool(inst, drillId);
     }
     const qcoachLastExamSongByDrill = {};
 
@@ -14094,50 +13803,16 @@
     }
 
     // 🧭 2-MINUTE SKILL PLACEMENT CHECK
-    const PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · Open Basics (C & Am)', desc: 'Play C Major and A Minor cleanly with zero buzz.', chords: ['C', 'Am'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · Worship Core (F & G)', desc: 'Play F Major and the 3-finger G triangle smoothly.', chords: ['F', 'G'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Intermediate Keys (Dm & D)', desc: 'Play D Minor and stacked D Major cleanly.', chords: ['Dm', 'D'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Barre Readiness (Bb & Bm)', desc: 'Play partial-barre Bb and full-barre Bm cleanly.', chords: ['Bb', 'Bm'], unlockUnits: [1, 2, 3, 4] }
-    ];
-    const GUITAR_PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · Open Basics (Em & G)', desc: 'Play open E Minor and G Major cleanly across all 6 strings.', chords: ['Em', 'G'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · Worship Core (C & D)', desc: 'Play open C Major (mute Low E) and D Major (top 4 strings) cleanly.', chords: ['C', 'D'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Intermediate Keys (Am & Dm)', desc: 'Play open A Minor and D Minor cleanly with crisp bass notes.', chords: ['Am', 'Dm'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Barre Readiness (F & Bm)', desc: 'Play 6-string F Major barre and 5-string Bm barre cleanly.', chords: ['F', 'Bm'], unlockUnits: [1, 2, 3, 4] }
-    ];
-    const PIANO_PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · White-Key Basics (C & Am)', desc: 'Play C Major (C-E-G) and A Minor (A-C-E) cleanly with steady left-hand roots.', chords: ['C', 'Am'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · Worship Core (F & G)', desc: 'Play F Major (F-A-C) and G Major (G-B-D) smoothly with clean sustain pedal lifts.', chords: ['F', 'G'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Black-Key Triads (D & A)', desc: 'Play D Major (D-F#-A) and A Major (A-C#-E) cleanly.', chords: ['D', 'A'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Flat/Sharp Readiness (Bb & Bm)', desc: 'Play Bb Major (Bb-D-F) and B Minor (B-D-F#) cleanly across both hands.', chords: ['Bb', 'Bm'], unlockUnits: [1, 2, 3, 4] }
-    ];
-    const BASS_PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · Core Roots (C & Am)', desc: 'Pluck C (A:3) and A (Open A) cleanly with alternating index-middle fingers.', chords: ['C', 'Am'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · E-String Roots (F & G)', desc: 'Pluck F (E:1) and G (E:3) cleanly with steady Beat 1 pocket.', chords: ['F', 'G'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Keys of G & D (D & A)', desc: 'Play D (D:0 / A:5) and A (A:0 / E:5) roots with clean string muting.', chords: ['D', 'A'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Flat/Sharp Box Shapes (Bb & Bm)', desc: 'Play Bb (A:1) and Bm (A:2) cleanly with solid Root–Fifth control.', chords: ['Bb', 'Bm'], unlockUnits: [1, 2, 3, 4] }
-    ];
-    const HARMONICA_PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · Breath Core (C & Am)', desc: 'Play Blow C (+4+5+6) and Draw -6 (A) cleanly with relaxed breathing.', chords: ['C', 'Am'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · Draw Chords (F & G)', desc: 'Play Draw F (-5-6) and Draw G (-2-3-4) smoothly without choking low reeds.', chords: ['F', 'G'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Middle-Octave Control (D & A)', desc: 'Isolate Draw -4 (D) and Draw -6 (A) cleanly in rhythm.', chords: ['D', 'A'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Expressive Control (Dm & G7)', desc: 'Play Draw Dm (-4-5-6) and Draw G7 (-2-3-4-5) with clean breath balance.', chords: ['Dm', 'G7'], unlockUnits: [1, 2, 3, 4] }
-    ];
-    const HARMONIUM_PLACEMENT_STAGES = [
-      { stage: 1, title: 'Stage 1 of 4 · Bellows & White Keys (C & Am)', desc: 'Play C Major (Sa–Ga–Pa) and A Minor (Dha–Sa–Ga) cleanly with steady left-hand bellows.', chords: ['C', 'Am'], unlockUnits: [] },
-      { stage: 2, title: 'Stage 2 of 4 · Worship Core (F & G)', desc: 'Play F Major (Ma–Dha–Sa) and G Major (Pa–Ni–Re) smoothly with clean finger lifts.', chords: ['F', 'G'], unlockUnits: [1] },
-      { stage: 3, title: 'Stage 3 of 4 · Black-Key Triads (D & A)', desc: 'Play D Major (D–F#–A) and A Major (A–C#–E) cleanly with even bellows airflow.', chords: ['D', 'A'], unlockUnits: [1, 2] },
-      { stage: 4, title: 'Stage 4 of 4 · Flat/Sharp Readiness (Bb & Bm)', desc: 'Play Bb Major (Bb–D–F) and B Minor (B–D–F#) cleanly without reed blur.', chords: ['Bb', 'Bm'], unlockUnits: [1, 2, 3, 4] }
-    ];
+    const PLACEMENT_STAGES = QCoach.instruments.get('ukulele').placementStages;
+    const GUITAR_PLACEMENT_STAGES = QCoach.instruments.get('guitar').placementStages;
+    const PIANO_PLACEMENT_STAGES = QCoach.instruments.get('piano').placementStages;
+    const BASS_PLACEMENT_STAGES = QCoach.instruments.get('bass').placementStages;
+    const HARMONICA_PLACEMENT_STAGES = QCoach.instruments.get('harmonica').placementStages;
+    const HARMONIUM_PLACEMENT_STAGES = QCoach.instruments.get('harmonium').placementStages;
     function getActivePlacementStages() {
       const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
-      if (inst === 'guitar') return GUITAR_PLACEMENT_STAGES;
-      if (inst === 'piano') return PIANO_PLACEMENT_STAGES;
-      if (inst === 'harmonium') return HARMONIUM_PLACEMENT_STAGES;
-      if (inst === 'bass') return BASS_PLACEMENT_STAGES;
-      if (inst === 'harmonica') return HARMONICA_PLACEMENT_STAGES;
-      return PLACEMENT_STAGES;
+      const mod = QCoach.instruments.get(inst);
+      return (mod && mod.placementStages) ? mod.placementStages : PLACEMENT_STAGES;
     }
     const placementState = { open: false, stageIdx: 0, verified: {}, stageReadyMs: 0 };
 
@@ -14273,47 +13948,9 @@
 
 
     // === PHASE 3, 4 & 5 COMPLETE ENGINE: TAB HIGHWAY + SINGLE-NOTE PITCH + MIC CALIB + SONG STUDIO + SETLISTS + WEEKLY PLAN + PWA ===
-    const TAB_SCALE_PATTERNS = {
-      'drill-sc-cmaj': {
-        label: 'C Major Scale (Do–Re–Mi–Fa–So–La–Ti–Do)',
-        notes: [
-          { s: 1, f: 0, note: 'C4', hz: 261.63 }, { s: 1, f: 2, note: 'D4', hz: 293.66 },
-          { s: 2, f: 0, note: 'E4', hz: 329.63 }, { s: 2, f: 1, note: 'F4', hz: 349.23 },
-          { s: 2, f: 3, note: 'G4', hz: 392.00 }, { s: 3, f: 0, note: 'A4', hz: 440.00 },
-          { s: 3, f: 2, note: 'B4', hz: 493.88 }, { s: 3, f: 3, note: 'C5', hz: 523.25 }
-        ]
-      },
-      'drill-sc-pent': {
-        label: 'Worship Pentatonic (C–D–E–G–A–C–A–G)',
-        notes: [
-          { s: 1, f: 0, note: 'C4', hz: 261.63 }, { s: 1, f: 2, note: 'D4', hz: 293.66 },
-          { s: 2, f: 0, note: 'E4', hz: 329.63 }, { s: 2, f: 3, note: 'G4', hz: 392.00 },
-          { s: 3, f: 0, note: 'A4', hz: 440.00 }, { s: 3, f: 3, note: 'C5', hz: 523.25 },
-          { s: 3, f: 0, note: 'A4', hz: 440.00 }, { s: 2, f: 3, note: 'G4', hz: 392.00 }
-        ]
-      }
-    };
-    const GUITAR_TAB_SCALE_PATTERNS = {
-      'drill-sc-cmaj': {
-        label: 'Guitar C Major Scale (Open Position · A–D–G–B)',
-        notes: [
-          { s: 1, f: 3, note: 'C3', hz: 130.81 }, { s: 2, f: 0, note: 'D3', hz: 146.83 },
-          { s: 2, f: 2, note: 'E3', hz: 164.81 }, { s: 2, f: 3, note: 'F3', hz: 174.61 },
-          { s: 3, f: 0, note: 'G3', hz: 196.00 }, { s: 3, f: 2, note: 'A3', hz: 220.00 },
-          { s: 4, f: 0, note: 'B3', hz: 246.94 }, { s: 4, f: 1, note: 'C4', hz: 261.63 }
-        ]
-      },
-      'drill-sc-pent': {
-        label: 'Guitar Worship Pentatonic (C–D–E–G–A–C–A–G)',
-        notes: [
-          { s: 1, f: 3, note: 'C3', hz: 130.81 }, { s: 2, f: 0, note: 'D3', hz: 146.83 },
-          { s: 2, f: 2, note: 'E3', hz: 164.81 }, { s: 3, f: 0, note: 'G3', hz: 196.00 },
-          { s: 3, f: 2, note: 'A3', hz: 220.00 }, { s: 4, f: 1, note: 'C4', hz: 261.63 },
-          { s: 3, f: 2, note: 'A3', hz: 220.00 }, { s: 3, f: 0, note: 'G3', hz: 196.00 }
-        ]
-      }
-    };
-    const UKULELE_OPEN_HZ = [392.00, 261.63, 329.63, 440.00]; // G4, C4, E4, A4
+    const TAB_SCALE_PATTERNS = QCoach.instruments.get('ukulele').tabScalePatterns;
+    const GUITAR_TAB_SCALE_PATTERNS = QCoach.instruments.get('guitar').tabScalePatterns;
+    const UKULELE_OPEN_HZ = QCoach.instruments.get('ukulele').openStringHz;
     const tabHighwayState = { forcedMode: 'auto', hitSlots: {}, lastPitchEvalMs: 0 };
 
     function isTabHighwayActive() {
@@ -17514,51 +17151,28 @@
     }
 
     function switchTab(tabName) {
-      state.activeTab = tabName;
-      const views = {
-        stage: document.getElementById('viewStage'),
-        songbook: document.getElementById('viewSongbook'),
-        learn: document.getElementById('viewLearnPath'),
-        tuner: document.getElementById('viewTuner')
-      };
-      if (tabName === 'learn' && typeof renderLearnPathView === 'function') renderLearnPathView();
-      Object.keys(views).forEach(k => {
-        if (views[k]) views[k].classList.toggle('hidden', k !== tabName);
+      return QCoach.navigation.switchTab(tabName, {
+        document,
+        state,
+        onLearnTab: () => {
+          if (typeof renderLearnPathView === 'function') renderLearnPathView();
+        },
+        onAudioHandoff: (resolvedTab) => {
+          if (resolvedTab === 'tuner' && state.globalMicWanted && !state.tunerActive) {
+            if (state.listenEnabled) stopChordListener(true);
+            toggleMicrophoneTuner();
+          } else if (resolvedTab === 'stage' && !state.listenEnabled) {
+            if (state.tunerActive) stopTunerMicrophone(true);
+            startChordListener();
+          }
+        }
       });
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isCur = btn.getAttribute('data-tab') === tabName;
-        btn.className = isCur
-          ? 'nav-tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-black transition'
-          : 'nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition';
-      });
-
-      // Always-On Listen Handoff between Tuner & Stage (only Wait for Me is user-toggled)
-      if (tabName === 'tuner' && state.globalMicWanted && !state.tunerActive) {
-        if (state.listenEnabled) stopChordListener(true);
-        toggleMicrophoneTuner();
-      } else if (tabName === 'stage' && !state.listenEnabled) {
-        if (state.tunerActive) stopTunerMicrophone(true);
-        startChordListener();
-      }
     }
 
     function initPwaManifestAndServiceWorker() {
-      try {
-        const manifestObj = {
-          name: 'QCoach — Performance Ukulele Coach',
-          short_name: 'QCoach',
-          start_url: '.',
-          display: 'standalone',
-          background_color: '#121212',
-          theme_color: '#F59E0B',
-          icons: []
-        };
-        const link = document.createElement('link');
-        link.rel = 'manifest';
-        link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-        document.head.appendChild(link);
-      } catch (e) {}
+      // Static <link rel="manifest" href="./manifest.webmanifest" /> is declared in <head>;
+      // register the PWA service worker cleanly without injecting a duplicate data: manifest.
+      QCoach.bootstrap.registerServiceWorkerIfSupported();
     }
 
     function bindEvents() {
@@ -18319,7 +17933,8 @@
             showToast(`${prof.label} is coming next in Core Worship Studio!`, 'info');
             return;
           }
-          try { localStorage.setItem('qcoach_active_instrument_v1', instId); } catch (e) {}
+          const switched = QCoach.instruments.selectInstrument(instId, { state });
+          if (!switched.ok) return;
           syncInstrumentUi(true);
           if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
           showToast(`Switched to ${prof.label}`, 'success');
@@ -18343,7 +17958,8 @@
           const instId = btn.getAttribute('data-onboard-inst');
           const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined') ? QCOACH_INSTRUMENT_PROFILES[instId] : null;
           if (!prof || prof.status !== 'active') return;
-          try { localStorage.setItem('qcoach_active_instrument_v1', instId); } catch (e) {}
+          const switched = QCoach.instruments.selectInstrument(instId, { state });
+          if (!switched.ok) return;
           const modal = document.getElementById('instrumentOnboardingModalBackdrop');
           if (modal) modal.classList.add('hidden');
           syncInstrumentUi(true);
@@ -19768,6 +19384,8 @@
     async function bootQCoachStudio() {
       if (qcoachBootStarted) return;
       qcoachBootStarted = true;
+      try { QCoach.stateStore.bindAppState(state); } catch (e) {}
+      try { QCoach.bootstrap.initShell(); } catch (e) {}
       try { initScreenWakeLock(); } catch (e) {}
       try { initFirstLaunchWelcomeStrip(); } catch (e) {}
       try { initThemeSystem(); } catch (e) {}

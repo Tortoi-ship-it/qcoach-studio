@@ -173,7 +173,8 @@
 ## 10. Tests Not Executed and Reasons
 
 - **Headless Browser Smoke Test:** Playwright is not installed in this environment, and `chromium --headless=new --dump-dom` timed out inside the restricted container sandbox (15–20s timeout even with external host resolution disabled). No browser smoke-test results are claimed.
-- **Live Production Supabase & GitHub Actions Execution:** Production Supabase credentials and GitHub Secrets were not accessed or modified, in accordance with M0 safety requirements (*do not automatically execute migrations against the production Supabase project*).
+- **Live production Supabase browser/API smoke test:** The database migrations have now been applied and verified through the connected Supabase project integration. A full browser-driven smoke test against the published web application was not available in this environment; owner testing is still required.
+- **GitHub Actions song-sync execution:** Not re-run as part of the database migration. The workflow and its secrets were not modified.
 
 ---
 
@@ -187,13 +188,33 @@
 
 ## 12. Manual Actions Still Required by the Project Owner
 
-1. **Backup production Supabase database** before applying the migration.
-2. **Apply `supabase/migrations/20261201120000_m0_security_hardening.sql`** manually in the Supabase SQL Editor following `supabase/MIGRATION_INSTRUCTIONS.md`.
-3. **Run `supabase/admin_audit.sql`** in the Supabase SQL Editor to verify all existing `admin` and non-`free` accounts (and if needed, promote your verified Auth UUID using `supabase/admin_bootstrap_example.sql`).
-4. **Deploy the updated repository files** (including `index.html`, `sw.js`, `README.md`, and `supabase/`) to GitHub `main` / GitHub Pages, and perform a live browser smoke test (signed-in regular user, signed-in admin, offline mode, and GitHub Actions song-sync workflow).
+1. **Owner application review remains outstanding.** Test the published app as a guest, regular signed-in user, and administrator; verify practice, progress sync, song submission/moderation, and offline behavior where practical.
+2. **Do not roll back the security migrations.** Any unexpected permission issue should be addressed with a targeted forward patch.
+3. **Enable leaked-password protection** in Supabase Auth settings when convenient; the current Supabase security advisor still reports this as disabled.
+4. **Retain an off-site logical database export before future production schema changes.** The Supabase Free plan does not include automatic daily backups.
 
 ---
 
 ## 13. Secret-Handling Confirmation
 
 Confirmed via automated scan (`scripts/check_syntax_and_secrets.py`) and manual inspection: **no Supabase service-role key (`SUPABASE_SERVICE_ROLE_KEY`, `sb_secret_*`), private API key, payment credential, or hard-coded administrative secret/email allow-list is present in `index.html`, `sw.js`, `manifest.webmanifest`, or any file under `packs/`.** The public publishable key (`sb_publishable_*`) remains the only browser-side Supabase key, while `SUPABASE_SERVICE_ROLE_KEY` remains strictly confined to the server-side GitHub Actions workflow (`.github/workflows/sync-approved-songs.yml` -> `scripts/fetch_and_publish_supabase.py`).
+
+
+## 14. Live Supabase Deployment and Post-Migration Verification (2026-12-01)
+
+The M0 database migrations were applied to the active `qcoach-studio` Supabase project (PostgreSQL 17.12.0.002, region `ap-northeast-1`). Supabase records the following migration history entries:
+
+- `20261201094238` — `20261201120000_m0_security_hardening`
+- `20261201094402` — `m0_role_constraint_and_rls_policy_optimization`
+
+Post-migration database verification confirmed the following table row counts, matching the pre-migration counts exactly: `profiles` 2; `song_progress` 24; `drill_scorecards` 2; `practice_events` 2; `community_song_submissions` 34. All existing drill scorecards are classified as `client_reported` (2 rows). No out-of-range practice percentages, null profile role/subscription/created-at values, or invalid submission statuses were found. No rows were deleted.
+
+Catalog and privilege verification confirmed: RLS enabled on all five application tables; zero remaining `FOR ALL` policies on those tables; all four `v_insights_*` views use `security_invoker = true`; authenticated clients cannot insert/update profile `role` or update `subscription_tier`; authenticated clients cannot insert/update `verification_status`, insert a moderation status on a song submission, or update/delete practice events. The follow-up migration also added `profiles_role_check` (`role` limited to `user` or `admin`) and optimized policy predicates using scalar subqueries for `auth.uid()` and `public.is_admin()`.
+
+Role-context smoke queries (executed in rollback-only transactions) returned the expected results: an authenticated admin context could see both profile rows and `public.is_admin()` returned true; an authenticated regular-user context could see only its own profile row and `public.is_admin()` returned false. These were database-role simulations, not a replacement for browser sign-in testing. The same simulation confirmed that the admin context could query the four analytics views while the regular-user context received zero rows from all four views.
+
+Supabase security advisors still report two warnings: (1) leaked-password protection is disabled in Auth settings; and (2) authenticated users can invoke the `SECURITY DEFINER` function `public.is_admin()`. The latter is retained for admin-aware RLS checks; the function uses an empty `search_path`, schema-qualified objects, accepts no user-supplied identifier, and returns only the caller's admin status. Review the advisor and consider moving the helper to a non-exposed schema in a future targeted change if the application/API configuration permits. Performance warnings about per-row `auth.uid()` evaluation cleared after the follow-up migration. Remaining info/warning findings include the expected separate owner/admin `SELECT` policies, an unindexed submission foreign key, and unused indexes on small tables; no health advisor findings were returned.
+
+**Backup limitation:** This project is on the Supabase Free plan, which does not include automatic daily backups or dashboard-downloadable database backups. The migrations were applied transactionally through Supabase and the pre/post row counts match, but a full restorable backup was not created before application. This limitation is disclosed and must be addressed with an off-site logical export before future production schema changes.
+
+**M0 remains open for owner acceptance:** The database migration and catalog checks are complete. The published app still requires the owner's functional review; no live browser automation result is claimed.

@@ -1,0 +1,76 @@
+/**
+ * QCoach Studio — Core Configuration & Constants (M1.2)
+ * Centralizes non-secret application metadata, storage key conventions,
+ * canonical six-instrument ordering, and public Supabase endpoint defaults.
+ *
+ * Security invariant (M0/M1): Never place service_role keys, secret API keys,
+ * or hard-coded administrator email allow-lists in browser-accessible files.
+ */
+(function (root) {
+  'use strict';
+
+  const QCoach = (root.QCoach = root.QCoach || {});
+
+  const APP_META = Object.freeze({
+    name: 'QCoach Studio',
+    version: '7.1.0-m1',
+    milestone: 'M1',
+    arrangementVersion: 43,
+    defaultInstrument: 'ukulele',
+    supportedInstruments: Object.freeze([
+      'ukulele',
+      'guitar',
+      'piano',
+      'bass',
+      'harmonica',
+      'harmonium'
+    ])
+  });
+
+  const STORAGE_KEYS = Object.freeze({
+    activeInstrument: 'qcoach_active_instrument_v1',
+    cachedCloudUser: 'qcoach_cached_cloud_user_v1',
+    supabaseConfig: 'qcoach_supabase_config_v1',
+    preferredMix: 'qcoach_preferred_mix_v2',
+    themePreference: 'qcoach_theme_pref_v1',
+    guitarCapo: 'qcoach_guitar_capo_v1',
+    harmoniumLabelMode: 'qcoach_harmonium_label_mode_v1',
+    harmoniumSaPc: 'qcoach_harmonium_sa_pc_v1',
+    setlist: 'qcoach_group_setlist_v1',
+    legacyStreakCount: 'qcoach_streak_count',
+    legacyStreakLastDate: 'qcoach_streak_last_date',
+    legacyStreakMigrated: 'qcoach_legacy_streak_migrated_v1',
+    ytCaptionWorker: 'qcoach_yt_caption_worker_url_v1',
+    ytBarMapPrefix: 'qcoach_yt_barmap_v1_'
+  });
+
+  const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({
+    url: 'https://ismsbmehuzzgypdovawu.supabase.co',
+    publishableKey: 'sb_publishable_q60o_c6oD5fN7u70bB1oBQ_2a3V8r8u',
+    schemaPath: './supabase/schema.sql',
+    migrationPath: './supabase/migrations/20261201120000_m0_security_hardening.sql'
+  });
+
+  const CONTENT_PATHS = Object.freeze({
+    packsManifest: './packs/manifest.json',
+    remoteCatalogBase: './packs/'
+  });
+
+  const PITCH_CLASSES = Object.freeze(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B']);
+  const ENHARMONIC_MAP = Object.freeze({ Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', 'A#': 'Bb' });
+
+  const configModule = Object.freeze({
+    APP_META,
+    STORAGE_KEYS,
+    SUPABASE_PUBLIC_DEFAULTS,
+    CONTENT_PATHS,
+    PITCH_CLASSES,
+    ENHARMONIC_MAP
+  });
+
+  QCoach.config = configModule;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = configModule;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

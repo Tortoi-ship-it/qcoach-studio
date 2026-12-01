@@ -179,24 +179,24 @@ drop policy if exists "Admins read all profiles" on public.profiles;
 
 create policy "Users read own profile" on public.profiles
   for select to authenticated
-  using (auth.uid() = id);
+  using ((select auth.uid()) = id);
 
 create policy "Users insert own profile" on public.profiles
   for insert to authenticated
   with check (
-    auth.uid() = id
+    (select auth.uid()) = id
     and role = 'user'
     and subscription_tier = 'free'
   );
 
 create policy "Users update own profile" on public.profiles
   for update to authenticated
-  using (auth.uid() = id)
-  with check (auth.uid() = id);
+  using ((select auth.uid()) = id)
+  with check ((select auth.uid()) = id);
 
 create policy "Admins read all profiles" on public.profiles
   for select to authenticated
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 -- 3.2 song_progress
 drop policy if exists "Users manage own progress" on public.song_progress;
@@ -207,20 +207,20 @@ drop policy if exists "Admins read all song progress" on public.song_progress;
 
 create policy "Users read own song progress" on public.song_progress
   for select to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id);
 
 create policy "Users insert own song progress" on public.song_progress
   for insert to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) = user_id);
 
 create policy "Users update own song progress" on public.song_progress
   for update to authenticated
-  using (auth.uid() = user_id)
-  with check (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
 
 create policy "Admins read all song progress" on public.song_progress
   for select to authenticated
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 -- 3.3 drill_scorecards
 drop policy if exists "Users manage own drill scorecards" on public.drill_scorecards;
@@ -231,29 +231,29 @@ drop policy if exists "Admins read all drill scorecards" on public.drill_scoreca
 
 create policy "Users read own drill scorecards" on public.drill_scorecards
   for select to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id);
 
 create policy "Users insert own client_reported scorecards" on public.drill_scorecards
   for insert to authenticated
   with check (
-    auth.uid() = user_id
+    (select auth.uid()) = user_id
     and verification_status = 'client_reported'
   );
 
 create policy "Users update own client_reported scorecards" on public.drill_scorecards
   for update to authenticated
   using (
-    auth.uid() = user_id
+    (select auth.uid()) = user_id
     and verification_status = 'client_reported'
   )
   with check (
-    auth.uid() = user_id
+    (select auth.uid()) = user_id
     and verification_status = 'client_reported'
   );
 
 create policy "Admins read all drill scorecards" on public.drill_scorecards
   for select to authenticated
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 -- 3.4 practice_events (append-only for ordinary users)
 drop policy if exists "Users insert and read own practice events" on public.practice_events;
@@ -263,15 +263,15 @@ drop policy if exists "Admins read all practice events" on public.practice_event
 
 create policy "Users insert own practice events" on public.practice_events
   for insert to authenticated
-  with check (auth.uid() = user_id);
+  with check ((select auth.uid()) = user_id);
 
 create policy "Users read own practice events" on public.practice_events
   for select to authenticated
-  using (auth.uid() = user_id);
+  using ((select auth.uid()) = user_id);
 
 create policy "Admins read all practice events" on public.practice_events
   for select to authenticated
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 -- 3.5 community_song_submissions
 drop policy if exists "Users submit and read own submissions" on public.community_song_submissions;
@@ -283,23 +283,23 @@ drop policy if exists "Admins update all song submissions" on public.community_s
 
 create policy "Users read own submissions" on public.community_song_submissions
   for select to authenticated
-  using (auth.uid() = submitted_by);
+  using ((select auth.uid()) = submitted_by);
 
 create policy "Users insert own pending submissions" on public.community_song_submissions
   for insert to authenticated
   with check (
-    auth.uid() = submitted_by
+    (select auth.uid()) = submitted_by
     and status = 'pending'
   );
 
 create policy "Admins read all song submissions" on public.community_song_submissions
   for select to authenticated
-  using (public.is_admin());
+  using ((select public.is_admin()));
 
 create policy "Admins update all song submissions" on public.community_song_submissions
   for update to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using ((select public.is_admin()))
+  with check ((select public.is_admin()));
 
 -- =============================================================================
 -- 4. ADMINISTRATIVE ANALYTICS VIEWS (ADMIN-ONLY, SECURITY INVOKER)
