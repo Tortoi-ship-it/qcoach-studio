@@ -477,7 +477,7 @@ test('R1.1-13: Full sequence (Guest Guitar -> A signs in -> A Piano -> B signs i
   assert.strictEqual(registry.getActiveId(mem, null), 'guitar');
 
   // Verify R1.1 metadata and loop-safe wiring in index.html
-  assert.strictEqual(config.APP_META.patchReleaseId, '7.2.4-m2.3-R1.1');
+  assert.strictEqual(config.APP_META.baselineReleaseId, '7.2.4-m2.3-R1.1');
   assert(html.includes('prefRes && prefRes.needsCloudSync'), 'index.html must use loop-safe needsCloudSync check after pull');
   assert(html.includes('return { ok: true, preferenceResolution };'), 'pullAndMergeCloudProgress must return preferenceResolution');
 });

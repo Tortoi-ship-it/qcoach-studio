@@ -1,9 +1,9 @@
 /**
- * QCoach Studio — Core Configuration & Constants (M1.2 / M2 / M2.3 / M2.3-R1.1)
+ * QCoach Studio — Core Configuration & Constants (M1.2 / M2 / M2.3 / M3)
  * Centralizes non-secret application metadata, storage key conventions,
  * canonical six-instrument ordering, and public Supabase endpoint defaults.
  *
- * Security invariant (M0/M1/M2/M2.3): Never place service_role keys, secret API keys,
+ * Security invariant (M0/M1/M2/M2.3/M3): Never place service_role keys, secret API keys,
  * payment secrets, or hard-coded administrator email allow-lists in browser-accessible files.
  */
 (function (root) {
@@ -13,13 +13,12 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
-    version: '7.2.4-m2.3',
-    remediation: 'R1',
-    releaseId: '7.2.4-m2.3-R1',
-    patchLevel: 'R1.1',
-    patchReleaseId: '7.2.4-m2.3-R1.1',
-    milestone: 'M2.3',
-    arrangementVersion: 43,
+    version: '7.3.2.2-m3.2.1.2',
+    releaseId: '7.3.2.2-m3.2.1.2',
+    baselineReleaseId: '7.2.4-m2.3-R1.1',
+    previousWorkingReleaseId: '7.3.2.1-m3.2.1.1',
+    milestone: 'M3.2.1.2',
+    arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
       'ukulele',
@@ -53,7 +52,11 @@
     onboardingState: 'qcoach_onboarding_state_v2',
     instrumentPreferenceMeta: 'qcoach_instrument_pref_meta_v1',
     guestSnapshot: 'qcoach_guest_snapshot_v1',
-    guestMigrationStatusPrefix: 'qcoach_guest_migration_v1_'
+    guestMigrationStatusPrefix: 'qcoach_guest_migration_v1_',
+    // M3 versioned assessment storage suffixes (account- and instrument-scoped)
+    assessmentSuffix: 'assessment_v1',
+    assessmentQueueSuffix: 'assessment_queue_v1',
+    transferableKnowledgeSuffix: 'transfer_v1'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({
