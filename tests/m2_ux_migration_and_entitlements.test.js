@@ -574,12 +574,12 @@ test('WP-F1: Disabled mock billing adapter cannot charge, verify live webhooks, 
 // --- PWA, VERSIONING & STATIC SQL / EDGE FUNCTION VERIFICATION ---
 
 test('M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and SQL/Edge Function source invariants hold', () => {
-  assert.strictEqual(config.APP_META.version, '7.3.2.2-m3.2.1.2');
-  assert.strictEqual(config.APP_META.milestone, 'M3.2.1.2');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-3-2-2-m3-2-1-2'"), 'sw.js CACHE_NAME must be bumped to v7-3-2-m3-2-1');
+  assert.strictEqual(config.APP_META.version, '7.4.1-m4');
+  assert.strictEqual(config.APP_META.milestone, 'M4');
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-4-1-m4'"), 'sw.js CACHE_NAME must be bumped to v7-3-2-m3-2-1');
 
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
-  assert.strictEqual(localScripts.length, 33, `Expected 33 local modules in index.html, found ${localScripts.length}`);
+  assert.strictEqual(localScripts.length, 34, `Expected 34 local modules in index.html, found ${localScripts.length}`);
   for (const s of localScripts) {
     assert(swSource.includes(`'${s}'`), `sw.js CORE_ASSETS missing ${s}`);
   }

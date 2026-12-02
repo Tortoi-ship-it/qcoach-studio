@@ -13,11 +13,11 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
-    version: '7.3.2.2-m3.2.1.2',
-    releaseId: '7.3.2.2-m3.2.1.2',
+    version: '7.4.1-m4',
+    releaseId: '7.4.1-m4',
     baselineReleaseId: '7.2.4-m2.3-R1.1',
-    previousWorkingReleaseId: '7.3.2.1-m3.2.1.1',
-    milestone: 'M3.2.1.2',
+    previousWorkingReleaseId: '7.3.2.2-m3.2.1.2',
+    milestone: 'M4',
     arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
