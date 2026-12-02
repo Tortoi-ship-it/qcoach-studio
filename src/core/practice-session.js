@@ -38,7 +38,7 @@
       blockKey: String(blockKey || ''),
       date: options.date || (du ? du.getLocalDateKey() : new Date().toISOString().slice(0, 10)),
       accountScope: options.accountScope || (sm ? sm.getActiveAccountScopeId(options.user) : 'guest'),
-      instrument: options.instrument || (sm ? sm.getActiveInstrumentId(options.storage, options.registry) : 'ukulele'),
+      instrument: options.instrument || (sm ? sm.getActiveInstrumentId(options.storage, options.registry, options.user) : 'ukulele'),
       expectedDrillId: expectedDrillId || null
     };
     return targetState.pendingPlanContext;
@@ -56,7 +56,7 @@
     const ctx = targetState.pendingPlanContext;
     const today = options.date || (du ? du.getLocalDateKey() : new Date().toISOString().slice(0, 10));
     const currentAccount = options.accountScope || (sm ? sm.getActiveAccountScopeId(options.user) : 'guest');
-    const currentInst = options.instrument || (sm ? sm.getActiveInstrumentId(options.storage, options.registry) : 'ukulele');
+    const currentInst = options.instrument || (sm ? sm.getActiveInstrumentId(options.storage, options.registry, options.user) : 'ukulele');
 
     if (
       ctx.date !== today ||

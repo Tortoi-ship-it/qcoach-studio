@@ -345,7 +345,7 @@ test('Navigation coordinator switches all four primary tabs and triggers audio h
 
 // 10. PWA & offline module/content precaching verification
 test('sw.js bumps cache version and precaches all 20 M1 modules and all 6 instrument syllabi', () => {
-  assert(/CACHE_NAME\s*=\s*'qcoach-studio-v7-[1-9]\d*-\d+-m[1-9]\d*'/.test(swSource), 'sw.js CACHE_NAME must be bumped for M1+');
+  assert(/CACHE_NAME\s*=\s*'qcoach-studio-v7-[1-9]\d*-\d+-m[1-9]\d*(?:-\d+)?'/.test(swSource), 'sw.js CACHE_NAME must be bumped for M1+');
   assert(!swSource.includes('qcoach-studio-v7-0-5-m0'), 'Old M0 cache name should not remain in sw.js');
 
   const localSrcScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);

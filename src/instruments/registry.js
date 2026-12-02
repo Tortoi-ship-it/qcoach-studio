@@ -1,5 +1,5 @@
 /**
- * QCoach Studio — Six-Instrument Registry (M1.3)
+ * QCoach Studio — Six-Instrument Registry (M1.3 / M2.3-R1)
  * Single discovery, validation, selection, and safe-switching mechanism for
  * all six first-class instruments (Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium).
  *
@@ -38,6 +38,14 @@
     function getContracts() {
       if (QCoach.contracts) return QCoach.contracts;
       if (typeof require === 'function') return require('../core/contracts.js');
+      return null;
+    }
+
+    function getStorageModule() {
+      if (QCoach.storage) return QCoach.storage;
+      if (typeof require === 'function') {
+        try { return require('../core/storage.js'); } catch (e) {}
+      }
       return null;
     }
 
@@ -87,9 +95,10 @@
       return listIds().map((id) => modules.get(id));
     }
 
-    function getActiveId(storageOverride) {
-      if (QCoach.storage && typeof QCoach.storage.getActiveInstrumentId === 'function') {
-        return QCoach.storage.getActiveInstrumentId(storageOverride, api);
+    function getActiveId(storageOverride, userOverride) {
+      const st = getStorageModule();
+      if (st && typeof st.getActiveInstrumentId === 'function') {
+        return st.getActiveInstrumentId(storageOverride, api, userOverride);
       }
       const store = storageOverride || (typeof localStorage !== 'undefined' ? localStorage : null);
       try {
@@ -100,14 +109,14 @@
       }
     }
 
-    function getActive(storageOverride) {
-      return get(getActiveId(storageOverride)) || get('ukulele');
+    function getActive(storageOverride, userOverride) {
+      return get(getActiveId(storageOverride, userOverride)) || get('ukulele');
     }
 
     /**
-     * Switches the active instrument safely:
+     * Switches the active instrument safely within the active persistence context (Account or Guest):
      * - Validates instrument exists and is active.
-     * - Persists selection in localStorage.
+     * - Persists selection strictly to the active account's key (signed-in) or guest key (signed-out).
      * - Clears transient session/drill/plan/tuner state to prevent cross-instrument leakage.
      * - Emits 'instrument:changed' on the shared state bus.
      */
@@ -121,11 +130,16 @@
         return { ok: false, reason: 'not_active', instrument: target };
       }
 
-      const previousId = getActiveId(options.storage);
+      const previousId = getActiveId(options.storage, options.user);
       const store = options.storage || (typeof localStorage !== 'undefined' ? localStorage : null);
-      try {
-        if (store) store.setItem('qcoach_active_instrument_v1', target.id);
-      } catch (e) {}
+      const st = getStorageModule();
+      if (st && typeof st.setActiveInstrumentId === 'function') {
+        st.setActiveInstrumentId(target.id, store, api, options.user);
+      } else {
+        try {
+          if (store) store.setItem('qcoach_active_instrument_v1', target.id);
+        } catch (e) {}
+      }
 
       if (previousId !== target.id && QCoach.stateStore && typeof QCoach.stateStore.resetTransientInstrumentSession === 'function') {
         QCoach.stateStore.resetTransientInstrumentSession('instrument_switch', options.state);

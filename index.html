@@ -324,67 +324,67 @@
   <!-- Toast Notification Banner -->
   <div id="toastContainer" class="fixed bottom-24 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- 🎸 First-Run Instrument Selection Modal (Shown once to new guests who haven't signed in or picked an instrument) -->
-  <div id="instrumentOnboardingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="onboardModalHeading" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- 🎸 First-Run Instrument Setup Modal (M2.3: Shown once to guests & new signed-in learners without a confirmed instrument choice) -->
+  <div id="instrumentOnboardingModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="onboardModalHeading" aria-describedby="onboardModalDesc" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="q-card rounded-2xl p-5 sm:p-6 max-w-xl w-full space-y-4 shadow-2xl border-2 border-amber-500/60 text-center">
       <div class="space-y-1.5">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider">
           🎵 Welcome to QCoach Studio
         </span>
-        <h2 id="onboardModalHeading" class="text-lg sm:text-xl font-black text-qtext tracking-tight">Which instrument would you like to learn?</h2>
-        <p class="text-xs text-qmuted leading-relaxed">We'll tailor your chords, visual diagrams, rhythm patterns, Tuner, and Learn path right away.</p>
+        <h2 id="onboardModalHeading" tabindex="-1" class="text-lg sm:text-xl font-black text-qtext tracking-tight focus:outline-none">Which instrument would you like to learn?</h2>
+        <p id="onboardModalDesc" class="text-xs text-qmuted leading-relaxed">Choose your starting instrument to tailor your Guided Path, chords, rhythm patterns, and Tuner. You can switch anytime in Settings without losing progress.</p>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
-        <button type="button" data-onboard-inst="guitar" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎸</div>
-          <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Acoustic Guitar</div>
-          <div class="text-[11px] font-mono text-qmuted">6-String · Capo &amp; TAB</div>
-        </button>
-
-        <button type="button" data-onboard-inst="ukulele" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎸</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1" role="group" aria-label="Choose your learning instrument">
+        <button type="button" data-onboard-inst="ukulele" aria-label="Choose Concert Ukulele" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎸</div>
           <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Concert Ukulele</div>
           <div class="text-[11px] font-mono text-qmuted">4-String · G-C-E-A</div>
         </button>
 
-        <button type="button" data-onboard-inst="piano" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎹</div>
+        <button type="button" data-onboard-inst="guitar" aria-label="Choose Acoustic Guitar" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎸</div>
+          <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Acoustic Guitar</div>
+          <div class="text-[11px] font-mono text-qmuted">6-String · Capo &amp; TAB</div>
+        </button>
+
+        <button type="button" data-onboard-inst="piano" aria-label="Choose Worship Piano" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎹</div>
           <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Worship Piano</div>
           <div class="text-[11px] font-mono text-qmuted">2-Octave Keys · LH+RH</div>
         </button>
 
-        <button type="button" data-onboard-inst="bass" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎸</div>
+        <button type="button" data-onboard-inst="bass" aria-label="Choose 4-String Bass" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎸</div>
           <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">4-String Bass</div>
           <div class="text-[11px] font-mono text-qmuted">E-A-D-G · Root &amp; 5th</div>
         </button>
 
-        <button type="button" data-onboard-inst="harmonium" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎹</div>
-          <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Worship Harmonium</div>
-          <div class="text-[11px] font-mono text-qmuted">Keys + Sargam · Bellows</div>
-        </button>
-
-        <button type="button" data-onboard-inst="harmonica" class="onboard-inst-btn group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md">
-          <div class="text-xl">🎵</div>
+        <button type="button" data-onboard-inst="harmonica" aria-label="Choose Diatonic Harmonica" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎵</div>
           <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Diatonic Harmonica</div>
           <div class="text-[11px] font-mono text-qmuted">10-Hole Blow/Draw · Key C</div>
+        </button>
+
+        <button type="button" data-onboard-inst="harmonium" aria-label="Choose Worship Harmonium" class="onboard-inst-btn min-h-[44px] group rounded-2xl bg-[#121212] hover:bg-amber-500/15 border-2 border-[#2C2C2E] hover:border-amber-400 p-3 text-left space-y-1 transition shadow-md focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <div class="text-xl" aria-hidden="true">🎹</div>
+          <div class="text-sm font-black text-qtext group-hover:text-amber-300 transition">Worship Harmonium</div>
+          <div class="text-[11px] font-mono text-qmuted">Keys + Sargam · Bellows</div>
         </button>
       </div>
 
       <div class="pt-1 space-y-2 border-t border-[#2C2C2E]">
         <div class="flex flex-wrap items-center justify-center gap-1.5" role="group" aria-label="Optional starting focus">
           <span class="text-[11px] font-mono text-qmuted mr-1">Optional start:</span>
-          <button type="button" data-onboard-goal="basics" class="onboard-goal-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Warm-Ups &amp; Basics</button>
-          <button type="button" data-onboard-goal="songs" class="onboard-goal-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Jump to Songs</button>
-          <button type="button" data-onboard-goal="placement" class="onboard-goal-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Find My Unit</button>
+          <button type="button" data-onboard-goal="basics" aria-pressed="true" class="onboard-goal-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Warm-Ups &amp; Basics</button>
+          <button type="button" data-onboard-goal="songs" aria-pressed="false" class="onboard-goal-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Jump to Songs</button>
+          <button type="button" data-onboard-goal="placement" aria-pressed="false" class="onboard-goal-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400">Find My Unit</button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] pt-1">
-          <button id="btnDismissOnboarding" type="button" class="min-h-[36px] px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400">
+          <button id="btnDismissOnboarding" type="button" class="min-h-[44px] px-3 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400">
             Continue as Guest (Skip)
           </button>
-          <button id="btnOnboardSignIn" type="button" class="min-h-[36px] px-2 py-1 text-indigo-400 hover:text-indigo-300 font-bold underline transition focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded">
+          <button id="btnOnboardSignIn" type="button" class="min-h-[44px] px-2 py-1 text-indigo-400 hover:text-indigo-300 font-bold underline transition focus:outline-none focus:ring-2 focus:ring-indigo-400 rounded">
             Sign In to Sync Progress
           </button>
         </div>
@@ -429,17 +429,14 @@
       <!-- Compact Navigation Tabs + Add Song + Three-Dot (⋮) Settings Trigger -->
       <div class="flex items-center gap-1 shrink-0">
         <nav aria-label="Primary Navigation" class="flex items-center gap-0.5 bg-[#121212] p-0.5 rounded-lg border border-[#2C2C2E]">
-          <button type="button" data-tab="home" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition" title="Home Dashboard &amp; Next Recommended Activity">
-            Home
-          </button>
-          <button type="button" data-tab="stage" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-black transition">
+          <button type="button" data-tab="learn" aria-current="page" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-bold bg-amber-500 text-black transition" title="Unified Learning Workspace, Guided Path &amp; Skill Gym">🎓 Learn</button>
+          <button type="button" data-tab="stage" aria-current="false" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition">
             Stage
           </button>
-          <button type="button" data-tab="songbook" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition">
+          <button type="button" data-tab="songbook" aria-current="false" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition">
             Songs
           </button>
-        <button type="button" data-tab="learn" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition" title="Guided Learning Path, Daily Streak &amp; Star Mastery">🎓 Learn</button>
-          <button type="button" data-tab="tuner" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition">
+          <button type="button" data-tab="tuner" aria-current="false" class="nav-tab-btn px-2 py-1 rounded-md text-[11px] font-semibold text-qmuted hover:text-qtext transition">
             Tuner
           </button>
         </nav>
@@ -484,99 +481,8 @@
   <!-- MAIN CONTENT WORKSPACE (Fits Chord + Up Next + Pitch Meter within 1 Smartphone Screen) -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-6 py-1.5 sm:py-3 flex flex-col justify-start">
 
-    <!-- TAB VIEW 0: M2 HOME DASHBOARD & DETERMINISTIC NEXT ACTION -->
-    <div id="viewHome" class="hidden space-y-4" aria-label="Home Dashboard">
-      <div class="q-card rounded-2xl p-4 sm:p-5 border border-amber-500/40 space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="space-y-1">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-mono font-bold text-amber-300 uppercase">
-              <span id="homeInstrumentIcon">🎵</span>
-              <span id="homeInstrumentLabel">Concert Ukulele</span>
-            </span>
-            <h1 id="homeNextActionTitle" class="text-lg sm:text-xl font-black text-qtext tracking-tight">Start Learning</h1>
-            <p id="homeNextActionSubtitle" class="text-xs text-qmuted">Deterministic next activity from your instrument syllabus.</p>
-          </div>
-          <button id="btnHomePrimaryCta" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs sm:text-sm shadow transition focus:outline-none focus:ring-2 focus:ring-amber-300">
-            ▶ Start Learning
-          </button>
-        </div>
-        <p id="homeNextActionReason" class="text-xs text-qmuted bg-[#121212] border border-[#2C2C2E] rounded-xl px-3 py-2"></p>
-
-        <!-- Concise Trustworthy Progress Snapshot -->
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 text-center">
-            <div class="text-[11px] font-mono text-qmuted">Guided Drills</div>
-            <div id="homeStatDrills" class="text-base font-black text-emerald-400 mt-0.5">0 / 60</div>
-          </div>
-          <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 text-center">
-            <div class="text-[11px] font-mono text-qmuted">Account Streak</div>
-            <div id="homeStatStreak" class="text-base font-black text-amber-400 mt-0.5">0 days</div>
-          </div>
-          <div class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-3 text-center">
-            <div class="text-[11px] font-mono text-qmuted">Sync Status</div>
-            <div id="homeStatSyncBadge" class="text-xs font-bold text-cyan-300 mt-1">Guest (Local)</div>
-          </div>
-        </div>
-        <div id="homeSyncMessageBar" class="text-xs text-qmuted flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span id="homeSyncMessageText">Guest mode — progress is saved locally on this device.</span>
-          <button id="btnHomeOpenAuth" type="button" class="min-h-[36px] px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-300 font-bold text-xs transition focus:outline-none focus:ring-2 focus:ring-indigo-400">
-            ☁️ Sign In to Save &amp; Sync
-          </button>
-        </div>
-      </div>
-
-      <!-- Pending Guest-to-Account Transfer Banner (Hidden unless pending) -->
-      <div id="homeMigrationBanner" class="hidden q-card rounded-2xl p-4 border border-emerald-500/40 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-0.5">
-          <div class="text-xs font-black text-emerald-300">Guest Progress Ready to Merge</div>
-          <p id="homeMigrationBannerText" class="text-xs text-qmuted">Local guest progress is available to merge into your signed-in account.</p>
-        </div>
-        <button id="btnHomeReviewMigration" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition focus:outline-none focus:ring-2 focus:ring-emerald-300">
-          Review &amp; Merge
-        </button>
-      </div>
-
-      <!-- Six-Instrument Equal Quick Switcher -->
-      <div class="q-card rounded-2xl p-4 border border-[#2C2C2E] space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Switch Instrument (All 6 First-Class)</h2>
-          <button id="btnHomeReopenOnboarding" type="button" class="text-[11px] font-bold text-qmuted hover:text-qtext underline">Setup Guide</button>
-        </div>
-        <div id="homeInstrumentSwitcherGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
-      </div>
-
-      <!-- Quick Links to Learn, Songbook, Stage, Tuner -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <button type="button" data-home-jump="learn" class="home-jump-btn min-h-[56px] q-card rounded-xl p-3 text-left border border-[#2C2C2E] hover:border-amber-400 transition focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <div class="text-xs font-black text-qtext">🎓 Full Learn Path</div>
-          <div class="text-[11px] text-qmuted">8 units, drills &amp; Skill Gym</div>
-        </button>
-        <button type="button" data-home-jump="songbook" class="home-jump-btn min-h-[56px] q-card rounded-xl p-3 text-left border border-[#2C2C2E] hover:border-amber-400 transition focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <div class="text-xs font-black text-qtext">🎵 Songbook</div>
-          <div class="text-[11px] text-qmuted">Browse &amp; practice songs</div>
-        </button>
-        <button type="button" data-home-jump="stage" class="home-jump-btn min-h-[56px] q-card rounded-xl p-3 text-left border border-[#2C2C2E] hover:border-amber-400 transition focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <div class="text-xs font-black text-qtext">🎸 Practice Stage</div>
-          <div class="text-[11px] text-qmuted">Chords, beat LED &amp; playback</div>
-        </button>
-        <button type="button" data-home-jump="tuner" class="home-jump-btn min-h-[56px] q-card rounded-xl p-3 text-left border border-[#2C2C2E] hover:border-amber-400 transition focus:outline-none focus:ring-2 focus:ring-amber-400">
-          <div class="text-xs font-black text-qtext">🎛️ Instrument Tuner</div>
-          <div class="text-[11px] text-qmuted">Tune before you play</div>
-        </button>
-      </div>
-
-      <!-- Plan & Entitlement Status (Honest Free Default; Paid Checkout Disabled) -->
-      <div class="q-card rounded-2xl p-4 border border-[#2C2C2E] flex flex-wrap items-center justify-between gap-2">
-        <div class="space-y-0.5">
-          <div class="text-xs font-mono uppercase tracking-wider text-indigo-400 font-bold">Plan &amp; Access</div>
-          <p id="homePlanStatusText" class="text-xs text-qmuted">QCoach Free is active across all six instruments. Paid plans and checkout are not yet configured or enabled.</p>
-        </div>
-        <span id="homePlanBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-[11px] font-mono font-bold text-emerald-300">QCoach Free</span>
-      </div>
-    </div>
-
     <!-- TAB VIEW 1: SINGLE-SCREEN SMARTPHONE & DESKTOP STAGE -->
-    <div id="viewStage" class="space-y-2">
+    <div id="viewStage" class="hidden space-y-2">
       <!-- Dismissible First-Launch 3-Step Quick-Start Strip -->
       <div id="firstLaunchWelcomeStrip" class="q-card rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 border-amber-500/40">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-qtext">
@@ -930,36 +836,50 @@
     <!-- TAB VIEW 3: REAL-TIME GCEA MICROPHONE PITCH TUNER -->
     
 
-    <!-- VIEW 3: GUIDED LEARNING PATH & INTERACTIVE TRAINING GYM (v3.0) -->
-    <div id="viewLearnPath" class="hidden space-y-4">
-      <!-- 🔐 Sign-In Gate for Personalized Learning (Songs & Stage remain 100% free) -->
-      <div id="learnAuthGate" class="hidden q-card rounded-2xl p-6 sm:p-8 border-2 border-indigo-500/50 bg-gradient-to-br from-indigo-500/10 via-transparent to-amber-500/10 text-center space-y-4">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-xs font-mono font-bold text-indigo-300">
-          ☁️ Personalized Coaching · Cloud + Offline Sync
-        </div>
-        <h2 id="learnAuthGateTitle" class="text-xl sm:text-2xl font-black text-qtext tracking-tight">Sign In to Unlock Your Personal Music Coach</h2>
-        <p class="text-xs sm:text-sm text-qmuted max-w-xl mx-auto leading-relaxed">
-          Follow a <strong>guided, step-by-step, self-paced 8-Unit Journey</strong> designed to take you from <strong>Grade 1 · Novice</strong> all the way to <strong>Grade 8 · Maestro</strong>—building real mastery across chords, strumming, percussion, lead melody, and live songs. Your Songbook, Stage, and Tuner are always free; sign in to save your rating and sync across all your devices (even offline!).
-        </p>
-        <div id="guestPlacementResultBox" class="hidden max-w-md mx-auto rounded-2xl bg-[#121212] border-2 border-amber-400/70 p-4 space-y-1.5 text-center shadow-lg">
-          <div class="text-[11px] font-mono uppercase text-amber-400 font-bold">🎯 Your Skill Rating Result</div>
-          <div id="guestPlacementScoreLine" class="text-xl font-black text-qtext">Grade 2 · Apprentice</div>
-          <p id="guestPlacementChallengeLine" class="text-xs text-qmuted">You're one step below the next tier—sign in free to save your rating and prove you belong higher!</p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <button id="btnLearnGatePlacement" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs sm:text-sm shadow-lg transition">
-            🧭 Free 2-Min Rating Test
-          </button>
-          <button id="btnLearnGateSignIn" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs sm:text-sm shadow-lg transition">
-            ☁️ Sign In to Save &amp; Learn
-          </button>
-          <button id="btnLearnGateToSongs" type="button" class="px-4 py-2.5 rounded-xl bg-[#1C1C1E] hover:bg-zinc-800 border border-[#2C2C2E] text-qtext font-bold text-xs sm:text-sm transition">
-            🎵 Free Songbook
-          </button>
-        </div>
-      </div>
-
+    <!-- VIEW 0 (DEFAULT): UNIFIED LEARNING WORKSPACE — HERO, GUIDED PATH & SKILL GYM (M2.3) -->
+    <div id="viewLearnPath" class="space-y-4" aria-label="Unified Learning Workspace">
       <div id="learnUnlockedContent" class="space-y-4">
+      <!-- A. Unified Primary Learning Hero & Truthful Status Strip (Read-Only Instrument Context; No Switcher) -->
+      <section id="learnHeroCard" aria-label="Continue Learning" class="q-card rounded-2xl p-4 sm:p-5 border border-amber-500/40 space-y-3">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-mono font-bold text-amber-300 uppercase">
+                <span id="learnHeroInstrumentIcon" aria-hidden="true">🎵</span>
+                <span id="learnHeroInstrumentLabel">Learning Concert Ukulele</span>
+              </span>
+              <span id="learnHeroDrillsBadge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[11px] font-mono font-bold text-emerald-300">0 / 48 guided drills</span>
+              <span id="learnHeroPlanBadge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-zinc-900 border border-[#2C2C2E] text-[11px] font-mono font-semibold text-qmuted">QCoach Free</span>
+            </div>
+            <h1 id="learnHeroNextTitle" class="text-lg sm:text-xl font-black text-qtext tracking-tight">Start Learning</h1>
+            <p id="learnHeroNextSubtitle" class="text-xs text-qmuted">Next eligible step from your instrument syllabus.</p>
+          </div>
+          <button id="btnLearnPrimaryCta" type="button" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs sm:text-sm shadow transition shrink-0 focus:outline-none focus:ring-2 focus:ring-amber-300">
+            ▶ Start Learning
+          </button>
+        </div>
+        <p id="learnHeroNextReason" class="text-xs text-qmuted bg-[#121212] border border-[#2C2C2E] rounded-xl px-3 py-2"></p>
+        <div id="learnSyncStatusBar" class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span id="learnHeroSyncBadge" class="px-2 py-0.5 rounded-md bg-[#121212] border border-[#2C2C2E] text-[11px] font-mono font-bold text-cyan-300">Guest (Local)</span>
+            <span id="learnHeroSyncMessage" class="text-qmuted">Guest mode — progress is saved locally on this device.</span>
+          </div>
+          <button id="btnLearnOpenAuth" type="button" class="min-h-[36px] px-3 py-1 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-300 font-bold text-xs transition shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+            ☁️ Sign In to Sync
+          </button>
+        </div>
+      </section>
+
+      <!-- Pending Guest-to-Account Transfer Banner (Hidden unless explicit user decision is pending) -->
+      <div id="learnMigrationBanner" class="hidden q-card rounded-2xl p-4 border border-emerald-500/40 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-xs font-black text-emerald-300">Guest Progress Ready to Merge</div>
+          <p id="learnMigrationBannerText" class="text-xs text-qmuted">Local guest progress is available to merge into your signed-in account.</p>
+        </div>
+        <button id="btnLearnReviewMigration" type="button" class="min-h-[44px] px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition focus:outline-none focus:ring-2 focus:ring-emerald-300">
+          Review &amp; Merge
+        </button>
+      </div>
       <!-- Top Mode Switcher Bar (Clean, Single-Row Navigation) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121212] border border-[#2C2C2E]">
@@ -1753,7 +1673,7 @@
           <div class="flex items-center gap-2">
             <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 font-bold">⋮</span>
             <div>
-              <h2 class="text-base font-extrabold text-qtext">QCoach v7.0.5 Settings &amp; Configuration</h2>
+              <h2 class="text-base font-extrabold text-qtext">QCoach v7.2.4-m2.3-R1.1 Settings &amp; Configuration</h2>
               <p class="text-xs text-qmuted">Coaching mode, song loader, audio mixer, and cloud sync</p>
             </div>
           </div>
@@ -1769,19 +1689,22 @@
           <button id="btnSettingsAdminTab" type="button" data-settings-tab="library" class="hidden settings-tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-qmuted hover:text-qtext transition">🛡️ Admin</button>
         </div>
 
-        <!-- 🎸 MUSICAL INSTRUMENT SELECTOR (Multi-Instrument Core Worship Studio) -->
-        <div data-settings-panel="practice" class="settings-tab-panel rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 space-y-2.5">
+        <!-- 🎸 MY LEARNING SETUP — SOLE POST-ONBOARDING INSTRUMENT SELECTOR (M2.3) -->
+        <div id="settingsLearningSetupSection" data-settings-panel="practice" class="settings-tab-panel rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Musical Instrument</h3>
-            <span id="activeInstrumentReadout" class="text-[11px] font-mono text-emerald-400 font-bold">Concert Ukulele</span>
+            <div>
+              <h3 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">My Learning Setup</h3>
+              <p class="text-[11px] text-qmuted">My Instrument · Change Instrument anytime (progress stays isolated per instrument)</p>
+            </div>
+            <span id="activeInstrumentReadout" class="text-[11px] font-mono text-emerald-400 font-bold shrink-0">Concert Ukulele</span>
           </div>
-          <div id="instrumentSelectorGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
-            <button type="button" data-instrument="ukulele" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow">🎸 Ukulele</button>
-            <button type="button" data-instrument="guitar" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎸 Guitar</button>
-            <button type="button" data-instrument="piano" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎹 Piano</button>
-            <button type="button" data-instrument="bass" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎸 Bass</button>
-            <button type="button" data-instrument="harmonica" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎵 Harmonica</button>
-            <button type="button" data-instrument="harmonium" class="instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">🎹 Harmonium</button>
+          <div id="instrumentSelectorGrid" role="group" aria-label="My Instrument — Change Learning Instrument" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            <button type="button" data-instrument="ukulele" aria-pressed="true" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow focus:outline-none focus:ring-2 focus:ring-amber-400">🎸 Ukulele</button>
+            <button type="button" data-instrument="guitar" aria-pressed="false" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400">🎸 Guitar</button>
+            <button type="button" data-instrument="piano" aria-pressed="false" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400">🎹 Piano</button>
+            <button type="button" data-instrument="bass" aria-pressed="false" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400">🎸 Bass</button>
+            <button type="button" data-instrument="harmonica" aria-pressed="false" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400">🎵 Harmonica</button>
+            <button type="button" data-instrument="harmonium" aria-pressed="false" class="instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400">🎹 Harmonium</button>
           </div>
         </div>
 
@@ -3989,7 +3912,7 @@
       songs: JSON.parse(JSON.stringify(DEFAULT_SONGS)),
       currentSongId: 'song-where-can-i-go-001',
       activeSectionIndex: -1, // -1 = Full Song (All Sections combined end-to-end)
-      activeTab: 'stage',
+      activeTab: 'learn',
       isPlaying: false,
       isCountingDown: false,
       countdownTimerId: null,
@@ -11956,6 +11879,10 @@
 
     function getActiveInstrument() {
       try {
+        if (typeof QCoach !== 'undefined' && QCoach.storage && typeof QCoach.storage.getActiveInstrumentId === 'function') {
+          const activeUser = (typeof qcoachCloudUser !== 'undefined') ? qcoachCloudUser : null;
+          return QCoach.storage.getActiveInstrumentId(localStorage, QCoach.instruments, activeUser);
+        }
         const saved = localStorage.getItem('qcoach_active_instrument_v1') || 'ukulele';
         return (QCOACH_INSTRUMENT_PROFILES[saved] && QCOACH_INSTRUMENT_PROFILES[saved].status === 'active') ? saved : 'ukulele';
       } catch (e) { return 'ukulele'; }
@@ -12239,14 +12166,53 @@
       return isLessonPassed(seq[idx - 1].item);
     }
 
-    function getNextRecommendedGuidedStep() {
+    function getUnifiedLearnViewModel() {
+      if (!QCoach.dashboard || typeof QCoach.dashboard.buildDashboardViewModel !== 'function') return null;
+      const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+      const syllabus = { guidedUnits: QCOACH_GUIDED_UNITS, drillLibrary: QCOACH_DRILL_LIBRARY };
+      const scorecards = getDrillScorecardsMap();
+      const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : null;
+      const verifiedGrade = Number(prof && prof.verifiedGrade) || 1;
+      const onboardingState = QCoach.onboarding ? QCoach.onboarding.readOnboardingState({ user: qcoachCloudUser }) : null;
+      const entSnap = QCoach.entitlements ? QCoach.entitlements.getEffectiveEntitlements({ user: qcoachCloudUser }) : null;
+      return QCoach.dashboard.buildDashboardViewModel({
+        instrumentId: activeInst,
+        registry: QCoach.instruments,
+        syllabus,
+        scorecards,
+        verifiedGrade,
+        user: qcoachCloudUser,
+        navigator,
+        songs: state.songs || [],
+        onboardingState,
+        entitlementSnapshot: entSnap
+      });
+    }
+
+    function getNextRecommendedGuidedStep(precomputedVm) {
       const seq = getFlatGuidedSequence();
-      // Skip all completed units (including units completed via Gate-Pass Milestone!)
-      const firstActiveUnit = QCOACH_GUIDED_UNITS.find(u => !isUnitCompleted(u));
-      if (!firstActiveUnit) return seq[seq.length - 1];
-      const unitSteps = seq.filter(s => s.unit === firstActiveUnit.unit);
-      const firstUnpassedInUnit = unitSteps.find(s => !isLessonPassed(s.item));
-      return firstUnpassedInUnit || unitSteps[0] || seq[seq.length - 1];
+      if (!seq.length) return null;
+      const vm = precomputedVm || getUnifiedLearnViewModel();
+      const rec = vm && vm.nextAction ? vm.nextAction : null;
+      if (rec && rec.allGuidedCompleted) return null;
+      if (rec && rec.drill && rec.drill.id) {
+        const matched = seq.find(s => s.item.id === rec.drill.id);
+        if (matched) return matched;
+      }
+      if (QCoach.dashboard && typeof QCoach.dashboard.findNextEligibleGuidedStep === 'function') {
+        const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : null;
+        const nextGuided = QCoach.dashboard.findNextEligibleGuidedStep(
+          { guidedUnits: QCOACH_GUIDED_UNITS, drillLibrary: QCOACH_DRILL_LIBRARY },
+          getDrillScorecardsMap(),
+          Number(prof && prof.verifiedGrade) || 1
+        );
+        if (nextGuided && nextGuided.allCompleted) return null;
+        if (nextGuided && nextGuided.step && nextGuided.step.drill) {
+          const matched = seq.find(s => s.item.id === nextGuided.step.drill.id);
+          if (matched) return matched;
+        }
+      }
+      return seq[0];
     }
 
     function getFollowingGuidedLesson(currentDrillId) {
@@ -14548,13 +14514,11 @@
     }
 
     function renderLearnPathView() {
-      const gateEl = document.getElementById('learnAuthGate');
       const unlockedEl = document.getElementById('learnUnlockedContent');
-      const signedIn = (typeof isCloudUserSignedIn === 'function') ? isCloudUserSignedIn() : true;
-      if (gateEl && unlockedEl) {
-        gateEl.classList.toggle('hidden', signedIn);
-        unlockedEl.classList.toggle('hidden', !signedIn);
-        if (!signedIn) return;
+      if (unlockedEl) unlockedEl.classList.remove('hidden');
+      const unifiedVm = getUnifiedLearnViewModel();
+      if (unifiedVm && typeof renderUnifiedLearnHero === 'function') {
+        renderUnifiedLearnHero(unifiedVm);
       }
       const grid = document.getElementById('learnCurriculumGrid');
       if (!grid) return;
@@ -14669,8 +14633,8 @@
           : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-qmuted hover:text-qtext transition';
       }
 
-      // Render Hero "Up Next On Your Path" + Unit Cards
-      const nextStep = getNextRecommendedGuidedStep();
+      // Render Hero "Up Next On Your Path" + Unit Cards (derived from the same authoritative recommendation object)
+      const nextStep = getNextRecommendedGuidedStep(unifiedVm);
       if (nextStep) {
         const ub = document.getElementById('nextLessonUnitBadge');
         const ut = document.getElementById('nextLessonTitle');
@@ -15243,12 +15207,18 @@
     if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
       window.addEventListener('offline', () => {
         if (typeof updateAdminUiVisibility === 'function') updateAdminUiVisibility();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
       });
       window.addEventListener('online', () => {
         if (qcoachCloudUser && typeof pullAndMergeCloudProgress === 'function') {
-          pullAndMergeCloudProgress().then(() => {
-            if (typeof updateCloudAuthUi === 'function') updateCloudAuthUi();
-          });
+          pullAndMergeCloudProgress()
+            .then(() => (typeof syncCloudProgressQuietly === 'function' ? syncCloudProgressQuietly() : null))
+            .then(() => {
+              if (typeof updateCloudAuthUi === 'function') updateCloudAuthUi();
+              if (typeof renderLearnPathView === 'function') renderLearnPathView();
+            });
+        } else if (typeof renderLearnPathView === 'function') {
+          renderLearnPathView();
         }
       });
     }
@@ -15270,6 +15240,8 @@
     }
     let qcoachSupabaseClient = null;
     let qcoachCloudUser = null;
+    let qcoachLastHydratedCloudLearningState = null;
+    let qcoachCloudHasScorecards = false;
 
     function getCachedCloudUser() {
       try {
@@ -15320,6 +15292,11 @@
           }
           if (isNew) {
             resetVerifiedAdminState();
+            qcoachLastHydratedCloudLearningState = null;
+            qcoachCloudHasScorecards = false;
+            if (QCoach.onboarding && typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
+              QCoach.onboarding.invalidateAccountHydration(u);
+            }
             if (QCoach.cloudSync) QCoach.cloudSync.resetSyncStatus(u, { navigator });
             if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
           }
@@ -15327,6 +15304,8 @@
           setCachedCloudUser(u);
           document.getElementById('cloudAuthModalBackdrop')?.classList.add('hidden');
           if (isNew) {
+            // Restore any locally cached preference for THIS account immediately (never reading guest preference)
+            if (typeof window.qcoachSyncInstrumentUi === 'function') window.qcoachSyncInstrumentUi(true);
             // Blocker C: Resolve server-authoritative entitlements on sign-in / account switch
             if (QCoach.cloudSync) {
               await QCoach.cloudSync.refreshAuthenticatedEntitlements({
@@ -15335,18 +15314,30 @@
                 navigator
               });
             }
-            await pullAndMergeCloudProgress();
-            await syncCloudProgressQuietly();
+            const pullRes = await pullAndMergeCloudProgress();
+            if (pullRes && pullRes.stale) return;
+            const prefRes = pullRes && pullRes.preferenceResolution;
+            if (prefRes && prefRes.needsCloudSync) {
+              await syncCloudProgressQuietly();
+            }
+            if (!qcoachCloudUser || qcoachCloudUser.id !== u.id) return;
             if (typeof checkAndPromptGuestMigration === 'function') {
               await checkAndPromptGuestMigration(qcoachSupabaseClient, u);
             }
             if (typeof flushLocalSongRequestsToCloud === 'function') await flushLocalSongRequestsToCloud();
+            if (qcoachCloudUser && qcoachCloudUser.id === u.id && typeof window.qcoachEvaluateFirstRunOnboarding === 'function') {
+              window.qcoachEvaluateFirstRunOnboarding();
+            }
           }
           updateCloudAuthUi();
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
         } else if (event === 'SIGNED_OUT' || !u) {
           qcoachCloudUser = null;
+          qcoachLastHydratedCloudLearningState = null;
+          qcoachCloudHasScorecards = false;
+          if (QCoach.onboarding && typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
+            QCoach.onboarding.invalidateAccountHydration(null);
+          }
           setCachedCloudUser(null);
           resetVerifiedAdminState();
           if (QCoach.cloudSync) {
@@ -15356,8 +15347,9 @@
             QCoach.entitlements.resetEntitlementState();
           }
           if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
+          // Restore guest browser-local instrument preference cleanly on sign-out
+          if (typeof window.qcoachSyncInstrumentUi === 'function') window.qcoachSyncInstrumentUi(true);
           updateCloudAuthUi();
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
         }
       });
@@ -15399,23 +15391,46 @@
         const sb = await ensureSupabaseClient();
         if (!sb || !qcoachCloudUser) return { ok: false, code: 'UNAUTHENTICATED', error: 'Sign in required to sync' };
         if (!navigator.onLine) return { ok: false, code: 'OFFLINE', error: 'Device is offline; local progress is preserved' };
-        const uid = qcoachCloudUser.id;
+        const activeUser = qcoachCloudUser;
+        const uid = activeUser.id;
+        const hydrationToken = (QCoach.onboarding && typeof QCoach.onboarding.beginAccountHydration === 'function')
+          ? QCoach.onboarding.beginAccountHydration(activeUser)
+          : null;
+        const isStillCurrent = () => {
+          if (!qcoachCloudUser || qcoachCloudUser.id !== uid) return false;
+          if (hydrationToken && QCoach.onboarding && typeof QCoach.onboarding.isHydrationCurrent === 'function') {
+            return QCoach.onboarding.isHydrationCurrent(hydrationToken, qcoachCloudUser);
+          }
+          return true;
+        };
 
-        // 0. Hydrate profile first so backend-confirmed role and activeInstrument are applied safely
+        // 0. Hydrate profile first so backend-confirmed role and account activeInstrument are applied safely
         const { data: prof, error: profErr } = await sb.from('profiles').select('*').eq('id', uid).maybeSingle();
+        if (!isStillCurrent()) return { ok: false, stale: true, code: 'STALE_HYDRATION' };
         if (profErr || !prof) {
           resetVerifiedAdminState();
         } else {
           setVerifiedCloudRole(prof.role === 'admin' ? 'admin' : 'user', uid);
         }
+        qcoachLastHydratedCloudLearningState = (prof && prof.learning_state && typeof prof.learning_state === 'object')
+          ? Object.assign({}, prof.learning_state)
+          : {};
         let instrumentChangedFromCloud = false;
-        if (prof && prof.learning_state && prof.learning_state.activeInstrument) {
-          const cloudInst = prof.learning_state.activeInstrument;
-          const isValidCloudInst = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined' && QCOACH_INSTRUMENT_PROFILES[cloudInst] && QCOACH_INSTRUMENT_PROFILES[cloudInst].status === 'active');
-          if (isValidCloudInst) {
-            const prevLocal = localStorage.getItem('qcoach_active_instrument_v1');
-            if (prevLocal !== cloudInst) instrumentChangedFromCloud = true;
-            try { localStorage.setItem('qcoach_active_instrument_v1', cloudInst); } catch (e) {}
+        let preferenceResolution = null;
+        if (QCoach.onboarding && typeof QCoach.onboarding.applyHydratedCloudPreference === 'function') {
+          const appliedRes = QCoach.onboarding.applyHydratedCloudPreference({
+            token: hydrationToken,
+            user: activeUser,
+            currentUser: qcoachCloudUser,
+            cloudLearningState: qcoachLastHydratedCloudLearningState,
+            registry: QCoach.instruments
+          });
+          if (appliedRes && appliedRes.stale) return { ok: false, stale: true, code: 'STALE_HYDRATION' };
+          preferenceResolution = appliedRes;
+          if (appliedRes && appliedRes.applied) {
+            instrumentChangedFromCloud = Boolean(appliedRes.changed);
+            document.getElementById('instrumentOnboardingModalBackdrop')?.classList.add('hidden');
+          } else if (appliedRes && (appliedRes.winner === 'local' || appliedRes.winner === 'equal')) {
             document.getElementById('instrumentOnboardingModalBackdrop')?.classList.add('hidden');
           }
         }
@@ -15426,7 +15441,9 @@
           .select('*')
           .eq('user_id', uid)
           .eq('instrument', getActiveInstrument());
+        if (!isStillCurrent()) return { ok: false, stale: true, code: 'STALE_HYDRATION' };
         if (!scErr && Array.isArray(scRows)) {
+          qcoachCloudHasScorecards = scRows.length > 0;
           const freshCards = {};
           const freshScores = {};
           scRows.forEach(r => {
@@ -15512,10 +15529,11 @@
             if (updatedSongs && typeof saveSongsToIndexedDB === 'function') saveSongsToIndexedDB();
           }
         }
+        if (!isStillCurrent()) return { ok: false, stale: true, code: 'STALE_HYDRATION' };
         if (instrumentChangedFromCloud && typeof window.qcoachSyncInstrumentUi === 'function') {
           window.qcoachSyncInstrumentUi(true);
         }
-        return { ok: true };
+        return { ok: true, preferenceResolution };
       } catch (e) {
         const msg = (e && e.message) ? String(e.message) : 'Failed to pull cloud progress';
         if (QCoach.cloudSync && qcoachCloudUser) QCoach.cloudSync.markSyncFailed(qcoachCloudUser, msg);
@@ -15529,7 +15547,7 @@
         if (!sb || !qcoachCloudUser) return { ok: false, code: 'UNAUTHENTICATED' };
         if (!navigator.onLine) {
           if (QCoach.cloudSync) QCoach.cloudSync.getSyncStatusSnapshot(qcoachCloudUser, { navigator });
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+          if (typeof renderLearnPathView === 'function') renderLearnPathView();
           return { ok: false, code: 'OFFLINE' };
         }
         if (QCoach.cloudSync) QCoach.cloudSync.markSyncInProgress(qcoachCloudUser);
@@ -15537,7 +15555,7 @@
         const streakData = getAccountStreakData();
         const today = getLocalDateKey();
         const activeInst = getActiveInstrument();
-        const learningState = {
+        const basePatch = {
           proficiency: (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : {},
           drillScores: getDrillScoresMap(),
           chordHistory: getPersistentChordHistory(),
@@ -15549,6 +15567,13 @@
           rating: stats.rating || 400,
           tier: (stats.tier && stats.tier.label) || 'Beginner'
         };
+        const learningState = (QCoach.onboarding && typeof QCoach.onboarding.buildProfileLearningStatePatch === 'function')
+          ? QCoach.onboarding.buildProfileLearningStatePatch(qcoachLastHydratedCloudLearningState, basePatch, {
+              user: qcoachCloudUser,
+              cloudHasScorecards: qcoachCloudHasScorecards
+            })
+          : Object.assign({}, qcoachLastHydratedCloudLearningState || {}, basePatch);
+        qcoachLastHydratedCloudLearningState = Object.assign({}, learningState);
         const profRes = await sb.from('profiles').upsert({
           id: qcoachCloudUser.id,
           display_name: qcoachCloudUser.email || 'QCoach Learner',
@@ -15560,7 +15585,7 @@
         if (!profRes || profRes.error) {
           const msg = (profRes && profRes.error && profRes.error.message) || 'Profile sync failed';
           if (QCoach.cloudSync) QCoach.cloudSync.markSyncFailed(qcoachCloudUser, msg);
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+          if (typeof renderLearnPathView === 'function') renderLearnPathView();
           return { ok: false, error: msg };
         }
         // Record active instrument's song mastery into its scoped map and sync ALL 6 instruments
@@ -15587,17 +15612,17 @@
           });
           if (!songSyncRes.ok) {
             QCoach.cloudSync.markSyncFailed(qcoachCloudUser, songSyncRes.error);
-            if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+            if (typeof renderLearnPathView === 'function') renderLearnPathView();
             return songSyncRes;
           }
           QCoach.cloudSync.markSyncSucceeded(qcoachCloudUser);
         }
-        if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
         return { ok: true };
       } catch (e) {
         const msg = (e && e.message) ? String(e.message) : 'Cloud sync failed';
         if (QCoach.cloudSync && qcoachCloudUser) QCoach.cloudSync.markSyncFailed(qcoachCloudUser, msg);
-        if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
         return { ok: false, error: msg };
       }
     }
@@ -15608,7 +15633,7 @@
       const kIn = document.getElementById('inputSupabaseAnon');
       if (uIn) uIn.value = cfg.url;
       if (kIn) kIn.value = cfg.anonKey;
-      if (!cfg.url || !cfg.anonKey) { updateCloudAuthUi(); renderLearnPathView(); return; }
+      if (!cfg.url || !cfg.anonKey) { updateCloudAuthUi(); renderLearnPathView(); if (typeof window.qcoachEvaluateFirstRunOnboarding === 'function') window.qcoachEvaluateFirstRunOnboarding(); return; }
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
@@ -15641,8 +15666,10 @@
             if (window.location.hash && window.location.hash.includes('access_token')) {
               try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
             }
-            await pullAndMergeCloudProgress();
-            await syncCloudProgressQuietly();
+            const initPullRes = await pullAndMergeCloudProgress();
+            if (initPullRes && !initPullRes.stale && initPullRes.preferenceResolution && initPullRes.preferenceResolution.needsCloudSync) {
+              await syncCloudProgressQuietly();
+            }
             if (typeof checkAndPromptGuestMigration === 'function') {
               await checkAndPromptGuestMigration(sb, qcoachCloudUser);
             }
@@ -15654,6 +15681,9 @@
       } catch (e) {}
       updateCloudAuthUi();
       if (typeof renderLearnPathView === 'function') renderLearnPathView();
+      if (typeof window.qcoachEvaluateFirstRunOnboarding === 'function') {
+        window.qcoachEvaluateFirstRunOnboarding();
+      }
     }
 
     function stopPlayback() {
@@ -17382,9 +17412,6 @@
       return QCoach.navigation.switchTab(tabName, {
         document,
         state,
-        onHomeTab: () => {
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
-        },
         onLearnTab: () => {
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
         },
@@ -18012,7 +18039,6 @@
               user: qcoachCloudUser,
               pushFn: () => syncCloudProgressQuietly(),
               onRender: () => {
-                if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
                 if (typeof renderLearnPathView === 'function') renderLearnPathView();
               },
               onToast: showToast,
@@ -18075,7 +18101,6 @@
             pullFn: () => pullAndMergeCloudProgress(),
             pushFn: () => syncCloudProgressQuietly(),
             onRender: () => {
-              if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
               if (typeof renderLearnPathView === 'function') renderLearnPathView();
             },
             onToast: showToast,
@@ -18139,9 +18164,10 @@
           const bp = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined') ? QCOACH_INSTRUMENT_PROFILES[bid] : null;
           const isSel = bid === activeId;
           const isPlanned = bp && bp.status !== 'active';
+          b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
           b.className = isSel
-            ? 'instrument-select-btn py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow'
-            : `instrument-select-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext${isPlanned ? ' opacity-75' : ''}`;
+            ? 'instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-extrabold border transition bg-amber-500 text-black border-amber-300 shadow focus:outline-none focus:ring-2 focus:ring-amber-400'
+            : `instrument-select-btn min-h-[44px] py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext focus:outline-none focus:ring-2 focus:ring-amber-400${isPlanned ? ' opacity-75' : ''}`;
         });
 
         tunerInstrumentOverride = null;
@@ -18197,51 +18223,85 @@
             showToast(`${prof.label} is coming next in Core Worship Studio!`, 'info');
             return;
           }
-          const switched = QCoach.instruments.selectInstrument(instId, { state });
+          const switched = QCoach.instruments.selectInstrument(instId, { state, user: qcoachCloudUser });
           if (!switched.ok) return;
+          if (QCoach.onboarding) {
+            if (typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
+              QCoach.onboarding.invalidateAccountHydration(qcoachCloudUser);
+            }
+            if (typeof QCoach.onboarding.recordExplicitInstrumentPreference === 'function') {
+              QCoach.onboarding.recordExplicitInstrumentPreference(instId, { user: qcoachCloudUser, source: 'settings' });
+            }
+          }
           syncInstrumentUi(true);
           if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
           showToast(`Switched to ${prof.label}`, 'success');
         });
       });
 
-      // 🏠 M2 Home Dashboard, Guest-First Onboarding & Explicit Progress Migration Wiring
+      // 🎓 M2.3 Unified Learn Hero, First-Run Instrument Setup & Explicit Progress Migration Wiring
       let m2SelectedOnboardingGoal = 'basics';
       let m2PendingMigrationContext = null;
+      let m2OnboardingReturnFocusEl = null;
 
-      function renderHomeDashboard() {
-        if (!QCoach.dashboard || typeof QCoach.dashboard.buildDashboardViewModel !== 'function') return;
-        const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
-        const syllabus = (typeof getActiveSyllabus === 'function') ? getActiveSyllabus() : (window.ACTIVE_SYLLABUS || null);
-        const onboardingState = QCoach.onboarding ? QCoach.onboarding.readOnboardingState() : null;
-        const entSnap = QCoach.entitlements ? QCoach.entitlements.getEffectiveEntitlements({ user: qcoachCloudUser }) : null;
-        const vm = QCoach.dashboard.buildDashboardViewModel({
-          instrumentId: activeInst,
-          registry: QCoach.instruments,
-          syllabus,
-          user: qcoachCloudUser,
-          navigator,
-          songs: state.songs || [],
-          onboardingState,
-          entitlementSnapshot: entSnap
-        });
+      function openOnboardingModalAccessible() {
+        const modal = document.getElementById('instrumentOnboardingModalBackdrop');
+        if (!modal) return;
+        const signInBtn = document.getElementById('btnOnboardSignIn');
+        if (signInBtn) signInBtn.classList.toggle('hidden', Boolean(qcoachCloudUser && qcoachCloudUser.id));
+        const dismissBtn = document.getElementById('btnDismissOnboarding');
+        if (dismissBtn) {
+          dismissBtn.textContent = (qcoachCloudUser && qcoachCloudUser.id)
+            ? 'Skip for Now'
+            : 'Continue as Guest (Skip)';
+        }
+        if (modal.classList.contains('hidden')) {
+          m2OnboardingReturnFocusEl = document.activeElement;
+          modal.classList.remove('hidden');
+          const firstChoice = modal.querySelector('.onboard-inst-btn') || document.getElementById('onboardModalHeading');
+          if (firstChoice && typeof firstChoice.focus === 'function') {
+            setTimeout(() => { try { firstChoice.focus(); } catch (e) {} }, 0);
+          }
+        }
+      }
 
-        const iconEl = document.getElementById('homeInstrumentIcon');
-        const lblEl = document.getElementById('homeInstrumentLabel');
-        const titleEl = document.getElementById('homeNextActionTitle');
-        const subEl = document.getElementById('homeNextActionSubtitle');
-        const reasonEl = document.getElementById('homeNextActionReason');
-        const ctaBtn = document.getElementById('btnHomePrimaryCta');
-        const drillsEl = document.getElementById('homeStatDrills');
-        const streakEl = document.getElementById('homeStatStreak');
-        const syncBadgeEl = document.getElementById('homeStatSyncBadge');
-        const syncMsgEl = document.getElementById('homeSyncMessageText');
-        const authBtn = document.getElementById('btnHomeOpenAuth');
-        const planTextEl = document.getElementById('homePlanStatusText');
-        const planBadgeEl = document.getElementById('homePlanBadge');
+      function closeOnboardingModalAccessible() {
+        const modal = document.getElementById('instrumentOnboardingModalBackdrop');
+        if (modal) modal.classList.add('hidden');
+        if (m2OnboardingReturnFocusEl && typeof m2OnboardingReturnFocusEl.focus === 'function') {
+          try { m2OnboardingReturnFocusEl.focus(); } catch (e) {}
+        }
+        m2OnboardingReturnFocusEl = null;
+      }
+
+      function renderUnifiedLearnHero(precomputedVm) {
+        const vm = precomputedVm || (typeof getUnifiedLearnViewModel === 'function' ? getUnifiedLearnViewModel() : null);
+        if (!vm) return;
+
+        const activeInst = vm.instrument.id;
+        const iconEl = document.getElementById('learnHeroInstrumentIcon');
+        const lblEl = document.getElementById('learnHeroInstrumentLabel');
+        const drillsBadgeEl = document.getElementById('learnHeroDrillsBadge');
+        const planBadgeEl = document.getElementById('learnHeroPlanBadge');
+        const titleEl = document.getElementById('learnHeroNextTitle');
+        const subEl = document.getElementById('learnHeroNextSubtitle');
+        const reasonEl = document.getElementById('learnHeroNextReason');
+        const ctaBtn = document.getElementById('btnLearnPrimaryCta');
+        const syncBadgeEl = document.getElementById('learnHeroSyncBadge');
+        const syncMsgEl = document.getElementById('learnHeroSyncMessage');
+        const authBtn = document.getElementById('btnLearnOpenAuth');
 
         if (iconEl) iconEl.textContent = vm.instrument.icon;
-        if (lblEl) lblEl.textContent = vm.instrument.label;
+        if (lblEl) lblEl.textContent = vm.instrument.contextLabel || `Learning ${vm.instrument.label}`;
+        if (drillsBadgeEl) {
+          drillsBadgeEl.textContent = `${vm.progressSnapshot.completedGuidedDrills} / ${vm.progressSnapshot.totalGuidedDrills} guided drills`;
+        }
+        if (planBadgeEl) {
+          const planName = (vm.entitlementSummary && vm.entitlementSummary.planId && vm.entitlementSummary.planId !== 'free')
+            ? vm.entitlementSummary.planId
+            : 'QCoach Free';
+          planBadgeEl.textContent = planName;
+        }
         if (titleEl) titleEl.textContent = vm.nextAction.title;
         if (subEl) subEl.textContent = vm.nextAction.subtitle;
         if (reasonEl) reasonEl.textContent = vm.nextAction.reasonText;
@@ -18253,77 +18313,46 @@
                 type: 'drill',
                 id: vm.nextAction.targetId,
                 title: vm.nextAction.title,
+                unitNum: typeof vm.nextAction.unitNum === 'number' ? vm.nextAction.unitNum : null,
                 instrumentId: activeInst,
                 completed: false
               }, { user: qcoachCloudUser });
               switchTab('stage');
               startSmartDrillById(vm.nextAction.targetId);
+            } else if (vm.nextAction.targetId === 'learn-placement') {
+              const pBtn = document.getElementById('btnStartPlacementCheck');
+              if (pBtn) pBtn.click();
+            } else if (vm.nextAction.actionType === 'song') {
+              switchTab('stage');
             } else {
               switchTab(vm.nextAction.targetTab || 'learn');
             }
           };
         }
-        if (drillsEl) drillsEl.textContent = `${vm.progressSnapshot.completedGuidedDrills} / ${vm.progressSnapshot.totalGuidedDrills}`;
-        if (streakEl) streakEl.textContent = `${vm.progressSnapshot.accountStreakDays} day${vm.progressSnapshot.accountStreakDays === 1 ? '' : 's'}`;
         if (syncBadgeEl) {
           syncBadgeEl.textContent = vm.syncBadgeLabel || 'Guest (Local)';
           syncBadgeEl.className = vm.syncState === 'sync_failed'
-            ? 'text-xs font-bold text-rose-400 mt-1'
-            : (vm.syncState === 'synced' ? 'text-xs font-bold text-emerald-400 mt-1' : 'text-xs font-bold text-cyan-300 mt-1');
+            ? 'px-2 py-0.5 rounded-md bg-[#121212] border border-rose-500/40 text-[11px] font-mono font-bold text-rose-400'
+            : (vm.syncState === 'synced'
+              ? 'px-2 py-0.5 rounded-md bg-[#121212] border border-emerald-500/40 text-[11px] font-mono font-bold text-emerald-400'
+              : (vm.syncState === 'offline_pending' || vm.syncState === 'guest_offline'
+                ? 'px-2 py-0.5 rounded-md bg-[#121212] border border-amber-500/40 text-[11px] font-mono font-bold text-amber-300'
+                : 'px-2 py-0.5 rounded-md bg-[#121212] border border-[#2C2C2E] text-[11px] font-mono font-bold text-cyan-300'));
         }
         if (syncMsgEl) syncMsgEl.textContent = vm.syncMessage;
         if (authBtn) authBtn.classList.toggle('hidden', vm.isSignedIn);
-        if (planTextEl && QCoach.planCatalogue) planTextEl.textContent = QCoach.planCatalogue.getPublicStatusNotice();
-        if (planBadgeEl && vm.entitlementSummary) {
-          planBadgeEl.textContent = vm.entitlementSummary.planId === 'free' ? 'QCoach Free' : vm.entitlementSummary.planId;
-        }
 
-        const grid = document.getElementById('homeInstrumentSwitcherGrid');
-        if (grid) {
-          grid.innerHTML = vm.instrumentOptions.map((opt) => (
-            `<button type="button" data-home-inst="${opt.id}" class="home-inst-btn min-h-[44px] px-2.5 py-2 rounded-xl text-xs font-bold border transition focus:outline-none focus:ring-2 focus:ring-amber-400 ${
-              opt.active
-                ? 'bg-amber-500 text-black border-amber-300 shadow'
-                : 'bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext'
-            }">${opt.label}</button>`
-          )).join('');
-          grid.querySelectorAll('.home-inst-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const nextId = btn.getAttribute('data-home-inst');
-              if (!nextId) return;
-              const switched = QCoach.instruments.selectInstrument(nextId, { state });
-              if (switched && switched.ok) {
-                syncInstrumentUi(true);
-                renderHomeDashboard();
-                if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
-              }
-            });
-          });
-        }
-
-        const migBanner = document.getElementById('homeMigrationBanner');
+        const migBanner = document.getElementById('learnMigrationBanner');
         if (migBanner) {
           migBanner.classList.toggle('hidden', !m2PendingMigrationContext);
         }
       }
-      window.renderHomeDashboard = renderHomeDashboard;
+      window.renderUnifiedLearnHero = renderUnifiedLearnHero;
 
-      document.querySelectorAll('.home-jump-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-home-jump');
-          if (target) switchTab(target);
-        });
-      });
-
-      document.getElementById('btnHomeOpenAuth')?.addEventListener('click', () => {
+      document.getElementById('btnLearnOpenAuth')?.addEventListener('click', () => {
         if (QCoach.progressMigration) QCoach.progressMigration.captureGuestSnapshot();
         const authBtn = document.getElementById('btnOpenCloudAuth') || document.getElementById('btnSettingsSignIn');
         if (authBtn) authBtn.click();
-      });
-
-      document.getElementById('btnHomeReopenOnboarding')?.addEventListener('click', () => {
-        if (QCoach.onboarding) QCoach.onboarding.reopenOnboarding();
-        document.getElementById('instrumentOnboardingModalBackdrop')?.classList.remove('hidden');
       });
 
       document.querySelectorAll('.onboard-goal-btn').forEach((btn) => {
@@ -18331,25 +18360,26 @@
           m2SelectedOnboardingGoal = btn.getAttribute('data-onboard-goal') || 'basics';
           document.querySelectorAll('.onboard-goal-btn').forEach((b) => {
             const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
-              ? 'onboard-goal-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400'
-              : 'onboard-goal-btn min-h-[36px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400';
+              ? 'onboard-goal-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition focus:outline-none focus:ring-2 focus:ring-amber-400'
+              : 'onboard-goal-btn min-h-[44px] px-2.5 py-1 rounded-lg bg-zinc-900 text-qmuted border border-zinc-700 hover:text-qtext text-[11px] font-semibold transition focus:outline-none focus:ring-2 focus:ring-amber-400';
           });
         });
       });
 
       document.getElementById('btnDismissOnboarding')?.addEventListener('click', () => {
-        if (QCoach.onboarding) QCoach.onboarding.dismissOnboarding();
-        document.getElementById('instrumentOnboardingModalBackdrop')?.classList.add('hidden');
-        renderHomeDashboard();
+        if (QCoach.onboarding) QCoach.onboarding.dismissOnboarding({ user: qcoachCloudUser });
+        closeOnboardingModalAccessible();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
       });
 
       document.addEventListener('keydown', (ev) => {
         if (ev.key === 'Escape') {
           const onboardModal = document.getElementById('instrumentOnboardingModalBackdrop');
           if (onboardModal && !onboardModal.classList.contains('hidden')) {
-            if (QCoach.onboarding) QCoach.onboarding.dismissOnboarding();
-            onboardModal.classList.add('hidden');
+            if (QCoach.onboarding) QCoach.onboarding.dismissOnboarding({ user: qcoachCloudUser });
+            closeOnboardingModalAccessible();
           }
           const migModal = document.getElementById('guestMigrationModalBackdrop');
           if (migModal && !migModal.classList.contains('hidden')) {
@@ -18375,11 +18405,11 @@
         }
         if (errEl) errEl.classList.add('hidden');
         if (modal) modal.classList.remove('hidden');
-        renderHomeDashboard();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
       }
       window.openGuestMigrationModal = openGuestMigrationModal;
 
-      document.getElementById('btnHomeReviewMigration')?.addEventListener('click', () => {
+      document.getElementById('btnLearnReviewMigration')?.addEventListener('click', () => {
         if (m2PendingMigrationContext) openGuestMigrationModal(m2PendingMigrationContext);
       });
 
@@ -18396,7 +18426,7 @@
         }
         m2PendingMigrationContext = null;
         document.getElementById('guestMigrationModalBackdrop')?.classList.add('hidden');
-        renderHomeDashboard();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
         showToast('Kept guest progress separate — your guest snapshot is preserved on this device.', 'info');
       });
 
@@ -18467,48 +18497,54 @@
         if (res && res.ok && res.status === 'completed') {
           m2PendingMigrationContext = null;
           document.getElementById('guestMigrationModalBackdrop')?.classList.add('hidden');
-          renderHomeDashboard();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
           showToast('Guest progress merged and verified across all 6 instruments!', 'success');
         } else if (errEl) {
           errEl.textContent = `Migration failed (${(res && res.status) || 'retry_pending'}): ${(res && res.error) || 'Could not confirm cloud persistence. Your guest progress is preserved — please retry.'}`;
           errEl.classList.remove('hidden');
-          renderHomeDashboard();
+          if (typeof renderLearnPathView === 'function') renderLearnPathView();
         }
       });
 
-      // 🎸 First-Run Instrument Picker (M2 Guest-First Onboarding)
-      function initFirstRunInstrumentPicker() {
-        const modal = document.getElementById('instrumentOnboardingModalBackdrop');
-        if (!modal) return;
+      // 🎸 First-Run Instrument Setup (M2.3: Evaluated AFTER cloud session/profile hydration to avoid open-then-close race)
+      function evaluateFirstRunOnboarding() {
         const shouldShow = QCoach.onboarding
-          ? QCoach.onboarding.shouldShowOnboarding({ user: qcoachCloudUser })
+          ? QCoach.onboarding.shouldShowOnboarding({
+              user: qcoachCloudUser,
+              cloudLearningState: qcoachLastHydratedCloudLearningState,
+              cloudHasScorecards: qcoachCloudHasScorecards
+            })
           : false;
         if (shouldShow) {
-          modal.classList.remove('hidden');
+          openOnboardingModalAccessible();
+        } else {
+          closeOnboardingModalAccessible();
         }
-        renderHomeDashboard();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
       }
+      window.qcoachEvaluateFirstRunOnboarding = evaluateFirstRunOnboarding;
 
       document.querySelectorAll('.onboard-inst-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const instId = btn.getAttribute('data-onboard-inst');
           const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined') ? QCOACH_INSTRUMENT_PROFILES[instId] : null;
           if (!prof || prof.status !== 'active') return;
+          if (QCoach.onboarding && typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
+            QCoach.onboarding.invalidateAccountHydration(qcoachCloudUser);
+          }
           const done = QCoach.onboarding
             ? QCoach.onboarding.completeOnboarding({
                 instrumentId: instId,
                 optionalGoal: m2SelectedOnboardingGoal,
+                user: qcoachCloudUser,
                 state
               })
             : QCoach.instruments.selectInstrument(instId, { state });
           if (!done || !done.ok) return;
-          const modal = document.getElementById('instrumentOnboardingModalBackdrop');
-          if (modal) modal.classList.add('hidden');
+          closeOnboardingModalAccessible();
           syncInstrumentUi(true);
           if (typeof renderAll === 'function') renderAll();
-          if (typeof renderHomeDashboard === 'function') renderHomeDashboard();
-          if (done.recommendedTab && done.recommendedTab !== 'stage') switchTab(done.recommendedTab);
+          switchTab((done && done.recommendedTab) || 'learn');
           if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly();
         });
       });
@@ -18516,15 +18552,11 @@
       const btnOnboardSignIn = document.getElementById('btnOnboardSignIn');
       if (btnOnboardSignIn) {
         btnOnboardSignIn.addEventListener('click', () => {
-          const modal = document.getElementById('instrumentOnboardingModalBackdrop');
-          if (modal) modal.classList.add('hidden');
+          closeOnboardingModalAccessible();
           const authBtn = document.getElementById('btnOpenCloudAuth') || document.getElementById('btnSettingsSignIn');
           if (authBtn) authBtn.click();
         });
       }
-
-      // Trigger first-run instrument picker after initial render (gives cloud session a brief moment to hydrate)
-      setTimeout(initFirstRunInstrumentPicker, 350);
       function syncTunerInstrumentUi() {
         const ti = getActiveTunerInstrument();
         document.querySelectorAll('.tuner-inst-btn').forEach(b => {
@@ -19954,6 +19986,7 @@
       try { preferredMix = localStorage.getItem('qcoach_preferred_mix_v2') || 'beat_only'; } catch (e) {}
       try { applyMidSidePreset(preferredMix); } catch (e) {}
       try { renderAll(); } catch (e) { console.error('QCoach renderAll error:', e); }
+      try { switchTab('learn'); } catch (e) { console.error('QCoach default learn route error:', e); }
 
       // Defer heavy uploaded-song audio reanalysis to background so the Stage is never blocked
       setTimeout(async () => {

@@ -1,9 +1,9 @@
 /**
- * QCoach Studio — Core Configuration & Constants (M1.2 / M2)
+ * QCoach Studio — Core Configuration & Constants (M1.2 / M2 / M2.3 / M2.3-R1.1)
  * Centralizes non-secret application metadata, storage key conventions,
  * canonical six-instrument ordering, and public Supabase endpoint defaults.
  *
- * Security invariant (M0/M1/M2): Never place service_role keys, secret API keys,
+ * Security invariant (M0/M1/M2/M2.3): Never place service_role keys, secret API keys,
  * payment secrets, or hard-coded administrator email allow-lists in browser-accessible files.
  */
 (function (root) {
@@ -13,8 +13,12 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
-    version: '7.2.3-m2',
-    milestone: 'M2',
+    version: '7.2.4-m2.3',
+    remediation: 'R1',
+    releaseId: '7.2.4-m2.3-R1',
+    patchLevel: 'R1.1',
+    patchReleaseId: '7.2.4-m2.3-R1.1',
+    milestone: 'M2.3',
     arrangementVersion: 43,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
@@ -29,6 +33,8 @@
 
   const STORAGE_KEYS = Object.freeze({
     activeInstrument: 'qcoach_active_instrument_v1',
+    guestActiveInstrument: 'qcoach_guest_active_instrument_v1',
+    accountActiveInstrumentPrefix: 'qcoach_acct_',
     cachedCloudUser: 'qcoach_cached_cloud_user_v1',
     supabaseConfig: 'qcoach_supabase_config_v1',
     preferredMix: 'qcoach_preferred_mix_v2',
@@ -43,8 +49,9 @@
     legacyStreakMigrated: 'qcoach_legacy_streak_migrated_v1',
     ytCaptionWorker: 'qcoach_yt_caption_worker_url_v1',
     ytBarMapPrefix: 'qcoach_yt_barmap_v1_',
-    // M2 storage keys
+    // M2 & M2.3 storage keys
     onboardingState: 'qcoach_onboarding_state_v2',
+    instrumentPreferenceMeta: 'qcoach_instrument_pref_meta_v1',
     guestSnapshot: 'qcoach_guest_snapshot_v1',
     guestMigrationStatusPrefix: 'qcoach_guest_migration_v1_'
   });

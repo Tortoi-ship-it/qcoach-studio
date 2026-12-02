@@ -178,7 +178,7 @@ test('WP-B2: Returning learner resumes interrupted activity or advances to next 
   assert.strictEqual(vmNext.nextAction.targetId, secondId);
   assert.strictEqual(vmNext.progressSnapshot.completedGuidedDrills, 1);
 
-  // Record interrupted activity on 3rd drill -> recommends resuming it
+  // Record interrupted activity on 3rd drill while 2nd drill is still unpassed -> M2.3 unlock rules refuse locked item
   const thirdId = ordered[2].drill.id;
   dashboard.recordLastActivity({
     type: 'drill',
@@ -188,6 +188,23 @@ test('WP-B2: Returning learner resumes interrupted activity or advances to next 
     instrumentId: 'ukulele',
     completed: false
   }, { storage: mem, user: null });
+
+  const vmLockedRefused = dashboard.buildDashboardViewModel({
+    instrumentId: 'ukulele',
+    registry,
+    syllabus: ukeSyl,
+    storage: mem,
+    user: null,
+    navigator: { onLine: true }
+  });
+  assert.strictEqual(vmLockedRefused.nextAction.reasonCode, 'next_syllabus_activity');
+  assert.strictEqual(vmLockedRefused.nextAction.targetId, secondId, 'Locked 3rd drill must not be recommended before 2nd is passed');
+
+  // Pass 2nd drill so 3rd drill is legitimately unlocked -> now recommends resuming interrupted 3rd drill
+  storage.setDrillScorecardsMap({
+    [firstId]: { drill_id: firstId, best_score: 92, passed: true, attempt_count: 1, verification_status: 'client_reported' },
+    [secondId]: { drill_id: secondId, best_score: 88, passed: true, attempt_count: 1, verification_status: 'client_reported' }
+  }, { storage: mem, user: null, instrumentId: 'ukulele' });
 
   const vmResume = dashboard.buildDashboardViewModel({
     instrumentId: 'ukulele',
@@ -202,7 +219,7 @@ test('WP-B2: Returning learner resumes interrupted activity or advances to next 
   // Signed-in user has no scorecards yet -> new_learner_start (isolated from guest)
   assert.strictEqual(vmResume.nextAction.reasonCode, 'new_learner_start');
 
-  // Guest offline resume check
+  // Guest offline resume check (3rd drill is unlocked and interrupted)
   const vmGuestResume = dashboard.buildDashboardViewModel({
     instrumentId: 'ukulele',
     registry,
@@ -228,24 +245,27 @@ test('WP-B2: Returning learner resumes interrupted activity or advances to next 
   assert.strictEqual(vmFallback.nextAction.reasonCode, 'syllabus_unavailable_fallback');
 });
 
-test('WP-B3: Navigation supports all 5 tabs (home, stage, songbook, learn, tuner) and HTML has accessibility attributes', () => {
-  assert.deepStrictEqual(navigation.VALID_TABS, ['home', 'stage', 'songbook', 'learn', 'tuner']);
+test('WP-B3: Navigation supports 4 visible tabs (learn, stage, songbook, tuner), aliases legacy home->learn, and preserves accessibility attributes', () => {
+  assert.deepStrictEqual(navigation.VALID_TABS, ['learn', 'stage', 'songbook', 'tuner']);
   const hidden = {};
   const fakeDoc = {
     getElementById: (id) => ({ classList: { toggle: (c, f) => { if (c === 'hidden') hidden[id] = Boolean(f); } } }),
     querySelectorAll: () => []
   };
-  let homeCalled = false;
-  navigation.switchTab('home', { document: fakeDoc, state: {}, onHomeTab: () => { homeCalled = true; } });
-  assert.strictEqual(homeCalled, true);
-  assert.strictEqual(hidden.viewHome, false);
+  let learnCalled = false;
+  const resolved = navigation.switchTab('home', { document: fakeDoc, state: {}, onLearnTab: () => { learnCalled = true; } });
+  assert.strictEqual(resolved, 'learn');
+  assert.strictEqual(learnCalled, true);
+  assert.strictEqual(hidden.viewLearnPath, false);
   assert.strictEqual(hidden.viewStage, true);
 
-  // Accessibility & modal checks in index.html
-  assert(html.includes('id="viewHome"'), 'index.html missing #viewHome');
+  // Accessibility & unified Learn checks in index.html (M2.3 removes duplicate #viewHome)
+  assert(!html.includes('id="viewHome"'), 'Duplicate #viewHome must be removed in M2.3');
+  assert(html.includes('id="viewLearnPath"'), 'index.html missing unified #viewLearnPath');
+  assert(html.includes('id="learnHeroCard"'), 'index.html missing unified #learnHeroCard');
   assert(html.includes('id="guestMigrationModalBackdrop" role="dialog" aria-modal="true"'), 'Migration modal missing ARIA dialog attributes');
   assert(html.includes('id="instrumentOnboardingModalBackdrop" role="dialog" aria-modal="true"'), 'Onboarding modal missing ARIA dialog attributes');
-  assert(html.includes('min-h-[44px]'), 'Mobile 44px touch targets expected on primary M2 controls');
+  assert(html.includes('min-h-[44px]'), 'Mobile 44px touch targets expected on primary controls');
 });
 
 // --- WORK PACKAGE C: EXPLICIT GUEST-TO-ACCOUNT PROGRESS TRANSFER ---
@@ -553,10 +573,10 @@ test('WP-F1: Disabled mock billing adapter cannot charge, verify live webhooks, 
 
 // --- PWA, VERSIONING & STATIC SQL / EDGE FUNCTION VERIFICATION ---
 
-test('M2-INFRA: Version 7.2.0-m2, sw.js precaches all 26 modules, and SQL/Edge Function source invariants hold', () => {
-  assert.strictEqual(config.APP_META.version, '7.2.3-m2');
-  assert.strictEqual(config.APP_META.milestone, 'M2');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-2-3-m2'"), 'sw.js CACHE_NAME must be bumped to v7-2-0-m2');
+test('M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and SQL/Edge Function source invariants hold', () => {
+  assert.strictEqual(config.APP_META.version, '7.2.4-m2.3');
+  assert.strictEqual(config.APP_META.milestone, 'M2.3');
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-2-4-m2-3'"), 'sw.js CACHE_NAME must be bumped to v7-2-4-m2-3');
 
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
   assert.strictEqual(localScripts.length, 27, `Expected 27 local modules in index.html, found ${localScripts.length}`);

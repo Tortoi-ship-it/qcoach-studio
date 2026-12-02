@@ -1,7 +1,7 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
-**Release:** v7.2.3-m2 (Milestone 2 — UX, Onboarding, Six-Instrument Progress Migration & Server-Authoritative Entitlements — Targeted Remediation)
+**Release:** v7.2.4-m2.3-R1.1 (Milestone 2.3 Final Remediation R1.1 — Latest-Selection Precedence & Loop-Safe Cloud Preference Hydration)
 
 ---
 
@@ -18,6 +18,8 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 ---
 
 ## Key Features
+- **Unified Learning Workspace (`Learn` Default Landing View — M2.3):** Combines the deterministic Continue/Start Learning hero, truthful Guided Path progress, sync status, and pending guest-migration prompt directly into `Learn` alongside the full 8-Unit Guided Path, Coach's Note, and Skill Gym — with zero duplicate Home view and full guest access without mandatory registration.
+- **First-Run Instrument Setup & Settings-Only Switching (M2.3):** New guests and newly signed-in learners without a confirmed instrument preference choose one of six instruments with equal prominence on first use, while existing deliberate selections and per-instrument progress are preserved intact. Post-onboarding instrument changes live exclusively in **Settings → My Learning Setup**.
 - **Six-Instrument Conservatory Coach (Grade 1–8 · Pass / Merit / Distinction):** Equal first-class support for **Ukulele**, **Guitar**, **Piano**, **Bass**, **Harmonica**, and **Harmonium** with multi-subject proficiency tracking (**Precision**, **Timing**, **Fluency**, and **Reading** for Grades 6–8), Gate-Pass Exams, and **⚡ Jump Here** unit exams.
 - **Modular Zero-Build Architecture (M1):** Clean separation of shared application services (`src/core/`), six instrument modules (`src/instruments/`), and shell bootstrap (`src/app/bootstrap.js`) with zero required build tools and full GitHub Pages / offline PWA compatibility. See `docs/M1_ARCHITECTURE_AND_CONTRACTS.md`.
 - **Interactive Stage & Real-Time Mic Listening:** Live chord detection, adaptive noise gate, High-G / Low-G precision Tuner, Wait-for-Me mode, and bar-by-bar post-play diagnosis.
@@ -29,15 +31,15 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 
 ## Project Layout
 
-- `index.html` — Application shell, stage/songbook/learn/tuner views, and compatibility wiring.
+- `index.html` — Application shell, unified Learn workspace, Stage/Songbook/Tuner views, first-run onboarding modal, and Settings drawer.
 - `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components`, `onboarding`, `dashboard`, `progress-migration`, `plan-catalogue`, `entitlements`, `billing-boundary`, `cloud-sync`).
 - `src/instruments/` — Instrument registry (`registry.js`), six dedicated instrument modules (`ukulele.js`, `guitar.js`, `piano.js`, `bass.js`, `harmonica.js`, `harmonium.js`), and registration entrypoint (`index.js`).
 - `src/app/bootstrap.js` — Application shell startup verification and service worker registration.
 - `packs/` — Six instrument syllabi (`syllabus*.json`), six song packs, and `manifest.json`.
-- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-2-3-m2`) and six-instrument web app manifest.
-- `supabase/` — Canonical M0 hardened database schema, historical M0 migrations (authorised post-deployment overlay preserved intact), pgTAP security tests, and updated migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
-- `tests/` — Automated M0 (`m0_app_regression.test.js`), M1 (`m1_architecture_and_instruments.test.js`), M2 (`m2_ux_migration_and_entitlements.test.js`), and M2 remediation integration (`m2_remediation_integration.test.js`) test suites.
-- `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` — M1 architecture map and data contracts.
+- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-2-4-m2-3`) and six-instrument web app manifest.
+- `supabase/` — Canonical M0/M2 database schema, historical migrations (untouched in M2.3), pgTAP security tests, and migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
+- `tests/` — Automated M0 (`m0_app_regression.test.js`), M1 (`m1_architecture_and_instruments.test.js`), M2 (`m2_ux_migration_and_entitlements.test.js`), M2 remediation (`m2_remediation_integration.test.js`, `m2_final_remediation_v722.test.js`), and M2.3 (`m2_3_unified_learn_and_onboarding.test.js`) test suites.
+- `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` & `docs/M2_ARCHITECTURE_AND_CONTRACTS.md` — Architecture maps and data contracts.
 
 ---
 
@@ -51,6 +53,9 @@ node tests/m1_architecture_and_instruments.test.js
 node tests/m2_ux_migration_and_entitlements.test.js
 node tests/m2_remediation_integration.test.js
 node tests/m2_final_remediation_v722.test.js
+node tests/m2_3_unified_learn_and_onboarding.test.js
+node tests/m2_3_r1_preference_isolation.test.js
+node tests/m2_3_r1_1_latest_selection_precedence.test.js
 ```
 
 ---
@@ -62,6 +67,6 @@ No terminal or build step is needed:
 1. Unzip the delivered QCoach Studio ZIP file to a folder on your computer.
 2. Open your repository in a web browser: `https://github.com/Tortoi-ship-it/qcoach-studio` (ensure you are on the `main` branch).
 3. Click **Add file** → **Upload files**.
-4. Drag and drop all extracted files and folders from the unzipped folder (including the new `src/` and `docs/` folders, updated `index.html`, `sw.js`, `manifest.webmanifest`, `README.md`, `tests/`, `scripts/`, and `M1_IMPLEMENTATION_REPORT.md`) into the GitHub upload area.
-5. Wait for all files to finish uploading, enter a short commit message (for example, `M1 modular architecture and six-instrument foundation`), keep **Commit directly to the `main` branch** selected, and click **Commit changes**.
+4. Drag and drop all extracted files and folders from the unzipped folder into the GitHub upload area.
+5. Wait for all files to finish uploading, enter a short commit message (for example, `M2.3 unified Learn workspace and first-run instrument setup (v7.2.4-m2.3)`), keep **Commit directly to the `main` branch** selected, and click **Commit changes**.
 6. Wait 1–2 minutes for GitHub Pages to publish, then open `https://tortoi-ship-it.github.io/qcoach-studio/` and press **Ctrl + Shift + R** (hard refresh) without clearing browser storage.

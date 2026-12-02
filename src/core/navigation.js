@@ -1,34 +1,40 @@
 /**
- * QCoach Studio — Navigation & Screen Coordination Module (M1.2 / M2)
- * Coordinates top-level tabs (home, stage, songbook, learn, tuner) and Settings
- * sub-tabs while preserving audio/mic handoff hooks and full M1 compatibility.
+ * QCoach Studio — Navigation & Screen Coordination Module (M1.2 / M2 / M2.3)
+ * Coordinates the four user-visible top-level tabs (learn, stage, songbook, tuner)
+ * with Learn as the default landing workspace and safe legacy alias mapping for 'home' -> 'learn'.
  */
 (function (root) {
   'use strict';
 
   const QCoach = (root.QCoach = root.QCoach || {});
 
-  const VALID_TABS = Object.freeze(['home', 'stage', 'songbook', 'learn', 'tuner']);
+  const DEFAULT_TAB = 'learn';
+  const VALID_TABS = Object.freeze(['learn', 'stage', 'songbook', 'tuner']);
+  const LEGACY_TAB_ALIASES = Object.freeze({
+    home: 'learn'
+  });
   const TAB_VIEW_IDS = Object.freeze({
-    home: 'viewHome',
+    learn: 'viewLearnPath',
     stage: 'viewStage',
     songbook: 'viewSongbook',
-    learn: 'viewLearnPath',
     tuner: 'viewTuner'
   });
 
+  function resolveTabName(tabName) {
+    const raw = typeof tabName === 'string' ? tabName.trim().toLowerCase() : '';
+    if (LEGACY_TAB_ALIASES[raw]) return LEGACY_TAB_ALIASES[raw];
+    if (VALID_TABS.includes(raw)) return raw;
+    return DEFAULT_TAB;
+  }
+
   function switchTab(tabName, opts) {
-    const resolvedTab = VALID_TABS.includes(tabName) ? tabName : 'stage';
+    const resolvedTab = resolveTabName(tabName);
     const options = opts || {};
     const doc = options.document || (typeof document !== 'undefined' ? document : null);
     const appState = options.state || (QCoach.stateStore && QCoach.stateStore.getAppState());
 
     if (appState && typeof appState === 'object') {
       appState.activeTab = resolvedTab;
-    }
-
-    if (resolvedTab === 'home' && typeof options.onHomeTab === 'function') {
-      options.onHomeTab();
     }
 
     if (resolvedTab === 'learn' && typeof options.onLearnTab === 'function') {
@@ -60,15 +66,18 @@
     }
 
     if (QCoach.stateStore && typeof QCoach.stateStore.emit === 'function') {
-      QCoach.stateStore.emit('navigation:tabChanged', { tab: resolvedTab });
+      QCoach.stateStore.emit('navigation:tabChanged', { tab: resolvedTab, requestedTab: tabName || null });
     }
 
     return resolvedTab;
   }
 
   const navigationModule = Object.freeze({
+    DEFAULT_TAB,
     VALID_TABS,
+    LEGACY_TAB_ALIASES,
     TAB_VIEW_IDS,
+    resolveTabName,
     switchTab
   });
 

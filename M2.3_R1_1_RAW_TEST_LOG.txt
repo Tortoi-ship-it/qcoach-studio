@@ -1,0 +1,171 @@
+=== QCOACH STUDIO M2.3-R1.1 RAW VERIFICATION LOG ===
+Timestamp: 2026-12-01T23:54:41+00:00
+Node: v18.20.4
+Python: Python 3.11.2
+
+$ python3 scripts/validate_and_build_packs.py --packs-dir packs --check
+Validated syllabus.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_bass.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_guitar.json: 8 units, 62 drills across 7 panes.
+Validated syllabus_harmonica.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_harmonium.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_piano.json: 8 units, 60 drills across 7 panes.
+Validated 6 pack(s) | 216 unique songs | 194 YouTube-synced | 0 error(s).
+EXIT_CODE=0
+
+$ python3 scripts/check_syntax_and_secrets.py
+OK: Checked syntax of 3 inline script block(s) in index.html + sw.js + 27 src/ module(s) (0 errors).
+OK: Secret scan passed across 43 client files (0 secrets/hard-coded admin credentials found).
+EXIT_CODE=0
+
+$ node tests/m0_app_regression.test.js
+=== QCoach Studio M0 Application Regression Tests ===
+  ✓ Clicking a daily practice plan block does NOT mark it complete
+  ✓ Abandoning or switching to an unrelated drill does NOT mark the plan block complete
+  ✓ Completing launched exercise marks ONLY its associated block complete (even if learner does not pass)
+  ✓ Weak-spot focus block (drill-auto-weakspot) and song milestone complete independently
+  ✓ Completion on a different instrument or account does NOT complete another plan
+  ✓ Launching a drill without completing does NOT call recordDailyPracticeStreak in index.html
+  ✓ Qualifying completions increment streak once per local day, continue on consecutive days, and reset after a gap
+  ✓ Separate accounts and guests have isolated streaks; switching all 6 instruments shares the account streak
+  ✓ Legacy global streak migrates once to guest and never leaks into signed-in accounts
+  ✓ Local calendar date helper respects local timezones (America/Los_Angeles vs Asia/Kolkata)
+  ✓ Forged localStorage role and former bootstrap email do NOT grant admin access
+  ✓ Admin access requires backend-confirmed role + matching user ID + online state; sign-out/switch resets it
+  ✓ Server-verified local scorecard is not overwritten by client upsert
+  ✓ Admin song approval/rejection checks both Supabase error and affected row count
+  ✓ Outdated embedded QCOACH_SUPABASE_SCHEMA_SQL is removed from index.html
+  ✓ All six instruments remain active in QCOACH_INSTRUMENT_PROFILES and EMBEDDED_ALL_SYLLABI_BACKUP
+
+ALL 16/16 M0 APPLICATION REGRESSION TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m1_architecture_and_instruments.test.js
+=== QCoach Studio M1 Architecture & Six-Instrument Tests ===
+  ✓ Instrument registry contains all six instruments in canonical order with active status
+  ✓ Six instruments preserve distinct playing and notation models (not forced into one model)
+  ✓ Every instrument can be selected and provides placement stages, exam pools, and chord/sync APIs
+  ✓ All six instrument syllabus files exist on disk and pass M1.4 syllabus contract validation
+  ✓ packs/manifest.json and all 6 hosted song packs pass M1.4 song & manifest contracts
+  ✓ Switching instruments clears transient drill/plan/exam state with zero leakage
+  ✓ Rapid instrument switching ignores stale in-flight syllabus fetch responses
+  ✓ Account and six-instrument progress are strictly isolated while account streak is shared
+  ✓ Fail-closed auth module rejects offline, mismatched user, and service_role keys in browser config
+[QCoach:content-loader] Syllabus fetch returned non-OK for piano { url: './packs/syllabus_piano.json', status: 404 }
+  ✓ Contracts reject malformed content and offline/404 syllabus fetch falls back to embedded backup
+  ✓ All index.html <script src="./src/..."> modules exist, use relative paths, and boot cleanly
+  ✓ Navigation coordinator switches all four primary tabs and triggers audio handoff hooks
+  ✓ sw.js bumps cache version and precaches all 20 M1 modules and all 6 instrument syllabi
+
+ALL 13/13 M1 ARCHITECTURE & SIX-INSTRUMENT TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_ux_migration_and_entitlements.test.js
+=== QCoach Studio M2 UX, Migration & Entitlements Tests ===
+  ✓ WP-A1: New guest can start without registration across all 6 instruments equally
+  ✓ WP-A2: Onboarding dismissal, returning guest, reopen, and unavailable storage degrade safely
+  ✓ WP-B1: All 6 real instrument syllabi produce valid deterministic new-learner starting actions
+  ✓ WP-B2: Returning learner resumes interrupted activity or advances to next unpassed drill; offline degrades safely
+  ✓ WP-B3: Navigation supports 4 visible tabs (learn, stage, songbook, tuner), aliases legacy home->learn, and preserves accessibility attributes
+  ✓ WP-C1: Allowlisted snapshot covers all 6 instruments and excludes secrets/tokens/config keys
+  ✓ WP-C2: Empty account + non-empty guest, idempotent retry, and network failure recovery (simulated remote)
+  ✓ WP-C3: Conflict rules preserve stronger account state, server_verified provenance, and malformed legacy safety
+  ✓ WP-C4: Declining merge preserves guest snapshot; Account A -> Sign Out -> Account B has zero leakage
+  ✓ WP-D1: Plan catalogue exposes only Free active/visible with integer minor units; pro is disabled placeholder
+  ✓ WP-E1: Entitlements fail closed on tampering, offline, expired, canceled, mismatched userId, and unauthenticated
+  ✓ WP-F1: Disabled mock billing adapter cannot charge, verify live webhooks, or grant entitlements
+  ✓ M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and SQL/Edge Function source invariants hold
+
+ALL 13/13 M2 UX, MIGRATION & ENTITLEMENTS TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_remediation_integration.test.js
+=== QCoach Studio M2 Remediation Integration Tests ===
+  ✓ Blocker-A1: Migration persists ALL SIX instruments to M2 backend tables and marks completed only after verification
+  ✓ Blocker-A2: Missing writer, Supabase { error }, rejected promise, missing response, and partial failure NEVER mark completed
+  ✓ Blocker-B1: Song progress sync writes instrument field & composite conflict key user_id,instrument,song_norm_key across all 6 instruments
+  ✓ Blocker-B2: Song progress sync surfaces Supabase errors and preserves local progress when offline
+  ✓ Blocker-C1: Auth lifecycle calls get_my_entitlements(), passes snapshot to dashboard, resets on sign-out & account switch, and fails closed
+  ✓ SyncStatus: Dashboard never claims "Synced" before confirmed sync; surfaces timestamp and failures truthfully
+  ✓ AppWiring: index.html wires cloud-sync.js for migration, song_progress, entitlements, and truthful sync status
+
+ALL 7/7 M2 REMEDIATION INTEGRATION TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_final_remediation_v722.test.js
+=== QCoach Studio M2 Final Remediation (v7.2.2) Tests ===
+  ✓ V722-A1: Successful read-back verification across all 6 instruments & ledger written ONLY AFTER progress verification
+  ✓ V722-A2: Missing instrument_learning_states record fails verification and never writes completed ledger
+  ✓ V722-A3: Missing drill_scorecards record fails verification and never writes completed ledger
+  ✓ V722-A4: Missing song_progress record fails verification and never writes completed ledger
+  ✓ V722-A5: Supabase SELECT { error }, rejected SELECT promise, and incomplete ledger all fail verification
+  ✓ V722-A6: Partial write + failed verification can be safely retried without duplicating records
+  ✓ V722-B1: M2 SQL grants least-privilege INSERT & UPDATE on public.song_progress.instrument and pgTAP tests it under authenticated role
+  ✓ V722-C1: Manual sync feedback displays success ONLY on confirmed { ok: true } and surfaces failures truthfully
+  ✓ V723-1: Profile exists but has incorrect daily_streak -> fails verification, ledger NOT written
+  ✓ V723-2: Instrument state exists but has incorrect proficiency JSON -> fails verification
+  ✓ V723-3: Instrument state exists but has incorrect dailyPlans -> fails verification
+  ✓ V723-4: Scorecard exists but has incorrect best_score -> fails verification
+  ✓ V723-5: Scorecard exists but has incorrect attempt_count -> fails verification
+  ✓ V723-6: Song record exists but has incorrect best_listen_score -> fails verification
+  ✓ V723-7: Song record exists but has incorrect stars -> fails verification
+  ✓ V723-8: Song record exists but has incorrect max_clean_bpm -> fails verification
+  ✓ V723-9: Song record exists but has incorrect instrument identifier -> fails verification
+  ✓ V723-10: Migration ledger exists but has incorrect snapshot_version -> fails verification
+  ✓ V723-11: Migration ledger exists but has incorrect completed_at timestamp or status -> fails verification
+  ✓ V723-12: Reordered JSON keys and normalized PostgreSQL +00:00 timestamps pass deep verification cleanly
+
+ALL 20/20 M2 FINAL REMEDIATION (v7.2.2) TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_3_unified_learn_and_onboarding.test.js
+=== QCoach Studio M2.3 Unified Learn & First-Run Setup Tests ===
+  ✓ NAV-01/NAV-02/NAV-03: Default route is Learn; exactly 4 visible primary tabs (learn, stage, songbook, tuner); no Home tab
+  ✓ NAV-04/NAV-05/NAV-06: Legacy home route aliases safely to learn; no duplicate #viewHome; Stage/Songs/Tuner/Learn cycle works
+  ✓ LEARN-01/LEARN-02/GUEST-01/GUEST-03: Unified Learn hero merges next action, real progress, sync & migration without auth gate
+  ✓ GUEST-02/LEARN-03/LEARN-04: Guest local lesson persistence works; launching/abandoning never fabricates pass/completion
+  ✓ ONB-01/ONB-02/ONB-03: New guest AND new signed-in user see onboarding; default-only ukulele is NOT confirmed
+  ✓ ONB-04/ONB-08: All 6 instruments selectable with equal prominence; optional goals preserved; routes to learn/songbook
+  ✓ ONB-05/ONB-06/ONB-07: Legacy deliberate choices & confirmed cloud preferences suppress repeat prompts without resetting data
+  ✓ SET-01/SET-02/SET-03/SET-04: Settings is sole post-onboarding learning switcher; Learn has no picker; Tuner override isolated
+  ✓ SYNC-01/SYNC-02/SYNC-03/SYNC-04/SYNC-05: Profile learning_state preserves unrelated keys, writes confirmation marker only when confirmed, and reports offline/online truthfully
+  ✓ PROG-01/PROG-02/PROG-03/PROG-04: Six instruments across Guest, Account A, Account B remain strictly isolated; rapid switching cleans transient state
+  ✓ REC-01/REC-02/REC-03/REC-04/REC-05/REC-06/REC-07: One recommendation engine powers hero & up-next, enforces unlock rules, handles goals & completed path
+  ✓ PWA-01/PWA-02: Release version 7.2.4-m2.3, milestone M2.3, SW cache and precache assets aligned
+  ✓ ACCESS-01/ACCESS-02/ACCESS-03/VIEW-01/VIEW-02: ARIA dialog/labels, focus management, keyboard Escape, and responsive layout classes present
+
+ALL 13/13 M2.3 UNIFIED LEARN & ONBOARDING TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_3_r1_preference_isolation.test.js
+=== QCoach Studio M2.3-R1 Instrument Preference Isolation Tests ===
+  ✓ Group A — Account isolation: Account A selects Guitar, Account B selects Piano, Account A restores Guitar & B retains Piano
+  ✓ Group B — Guest isolation: Guest Ukulele preserved across Account A Guitar/Piano sign-in and sign-out
+  ✓ Group C — First-run behaviour: New account with historical progress on 1 instrument + different global browser instrument does NOT silently confirm browser instrument
+  ✓ Group D — Persistence: Account A Guitar persists across simulated refresh and logout/login while Account B remains unchanged
+  ✓ Group E — Async synchronization: Delayed profile hydration beats guest preference, stale async responses are discarded, account switch invalidates prior state
+  ✓ Group F — Progress integrity: Multi-instrument & multi-account progress preserved across instrument and account switches
+  ✓ Section 2.C Full Sequence & Wiring: Guest Guitar -> A signs in -> A Piano -> B signs in -> B Ukulele -> A signs in (Piano) -> Sign out (Guest Guitar)
+
+ALL 7/7 M2.3-R1 INSTRUMENT PREFERENCE ISOLATION TESTS PASSED!
+EXIT_CODE=0
+
+$ node tests/m2_3_r1_1_latest_selection_precedence.test.js
+=== QCoach Studio M2.3-R1.1 Latest-Selection Precedence Tests ===
+  ✓ R1.1-01: Local newer than cloud (Piano Dec 2 vs Guitar Dec 1) -> Piano remains active and signals cloud sync
+  ✓ R1.1-02: Cloud newer than local (Guitar Dec 1 vs Piano Dec 2) -> Cloud Piano updates local state with exact Dec 2 timestamp
+  ✓ R1.1-03: Local preference exists, cloud preference absent -> local remains active and triggers cloud upload
+  ✓ R1.1-04: Cloud preference exists, local preference absent -> cloud applied and persisted locally without upload loop
+  ✓ R1.1-05: Neither local nor cloud preference exists -> preserves first-run onboarding flow
+  ✓ R1.1-06: Guest preference is unaffected by cloud hydration
+  ✓ R1.1-07: Account A preference cannot affect Account B
+  ✓ R1.1-08: Older asynchronous cloud response cannot overwrite a newer local selection made during in-flight request
+  ✓ R1.1-09: Local preference winning builds cloud sync patch with newer instrument & exact UTC selection timestamp (no refresh on routine sync)
+  ✓ R1.1-10: Cloud preference winning updates local persistence and subsequent hydration is a loop-safe no-op
+  ✓ R1.1-11: Equal timestamps (including timezone offset equivalents) do not cause synchronization loops
+  ✓ R1.1-12: Missing or invalid timestamps are handled safely and conservatively
+  ✓ R1.1-13: Full sequence (Guest Guitar -> A signs in -> A Piano -> B signs in -> B Ukulele -> A signs in again) + R1.1 wiring
+
+ALL 13/13 M2.3-R1.1 LATEST-SELECTION PRECEDENCE TESTS PASSED!
+EXIT_CODE=0
+

@@ -1,7 +1,8 @@
 /**
- * QCoach Studio — Home Dashboard & Deterministic Next-Action Engine (M2 Work Package B)
- * Computes a clear, transparent, rule-based next musical activity from the selected
- * instrument's syllabus, saved scorecards, and last-activity marker.
+ * QCoach Studio — Unified Learn View Model & Single Authoritative Recommendation Engine (M2 / M2.3)
+ * Computes a single deterministic, rule-based next musical activity from the selected
+ * instrument's canonical Guided Path syllabus, unlock/passing rules, saved scorecards,
+ * and last-activity marker.
  *
  * Non-goals explicitly respected:
  * - No adaptive/AI scheduling (M4).
@@ -12,6 +13,10 @@
   'use strict';
 
   const QCoach = (root.QCoach = root.QCoach || {});
+
+  const BONUS_PREREQS = Object.freeze({
+    'mile-hindi-bonus': 'mile-4'
+  });
 
   function getConfig() {
     if (QCoach.config) return QCoach.config;
@@ -44,7 +49,7 @@
     const options = opts || {};
     const st = getStorageModule();
     if (!st || !activity || typeof activity !== 'object') return null;
-    const instrumentId = activity.instrumentId || st.getActiveInstrumentId(options.storage, options.registry);
+    const instrumentId = activity.instrumentId || st.getActiveInstrumentId(options.storage, options.registry, options.user);
     const payload = {
       type: ['drill', 'song', 'unit', 'placement'].includes(activity.type) ? activity.type : 'drill',
       id: String(activity.id || '').trim(),
@@ -92,31 +97,120 @@
     const sortedUnits = [...syllabus.guidedUnits].sort((a, b) => (a.unit || 0) - (b.unit || 0));
     for (const u of sortedUnits) {
       if (!Array.isArray(u.lessonIds)) continue;
-      for (const lid of u.lessonIds) {
+      u.lessonIds.forEach((lid, idx) => {
         const drill = byId.get(lid);
         if (drill) {
           result.push({
             unitNum: u.unit,
             unitTitle: u.title || `Unit ${u.unit}`,
+            unitBadge: u.badge || `Unit ${u.unit}`,
+            stepIndex: idx + 1,
+            stepLabel: `Unit ${u.unit} · Lesson ${u.unit}.${idx + 1}`,
             drill
           });
         }
-      }
+      });
     }
     return result;
   }
 
+  // =========================================================================
+  // CANONICAL GUIDED PATH PASSING & UNLOCK RULES (SINGLE SOURCE OF TRUTH)
+  // =========================================================================
+
+  function isDrillPassed(drillId, scorecards) {
+    if (!drillId || !scorecards || typeof scorecards !== 'object') return false;
+    const sc = scorecards[drillId];
+    return Boolean(sc && sc.passed === true);
+  }
+
+  function isUnitDirectlyCompleted(unit, scorecards) {
+    if (!unit) return false;
+    if (unit.testOutId && isDrillPassed(unit.testOutId, scorecards)) return true;
+    return Array.isArray(unit.lessonIds) && unit.lessonIds.length > 0 &&
+      unit.lessonIds.every((id) => isDrillPassed(id, scorecards));
+  }
+
+  function getHighestCompletedUnitNum(syllabus, scorecards, verifiedGrade) {
+    let highest = 0;
+    const vg = Number(verifiedGrade) || 1;
+    if (vg > 1) highest = Math.max(highest, vg - 1);
+    if (syllabus && Array.isArray(syllabus.guidedUnits)) {
+      for (const u of syllabus.guidedUnits) {
+        if (isUnitDirectlyCompleted(u, scorecards) && Number(u.unit) > highest) {
+          highest = Number(u.unit);
+        }
+      }
+    }
+    return highest;
+  }
+
+  function isUnitCompleted(unit, syllabus, scorecards, verifiedGrade) {
+    if (!unit) return false;
+    if (isUnitDirectlyCompleted(unit, scorecards)) return true;
+    return Number(unit.unit) <= getHighestCompletedUnitNum(syllabus, scorecards, verifiedGrade);
+  }
+
+  function isLessonUnlocked(drillId, syllabus, scorecards, verifiedGrade) {
+    if (!drillId) return false;
+    if (BONUS_PREREQS[drillId]) {
+      return isDrillPassed(BONUS_PREREQS[drillId], scorecards);
+    }
+    const seq = orderedGuidedDrills(syllabus);
+    const idx = seq.findIndex((s) => s.drill.id === drillId);
+    if (idx < 0) {
+      // Only Warm-Up drills are always unlocked outside the linear Guided Path
+      const warmups = (syllabus && syllabus.drillLibrary && Array.isArray(syllabus.drillLibrary.warmup))
+        ? syllabus.drillLibrary.warmup
+        : [];
+      return warmups.some((w) => w && w.id === drillId);
+    }
+    if (idx === 0) return true;
+    if (isDrillPassed(seq[idx].drill.id, scorecards)) return true;
+    const units = (syllabus && Array.isArray(syllabus.guidedUnits)) ? syllabus.guidedUnits : [];
+    const myUnit = units.find((u) => u.unit === seq[idx].unitNum);
+    if (myUnit && isUnitCompleted(myUnit, syllabus, scorecards, verifiedGrade)) return true;
+    const prevUnit = units.find((u) => u.unit === seq[idx].unitNum - 1);
+    if (myUnit && Array.isArray(myUnit.lessonIds) && myUnit.lessonIds[0] === drillId && prevUnit && isUnitCompleted(prevUnit, syllabus, scorecards, verifiedGrade)) {
+      return true;
+    }
+    return isDrillPassed(seq[idx - 1].drill.id, scorecards);
+  }
+
+  function findNextEligibleGuidedStep(syllabus, scorecards, verifiedGrade) {
+    const seq = orderedGuidedDrills(syllabus);
+    if (seq.length === 0) return null;
+    const units = (syllabus && Array.isArray(syllabus.guidedUnits))
+      ? [...syllabus.guidedUnits].sort((a, b) => (a.unit || 0) - (b.unit || 0))
+      : [];
+    const firstActiveUnit = units.find((u) => !isUnitCompleted(u, syllabus, scorecards, verifiedGrade));
+    if (!firstActiveUnit) {
+      return { allCompleted: true, step: null };
+    }
+    const unitSteps = seq.filter((s) => s.unitNum === firstActiveUnit.unit);
+    const nextUnlockedUnpassed = unitSteps.find((s) => (
+      !isDrillPassed(s.drill.id, scorecards) &&
+      isLessonUnlocked(s.drill.id, syllabus, scorecards, verifiedGrade)
+    ));
+    if (nextUnlockedUnpassed) {
+      return { allCompleted: false, step: nextUnlockedUnpassed };
+    }
+    // Fallback within active unit: first unlocked step (never return a locked step)
+    const firstUnlocked = unitSteps.find((s) => isLessonUnlocked(s.drill.id, syllabus, scorecards, verifiedGrade));
+    return { allCompleted: false, step: firstUnlocked || null };
+  }
+
   /**
-   * Deterministic next recommended musical activity.
-   * Priority rules (strictly rule-based):
-   * 1. Resume an interrupted (incomplete) activity for this instrument if still valid.
+   * Single authoritative deterministic next recommended musical activity.
+   * Priority rules (strictly rule-based, canonical unlock-enforced):
+   * 1. Resume a valid, still-eligible (unlocked & unpassed) interrupted activity for this instrument.
    * 2. For a new learner with zero attempted drills:
    *    - If optional onboarding goal is 'songs' and a song exists -> starter song.
    *    - If optional onboarding goal is 'placement' -> Learn path placement option.
-   *    - Otherwise -> first guided drill in Unit 0 / earliest unit.
-   * 3. For a returning learner: first unpassed drill in canonical guided unit order.
-   * 4. If all guided syllabus drills are passed -> song practice on Stage/Songbook.
-   * 5. Fallback if syllabus is unavailable -> safe Stage or Songbook entry.
+   *    - Otherwise -> first unlocked guided drill in earliest uncompleted unit.
+   * 3. For a returning learner: next eligible (unlocked, unpassed) drill in canonical Guided Path order.
+   * 4. If all guided syllabus units/drills are passed -> song practice in Songbook.
+   * 5. Honest fallback if syllabus is unavailable -> safe Stage entry.
    */
   function computeNextRecommendedAction(params) {
     const p = params || {};
@@ -126,28 +220,39 @@
     const lastActivity = p.lastActivity || null;
     const onboardingState = p.onboardingState || null;
     const songs = Array.isArray(p.songs) ? p.songs : [];
+    const verifiedGrade = Number(p.verifiedGrade) || 1;
 
     const drills = orderedGuidedDrills(syllabus);
     const drillById = indexSyllabusDrills(syllabus);
 
-    // Rule 1: Resume interrupted activity for this instrument
+    // Rule 1: Resume valid, still-eligible (unlocked & not yet passed) interrupted activity
     if (lastActivity && lastActivity.instrumentId === instrumentId && !lastActivity.completed && lastActivity.id) {
       if (lastActivity.type === 'drill' && drillById.has(lastActivity.id)) {
-        const d = drillById.get(lastActivity.id);
-        return {
-          ruleEngine: 'deterministic_v1',
-          reasonCode: 'resume_interrupted',
-          reasonText: 'You started this exercise earlier — pick up right where you left off.',
-          ctaLabel: 'Continue Learning',
-          actionType: 'drill',
-          targetTab: 'stage',
-          targetId: d.id,
-          title: d.title,
-          subtitle: lastActivity.unitNum !== null && lastActivity.unitNum !== undefined
-            ? `Unit ${lastActivity.unitNum} · Resume exercise`
-            : 'Resume exercise',
-          instrumentId
-        };
+        const isEligible = isLessonUnlocked(lastActivity.id, syllabus, scorecards, verifiedGrade) &&
+          !isDrillPassed(lastActivity.id, scorecards);
+        if (isEligible) {
+          const d = drillById.get(lastActivity.id);
+          const seqEntry = drills.find((s) => s.drill.id === d.id) || null;
+          const resolvedUnitNum = seqEntry ? seqEntry.unitNum : (typeof lastActivity.unitNum === 'number' ? lastActivity.unitNum : null);
+          return {
+            ruleEngine: 'deterministic_v1',
+            reasonCode: 'resume_interrupted',
+            reasonText: 'You started this exercise earlier — pick up right where you left off.',
+            ctaLabel: 'Continue Learning',
+            actionType: 'drill',
+            targetTab: 'stage',
+            targetId: d.id,
+            title: d.title,
+            subtitle: resolvedUnitNum !== null && resolvedUnitNum !== undefined
+              ? `Unit ${resolvedUnitNum} · Resume exercise`
+              : 'Resume exercise',
+            instrumentId,
+            unitNum: resolvedUnitNum,
+            stepLabel: seqEntry ? seqEntry.stepLabel : 'Resume Exercise',
+            drill: d,
+            allGuidedCompleted: false
+          };
+        }
       }
       if (lastActivity.type === 'song') {
         const matchedSong = songs.find((s) => s && (s.id === lastActivity.id || s.title === lastActivity.title));
@@ -162,7 +267,11 @@
             targetId: matchedSong.id || lastActivity.id,
             title: matchedSong.title,
             subtitle: 'Resume song practice',
-            instrumentId
+            instrumentId,
+            unitNum: null,
+            stepLabel: 'Song Practice',
+            drill: null,
+            allGuidedCompleted: false
           };
         }
       }
@@ -173,8 +282,9 @@
       return c && (Number(c.attempt_count || 0) > 0 || Number(c.best_score || 0) > 0 || c.passed === true);
     });
     const isNewLearner = attemptedIds.length === 0;
+    const nextGuided = findNextEligibleGuidedStep(syllabus, scorecards, verifiedGrade);
 
-    // Rule 2: New learner
+    // Rule 2: New learner (honours optional self-reported goal without treating it as verified skill)
     if (isNewLearner) {
       if (onboardingState && onboardingState.optionalGoal === 'songs' && songs.length > 0) {
         const starterSong = songs[0];
@@ -188,62 +298,75 @@
           targetId: starterSong.id || starterSong.title,
           title: starterSong.title,
           subtitle: 'First song practice',
-          instrumentId
+          instrumentId,
+          unitNum: nextGuided && nextGuided.step ? nextGuided.step.unitNum : 1,
+          stepLabel: 'Song Practice',
+          drill: nextGuided && nextGuided.step ? nextGuided.step.drill : null,
+          allGuidedCompleted: false
         };
       }
       if (onboardingState && onboardingState.optionalGoal === 'placement') {
         return {
           ruleEngine: 'deterministic_v1',
           reasonCode: 'new_learner_placement',
-          reasonText: 'Explore the Learn path or try a unit jump-ahead check to find your starting spot.',
-          ctaLabel: 'Open Learn Path',
+          reasonText: 'Try the optional 2-minute check or jump-ahead exam to find your starting unit.',
+          ctaLabel: 'Start 2-Min Check',
           actionType: 'tab',
           targetTab: 'learn',
           targetId: 'learn-placement',
           title: 'Find Your Starting Unit',
           subtitle: 'Guided Path & optional jump-ahead checks',
-          instrumentId
+          instrumentId,
+          unitNum: nextGuided && nextGuided.step ? nextGuided.step.unitNum : 1,
+          stepLabel: 'Optional Placement',
+          drill: nextGuided && nextGuided.step ? nextGuided.step.drill : null,
+          allGuidedCompleted: false
         };
       }
-      if (drills.length > 0) {
-        const first = drills[0];
+      if (nextGuided && nextGuided.step) {
+        const first = nextGuided.step;
         return {
           ruleEngine: 'deterministic_v1',
           reasonCode: 'new_learner_start',
-          reasonText: 'Begin with the first warm-up exercise in your instrument syllabus.',
+          reasonText: 'Begin with the first guided exercise in your instrument syllabus.',
           ctaLabel: 'Start Learning',
           actionType: 'drill',
           targetTab: 'stage',
           targetId: first.drill.id,
           title: first.drill.title,
           subtitle: `${first.unitTitle} · First exercise`,
-          instrumentId
+          instrumentId,
+          unitNum: first.unitNum,
+          stepLabel: first.stepLabel,
+          drill: first.drill,
+          allGuidedCompleted: false
         };
       }
     }
 
-    // Rule 3: Next unpassed guided syllabus drill
+    // Rule 3: Next eligible (unlocked, unpassed) guided syllabus drill
     if (drills.length > 0) {
-      const nextUnpassed = drills.find((item) => {
-        const sc = scorecards[item.drill.id];
-        return !(sc && sc.passed === true);
-      });
-      if (nextUnpassed) {
+      if (nextGuided && !nextGuided.allCompleted && nextGuided.step) {
+        const nextItem = nextGuided.step;
         return {
           ruleEngine: 'deterministic_v1',
           reasonCode: 'next_syllabus_activity',
-          reasonText: `Next step in ${nextUnpassed.unitTitle}.`,
+          reasonText: `Next eligible step in ${nextItem.unitTitle}.`,
           ctaLabel: 'Continue Learning',
           actionType: 'drill',
           targetTab: 'stage',
-          targetId: nextUnpassed.drill.id,
-          title: nextUnpassed.drill.title,
-          subtitle: `${nextUnpassed.unitTitle}`,
-          instrumentId
+          targetId: nextItem.drill.id,
+          title: nextItem.drill.title,
+          subtitle: `${nextItem.unitTitle}`,
+          instrumentId,
+          unitNum: nextItem.unitNum,
+          stepLabel: nextItem.stepLabel,
+          drill: nextItem.drill,
+          allGuidedCompleted: false
         };
       }
 
-      // Rule 4: All guided drills passed
+      // Rule 4: All guided units/drills passed
       return {
         ruleEngine: 'deterministic_v1',
         reasonCode: 'syllabus_complete_song_practice',
@@ -254,7 +377,11 @@
         targetId: 'songbook',
         title: 'Practice a Song',
         subtitle: 'Apply your skills across the songbook',
-        instrumentId
+        instrumentId,
+        unitNum: null,
+        stepLabel: 'Guided Path Complete',
+        drill: null,
+        allGuidedCompleted: true
       };
     }
 
@@ -269,7 +396,11 @@
       targetId: 'stage',
       title: 'Open Practice Stage',
       subtitle: 'Local chords, tempo, and tuner remain available',
-      instrumentId
+      instrumentId,
+      unitNum: null,
+      stepLabel: 'Practice Stage',
+      drill: null,
+      allGuidedCompleted: false
     };
   }
 
@@ -281,7 +412,7 @@
     const nav = p.navigator || (typeof navigator !== 'undefined' ? navigator : { onLine: true });
     const isOnline = nav.onLine !== false;
 
-    const instrumentId = p.instrumentId || (st ? st.getActiveInstrumentId(p.storage, reg) : 'ukulele');
+    const instrumentId = p.instrumentId || (st ? st.getActiveInstrumentId(p.storage, reg, p.user) : 'ukulele');
     const instMod = reg && typeof reg.get === 'function' ? reg.get(instrumentId) : null;
     const scorecards = p.scorecards || (st ? st.getDrillScorecardsMap({ storage: p.storage, user: p.user, instrumentId }) : {});
     const streak = st ? st.getAccountStreakData({ storage: p.storage, user: p.user }) : { count: 0, lastDate: '' };
@@ -300,7 +431,8 @@
       scorecards,
       lastActivity,
       onboardingState: p.onboardingState,
-      songs: p.songs
+      songs: p.songs,
+      verifiedGrade: p.verifiedGrade
     });
 
     const isSignedIn = Boolean(p.user && p.user.id);
@@ -325,8 +457,8 @@
       syncMessage = `Sync failed${syncError ? `: ${syncError}` : ''}.${lastSyncedAt ? ` Last successful sync: ${lastSyncedAt}.` : ' Local progress is preserved.'}`;
     } else if (!isOnline || (rawSyncStatus && rawSyncStatus.state === 'offline_pending')) {
       syncState = 'offline_pending';
-      syncBadgeLabel = 'Offline';
-      syncMessage = 'Offline — locally cached content is available; account sync will resume when online.';
+      syncBadgeLabel = 'Offline · pending sync';
+      syncMessage = 'Offline — changes saved locally; account sync will resume when online.';
     } else if (rawSyncStatus && rawSyncStatus.state === 'syncing') {
       syncState = 'syncing';
       syncBadgeLabel = 'Syncing...';
@@ -344,6 +476,7 @@
     const supportedIds = (cfg.APP_META && cfg.APP_META.supportedInstruments) || [
       'ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'
     ];
+    const instrumentLabel = (instMod && instMod.label) || instrumentId;
     const instrumentOptions = supportedIds.map((id) => {
       const m = reg && typeof reg.get === 'function' ? reg.get(id) : null;
       return {
@@ -357,7 +490,8 @@
     return {
       instrument: {
         id: instrumentId,
-        label: (instMod && instMod.label) || instrumentId,
+        label: instrumentLabel,
+        contextLabel: `Learning ${instrumentLabel}`,
         subtitle: (instMod && instMod.subtitle) || '',
         icon: (instMod && instMod.icon) || '🎵'
       },
@@ -380,22 +514,23 @@
         lastActivity: lastActivity || null
       },
       nextAction,
-      quickLinks: [
-        { tab: 'learn', label: 'Full Learn Path', description: 'All 8 units, drills & Skill Gym' },
-        { tab: 'songbook', label: 'Songbook', description: 'Browse & practice songs' },
-        { tab: 'stage', label: 'Practice Stage', description: 'Chords, beat LED & playback' },
-        { tab: 'tuner', label: 'Instrument Tuner', description: 'Tune before you play' }
-      ],
       entitlementSummary: p.entitlementSnapshot || null,
       migrationBanner: p.migrationStatus || null
     };
   }
 
   const dashboardModule = Object.freeze({
+    BONUS_PREREQS,
     recordLastActivity,
     getLastActivity,
     indexSyllabusDrills,
     orderedGuidedDrills,
+    isDrillPassed,
+    isUnitDirectlyCompleted,
+    getHighestCompletedUnitNum,
+    isUnitCompleted,
+    isLessonUnlocked,
+    findNextEligibleGuidedStep,
     computeNextRecommendedAction,
     buildDashboardViewModel
   });

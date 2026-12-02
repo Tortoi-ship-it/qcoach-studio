@@ -1,8 +1,14 @@
 /**
- * QCoach Studio — Local & Account-Scoped Storage Module (M1.2 / M1.5)
+ * QCoach Studio — Local & Account-Scoped Storage Module (M1.2 / M1.5 / M2.3-R1)
  * Single source of truth for storage key scoping across guest/authenticated
- * accounts and all six instruments. Preserves all existing M0 key names so
- * existing learner progress is never reset or duplicated.
+ * accounts and all six instruments.
+ *
+ * M2.3-R1 Instrument Preference Isolation:
+ * - Signed-in accounts persist their active instrument strictly under
+ *   `qcoach_acct_<uid>_active_instrument_v1` (never reading or overwriting guest preference).
+ * - Guest mode persists its active instrument strictly under browser-local guest keys
+ *   (`qcoach_guest_active_instrument_v1` + legacy `qcoach_active_instrument_v1` compatibility).
+ * - Preserves all existing progress key names so existing learner progress is never reset or duplicated.
  */
 (function (root) {
   'use strict';
@@ -36,36 +42,90 @@
     return (user && user.id) ? String(user.id) : 'guest';
   }
 
-  function getActiveInstrumentId(storageOverride, registryOverride) {
+  function getAccountActiveInstrumentKey(scopeId) {
     const cfg = getConfig();
-    const keys = cfg.STORAGE_KEYS || { activeInstrument: 'qcoach_active_instrument_v1' };
-    const defaultInst = (cfg.APP_META && cfg.APP_META.defaultInstrument) || 'ukulele';
-    const store = getStorage(storageOverride);
-    const registry = registryOverride || QCoach.instruments;
+    const pfx = (cfg.STORAGE_KEYS && cfg.STORAGE_KEYS.accountActiveInstrumentPrefix) || 'qcoach_acct_';
+    return `${pfx}${String(scopeId)}_active_instrument_v1`;
+  }
+
+  function getGuestActiveInstrumentKey() {
+    const cfg = getConfig();
+    return (cfg.STORAGE_KEYS && cfg.STORAGE_KEYS.guestActiveInstrument) || 'qcoach_guest_active_instrument_v1';
+  }
+
+  function getLegacyGlobalInstrumentKey() {
+    const cfg = getConfig();
+    return (cfg.STORAGE_KEYS && cfg.STORAGE_KEYS.activeInstrument) || 'qcoach_active_instrument_v1';
+  }
+
+  function isInstrumentAllowed(instId, registry) {
+    if (typeof instId !== 'string' || !instId.trim()) return false;
+    const norm = instId.trim().toLowerCase();
+    if (registry && typeof registry.isActive === 'function') {
+      return registry.isActive(norm);
+    }
+    const cfg = getConfig();
+    const supported = (cfg.APP_META && cfg.APP_META.supportedInstruments) || [
+      'ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'
+    ];
+    return supported.includes(norm);
+  }
+
+  /**
+   * Reads the raw persisted instrument preference for the exact persistence context
+   * (signed-in account OR guest) without falling back to a default. Returns null if unset.
+   * Signed-in accounts NEVER fall back to guest/global browser keys.
+   */
+  function getSavedInstrumentPreference(opts) {
+    const options = opts || {};
+    const store = getStorage(options.storage);
+    const registry = options.registry || QCoach.instruments;
+    if (!store || typeof store.getItem !== 'function') return null;
+    const scopeId = getActiveAccountScopeId(options.user);
     try {
-      const saved = (store && store.getItem(keys.activeInstrument)) || defaultInst;
-      if (registry && typeof registry.isActive === 'function') {
-        return registry.isActive(saved) ? saved : defaultInst;
+      if (scopeId !== 'guest') {
+        const acctSaved = store.getItem(getAccountActiveInstrumentKey(scopeId));
+        return isInstrumentAllowed(acctSaved, registry) ? acctSaved.trim().toLowerCase() : null;
       }
-      const supported = (cfg.APP_META && cfg.APP_META.supportedInstruments) || [
-        'ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'
-      ];
-      return supported.includes(saved) ? saved : defaultInst;
+      // Guest context: prefer dedicated guest key, fall back to legacy browser key for pre-R1 guests
+      const guestSaved = store.getItem(getGuestActiveInstrumentKey());
+      if (isInstrumentAllowed(guestSaved, registry)) return guestSaved.trim().toLowerCase();
+      const legacySaved = store.getItem(getLegacyGlobalInstrumentKey());
+      return isInstrumentAllowed(legacySaved, registry) ? legacySaved.trim().toLowerCase() : null;
     } catch (e) {
-      return defaultInst;
+      return null;
     }
   }
 
-  function setActiveInstrumentId(instrumentId, storageOverride, registryOverride) {
+  function getActiveInstrumentId(storageOverride, registryOverride, userOverride) {
     const cfg = getConfig();
-    const keys = cfg.STORAGE_KEYS || { activeInstrument: 'qcoach_active_instrument_v1' };
+    const defaultInst = (cfg.APP_META && cfg.APP_META.defaultInstrument) || 'ukulele';
+    const saved = getSavedInstrumentPreference({
+      storage: storageOverride,
+      registry: registryOverride,
+      user: userOverride
+    });
+    return saved || defaultInst;
+  }
+
+  function setActiveInstrumentId(instrumentId, storageOverride, registryOverride, userOverride) {
     const registry = registryOverride || QCoach.instruments;
-    if (registry && typeof registry.isActive === 'function' && !registry.isActive(instrumentId)) {
+    if (!isInstrumentAllowed(instrumentId, registry)) {
       return false;
     }
+    const norm = instrumentId.trim().toLowerCase();
     const store = getStorage(storageOverride);
+    if (!store || typeof store.setItem !== 'function') return false;
+    const scopeId = getActiveAccountScopeId(userOverride);
     try {
-      if (store) store.setItem(keys.activeInstrument, instrumentId);
+      if (scopeId !== 'guest') {
+        // Signed-in account: write ONLY to this account's scoped key. Never overwrite guest preference.
+        store.setItem(getAccountActiveInstrumentKey(scopeId), norm);
+      } else {
+        // Guest mode: persist to guest key (and legacy key for M0/M1/M2 guest compatibility)
+        store.setItem(getGuestActiveInstrumentKey(), norm);
+        store.setItem(getLegacyGlobalInstrumentKey(), norm);
+      }
       return true;
     } catch (e) {
       return false;
@@ -75,7 +135,7 @@
   function getActiveUserScopePrefix(opts) {
     const options = opts || {};
     const uid = getActiveAccountScopeId(options.user);
-    const inst = options.instrumentId || getActiveInstrumentId(options.storage, options.registry);
+    const inst = options.instrumentId || getActiveInstrumentId(options.storage, options.registry, options.user);
     const instSuffix = inst === 'ukulele' ? '' : `${inst}_`;
     return `qcoach_u_${uid}_${instSuffix}`;
   }
@@ -208,6 +268,9 @@
 
   const storageModule = Object.freeze({
     getActiveAccountScopeId,
+    getAccountActiveInstrumentKey,
+    getGuestActiveInstrumentKey,
+    getSavedInstrumentPreference,
     getActiveInstrumentId,
     setActiveInstrumentId,
     getActiveUserScopePrefix,
