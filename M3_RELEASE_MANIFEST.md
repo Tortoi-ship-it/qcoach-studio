@@ -1,0 +1,127 @@
+# QCoach Studio — M3 Release Manifest (`v7.3.0-m3`)
+
+- **Release ID:** `7.3.0-m3`
+- **Authorised Milestone:** `M3 — Music Assessment and Competency`
+- **Baseline ID:** `7.2.4-m2.3-R1.1`
+- **Verified Baseline ZIP:** `qcoach_studio_v7_2_4_m2_3_R1_1.zip`
+- **Verified Baseline SHA-256:** `47db7855085f9b2ddb23f5e659e585200ebb2c8a4dce35f3232b8448de5b6593`
+- **Delivered ZIP Filename:** `qcoach_studio_v7_3_0_m3.zip`
+- **Database Schema Changes:** None (persists in existing `profiles.learning_state.m3Assessment` JSONB)
+- **Paid Dependencies Added:** None
+- **Total Packaged Files:** 113 (including `M3_RELEASE_MANIFEST.md` and `CHECKSUMS_SHA256.txt`)
+
+## Complete Package Inventory
+
+- `FILE_CHANGE_INVENTORY.md`
+- `M0_IMPLEMENTATION_REPORT.md`
+- `M1_IMPLEMENTATION_REPORT.md`
+- `M2.3_ACCEPTANCE_TRACEABILITY.md`
+- `M2.3_CHANGE_INVENTORY.md`
+- `M2.3_IMPLEMENTATION_REPORT.md`
+- `M2.3_KNOWN_LIMITATIONS.md`
+- `M2.3_QA_REPORT.md`
+- `M2.3_R1_1_RAW_TEST_LOG.txt`
+- `M2.3_R1_1_REMEDIATION_REPORT.md`
+- `M2.3_R1_RAW_TEST_LOG.txt`
+- `M2.3_R1_REMEDIATION_REPORT.md`
+- `M2.3_RAW_TEST_LOG.txt`
+- `M2_IMPLEMENTATION_REPORT.md`
+- `M2_REMEDIATION_REPORT.md`
+- `M3_ACCEPTANCE_TRACEABILITY.md`
+- `M3_BASELINE_RAW_TEST_LOG.txt`
+- `M3_CHANGE_INVENTORY.md`
+- `M3_IMPLEMENTATION_REPORT.md`
+- `M3_KNOWN_LIMITATIONS.md`
+- `M3_MANUAL_PUBLICATION_INSTRUCTIONS.md`
+- `M3_QA_AND_TEST_REPORT.md`
+- `M3_RAW_TEST_LOG.txt`
+- `README.md`
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `.github/workflows/sync-approved-songs.yml`
+- `.github/workflows/validate-packs.yml`
+- `docs/M1_ARCHITECTURE_AND_CONTRACTS.md`
+- `docs/M2_ARCHITECTURE_AND_CONTRACTS.md`
+- `docs/M3_ARCHITECTURE_AND_CONTRACTS.md`
+- `docs/M3_MASTERY_RETENTION_STATE_REPORT.md`
+- `docs/M3_PLACEMENT_UX_AND_TIMING_REPORT.md`
+- `docs/M3_SECURITY_PRIVACY_DATA_REPORT.md`
+- `docs/M3_SIX_INSTRUMENT_ASSESSMENT_BLUEPRINT.md`
+- `icons/icon-192.png`
+- `icons/icon-512.png`
+- `packs/catholic_and_hymns.json`
+- `packs/christmas_and_worship.json`
+- `packs/community_catalog.json`
+- `packs/hindi_gospel.json`
+- `packs/manifest.json`
+- `packs/marathi_gospel.json`
+- `packs/sword_of_the_spirit.json`
+- `packs/syllabus.json`
+- `packs/syllabus_bass.json`
+- `packs/syllabus_guitar.json`
+- `packs/syllabus_harmonica.json`
+- `packs/syllabus_harmonium.json`
+- `packs/syllabus_piano.json`
+- `scripts/QCoach_Song_Sync_Pipeline.ipynb`
+- `scripts/check_syntax_and_secrets.py`
+- `scripts/fetch_and_publish_supabase.py`
+- `scripts/process_approved_queue.py`
+- `scripts/requirements.txt`
+- `scripts/run_db_security_tests.sh`
+- `scripts/validate_and_build_packs.py`
+- `src/app/bootstrap.js`
+- `src/core/assessment-audio.js`
+- `src/core/assessment-contracts.js`
+- `src/core/assessment-engine.js`
+- `src/core/assessment-placement.js`
+- `src/core/assessment-store.js`
+- `src/core/billing-boundary.js`
+- `src/core/cloud-sync.js`
+- `src/core/config.js`
+- `src/core/content-loader.js`
+- `src/core/contracts.js`
+- `src/core/dashboard.js`
+- `src/core/date-utils.js`
+- `src/core/diagnostics.js`
+- `src/core/entitlements.js`
+- `src/core/navigation.js`
+- `src/core/onboarding.js`
+- `src/core/plan-catalogue.js`
+- `src/core/practice-session.js`
+- `src/core/progress-migration.js`
+- `src/core/state.js`
+- `src/core/storage.js`
+- `src/core/supabase-auth.js`
+- `src/core/ui-components.js`
+- `src/instruments/bass.js`
+- `src/instruments/guitar.js`
+- `src/instruments/harmonica.js`
+- `src/instruments/harmonium.js`
+- `src/instruments/index.js`
+- `src/instruments/piano.js`
+- `src/instruments/registry.js`
+- `src/instruments/ukulele.js`
+- `supabase/MIGRATION_INSTRUCTIONS.md`
+- `supabase/admin_audit.sql`
+- `supabase/admin_bootstrap_example.sql`
+- `supabase/schema.sql`
+- `supabase/functions/entitlements/index.ts`
+- `supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql`
+- `supabase/migrations/20261201120000_m0_security_hardening.sql`
+- `supabase/migrations/20261201180000_m2_progress_and_entitlements.sql`
+- `supabase/tests/m0_security_tests.pgtap.sql`
+- `supabase/tests/m2_progress_and_entitlements.pgtap.sql`
+- `supabase/tests/v705_baseline_precheck.pgtap.sql`
+- `supabase/tests/fixtures/v7.0.5/schema.sql`
+- `tests/m0_app_regression.test.js`
+- `tests/m1_architecture_and_instruments.test.js`
+- `tests/m2_3_r1_1_latest_selection_precedence.test.js`
+- `tests/m2_3_r1_preference_isolation.test.js`
+- `tests/m2_3_unified_learn_and_onboarding.test.js`
+- `tests/m2_final_remediation_v722.test.js`
+- `tests/m2_remediation_integration.test.js`
+- `tests/m2_ux_migration_and_entitlements.test.js`
+- `tests/m3_music_assessment_and_competency.test.js`
+- `M3_RELEASE_MANIFEST.md`
+- `CHECKSUMS_SHA256.txt`

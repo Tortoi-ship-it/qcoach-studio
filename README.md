@@ -1,7 +1,7 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
-**Release:** v7.2.4-m2.3-R1.1 (Milestone 2.3 Final Remediation R1.1 — Latest-Selection Precedence & Loop-Safe Cloud Preference Hydration)
+**Release:** v7.3.2.2-m3.2.1.2 (Milestone 3 — Music Assessment & Competency: Fast-Start Placement, Six-Instrument On-Device Audio Assessment, Guided vs Independent Provenance & Non-Blocking Progressive Mastery/Retention)
 
 ---
 
@@ -36,7 +36,7 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 - `src/instruments/` — Instrument registry (`registry.js`), six dedicated instrument modules (`ukulele.js`, `guitar.js`, `piano.js`, `bass.js`, `harmonica.js`, `harmonium.js`), and registration entrypoint (`index.js`).
 - `src/app/bootstrap.js` — Application shell startup verification and service worker registration.
 - `packs/` — Six instrument syllabi (`syllabus*.json`), six song packs, and `manifest.json`.
-- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-2-4-m2-3`) and six-instrument web app manifest.
+- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-3-2-2-m3-2-1-2`) and six-instrument web app manifest.
 - `supabase/` — Canonical M0/M2 database schema, historical migrations (untouched in M2.3), pgTAP security tests, and migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
 - `tests/` — Automated M0 (`m0_app_regression.test.js`), M1 (`m1_architecture_and_instruments.test.js`), M2 (`m2_ux_migration_and_entitlements.test.js`), M2 remediation (`m2_remediation_integration.test.js`, `m2_final_remediation_v722.test.js`), and M2.3 (`m2_3_unified_learn_and_onboarding.test.js`) test suites.
 - `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` & `docs/M2_ARCHITECTURE_AND_CONTRACTS.md` — Architecture maps and data contracts.
@@ -56,6 +56,12 @@ node tests/m2_final_remediation_v722.test.js
 node tests/m2_3_unified_learn_and_onboarding.test.js
 node tests/m2_3_r1_preference_isolation.test.js
 node tests/m2_3_r1_1_latest_selection_precedence.test.js
+node tests/m3_music_assessment_and_competency.test.js
+node tests/m3_1_runtime_integration_and_integrity.test.js
+node tests/m3_2_fidelity_and_live_harness.test.js
+node tests/m3_2_1_corrective_verification.test.js
+node tests/m3_2_1_1_progression_repetition_duration.test.js
+node tests/m3_2_1_2_chord_classification_integration.test.js
 ```
 
 ---

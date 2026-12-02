@@ -880,6 +880,39 @@
           Review &amp; Merge
         </button>
       </div>
+      <!-- M3 Fast-Start Placement, Competency & Optional Mastery Strip (Non-Blocking) -->
+      <section id="learnM3AssessmentStrip" aria-label="Placement and Competency" class="q-card rounded-2xl p-3.5 sm:p-4 border border-cyan-500/35 bg-[#121212]/70 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1 min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="m3PlacementBadge" class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-mono font-bold text-cyan-300 uppercase">Choose a starting point</span>
+            <span id="m3ModeBadge" class="px-2 py-0.5 rounded-md bg-zinc-900 border border-[#2C2C2E] text-[10px] font-mono text-qmuted">Mode: Guided</span>
+          </div>
+          <p id="m3CompetencySummary" class="text-xs text-qmuted">Start learning immediately or run a 2–4 min placement check. Deeper mastery recognition accumulates naturally and never blocks your Guided Path.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnM3ToggleIndependentMode" type="button" aria-pressed="false" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-[#2C2C2E] text-qtext text-xs font-bold transition" title="Independent mode permits metronome only and disables hints, solutions, live feedback, slowed playback, and accompaniment">
+            🎯 Independent Check: OFF
+          </button>
+          <button id="btnM3QuickPlacement" type="button" class="min-h-[36px] px-3 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-xs font-black transition">
+            🧭 Quick Placement / Recalibrate
+          </button>
+        </div>
+      </section>
+      <!-- M3.1 Post-Attempt Honest Evidence Feedback Panel (Hidden until real attempt evidence exists) -->
+      <section id="m3PostAttemptFeedbackPanel" aria-label="Latest Assessment Feedback" class="hidden q-card rounded-2xl p-3.5 border border-emerald-500/35 bg-[#121212]/80 space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="m3FeedbackHeadline" class="text-xs font-black text-emerald-300">Assessment Feedback</span>
+            <span id="m3FeedbackScorePill" class="px-2 py-0.5 rounded-md bg-zinc-900 border border-[#2C2C2E] text-[10px] font-mono text-qtext">Score: —</span>
+            <span id="m3FeedbackConfidencePill" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-[10px] font-mono text-cyan-300">Confidence: —</span>
+            <span id="m3FeedbackModePill" class="px-2 py-0.5 rounded-md bg-zinc-900 border border-[#2C2C2E] text-[10px] font-mono text-qmuted">Mode: Guided</span>
+          </div>
+          <button id="btnM3DismissFeedback" type="button" class="text-[11px] text-qmuted hover:text-qtext px-2 py-0.5 rounded bg-zinc-900">✕</button>
+        </div>
+        <p id="m3FeedbackMeasured" class="text-xs text-qtext"></p>
+        <p id="m3FeedbackNotMeasured" class="text-[11px] text-qmuted"></p>
+        <p id="m3FeedbackNextStep" class="text-xs font-semibold text-amber-300"></p>
+      </section>
       <!-- Top Mode Switcher Bar (Clean, Single-Row Navigation) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121212] border border-[#2C2C2E]">
@@ -1213,6 +1246,42 @@
       </div>
     </div>
 
+    <!-- 🧭 M3.1 FAST-START ADAPTIVE PLACEMENT MODAL (NON-BLOCKING) -->
+    <div id="m3FastStartPlacementModal" role="dialog" aria-modal="true" aria-labelledby="m3PlacementModalTitle" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="q-card rounded-2xl p-5 max-w-md w-full space-y-4 shadow-2xl border-2 border-cyan-500/50">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded-md bg-cyan-500 text-black text-[10px] font-mono font-black uppercase">🧭 Fast-Start Placement (2–4 min)</span>
+            <h3 id="m3PlacementModalTitle" class="text-base font-black text-qtext mt-1">Choose your starting point</h3>
+          </div>
+          <button id="btnCloseM3PlacementModal" type="button" class="px-2 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qmuted text-xs font-bold">✕</button>
+        </div>
+        <p id="m3PlacementModalDesc" class="text-xs text-qmuted">Placement is quick triage, never an exam or gate. Start Novice immediately or take 2–4 quick adaptive probes.</p>
+        <div id="m3PlacementRouteButtons" class="space-y-2">
+          <button id="btnM3RouteBeginner" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition">
+            📘 Brand New — Start Novice Immediately (0 tests)
+          </button>
+          <button id="btnM3RouteExperienced" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-bold transition">
+            🎸 Experienced / Band Player — 2–3 Quick Probes (Skip Basics)
+          </button>
+          <button id="btnM3RouteUnsure" type="button" class="w-full text-left px-3.5 py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition">
+            🧭 Unsure — Help Me Find My Level (Max 4 Adaptive Probes)
+          </button>
+        </div>
+        <div id="m3PlacementProbeBox" class="hidden rounded-xl bg-[#121212] border border-[#2C2C2E] p-3.5 space-y-3">
+          <div id="m3PlacementProbeHeader" class="text-[11px] font-mono text-cyan-300 font-bold"></div>
+          <p id="m3PlacementProbePrompt" class="text-sm font-bold text-qtext"></p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnM3ProbePass" type="button" class="flex-1 px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition">✓ Played Cleanly</button>
+            <button id="btnM3ProbeNeedsWork" type="button" class="flex-1 px-3 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-qtext font-bold text-xs transition">Needs Practice</button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button id="btnM3ProbeNoMic" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-[#2C2C2E] text-qmuted text-[11px] font-semibold">No Mic / Provisional Start</button>
+            <button id="btnM3ProbeSkip" type="button" class="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-[#2C2C2E] text-qmuted text-[11px] font-semibold">Skip → Open Guided Path</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <!-- 🧭 2-MINUTE SKILL PLACEMENT CHECK MODAL -->
     <div id="placementCheckModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="q-card rounded-2xl p-5 max-w-md w-full space-y-4 shadow-2xl border-2 border-amber-500/50">
@@ -2242,6 +2311,12 @@
   <script src="./src/core/entitlements.js"></script>
   <script src="./src/core/billing-boundary.js"></script>
   <script src="./src/core/cloud-sync.js"></script>
+  <script src="./src/core/assessment-contracts.js"></script>
+  <script src="./src/core/assessment-audio.js"></script>
+  <script src="./src/core/assessment-placement.js"></script>
+  <script src="./src/core/assessment-engine.js"></script>
+  <script src="./src/core/assessment-store.js"></script>
+  <script src="./src/core/assessment-runtime.js"></script>
   <script src="./src/instruments/registry.js"></script>
   <script src="./src/instruments/ukulele.js"></script>
   <script src="./src/instruments/guitar.js"></script>
@@ -10117,6 +10192,16 @@
           award: evalOutcome.award || (evalOutcome.passedAllSubjects ? 'Pass' : 'Practice'),
           passed: !!evalOutcome.passedAllSubjects
         });
+        if (QCoach.assessmentRuntime && QCoach.assessmentRuntime.getActiveAttempt()) {
+          const m3Done = QCoach.assessmentRuntime.finishPracticeAttempt({
+            legacyScorePct: finalPct,
+            selfCheckPassed: !!evalOutcome.passedAllSubjects,
+            user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+            onSyncNeeded: () => { if (typeof syncCloudProgressQuietly === 'function') syncCloudProgressQuietly(); }
+          });
+          if (m3Done && typeof renderM3PostAttemptFeedback === 'function') renderM3PostAttemptFeedback(m3Done.feedback);
+          if (typeof updateM3LearnStripUi === 'function') updateM3LearnStripUi();
+        }
         if (typeof logPracticeEvent === 'function') {
           logPracticeEvent(isJump ? 'jump_exam_attempt' : 'drill_complete', {
             entityId: state.activeDrillMeta.id,
@@ -10179,6 +10264,30 @@
       const dynGate = (typeof updateAdaptiveNoiseGate === 'function') ? updateAdaptiveNoiseGate(rms, nowMs) : 0.008;
       const isStrumOnset = rms > dynGate && rms > listenEngine.prevRms * 1.24 && (nowMs - listenEngine.lastOnsetMs) > 140;
       listenEngine.prevRms = rms * 0.65 + listenEngine.prevRms * 0.35;
+      if (QCoach.assessmentRuntime && QCoach.assessmentRuntime.getActiveAttempt()) {
+        let obsDurMs = null;
+        if (isStrumOnset) {
+          if (listenEngine.m3SoundStartMs && nowMs > listenEngine.m3SoundStartMs) {
+            obsDurMs = Math.max(0, nowMs - listenEngine.m3SoundStartMs);
+          }
+          listenEngine.m3SoundStartMs = nowMs;
+        } else if (listenEngine.m3SoundStartMs && rms <= dynGate) {
+          obsDurMs = Math.max(0, nowMs - listenEngine.m3SoundStartMs);
+          listenEngine.m3SoundStartMs = null;
+        }
+        QCoach.assessmentRuntime.feedLivePcmFrame(
+          listenEngine.timeData,
+          (listenEngine.ctx && listenEngine.ctx.sampleRate) || 44100,
+          isStrumOnset ? nowMs : null,
+          {
+            windowId: `live_${Math.round(nowMs)}`,
+            frameTimeMs: nowMs,
+            durationMs: obsDurMs,
+            rearticulationDetected: Boolean(isStrumOnset),
+            boundaryType: isStrumOnset ? 'onset_detected' : 'continuation'
+          }
+        );
+      }
 
       // 2. Evaluate 12-bin chromagram (190 Hz - 1420 Hz) on strum onset or sustained ukulele ring
       if (rms > dynGate && typeof evaluateSingleNoteTabPitch === 'function') {
@@ -12383,12 +12492,13 @@
     }
 
     const QCOACH_RATING_TIERS = [
-      { min: 400,  max: 799,  label: 'Novice',            nextLabel: 'Apprentice',    nextAt: 800 },
-      { min: 800,  max: 1199, label: 'Apprentice',    nextLabel: 'Rhythm Player',     nextAt: 1200 },
-      { min: 1200, max: 1599, label: 'Rhythm Player',     nextLabel: 'Groove Specialist', nextAt: 1600 },
-      { min: 1600, max: 1999, label: 'Groove Specialist', nextLabel: 'Band Player',       nextAt: 2000 },
-      { min: 2000, max: 2399, label: 'Band Player',       nextLabel: 'Worship Leader',    nextAt: 2400 },
-      { min: 2400, max: 2799, label: 'Worship Leader',    nextLabel: 'Worship Arranger',  nextAt: 2800 },
+      { min: 400,  max: 749,  label: 'Novice',            nextLabel: 'Apprentice',        nextAt: 750 },
+      { min: 750,  max: 1099, label: 'Apprentice',        nextLabel: 'Rhythm Player',     nextAt: 1100 },
+      { min: 1100, max: 1449, label: 'Rhythm Player',     nextLabel: 'Groove Specialist', nextAt: 1450 },
+      { min: 1450, max: 1799, label: 'Groove Specialist', nextLabel: 'Band Player',       nextAt: 1800 },
+      { min: 1800, max: 2149, label: 'Band Player',       nextLabel: 'Worship Leader',    nextAt: 2150 },
+      { min: 2150, max: 2499, label: 'Worship Leader',    nextLabel: 'Worship Arranger',  nextAt: 2500 },
+      { min: 2500, max: 2799, label: 'Worship Arranger',  nextLabel: 'Maestro',           nextAt: 2800 },
       { min: 2800, max: 3000, label: 'Maestro',           nextLabel: 'Max 3000',          nextAt: 3000 }
     ];
 
@@ -13161,6 +13271,17 @@
         ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title }
         : drill;
       state.activeDrillMeta = activeMeta;
+      if (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.beginPracticeAttempt === 'function') {
+        QCoach.assessmentRuntime.beginPracticeAttempt({
+          instrumentId: typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele',
+          user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+          drillMeta: activeMeta,
+          controls: state,
+          capoFret: (typeof getGuitarCapo === 'function') ? getGuitarCapo() : 0,
+          notationMode: (typeof getHarmoniumLabelMode === 'function') ? getHarmoniumLabelMode() : 'sargam_western',
+          sharedStream: (typeof listenEngine !== 'undefined' && listenEngine && listenEngine.stream) ? listenEngine.stream : null
+        });
+      }
       state.smartDrillActive = isAutoRamp;
       state.smartDrillTargetBpm = drill.bpm || 74;
       const startBpm = isAutoRamp ? Math.max(48, Math.round((drill.bpm || 74) * 0.75)) : (drill.bpm || 74);
@@ -15489,6 +15610,9 @@
             saveGroupSetlist(ls.setlist);
           }
           localStorage.setItem(pfxSync + 'chord_rush_best_v1', String(Number(ls.chordRushBest || 0)));
+          if (ls.m3Assessment && QCoach.assessmentStore && typeof QCoach.assessmentStore.hydrateCloudAssessmentPayload === 'function') {
+            QCoach.assessmentStore.hydrateCloudAssessmentPayload(ls.m3Assessment, { user: qcoachCloudUser });
+          }
         } else {
           savePersistentChordHistory({});
         }
@@ -15555,6 +15679,9 @@
         const streakData = getAccountStreakData();
         const today = getLocalDateKey();
         const activeInst = getActiveInstrument();
+        const m3SyncSnapshot = (QCoach.assessmentStore && typeof QCoach.assessmentStore.buildCloudAssessmentSnapshotWithQueue === 'function')
+          ? QCoach.assessmentStore.buildCloudAssessmentSnapshotWithQueue({ user: qcoachCloudUser })
+          : null;
         const basePatch = {
           proficiency: (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : {},
           drillScores: getDrillScoresMap(),
@@ -15565,7 +15692,8 @@
           chordRushBest: Number(localStorage.getItem(getActiveUserScopePrefix() + 'chord_rush_best_v1') || 0),
           activeInstrument: activeInst,
           rating: stats.rating || 400,
-          tier: (stats.tier && stats.tier.label) || 'Beginner'
+          tier: (stats.tier && stats.tier.label) || 'Beginner',
+          m3Assessment: m3SyncSnapshot ? m3SyncSnapshot.payload : undefined
         };
         const learningState = (QCoach.onboarding && typeof QCoach.onboarding.buildProfileLearningStatePatch === 'function')
           ? QCoach.onboarding.buildProfileLearningStatePatch(qcoachLastHydratedCloudLearningState, basePatch, {
@@ -15616,6 +15744,9 @@
             return songSyncRes;
           }
           QCoach.cloudSync.markSyncSucceeded(qcoachCloudUser);
+          if (m3SyncSnapshot && QCoach.assessmentStore && typeof QCoach.assessmentStore.acknowledgeSyncedAttemptIds === 'function') {
+            QCoach.assessmentStore.acknowledgeSyncedAttemptIds(m3SyncSnapshot.includedAttemptIdsByInstrument, { user: qcoachCloudUser });
+          }
         }
         if (typeof renderLearnPathView === 'function') renderLearnPathView();
         return { ok: true };
@@ -17409,6 +17540,7 @@
     }
 
     function switchTab(tabName) {
+      if (tabName && tabName !== 'stage' && typeof window.qcoachM3HandleInterruption === 'function') { window.qcoachM3HandleInterruption('tab_navigation'); }
       return QCoach.navigation.switchTab(tabName, {
         document,
         state,
@@ -20011,6 +20143,240 @@
       window.addEventListener('DOMContentLoaded', bootQCoachStudio);
     } else {
       bootQCoachStudio();
+    }
+
+    // === M3.1 LIVE ASSESSMENT & COMPETENCY RUNTIME BRIDGE ===
+    function routeM3PlacementToGuidedPath(nextActivity, placementRec) {
+      try {
+        if (typeof updateM3LearnStripUi === 'function') updateM3LearnStripUi();
+        if (typeof renderLearnPathView === 'function') renderLearnPathView();
+        if (typeof syncCloudProgressQuietly === 'function' && typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser) {
+          syncCloudProgressQuietly();
+        }
+        if (nextActivity && nextActivity.drillId && typeof findDrillById === 'function' && typeof launchInteractiveDrill === 'function') {
+          const drill = findDrillById(nextActivity.drillId);
+          if (drill) {
+            launchInteractiveDrill(drill, false);
+            return true;
+          }
+        }
+        return false;
+      } catch (e) { return false; }
+    }
+
+    function updateM3LearnStripUi() {
+      try {
+        if (!QCoach.assessmentRuntime) return;
+        const vm = QCoach.assessmentRuntime.getLearnStripViewModel({
+          user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+          instrumentId: typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele'
+        });
+        const badge = document.getElementById('m3PlacementBadge');
+        const modeBadge = document.getElementById('m3ModeBadge');
+        const summary = document.getElementById('m3CompetencySummary');
+        const toggleBtn = document.getElementById('btnM3ToggleIndependentMode');
+        const placeBtn = document.getElementById('btnM3QuickPlacement');
+        if (badge) badge.textContent = vm.badgeText;
+        if (modeBadge) modeBadge.textContent = vm.modeText;
+        if (summary) summary.textContent = vm.summaryText;
+        if (placeBtn) placeBtn.textContent = vm.ctaLabel;
+        const isInd = vm.modeText.includes('Independent');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', isInd ? 'true' : 'false');
+          toggleBtn.textContent = isInd ? '🎯 Independent Check: ON' : '🎯 Independent Check: OFF';
+        }
+      } catch (e) {}
+    }
+
+    function renderM3PostAttemptFeedback(fb) {
+      try {
+        const panel = document.getElementById('m3PostAttemptFeedbackPanel');
+        if (!panel || !fb) return;
+        panel.classList.remove('hidden');
+        const h = document.getElementById('m3FeedbackHeadline');
+        const sp = document.getElementById('m3FeedbackScorePill');
+        const cp = document.getElementById('m3FeedbackConfidencePill');
+        const mp = document.getElementById('m3FeedbackModePill');
+        const ms = document.getElementById('m3FeedbackMeasured');
+        const nm = document.getElementById('m3FeedbackNotMeasured');
+        const ns = document.getElementById('m3FeedbackNextStep');
+        if (h) h.textContent = fb.headline || 'Assessment Feedback';
+        if (sp) sp.textContent = fb.score !== null && fb.score !== undefined ? `Score: ${fb.score}%` : 'Score: Unassessable';
+        if (cp) cp.textContent = `Confidence: ${String(fb.confidence || 'unknown').toUpperCase()}`;
+        if (mp) mp.textContent = `Mode: ${fb.effectiveMode || 'guided'}`;
+        if (ms) ms.textContent = fb.measuredSummary || '';
+        if (nm) nm.textContent = Array.isArray(fb.notMeasured) && fb.notMeasured.length ? `Not measured by mic: ${fb.notMeasured.join(' ')}` : '';
+        if (ns) ns.textContent = fb.nextStep ? `Next step: ${fb.nextStep}` : '';
+      } catch (e) {}
+    }
+
+    function openM3FastStartPlacementModal() {
+      const modal = document.getElementById('m3FastStartPlacementModal');
+      const routesBox = document.getElementById('m3PlacementRouteButtons');
+      const probeBox = document.getElementById('m3PlacementProbeBox');
+      if (modal) modal.classList.remove('hidden');
+      if (routesBox) routesBox.classList.remove('hidden');
+      if (probeBox) probeBox.classList.add('hidden');
+    }
+
+    function closeM3FastStartPlacementModal() {
+      const modal = document.getElementById('m3FastStartPlacementModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function renderM3ActiveProbeUi(sess) {
+      const routesBox = document.getElementById('m3PlacementRouteButtons');
+      const probeBox = document.getElementById('m3PlacementProbeBox');
+      const hdr = document.getElementById('m3PlacementProbeHeader');
+      const promptEl = document.getElementById('m3PlacementProbePrompt');
+      if (!sess || sess.completed || !sess.nextTask) {
+        closeM3FastStartPlacementModal();
+        updateM3LearnStripUi();
+        return;
+      }
+      if (routesBox) routesBox.classList.add('hidden');
+      if (probeBox) probeBox.classList.remove('hidden');
+      if (hdr) hdr.textContent = `Probe ${sess.responses.length + 1} of max ${sess.maxTasks} · Target Grade ${sess.nextTask.targetGrade}`;
+      if (promptEl) promptEl.textContent = sess.nextTask.prompt;
+    }
+
+    function startM3PlacementRoute(declaration) {
+      if (!QCoach.assessmentRuntime) return null;
+      const inst = typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele';
+      const syl = typeof QCOACH_SYLLABUS !== 'undefined' ? QCOACH_SYLLABUS : null;
+      const sess = QCoach.assessmentRuntime.beginUiPlacement({
+        instrumentId: inst,
+        user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+        declaration,
+        syllabus: syl,
+        onRouteToActivity: routeM3PlacementToGuidedPath
+      });
+      renderM3ActiveProbeUi(sess);
+      return sess;
+    }
+
+    function submitM3PlacementProbeAction(resp) {
+      if (!QCoach.assessmentRuntime) return null;
+      const inst = typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele';
+      const syl = typeof QCOACH_SYLLABUS !== 'undefined' ? QCOACH_SYLLABUS : null;
+      const sess = QCoach.assessmentRuntime.submitUiPlacementProbe(resp, {
+        instrumentId: inst,
+        user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+        syllabus: syl,
+        onRouteToActivity: routeM3PlacementToGuidedPath
+      });
+      renderM3ActiveProbeUi(sess);
+      return sess;
+    }
+
+    function setM3IndependentMode(enabled) {
+      if (QCoach.assessmentRuntime) {
+        QCoach.assessmentRuntime.setIndependentModeRequested(Boolean(enabled));
+      }
+      updateM3LearnStripUi();
+    }
+
+    document.getElementById('btnM3ToggleIndependentMode')?.addEventListener('click', () => {
+      const btn = document.getElementById('btnM3ToggleIndependentMode');
+      const currentlyOn = btn && btn.getAttribute('aria-pressed') === 'true';
+      setM3IndependentMode(!currentlyOn);
+    });
+
+    document.getElementById('btnM3QuickPlacement')?.addEventListener('click', openM3FastStartPlacementModal);
+    document.getElementById('btnCloseM3PlacementModal')?.addEventListener('click', closeM3FastStartPlacementModal);
+    document.getElementById('btnM3DismissFeedback')?.addEventListener('click', () => {
+      document.getElementById('m3PostAttemptFeedbackPanel')?.classList.add('hidden');
+    });
+    document.getElementById('btnM3RouteBeginner')?.addEventListener('click', () => startM3PlacementRoute({ experience: 'beginner' }));
+    document.getElementById('btnM3RouteExperienced')?.addEventListener('click', () => startM3PlacementRoute({ experience: 'experienced', playsInBand: true, performsLive: true }));
+    document.getElementById('btnM3RouteUnsure')?.addEventListener('click', () => startM3PlacementRoute({ experience: 'unsure' }));
+    document.getElementById('btnM3ProbePass')?.addEventListener('click', () => submitM3PlacementProbeAction({ passed: true, score: null, confidence: 'low', evidenceClass: 'self_check' }));
+    document.getElementById('btnM3ProbeNeedsWork')?.addEventListener('click', () => submitM3PlacementProbeAction({ passed: false, score: null, confidence: 'low', evidenceClass: 'self_check' }));
+    document.getElementById('btnM3ProbeNoMic')?.addEventListener('click', () => submitM3PlacementProbeAction({ micUnavailable: true, confidence: 'unassessable' }));
+    document.getElementById('btnM3ProbeSkip')?.addEventListener('click', () => submitM3PlacementProbeAction({ skipped: true }));
+
+    // WP5 & WP6: Live aid guard, interruption/restoration, and session rotation hooks
+    window.qcoachM3HandleRealAidClick = function (aidFlagName) {
+      if (QCoach.assessmentRuntime && QCoach.assessmentRuntime.getActiveAttempt()) {
+        const active = QCoach.assessmentRuntime.getActiveAttempt();
+        if (active.tracker && active.tracker.requestedMode === 'independent') {
+          QCoach.assessmentRuntime.recordLiveControlAid(aidFlagName);
+          return true;
+        }
+      }
+      return false;
+    };
+
+    window.qcoachM3HandleInterruption = function (reason) {
+      if (QCoach.assessmentRuntime && QCoach.assessmentRuntime.getActiveAttempt()) {
+        const res = QCoach.assessmentRuntime.cancelOrInterruptAttempt(reason || 'interrupted');
+        updateM3LearnStripUi();
+        return res;
+      }
+      return null;
+    };
+
+    // WP A (A02-A14): Authoritative capture-phase guard covering ALL real static & dynamic prohibited controls
+    function lookupRealProhibitedControl(targetEl) {
+      if (!targetEl || !QCoach.assessmentContracts) return null;
+      const inv = QCoach.assessmentContracts.REAL_PROHIBITED_CONTROL_INVENTORY || [];
+      let cur = targetEl;
+      while (cur) {
+        const cid = cur.id || '';
+        const found = inv.find((item) => item.id === cid);
+        if (found) return found;
+        if (typeof cur.getAttribute === 'function' && cur.getAttribute('data-m3-prohibited-aid')) {
+          return { id: cid || 'dynamic-aid', aidFlag: cur.getAttribute('data-m3-prohibited-aid'), stateKey: null, category: 'Dynamic Aid' };
+        }
+        cur = cur.parentElement || null;
+      }
+      return null;
+    }
+
+    function guardProhibitedControlEvent(ev) {
+      if (!QCoach.assessmentRuntime || !QCoach.assessmentRuntime.getActiveAttempt()) return;
+      const active = QCoach.assessmentRuntime.getActiveAttempt();
+      if (!active || !active.tracker || active.tracker.requestedMode !== 'independent') return;
+      const hit = lookupRealProhibitedControl(ev && ev.target);
+      if (!hit) return;
+      // Block activation AND immediately taint/downgrade attempt before any mastery write
+      if (typeof ev.preventDefault === 'function') ev.preventDefault();
+      if (typeof ev.stopImmediatePropagation === 'function') ev.stopImmediatePropagation();
+      window.qcoachM3HandleRealAidClick(hit.aidFlag);
+    }
+
+    document.addEventListener('click', guardProhibitedControlEvent, true);
+    document.addEventListener('keydown', (ev) => {
+      if (ev && (ev.key === 'Enter' || ev.key === ' ')) guardProhibitedControlEvent(ev);
+    }, true);
+
+    // Interrupt & restore Guided settings safely when clicking real [data-tab] nav buttons away from Stage
+    document.addEventListener('click', (ev) => {
+      let cur = ev && ev.target;
+      while (cur) {
+        const tabAttr = typeof cur.getAttribute === 'function' ? cur.getAttribute('data-tab') : null;
+        if (tabAttr && tabAttr !== 'stage') {
+          window.qcoachM3HandleInterruption('tab_navigation');
+          return;
+        }
+        cur = cur.parentElement || null;
+      }
+    }, true);
+
+    // WP6: Check practice session idle timeout on page visibility return
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && QCoach.assessmentRuntime) {
+        const scopeId = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id) ? String(qcoachCloudUser.id) : 'guest';
+        const inst = typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele';
+        QCoach.assessmentRuntime.getOrCreatePracticeSessionId(scopeId, inst, { nowMs: Date.now() });
+      }
+    });
+
+    window.addEventListener('qcoach:instrument-changed', updateM3LearnStripUi);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', updateM3LearnStripUi);
+    } else {
+      updateM3LearnStripUi();
     }
   </script>
 
