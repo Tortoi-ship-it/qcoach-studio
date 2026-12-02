@@ -1,0 +1,8 @@
+# QCoach Studio — M4 Known Limitations (`7.4.1-m4`)
+
+1. **Provisional Heuristic Thresholds & Intervals:** M4 aggregation weights (`[0.34, 0.26, 0.18, 0.12, 0.10]`), adaptive hysteresis margins (`±10` points around task rubric `passScore`, `±8%` bounded BPM), and revision spacing intervals (`1 / 3 / 7 / 14` local days) are explicit provisional heuristics, not empirically calibrated from a longitudinal learner corpus.
+2. **Song Metadata Coverage for Bass & Melody/Scale Tasks:** Existing song packs (`packs/*.json`) store chord symbols, key, meter, and BPM rather than note-by-note melodies, bassline tabs, or harmonica hole tabs. By design, M4 refuses to infer basslines, melodies, fingering, or breath technique from chord charts and falls back honestly to general musical application for Bass and monophonic/melody drills.
+3. **Physical-Device & Browser UAT Pending:** Automated Node.js tests verify core logic, real syllabus/song packs, and `index.html` runtime wiring in a VM harness, but live desktop/mobile browser and physical-instrument microphone UAT have not yet been executed by the owner (see `M4_MANUAL_UAT_GUIDE.md`).
+4. **Adaptive BPM Applies Only to Supported Timed Drills:** Drills without authoritative `bpm`, `meter`, `expectedBeatsMs`, and timing-dimension support hold BPM unchanged and adapt activity selection only when an unlocked sibling tier exists.
+5. **No Cross-Device Sync of Uncompleted Plan State:** Daily plan completion continues to use the existing `plan_done_<date>` local storage and M2 cloud-sync contract; M4 introduces no new Supabase tables or migrations.
+6. **Non-Goals Intentionally Omitted:** M5 gamification/rewards, M6 analytics/funnels, M7 native Capacitor packaging, and billing activation are out of scope for M4.

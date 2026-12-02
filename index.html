@@ -913,6 +913,19 @@
         <p id="m3FeedbackNotMeasured" class="text-[11px] text-qmuted"></p>
         <p id="m3FeedbackNextStep" class="text-xs font-semibold text-amber-300"></p>
       </section>
+      <!-- M4 Personalised 10-Minute Daily Practice Plan (Explainable, Offline-First, Completion-Only) -->
+      <section id="learnPersonalisedPracticeCard" aria-label="Personalised 10-Minute Practice Plan" class="q-card rounded-2xl p-4 border border-cyan-500/35 bg-[#121212]/70 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5 min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-mono font-black text-cyan-300 uppercase">🎯 Today's 10-Min Personalised Plan</span>
+              <span id="weeklyPlanProgressBadge" class="px-2 py-0.5 rounded-md bg-zinc-900 border border-[#2C2C2E] text-[10px] font-mono font-bold text-emerald-300">0 / 4 Blocks Today</span>
+            </div>
+            <p id="m4PlanSummary" class="text-xs text-qmuted leading-snug">Building your practice profile — complete 2 reliable runs to unlock tailored weak-spot focus and adaptive pacing.</p>
+          </div>
+        </div>
+        <div id="weeklyPlanBlocks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="list" aria-label="Personalised practice plan blocks"></div>
+      </section>
       <!-- Top Mode Switcher Bar (Clean, Single-Row Navigation) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121212] border border-[#2C2C2E]">
@@ -2317,6 +2330,7 @@
   <script src="./src/core/assessment-engine.js"></script>
   <script src="./src/core/assessment-store.js"></script>
   <script src="./src/core/assessment-runtime.js"></script>
+  <script src="./src/core/personalised-practice.js"></script>
   <script src="./src/instruments/registry.js"></script>
   <script src="./src/instruments/ukulele.js"></script>
   <script src="./src/instruments/guitar.js"></script>
@@ -10157,6 +10171,9 @@
       }
       recordDailyPracticeStreak();
       incrementTodayLessonsCompleted();
+      if (song && song.id && !state.activeDrillMeta && typeof completePendingPracticePlanIfMatched === 'function') {
+        completePendingPracticePlanIfMatched('song:' + song.id);
+      }
 
       // Apply Rolling Proficiency update (Skill Gym & Free-Play Songbook capture Effort/Streak ONLY — NEVER alter Guided Path pillars or Grade)
       const isGymSession = !!(state.activeDrillMeta && state.activeDrillMeta.isSkillGym);
@@ -14544,21 +14561,122 @@
       } catch (e) {}
     }
 
-    // 📅 SMART 10-MINUTE DAILY / WEEKLY PRACTICE PLAN
+    // 📅 M4 PERSONALISED 10-MINUTE DAILY PRACTICE PLAN (Explainable, Offline-First, Completion-Only)
+    function escapeM4Html(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function renderWeeklyPracticePlan() {
       const wrap = document.getElementById('weeklyPlanBlocks');
       const badge = document.getElementById('weeklyPlanProgressBadge');
+      const summaryEl = document.getElementById('m4PlanSummary');
       if (!wrap) return;
-      const nextStep = getNextRecommendedGuidedStep();
-      const weak = getWeakestChordsList(2);
-      const unitObj = QCOACH_GUIDED_UNITS.find(u => u.unit === (nextStep ? nextStep.unit : 1)) || QCOACH_GUIDED_UNITS[0];
-      const mileId = unitObj.lessonIds[unitObj.lessonIds.length - 1];
-      const mileItem = findDrillById(mileId) || findDrillById('mile-1');
-      const warmItem = findDrillById('drill-wu-spider');
 
       const todayKey = getDailyPlanStorageKey();
       let doneMap = {};
       try { doneMap = JSON.parse(localStorage.getItem(todayKey) || '{}'); } catch (e) {}
+
+      const m4Mod = (typeof QCoach !== 'undefined' && QCoach && QCoach.personalisedPractice)
+        ? QCoach.personalisedPractice
+        : null;
+
+      if (m4Mod && typeof m4Mod.buildPersonalisedPracticePlan === 'function') {
+        const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+        const syllabus = { guidedUnits: QCOACH_GUIDED_UNITS || [], drillLibrary: QCOACH_DRILL_LIBRARY || {} };
+        const scorecards = (typeof getDrillScorecardsMap === 'function') ? getDrillScorecardsMap() : {};
+        const prof = (typeof getProficiencyProfile === 'function') ? getProficiencyProfile() : null;
+        const verifiedGrade = Number(prof && prof.verifiedGrade) || 1;
+        const songsList = Array.isArray(state.songs) ? state.songs : [];
+
+        let plan = null;
+        try {
+          plan = m4Mod.buildPersonalisedPracticePlan({
+            instrumentId: activeInst,
+            user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+            storage: typeof localStorage !== 'undefined' ? localStorage : undefined,
+            syllabus,
+            scorecards,
+            verifiedGrade,
+            songs: songsList
+          });
+        } catch (e) {
+          plan = null;
+        }
+
+        if (plan && Array.isArray(plan.blocks) && plan.blocks.length) {
+          state.latestPersonalisedPlan = plan;
+          if (summaryEl) summaryEl.textContent = plan.summaryText || 'Personalised 10-minute practice plan.';
+
+          const doneCount = plan.blocks.filter(b => doneMap[b.blockKey]).length;
+          if (badge) badge.textContent = `${doneCount} / ${plan.blocks.length} Blocks Today`;
+
+          wrap.innerHTML = plan.blocks.map(b => {
+            const isDone = Boolean(doneMap[b.blockKey]);
+            const diff = b.difficultyDecision;
+            let diffChip = '';
+            if (diff && diff.stepDelta !== 0) {
+              const arrow = diff.stepDelta > 0 ? '↗ Step Up' : '↘ Ease Pace';
+              const bpmText = (!diff.drillSubstituted && (!diff.finalDrillId || diff.finalDrillId === (b.drill && b.drill.id)) && diff.bpmAdjustmentSupported && typeof diff.suggestedBpm === 'number') ? ` · ${diff.suggestedBpm} BPM` : '';
+              diffChip = `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-[10px] font-mono font-bold text-amber-300">${arrow}${bpmText}</span>`;
+            }
+            const ariaText = `${b.tag}: ${b.title}. Why this: ${b.reasonText}. ${isDone ? 'Completed today.' : 'Press to start.'}`;
+            return `
+              <button type="button" role="listitem" data-plan-block="${escapeM4Html(b.blockKey)}" data-activity-id="${escapeM4Html(b.activityId || '')}" data-reason-code="${escapeM4Html(b.reasonCode || '')}" aria-label="${escapeM4Html(ariaText)}" class="text-left rounded-xl p-3 border ${isDone ? 'border-emerald-400/70 bg-emerald-500/10' : 'border-[#2C2C2E] bg-[#121212] hover:border-cyan-400/60'} transition flex flex-col justify-between gap-1.5 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-mono font-black text-cyan-400">${escapeM4Html(b.tag)}</span>
+                  <span class="text-xs" aria-hidden="true">${isDone ? '✅' : '▶'}</span>
+                </div>
+                <div class="text-xs font-black text-qtext leading-snug">${escapeM4Html(b.title)}</div>
+                ${diffChip ? `<div>${diffChip}</div>` : ''}
+                <div class="text-[11px] text-qmuted leading-snug"><span class="font-bold text-qtext/80">Why this:</span> ${escapeM4Html(b.reasonText)}</div>
+              </button>
+            `;
+          }).join('');
+
+          plan.blocks.forEach(b => {
+            const btn = wrap.querySelector(`[data-plan-block="${b.blockKey}"]`);
+            if (!btn) return;
+            btn.addEventListener('click', async () => {
+              if (b.activityType === 'song' && b.songId) {
+                if (typeof selectSongById === 'function') {
+                  await selectSongById(b.songId);
+                }
+                if (typeof setPendingPracticePlanContext === 'function') {
+                  setPendingPracticePlanContext(b.blockKey, b.completionTargetId || ('song:' + b.songId));
+                }
+                if (typeof setActiveView === 'function') setActiveView('stage');
+              } else if (b.drill) {
+                const diff = b.difficultyDecision;
+                const canApplyBpm = Boolean(
+                  diff &&
+                  !diff.drillSubstituted &&
+                  (!diff.finalDrillId || diff.finalDrillId === b.drill.id) &&
+                  diff.bpmAdjustmentSupported &&
+                  typeof diff.suggestedBpm === 'number'
+                );
+                const launchMeta = canApplyBpm
+                  ? Object.assign({}, b.drill, { bpm: diff.suggestedBpm })
+                  : b.drill;
+                if (typeof launchInteractiveDrill === 'function') {
+                  launchInteractiveDrill(launchMeta, false);
+                }
+                if (typeof setPendingPracticePlanContext === 'function') {
+                  setPendingPracticePlanContext(b.blockKey, b.completionTargetId || b.drill.id);
+                }
+              }
+            });
+          });
+          return;
+        }
+      }
+
+      // Defensive fallback if M4 module is unavailable (also preserves isolated M0 regression compatibility)
+      const nextStep = (typeof getNextRecommendedGuidedStep === 'function') ? getNextRecommendedGuidedStep() : null;
+      const weak = (typeof getWeakestChordsList === 'function') ? getWeakestChordsList(2) : [];
+      const unitObj = QCOACH_GUIDED_UNITS.find(u => u.unit === (nextStep ? nextStep.unit : 1)) || QCOACH_GUIDED_UNITS[0];
+      const mileId = unitObj.lessonIds[unitObj.lessonIds.length - 1];
+      const mileItem = findDrillById(mileId) || findDrillById('mile-1');
+      const warmItem = findDrillById('drill-wu-spider');
 
       const blocks = [
         {

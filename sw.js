@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v7-3-2-2-m3-2-1-2';
+const CACHE_NAME = 'qcoach-studio-v7-4-1-m4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,7 @@ const CORE_ASSETS = [
   './src/core/assessment-engine.js',
   './src/core/assessment-store.js',
   './src/core/assessment-runtime.js',
+  './src/core/personalised-practice.js',
   './src/instruments/registry.js',
   './src/instruments/ukulele.js',
   './src/instruments/guitar.js',

@@ -1,7 +1,7 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
-**Release:** v7.3.2.2-m3.2.1.2 (Milestone 3 — Music Assessment & Competency: Fast-Start Placement, Six-Instrument On-Device Audio Assessment, Guided vs Independent Provenance & Non-Blocking Progressive Mastery/Retention)
+**Release:** v7.4.1-m4 (Milestone 4 Candidate — Personalised Practice & Adaptive Learning: Weak-Spot Diagnosis, Explainable 10-Min Plan, Conservative Adaptive Difficulty, Read-Only Revision Scheduling & Metadata-Grounded Song-to-Skill Links)
 
 ---
 
@@ -32,14 +32,14 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 ## Project Layout
 
 - `index.html` — Application shell, unified Learn workspace, Stage/Songbook/Tuner views, first-run onboarding modal, and Settings drawer.
-- `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components`, `onboarding`, `dashboard`, `progress-migration`, `plan-catalogue`, `entitlements`, `billing-boundary`, `cloud-sync`).
+- `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components`, `onboarding`, `dashboard`, `progress-migration`, `plan-catalogue`, `entitlements`, `billing-boundary`, `cloud-sync`, `assessment-*`, `personalised-practice`).
 - `src/instruments/` — Instrument registry (`registry.js`), six dedicated instrument modules (`ukulele.js`, `guitar.js`, `piano.js`, `bass.js`, `harmonica.js`, `harmonium.js`), and registration entrypoint (`index.js`).
 - `src/app/bootstrap.js` — Application shell startup verification and service worker registration.
 - `packs/` — Six instrument syllabi (`syllabus*.json`), six song packs, and `manifest.json`.
-- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-3-2-2-m3-2-1-2`) and six-instrument web app manifest.
+- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-4-1-m4`) and six-instrument web app manifest.
 - `supabase/` — Canonical M0/M2 database schema, historical migrations (untouched in M2.3), pgTAP security tests, and migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
 - `tests/` — Automated M0 (`m0_app_regression.test.js`), M1 (`m1_architecture_and_instruments.test.js`), M2 (`m2_ux_migration_and_entitlements.test.js`), M2 remediation (`m2_remediation_integration.test.js`, `m2_final_remediation_v722.test.js`), and M2.3 (`m2_3_unified_learn_and_onboarding.test.js`) test suites.
-- `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` & `docs/M2_ARCHITECTURE_AND_CONTRACTS.md` — Architecture maps and data contracts.
+- `docs/M1_ARCHITECTURE_AND_CONTRACTS.md` & `docs/M2_ARCHITECTURE_AND_CONTRACTS.md`, `docs/M3_ARCHITECTURE_AND_CONTRACTS.md`, & `docs/M4_ARCHITECTURE_AND_CONTRACTS.md` — Architecture maps and data contracts.
 
 ---
 
