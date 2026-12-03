@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v7-5-5-m5';
+const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,11 @@ const CORE_ASSETS = [
   './src/instruments/harmonica.js',
   './src/instruments/harmonium.js',
   './src/instruments/index.js',
+  './src/stage/activity-descriptor.js',
+  './src/stage/instrument-renderers.js',
+  './src/stage/activity-registry.js',
+  './src/stage/stage-shell.js',
+  './src/stage/stage-dom-adapter.js',
   './src/app/bootstrap.js',
   './packs/manifest.json',
   './packs/syllabus.json',
@@ -58,7 +63,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))));
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME && k.startsWith('qcoach-studio-')).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 
