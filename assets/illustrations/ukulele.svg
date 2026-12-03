@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Ukulele illustration">
+  <defs>
+    <radialGradient id="ukeHalo" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFD479" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#F5B031" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D9821E" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+  <circle cx="88" cy="88" r="64" fill="url(#ukeHalo)"/>
+  <!-- Ukulele neck & headstock -->
+  <g stroke="#2C1A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="81" y="18" width="18" height="22" rx="4" fill="#6E3F22"/>
+    <circle cx="77" cy="24" r="3" fill="#F7D89C"/>
+    <circle cx="77" cy="33" r="3" fill="#F7D89C"/>
+    <circle cx="103" cy="24" r="3" fill="#F7D89C"/>
+    <circle cx="103" cy="33" r="3" fill="#F7D89C"/>
+    <rect x="84" y="40" width="12" height="54" fill="#8C532C"/>
+    <!-- Frets -->
+    <line x1="84" y1="50" x2="96" y2="50" stroke="#F7E4C3" stroke-width="1.4"/>
+    <line x1="84" y1="60" x2="96" y2="60" stroke="#F7E4C3" stroke-width="1.4"/>
+    <line x1="84" y1="70" x2="96" y2="70" stroke="#F7E4C3" stroke-width="1.4"/>
+    <line x1="84" y1="80" x2="96" y2="80" stroke="#F7E4C3" stroke-width="1.4"/>
+    <!-- Body (classic figure-8 concert ukulele) -->
+    <path d="M90 88 C74 88 64 98 66 112 C67 118 71 122 72 126 C63 133 58 144 63 155 C68 166 80 170 90 170 C100 170 112 166 117 155 C122 144 117 133 108 126 C109 122 113 118 114 112 C116 98 106 88 90 88 Z" fill="#C47B3E"/>
+    <path d="M90 93 C77 93 69 101 71 112 C72 118 75 121 76 125 C68 131 64 142 68 152 C72 161 82 165 90 165 C98 165 108 161 112 152 C116 142 112 131 104 125 C105 121 108 118 109 112 C111 101 103 93 90 93 Z" fill="#D99152" stroke="none"/>
+    <!-- Soundhole + rosette -->
+    <circle cx="90" cy="118" r="13.5" fill="none" stroke="#FFF1D6" stroke-width="2"/>
+    <circle cx="90" cy="118" r="10.5" fill="#3B2113"/>
+    <!-- Bridge -->
+    <rect x="76" y="144" width="28" height="6.5" rx="2.5" fill="#4A2816"/>
+    <!-- 4 Strings -->
+    <line x1="86.5" y1="24" x2="84" y2="145" stroke="#FFF7E6" stroke-width="1.1"/>
+    <line x1="89" y1="24" x2="88" y2="145" stroke="#FFF7E6" stroke-width="1.1"/>
+    <line x1="91.5" y1="24" x2="92" y2="145" stroke="#FFF7E6" stroke-width="1.1"/>
+    <line x1="94" y1="24" x2="96" y2="145" stroke="#FFF7E6" stroke-width="1.1"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Piano illustration">
+  <defs>
+    <radialGradient id="pnoHalo" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFD479" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#F5B031" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D9821E" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+  <circle cx="88" cy="88" r="64" fill="url(#pnoHalo)"/>
+  <g stroke="#2C1A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Upright Piano Cabinet -->
+    <rect x="28" y="42" width="124" height="96" rx="10" fill="#5A331C"/>
+    <rect x="34" y="48" width="112" height="36" rx="5" fill="#7A482A"/>
+    <!-- Music desk & sheet -->
+    <rect x="66" y="53" width="48" height="26" rx="3" fill="#FFF6E6" stroke="#2C1A10" stroke-width="1.8"/>
+    <line x1="74" y1="61" x2="106" y2="61" stroke="#8C532C" stroke-width="1.4"/>
+    <line x1="74" y1="67" x2="106" y2="67" stroke="#8C532C" stroke-width="1.4"/>
+    <line x1="74" y1="73" x2="98" y2="73" stroke="#8C532C" stroke-width="1.4"/>
+    <!-- White Keys -->
+    <rect x="34" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="50" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="66" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="82" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="98" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="114" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <rect x="130" y="88" width="16" height="44" rx="2" fill="#FFFDF8"/>
+    <!-- Black Keys (C#, D#, F#, G#, A#) -->
+    <rect x="44" y="88" width="11" height="27" rx="2" fill="#2A1810"/>
+    <rect x="61" y="88" width="11" height="27" rx="2" fill="#2A1810"/>
+    <rect x="92" y="88" width="11" height="27" rx="2" fill="#2A1810"/>
+    <rect x="109" y="88" width="11" height="27" rx="2" fill="#2A1810"/>
+    <rect x="125" y="88" width="11" height="27" rx="2" fill="#2A1810"/>
+    <!-- Pedals -->
+    <rect x="74" y="142" width="8" height="10" rx="2" fill="#F5B031"/>
+    <rect x="86" y="142" width="8" height="10" rx="2" fill="#F5B031"/>
+    <rect x="98" y="142" width="8" height="10" rx="2" fill="#F5B031"/>
+  </g>
+</svg>

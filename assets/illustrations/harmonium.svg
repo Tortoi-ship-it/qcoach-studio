@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Harmonium illustration">
+  <defs>
+    <radialGradient id="hrmHalo" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFD479" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#F5B031" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D9821E" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+  <circle cx="88" cy="88" r="64" fill="url(#hrmHalo)"/>
+  <g stroke="#2C1A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bellows accordion folds behind cabinet -->
+    <path d="M36 46 L144 46 L140 62 L40 62 Z" fill="#C97E3B"/>
+    <line x1="42" y1="54" x2="138" y2="54" stroke="#4A2511" stroke-width="1.8"/>
+    <!-- Main Teakwood Harmonium Box -->
+    <rect x="26" y="60" width="128" height="78" rx="9" fill="#7D421F"/>
+    <rect x="32" y="66" width="116" height="22" rx="4" fill="#5E3015"/>
+    <!-- Brass air stops / drone knobs -->
+    <circle cx="48" cy="77" r="4.5" fill="#F5B841"/>
+    <circle cx="66" cy="77" r="4.5" fill="#F5B841"/>
+    <circle cx="84" cy="77" r="4.5" fill="#F5B841"/>
+    <circle cx="102" cy="77" r="4.5" fill="#F5B841"/>
+    <circle cx="120" cy="77" r="4.5" fill="#F5B841"/>
+    <circle cx="136" cy="77" r="4.5" fill="#F5B841"/>
+    <!-- Harmonium Keys -->
+    <rect x="32" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="48.5" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="65" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="81.5" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="98" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="114.5" y="92" width="16.5" height="38" rx="2" fill="#FFF9EC"/>
+    <rect x="131" y="92" width="17" height="38" rx="2" fill="#FFF9EC"/>
+    <!-- Black Keys -->
+    <rect x="43" y="92" width="10.5" height="23" rx="2" fill="#2A160B"/>
+    <rect x="60" y="92" width="10.5" height="23" rx="2" fill="#2A160B"/>
+    <rect x="92" y="92" width="10.5" height="23" rx="2" fill="#2A160B"/>
+    <rect x="109" y="92" width="10.5" height="23" rx="2" fill="#2A160B"/>
+    <rect x="125" y="92" width="10.5" height="23" rx="2" fill="#2A160B"/>
+    <!-- Side brass handle accent -->
+    <path d="M22 92 L26 92 L26 112 L22 112 C19 112 19 92 22 92 Z" fill="#F5B841"/>
+    <path d="M158 92 L154 92 L154 112 L158 112 C161 112 161 92 158 92 Z" fill="#F5B841"/>
+  </g>
+</svg>

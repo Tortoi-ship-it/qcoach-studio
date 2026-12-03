@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Bass illustration">
+  <defs>
+    <radialGradient id="bassHalo" cx="45%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FFD479" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#F5B031" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#D9821E" stop-opacity="0.2"/>
+    </radialGradient>
+  </defs>
+  <circle cx="88" cy="88" r="64" fill="url(#bassHalo)"/>
+  <g stroke="#2C1A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-18 90 96)">
+    <!-- Long-scale Bass Headstock (4 inline tuners) -->
+    <path d="M82 8 L99 8 L101 30 L82 32 Z" fill="#6E3F22"/>
+    <circle cx="77" cy="12" r="3.2" fill="#F7D89C"/>
+    <circle cx="77" cy="18" r="3.2" fill="#F7D89C"/>
+    <circle cx="77" cy="24" r="3.2" fill="#F7D89C"/>
+    <circle cx="77" cy="30" r="3.2" fill="#F7D89C"/>
+    <!-- Long Bass Neck -->
+    <rect x="84" y="32" width="12" height="68" fill="#8C532C"/>
+    <line x1="84" y1="44" x2="96" y2="44" stroke="#F7E4C3" stroke-width="1.3"/>
+    <line x1="84" y1="56" x2="96" y2="56" stroke="#F7E4C3" stroke-width="1.3"/>
+    <line x1="84" y1="68" x2="96" y2="68" stroke="#F7E4C3" stroke-width="1.3"/>
+    <line x1="84" y1="80" x2="96" y2="80" stroke="#F7E4C3" stroke-width="1.3"/>
+    <line x1="84" y1="92" x2="96" y2="92" stroke="#F7E4C3" stroke-width="1.3"/>
+    <!-- Offset Double-Cutaway Electric Bass Body -->
+    <path d="M84 96 C74 88 64 93 66 108 C67 118 60 128 58 142 C56 158 70 172 90 172 C110 172 124 158 122 140 C120 128 112 122 114 110 C116 98 106 94 96 102 Z" fill="#9E4A24"/>
+    <!-- Pickguard -->
+    <path d="M74 114 C68 130 72 152 90 156 C105 156 112 142 108 126 C103 120 96 116 96 110 Z" fill="#F5E4C8" stroke="#2C1A10" stroke-width="1.8"/>
+    <!-- Split-coil Pickup -->
+    <rect x="78" y="122" width="24" height="9" rx="2.5" fill="#2C1A10"/>
+    <!-- Bridge -->
+    <rect x="76" y="148" width="28" height="8" rx="2" fill="#D9C3A3"/>
+    <!-- Knobs -->
+    <circle cx="105" cy="144" r="3.2" fill="#2C1A10"/>
+    <circle cx="102" cy="153" r="3.2" fill="#2C1A10"/>
+    <!-- 4 Thick Bass Strings -->
+    <line x1="86" y1="14" x2="84" y2="150" stroke="#FFF7E6" stroke-width="1.5"/>
+    <line x1="88.7" y1="18" x2="88" y2="150" stroke="#FFF7E6" stroke-width="1.3"/>
+    <line x1="91.3" y1="24" x2="92" y2="150" stroke="#FFF7E6" stroke-width="1.15"/>
+    <line x1="94" y1="29" x2="96" y2="150" stroke="#FFF7E6" stroke-width="1.0"/>
+  </g>
+</svg>
