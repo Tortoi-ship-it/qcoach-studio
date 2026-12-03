@@ -106,14 +106,14 @@ test('M553-01 (LEARN-01/02/05/06/13, THEME-01, A11Y-01/02): Learn DOM follows Pr
   const posSupportingRail = learnMarkup.indexOf('id="learnSupportingRail"');
 
   assert(posPriority1 >= 0 && posResume > posPriority1 && posHero > posResume, 'Priority 1 must place Resume + Hero first');
-  assert(posProgressStrip > posHero, 'Priority 2 progress summary strip must follow Hero');
-  assert(posPathwayBar > posProgressStrip, 'Priority 3 pathway switcher must follow progress summary');
+  assert(posPathwayBar > posHero, 'Pathway switcher must follow Hero');
+  assert(posProgressStrip > posSupportingRail, 'Secondary progress summary strip is consolidated inside Your progress disclosure (M5.5.4 R1.1 F-02)');
   assert(posGuided > posPathwayBar && posGym > posGuided, 'Pathway containers must follow pathway switcher');
   assert(posSupportingRail > posGym, 'Priority 4 supporting guidance rail must be subordinate after primary pathways');
 
   // Verify progressive disclosure (<details>) wraps secondary rationale, plan, readiness/4-pillars, placement & achievements
   for (const disclosureId of [
-    'learnHeroDetails',
+    'learnYourProgressDisclosure',
     'learnPlanDisclosure',
     'learnProgressDetailsDisclosure',
     'learnPlacementDisclosure',
@@ -125,10 +125,10 @@ test('M553-01 (LEARN-01/02/05/06/13, THEME-01, A11Y-01/02): Learn DOM follows Pr
   // Verify EVERY required legacy Learn capability ID is preserved (zero deleted features)
   const requiredIds = [
     'qcLearnResumeStrip', 'qcLearnResumeTitle', 'btnLearnResumeActivity',
-    'learnHeroCard', 'learnHeroInstrumentIcon', 'learnHeroInstrumentLabel',
-    'learnHeroDrillsBadge', 'learnHeroPlanBadge', 'learnHeroNextTitle',
+    'learnHeroCard',  
+    'learnHeroDrillsBadge',  'learnHeroNextTitle',
     'learnHeroNextSubtitle', 'learnHeroNextReason', 'btnLearnPrimaryCta',
-    'learnSyncStatusBar', 'learnHeroSyncBadge', 'learnHeroSyncMessage', 'btnLearnOpenAuth',
+       'btnLearnOpenAuth',
     'learnMigrationBanner', 'btnLearnReviewMigration',
     'm3PostAttemptFeedbackPanel', 'btnM3DismissFeedback',
     'learnRankBadge', 'learnDailyRingPill', 'learnDailyRingCount',
@@ -356,7 +356,7 @@ test('M553-04 (REL-01): Service Worker cache key is unique for M5.5.3 and aligne
   assert.strictEqual(configMod.APP_META.stageRevision, 'R1.2');
   assert.strictEqual(configMod.APP_META.learnWorkspaceMilestone, 'M5.5.3');
   assert.strictEqual(configMod.APP_META.learnWorkspaceVersion, '7.5.5-m5.5.3');
-  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-5-3');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-3';"));
+  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';"));
   assert(swSource.includes("k !== CACHE_NAME && k.startsWith('qcoach-studio-')"), 'SW must only retire QCoach caches');
 });

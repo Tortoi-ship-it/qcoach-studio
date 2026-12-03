@@ -101,8 +101,9 @@ test('R11-CTA-01/02/03: Duplicate green Continue CTA is suppressed when Guided P
   assert(!renderedHtml.includes('bg-emerald-500'), 'High-emphasis green CTA class must not appear in Guided Path header');
   // Lesson tile inside stepsHtml MUST remain present and bound to data-guided-id
   assert(renderedHtml.includes(`data-guided-id="${targetId}"`), 'Active Guided Path lesson tile must remain present and actionable');
-  // Unit test-out button remains preserved
-  assert(renderedHtml.includes('unit-testout-btn'), 'Unit test-out button must remain available');
+  // M5.5.4 R1.1 F-02: Jump-grade test-out button removed from primary unit header, preserved in collapsed Your progress roadmap
+  assert(!renderedHtml.includes('Jump to Grade'), 'Primary unit header must not show competing Jump to Grade button');
+  assert(html.includes('unit-testout-btn'), 'Unit test-out button must remain available inside collapsed roadmap');
 });
 
 test('R11-CTA-04: Non-drill canonical hero target keeps Guided Path action visually subordinate (never a competing green hero CTA)', () => {

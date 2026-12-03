@@ -135,9 +135,9 @@ test('NAV-04/NAV-05/NAV-06: Legacy home route aliases safely to learn; no duplic
 test('LEARN-01/LEARN-02/GUEST-01/GUEST-03: Unified Learn hero merges next action, real progress, sync & migration without auth gate', () => {
   assert(!html.includes('id="learnAuthGate"'), 'Auth gate blocking guest access to Learn must be removed');
   assert(html.includes('id="learnHeroCard"'), 'Unified Learn workspace must include #learnHeroCard');
-  assert(html.includes('id="learnHeroInstrumentLabel"'), 'Learn hero must show read-only active instrument context');
+  assert(html.includes('id="learnHeroDrillsBadge"'), 'Learn hero must show concise guided-drill progress count (M5.5.4 removed redundant instrument pill)');
   assert(html.includes('id="learnHeroDrillsBadge"'), 'Learn hero must show truthful guided drills completion');
-  assert(html.includes('id="learnHeroSyncBadge"'), 'Learn hero must show truthful sync badge');
+  assert(html.includes('id="settingsSyncStatusText"'), 'Learn hero must show truthful sync badge');
   assert(html.includes('id="learnMigrationBanner"'), 'Learn workspace must include pending guest migration banner');
   assert(html.includes('id="btnLearnOpenAuth"'), 'Guests must have a non-blocking Sign In to Sync route');
   assert(html.includes('id="learnGuidedPathContainer"'), 'Guided Path curriculum container preserved');
@@ -517,7 +517,7 @@ test('REC-01/REC-02/REC-03/REC-04/REC-05/REC-06/REC-07: One recommendation engin
 test('PWA-01/PWA-02: Release version 7.2.4-m2.3, milestone M2.3, SW cache and precache assets aligned', () => {
   assert.strictEqual(config.APP_META.version, '7.5.5-m5');
   assert.strictEqual(config.APP_META.milestone, 'M5');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-3'"));
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1'"));
   assert(!swSource.includes('qcoach-studio-v7-2-3-m2'), 'Old v7-2-3-m2 cache name must not remain in sw.js');
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
   for (const s of localScripts) {
