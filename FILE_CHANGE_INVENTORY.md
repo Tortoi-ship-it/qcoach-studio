@@ -1,62 +1,40 @@
-# QCoach Studio — M2 Final Data-Integrity File Change Inventory (`v7.2.3-m2`)
+> **HISTORICAL RECORD ONLY (M5.5.1 R1.1):** This file is retained as the historical root change inventory from the accepted `M5.5.1 R1.1` design-system milestone and does **not** represent the current `M5.5.3 R1.1` source delta.  
+> For the current `M5.5.3 R1.1` source delta reconciled against the initial `M5.5.3` return, see **`M5_5_3_R1_1_CHANGE_INVENTORY.md`**.
 
-- **Total Files in Replacement ZIP (`qcoach_studio_v7_2_3_m2_data_integrity.zip`):** 80
+# QCoach Studio — Root File Change Inventory (`M5.5.1 R1.1` / `7.5.5-m5.5.1-r1.1`)
 
-## Comparison vs. Approved M1 Baseline (`qcoach_studio_v7_1_0_m1_final.zip`, 62 files)
-- **M1 Baseline SHA-256:** `295ea537bd6c12a69b70d075bb921859391569f2b2d53407d5b0a9de7dc0b5f4`
-- **Added:** 18
-- **Modified:** 9
-- **Unchanged (byte-identical to M1):** 53
-- **Removed:** 0
+**Date:** 03 December 2026  
+**Original Authorised Baseline:** `06_SOURCE_BASELINE/QCoach_Studio_v7.5.5_M5_v1.6_corrected_test_baseline.zip` (`947fbaf9e108aa4af76a137a3273a5f8af201ee47379dd33fd18d624edd83c73`)  
+**Authorised R1 Input:** `QCoach_Studio_v7.5.5_M5.5.1_R1_Design_System_Foundation.zip` (`d82c2a31f98202666b1040e739fbbdb72e355fe4b8ccb25ac80bd3c17abee566`)
 
-### Added vs. M1 (18)
-- `CHECKSUMS_SHA256.txt`
-- `FILE_CHANGE_INVENTORY.md`
-- `M2_IMPLEMENTATION_REPORT.md`
-- `M2_REMEDIATION_REPORT.md`
-- `docs/M2_ARCHITECTURE_AND_CONTRACTS.md`
-- `src/core/billing-boundary.js`
-- `src/core/cloud-sync.js`
-- `src/core/dashboard.js`
-- `src/core/entitlements.js`
-- `src/core/onboarding.js`
-- `src/core/plan-catalogue.js`
-- `src/core/progress-migration.js`
-- `supabase/functions/entitlements/index.ts`
-- `supabase/migrations/20261201180000_m2_progress_and_entitlements.sql`
-- `supabase/tests/m2_progress_and_entitlements.pgtap.sql`
-- `tests/m2_final_remediation_v722.test.js`
-- `tests/m2_remediation_integration.test.js`
-- `tests/m2_ux_migration_and_entitlements.test.js`
+For the full R1.1 per-requirement table, see `M5_5_1_R1_1_CHANGE_INVENTORY.md`.
 
-### Modified vs. M1 (9)
-- `README.md`
-- `index.html`
-- `src/app/bootstrap.js`
-- `src/core/config.js`
-- `src/core/contracts.js`
-- `src/core/navigation.js`
-- `supabase/MIGRATION_INSTRUCTIONS.md`
-- `sw.js`
-- `tests/m1_architecture_and_instruments.test.js`
+## Modified in M5.5.1 R1.1 (vs. Authorised R1 Input)
+- `src/core/ui-components.js` — Runtime: Fixed `R1-08` in `handleAuthIdentityChange()` so a valid same-UID pending preference takes precedence over stale remote metadata, clears pending only after explicit same-UID equality verification or acknowledged serialized-queue upload, and discards stale hydrations on newer intents.
+- `src/core/config.js` — Runtime: Updated `APP_META.designSystemVersion` to `'7.5.5-m5.5.1-r1.1'`.
+- `tests/m5_5_1_r1_corrective_regression.test.js` — Test: Added deterministic barrier tests `R1-T12`, `R1-T13`, and `R1-T14`.
+- `README.md` — Docs: Updated release tag line to `7.5.5-m5.5.1-r1.1` (preserving `NOT AUTHORISED`).
+- `FILE_CHANGE_INVENTORY.md` — Docs: Updated root inventory for M5.5.1 R1.1.
+- `CHECKSUMS_SHA256.txt` — Manifest: Regenerated SHA-256 checksums for every delivered file except itself.
 
-### Removed vs. M1 (0)
-*(None)*
+## Added in M5.5.1 R1.1
+- `M5_5_1_R1_1_IMPLEMENTATION_REPORT.md`
+- `M5_5_1_R1_1_ACCEPTANCE_MATRIX.md`
+- `M5_5_1_R1_1_ACCEPTANCE_TRACEABILITY.md`
+- `M5_5_1_R1_1_CHANGE_INVENTORY.md`
+- `M5_5_1_R1_1_KNOWN_LIMITATIONS.md`
+- `M5_5_1_R1_1_QA_AND_TEST_REPORT.md`
+- `M5_5_1_R1_1_RAW_TEST_LOG.txt`
+- `M5_5_1_R1_1_RELEASE_MANIFEST.md`
+- `M5_5_1_R1_1_SECURITY_DATA_INTEGRITY_REPORT.md`
 
-## Comparison vs. Previous M2 Remediation (`qcoach_studio_v7_2_2_m2_final_remediation.zip`, 80 files)
-- **Previous M2 v7.2.2 SHA-256:** `cefee1bfa86c6b8cd9f44683c78eacf870f1a5c09e0b05c657029acf5422ddfe`
-- **Added:** 0
-- **Modified:** 9
-- **Unchanged:** 71
-- **Removed:** 0
+## Inherited Unchanged from M5.5.1 / R1
+- `index.html`, `sw.js`, `src/app/bootstrap.js`, `tests/m5_5_1_design_system_and_theme_foundation.test.js`, `M5_5_1_*.md`, `M5_5_1_R1_*.md`, `M5_5_1_*RAW_TEST_LOG.txt`, and `06_SOURCE_BASELINE/QCoach_Studio_v7.5.5_M5_v1.6_corrected_test_baseline.zip`.
 
-### Modified vs. v7.2.2 (9)
-- `CHECKSUMS_SHA256.txt`
-- `FILE_CHANGE_INVENTORY.md`
-- `M2_REMEDIATION_REPORT.md`
-- `README.md`
-- `src/core/cloud-sync.js`
-- `src/core/config.js`
-- `sw.js`
-- `tests/m2_final_remediation_v722.test.js`
-- `tests/m2_ux_migration_and_entitlements.test.js`
+## Protected Boundaries Confirmed Unchanged (vs. M5 v1.6 Baseline)
+- `supabase/` (all SQL schemas, migrations, RLS, pgTAP, Edge Functions): **0 changes**
+- `packs/`: **0 changes**
+- `src/instruments/*`: **0 changes**
+- `src/core/cloud-sync.js`, `src/core/onboarding.js`, `src/core/assessment-*.js`, `src/core/achievement-*.js`, `src/core/personalised-practice.js`, `src/core/entitlements.js`: **0 changes**
+- `.github/`: **0 changes**
+- Deleted files: **0**
