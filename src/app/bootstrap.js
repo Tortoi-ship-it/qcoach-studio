@@ -38,6 +38,10 @@
       'assessmentEngine',
       'assessmentStore',
       'assessmentRuntime',
+      'achievementCatalogue',
+      'achievementEngine',
+      'achievementStore',
+      'achievementUi',
       'instruments'
     ];
 

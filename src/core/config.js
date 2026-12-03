@@ -13,11 +13,11 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
-    version: '7.4.1-m4',
-    releaseId: '7.4.1-m4',
+    version: '7.5.5-m5',
+    releaseId: '7.5.5-m5',
     baselineReleaseId: '7.2.4-m2.3-R1.1',
-    previousWorkingReleaseId: '7.3.2.2-m3.2.1.2',
-    milestone: 'M4',
+    previousWorkingReleaseId: '7.4.1-m4',
+    milestone: 'M5',
     arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
@@ -56,7 +56,10 @@
     // M3 versioned assessment storage suffixes (account- and instrument-scoped)
     assessmentSuffix: 'assessment_v1',
     assessmentQueueSuffix: 'assessment_queue_v1',
-    transferableKnowledgeSuffix: 'transfer_v1'
+    transferableKnowledgeSuffix: 'transfer_v1',
+    // M5 versioned achievement storage prefixes
+    m5GuestPrefix: 'qcoach_m5_guest_',
+    m5AccountPrefix: 'qcoach_m5_acct_'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({
