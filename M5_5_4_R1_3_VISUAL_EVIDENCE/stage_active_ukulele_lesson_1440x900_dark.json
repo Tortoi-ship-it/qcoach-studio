@@ -1,0 +1,38 @@
+{
+  "appUrl": "https://qcoach.localtest:34069/index.html",
+  "origin": "https://qcoach.localtest:34069",
+  "isSecureContext": true,
+  "selectedInstrument": "ukulele",
+  "shellStatus": "active",
+  "activityDescriptorId": "guided-lesson:ukulele:drill-ch-c",
+  "rendererKey": "ukulele:guided-lesson",
+  "sessionTokenPresent": true,
+  "lastError": null,
+  "fallbackVisible": false,
+  "stageLessonGoalBannerVisible": false,
+  "qcStageShellTitle": {
+    "visible": true,
+    "text": "C Major Mastery"
+  },
+  "stageSongContextMeta": {
+    "visible": true,
+    "headerSongTitleVisible": false,
+    "barCurrent": "1",
+    "barTotal": "8",
+    "barText": "Bar 1/8"
+  },
+  "activeSectionBadge": {
+    "inDom": true,
+    "visible": false,
+    "text": "",
+    "ariaLabel": null,
+    "ariaHidden": "true"
+  },
+  "horizontalOverflow": false,
+  "hasMicUnavailableWarning": false,
+  "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "viewport": "1440x900",
+  "theme": "dark",
+  "consoleErrors": [],
+  "screenshotFilename": "stage_active_ukulele_lesson_1440x900_dark.png"
+}

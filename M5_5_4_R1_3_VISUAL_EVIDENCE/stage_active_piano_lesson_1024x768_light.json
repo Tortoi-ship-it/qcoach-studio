@@ -1,0 +1,38 @@
+{
+  "appUrl": "https://qcoach.localtest:34069/index.html",
+  "origin": "https://qcoach.localtest:34069",
+  "isSecureContext": true,
+  "selectedInstrument": "piano",
+  "shellStatus": "active",
+  "activityDescriptorId": "guided-lesson:piano:drill-sc-cmaj",
+  "rendererKey": "piano:guided-lesson",
+  "sessionTokenPresent": true,
+  "lastError": null,
+  "fallbackVisible": false,
+  "stageLessonGoalBannerVisible": false,
+  "qcStageShellTitle": {
+    "visible": true,
+    "text": "C Major Scale (C4\u2013C5 Thumb-Under)"
+  },
+  "stageSongContextMeta": {
+    "visible": true,
+    "headerSongTitleVisible": false,
+    "barCurrent": "1",
+    "barTotal": "8",
+    "barText": "Bar 1/8"
+  },
+  "activeSectionBadge": {
+    "inDom": true,
+    "visible": false,
+    "text": "",
+    "ariaLabel": null,
+    "ariaHidden": "true"
+  },
+  "horizontalOverflow": false,
+  "hasMicUnavailableWarning": false,
+  "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "viewport": "1024x768",
+  "theme": "light",
+  "consoleErrors": [],
+  "screenshotFilename": "stage_active_piano_lesson_1024x768_light.png"
+}

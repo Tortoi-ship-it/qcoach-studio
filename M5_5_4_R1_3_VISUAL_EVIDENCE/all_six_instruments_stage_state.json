@@ -1,0 +1,232 @@
+{
+  "origin": "https://qcoach.localtest:34069",
+  "isSecureContext": true,
+  "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "allSixInstrumentsStageState": [
+    {
+      "instrumentId": "ukulele",
+      "status": "active",
+      "activityId": "guided-lesson:ukulele:drill-ch-c",
+      "rendererKey": "ukulele:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "C Major Mastery",
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": ""
+    },
+    {
+      "instrumentId": "guitar",
+      "status": "active",
+      "activityId": "song-practice:guitar:song-where-can-i-go-001",
+      "rendererKey": "guitar:song-practice",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "Where Can I Go",
+      "activeSectionBadgeVisible": true,
+      "activeSectionBadgeText": "Chorus 1"
+    },
+    {
+      "instrumentId": "piano",
+      "status": "active",
+      "activityId": "guided-lesson:piano:drill-sc-cmaj",
+      "rendererKey": "piano:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "C Major Scale (C4\u2013C5 Thumb-Under)",
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": ""
+    },
+    {
+      "instrumentId": "bass",
+      "status": "active",
+      "activityId": "guided-lesson:bass:drill-ch-c",
+      "rendererKey": "bass:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "C Root & Fifth Mastery (A:3 / D:5)",
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": ""
+    },
+    {
+      "instrumentId": "harmonica",
+      "status": "active",
+      "activityId": "guided-lesson:harmonica:drill-ch-c",
+      "rendererKey": "harmonica:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "C Major Blow Chord (+4+5+6)",
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": ""
+    },
+    {
+      "instrumentId": "harmonium",
+      "status": "active",
+      "activityId": "guided-lesson:harmonium:drill-sc-cmaj",
+      "rendererKey": "harmonium:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "shellTitle": "Bilawal Thaat / Sargam Scale (Sa\u2013Re\u2013Ga\u2013Ma\u2013Pa\u2013Dha\u2013Ni\u2013Sa)",
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": ""
+    }
+  ],
+  "invalidDescriptorNegativePath": {
+    "playOk": false,
+    "status": "error",
+    "fallbackVisible": true
+  },
+  "screenshots": [
+    {
+      "appUrl": "https://qcoach.localtest:34069/index.html",
+      "origin": "https://qcoach.localtest:34069",
+      "isSecureContext": true,
+      "selectedInstrument": "ukulele",
+      "shellStatus": "active",
+      "activityDescriptorId": "guided-lesson:ukulele:drill-ch-c",
+      "rendererKey": "ukulele:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "fallbackVisible": false,
+      "stageLessonGoalBannerVisible": false,
+      "qcStageShellTitle": {
+        "visible": true,
+        "text": "C Major Mastery"
+      },
+      "stageSongContextMeta": {
+        "visible": true,
+        "headerSongTitleVisible": false,
+        "barCurrent": "1",
+        "barTotal": "8",
+        "barText": "Bar 1/8"
+      },
+      "activeSectionBadge": {
+        "inDom": true,
+        "visible": false,
+        "text": "",
+        "ariaLabel": null,
+        "ariaHidden": "true"
+      },
+      "horizontalOverflow": false,
+      "hasMicUnavailableWarning": false,
+      "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "consoleErrors": [],
+      "screenshotFilename": "stage_active_ukulele_lesson_1440x900_dark.png"
+    },
+    {
+      "appUrl": "https://qcoach.localtest:34069/index.html",
+      "origin": "https://qcoach.localtest:34069",
+      "isSecureContext": true,
+      "selectedInstrument": "ukulele",
+      "shellStatus": "active",
+      "activityDescriptorId": "skill-gym:ukulele:drill-tr-c-f",
+      "rendererKey": "ukulele:skill-gym",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "fallbackVisible": false,
+      "stageLessonGoalBannerVisible": false,
+      "qcStageShellTitle": {
+        "visible": true,
+        "text": "C \u2194 F Worship Switch"
+      },
+      "stageSongContextMeta": {
+        "visible": true,
+        "headerSongTitleVisible": false,
+        "barCurrent": "1",
+        "barTotal": "8",
+        "barText": "Bar 1/8"
+      },
+      "activeSectionBadge": {
+        "inDom": true,
+        "visible": false,
+        "text": "",
+        "ariaLabel": null,
+        "ariaHidden": "true"
+      },
+      "horizontalOverflow": false,
+      "hasMicUnavailableWarning": false,
+      "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+      "viewport": "1440x900",
+      "theme": "light",
+      "consoleErrors": [],
+      "screenshotFilename": "stage_active_weakspot_drill_1440x900_light.png"
+    },
+    {
+      "appUrl": "https://qcoach.localtest:34069/index.html",
+      "origin": "https://qcoach.localtest:34069",
+      "isSecureContext": true,
+      "selectedInstrument": "guitar",
+      "shellStatus": "active",
+      "activityDescriptorId": "song-practice:guitar:song-where-can-i-go-001",
+      "rendererKey": "guitar:song-practice",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "fallbackVisible": false,
+      "stageLessonGoalBannerVisible": false,
+      "qcStageShellTitle": {
+        "visible": true,
+        "text": "Where Can I Go"
+      },
+      "stageSongContextMeta": {
+        "visible": true,
+        "headerSongTitleVisible": false,
+        "barCurrent": "1",
+        "barTotal": "20",
+        "barText": "Bar 1/20"
+      },
+      "activeSectionBadge": {
+        "inDom": true,
+        "visible": true,
+        "text": "Chorus 1",
+        "ariaLabel": "Section: Chorus 1",
+        "ariaHidden": null
+      },
+      "horizontalOverflow": false,
+      "hasMicUnavailableWarning": false,
+      "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+      "viewport": "390x844",
+      "theme": "light",
+      "consoleErrors": [],
+      "screenshotFilename": "stage_active_guitar_song_390x844_light.png"
+    },
+    {
+      "appUrl": "https://qcoach.localtest:34069/index.html",
+      "origin": "https://qcoach.localtest:34069",
+      "isSecureContext": true,
+      "selectedInstrument": "piano",
+      "shellStatus": "active",
+      "activityDescriptorId": "guided-lesson:piano:drill-sc-cmaj",
+      "rendererKey": "piano:guided-lesson",
+      "sessionTokenPresent": true,
+      "lastError": null,
+      "fallbackVisible": false,
+      "stageLessonGoalBannerVisible": false,
+      "qcStageShellTitle": {
+        "visible": true,
+        "text": "C Major Scale (C4\u2013C5 Thumb-Under)"
+      },
+      "stageSongContextMeta": {
+        "visible": true,
+        "headerSongTitleVisible": false,
+        "barCurrent": "1",
+        "barTotal": "8",
+        "barText": "Bar 1/8"
+      },
+      "activeSectionBadge": {
+        "inDom": true,
+        "visible": false,
+        "text": "",
+        "ariaLabel": null,
+        "ariaHidden": "true"
+      },
+      "horizontalOverflow": false,
+      "hasMicUnavailableWarning": false,
+      "browserVersion": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+      "viewport": "1024x768",
+      "theme": "light",
+      "consoleErrors": [],
+      "screenshotFilename": "stage_active_piano_lesson_1024x768_light.png"
+    }
+  ]
+}
