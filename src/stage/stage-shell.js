@@ -194,10 +194,23 @@
         const instProf = rm ? rm.getInstrumentProfile(desc.instrumentId) : null;
         if (badgeEl) badgeEl.textContent = typeLabel;
         if (instEl) instEl.textContent = (instProf && instProf.shortName) || desc.instrumentId;
-        if (titleEl) titleEl.textContent = (desc.launchContext && desc.launchContext.title) || desc.sourceRef;
+        if (titleEl) {
+          const rawTitle = String((desc.launchContext && desc.launchContext.title) || desc.sourceRef || '').trim();
+          const cleanTitle = rawTitle.replace(/^(?:Weak\s*Spot\s*Fix|Guided\s*Lesson|Skill\s*Gym|Warm[-\s]*Up|Free\s*Practice|Coach)\s*[:\-–—]\s*/i, '').trim() || rawTitle;
+          titleEl.textContent = cleanTitle;
+        }
         if (surfaceMetaEl && instProf) {
           surfaceMetaEl.textContent = `${instProf.tuningSummary} · ${instProf.actionVerb}`;
         }
+      }
+
+      const actionsWrap = doc.getElementById('qcStageShellActions');
+      if (actionsWrap && actionsWrap.classList) {
+        const showCompletionActions = (
+          snap.status === SHELL_STATES.COMPLETION_READY ||
+          snap.status === SHELL_STATES.COMPLETED
+        );
+        actionsWrap.classList.toggle('hidden', !showCompletionActions);
       }
 
       if (statusEl) {

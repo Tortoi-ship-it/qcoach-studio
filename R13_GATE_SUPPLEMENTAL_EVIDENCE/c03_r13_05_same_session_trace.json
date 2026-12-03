@@ -1,0 +1,60 @@
+{
+  "runId": "vf-c01-20261203T141109Z-a0decd7b",
+  "evidenceLabel": "developer supplemental evidence submitted for independent architect review",
+  "r13GateStatus": "NOT ACCEPTED \u2014 supplemental evidence only; architect decides separately",
+  "samePageSameDomVerified": true,
+  "stepCount": 5,
+  "timestamp": "2026-12-03T14:11:14.505615+00:00",
+  "steps": [
+    {
+      "step": "step1_launch",
+      "title": "Where Can I Go",
+      "stageSongContextMeta": "Bar 1/20",
+      "visibleBarReadoutCount": 1,
+      "activeSectionBadgeVisible": true,
+      "activeSectionBadgeText": "Chorus 1",
+      "horizontalOverflow": false,
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step1_launch.png"
+    },
+    {
+      "step": "step2_bar_advance",
+      "title": "Where Can I Go",
+      "stageSongContextMeta": "Bar 2/20",
+      "visibleBarReadoutCount": 1,
+      "activeSectionBadgeVisible": true,
+      "activeSectionBadgeText": "Chorus 1",
+      "horizontalOverflow": false,
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step2_bar_advance.png"
+    },
+    {
+      "step": "step3_section_update",
+      "title": "Where Can I Go",
+      "stageSongContextMeta": "Bar 1/4",
+      "visibleBarReadoutCount": 1,
+      "activeSectionBadgeVisible": true,
+      "activeSectionBadgeText": "Verse 1",
+      "horizontalOverflow": false,
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step3_section_update.png"
+    },
+    {
+      "step": "step4_rerender",
+      "title": "Where Can I Go",
+      "stageSongContextMeta": "Bar 1/4",
+      "visibleBarReadoutCount": 1,
+      "activeSectionBadgeVisible": true,
+      "activeSectionBadgeText": "Verse 1",
+      "horizontalOverflow": false,
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step4_rerender.png"
+    },
+    {
+      "step": "step5_activity_switch",
+      "title": "C Major Mastery",
+      "stageSongContextMeta": "Bar 1/8",
+      "visibleBarReadoutCount": 1,
+      "activeSectionBadgeVisible": false,
+      "activeSectionBadgeText": "",
+      "horizontalOverflow": false,
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step5_activity_switch.png"
+    }
+  ]
+}

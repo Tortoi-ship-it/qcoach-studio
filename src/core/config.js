@@ -1,5 +1,5 @@
 /**
- * QCoach Studio — Core Configuration & Constants (M1.2 / M2 / M2.3 / M3)
+ * QCoach Studio — Core Configuration & Constants (M1.2 / M2 / M2.3 / M3 / M5.5.4 R1.1 / Visual Fidelity V1)
  * Centralizes non-secret application metadata, storage key conventions,
  * canonical six-instrument ordering, and public Supabase endpoint defaults.
  *
@@ -13,6 +13,8 @@
 
   const APP_META = Object.freeze({
     name: 'QCoach Studio',
+    displayName: 'QCoach',
+    displayVersion: '7.5.5',
     version: '7.5.5-m5',
     releaseId: '7.5.5-m5',
     baselineReleaseId: '7.2.4-m2.3-R1.1',
@@ -25,7 +27,11 @@
     stageRevision: 'R1.2',
     learnWorkspaceMilestone: 'M5.5.3',
     learnWorkspaceVersion: '7.5.5-m5.5.3',
-    serviceWorkerCacheName: 'qcoach-studio-v7-5-5-m5-5-3',
+    focusedUxMilestone: 'M5.5.4',
+    focusedUxRevision: 'R1.3',
+    focusedUxVersion: '7.5.5-m5.5.4-r1.3',
+    visualFidelityTaskId: 'QCOACH-VISUAL-FIDELITY-V1',
+    serviceWorkerCacheName: 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1',
     arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
@@ -73,7 +79,14 @@
     m5GuestPrefix: 'qcoach_m5_guest_',
     m5AccountPrefix: 'qcoach_m5_acct_',
     // M5.5.2 account- and instrument-scoped Stage resume suffix
-    stageResumeSuffix: 'stage_resume_v1'
+    stageResumeSuffix: 'stage_resume_v1',
+    // M5.5.4 guest-local and account-scoped coach modality keys
+    coachModalityGuest: 'qcoach_coach_modality_v1',
+    coachModalityAccountPrefix: 'qcoach_coach_modality_v1:user:',
+    // Visual Fidelity V1 client-local Songbook Favourites & Recent keys
+    songbookFavouritesGuest: 'qcoach_vf_songbook_guest_favourites_v1',
+    songbookRecentGuest: 'qcoach_vf_songbook_guest_recent_v1',
+    songbookAccountPrefix: 'qcoach_vf_songbook_acct_'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({

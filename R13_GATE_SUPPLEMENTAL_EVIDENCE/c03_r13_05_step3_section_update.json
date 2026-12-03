@@ -1,0 +1,44 @@
+{
+  "runId": "vf-c01-20261203T141109Z-a0decd7b",
+  "evidenceType": "developer supplemental evidence submitted for independent architect review",
+  "criterion": "C03 / R13-05",
+  "step": "step3_section_update",
+  "description": "Switch activeSectionIndex to 1 and verify #activeSectionBadge updates to distinct section",
+  "viewport": "390x844",
+  "theme": "dark",
+  "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step3_section_update.png",
+  "timestamp": "2026-12-03T14:11:13.796248+00:00",
+  "audit": {
+    "sessionToken": "vf-c01-20261203T141109Z-a0decd7b",
+    "domIdentityMatch": true,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "horizontalOverflow": false,
+    "title": {
+      "visible": true,
+      "innerText": "Where Can I Go",
+      "textContent": "Where Can I Go",
+      "whiteSpace": "normal",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "clientWidth": 106,
+      "scrollWidth": 106,
+      "clientHeight": 18,
+      "scrollHeight": 18,
+      "renderedLineCount": 1
+    },
+    "stageSongContextMeta": {
+      "visible": true,
+      "text": "Bar 1/4"
+    },
+    "visibleBarReadoutCount": 1,
+    "barReadoutMatches": [
+      "Bar 1/4"
+    ],
+    "activeSectionBadge": {
+      "visible": true,
+      "text": "Verse 1"
+    },
+    "clippingOrOverlap": []
+  }
+}

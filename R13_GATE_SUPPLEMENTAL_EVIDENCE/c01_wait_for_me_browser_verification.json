@@ -1,0 +1,47 @@
+{
+  "runId": "vf-c01-20261203T141109Z-a0decd7b",
+  "criterion": "C01",
+  "status": "PASS",
+  "timestamp": "2026-12-03T14:11:12.571206+00:00",
+  "results": {
+    "songId": "song-where-can-i-go-001",
+    "afterSelectCalls": 0,
+    "afterSelectRecent": 0,
+    "step1": {
+      "waitModeEnabled": true,
+      "origPressed": "true",
+      "dockPressed": "true",
+      "dockLabel": "Wait for Me \u00b7 On",
+      "callCount": 1,
+      "recentIds": [
+        "song-where-can-i-go-001"
+      ]
+    },
+    "step2": {
+      "waitModeEnabled": false,
+      "origPressed": "false",
+      "dockPressed": "false",
+      "dockLabel": "Wait for Me",
+      "callCount": 1
+    },
+    "step3": {
+      "waitModeEnabled": true,
+      "origPressed": "true",
+      "dockPressed": "true",
+      "dockLabel": "Wait for Me \u00b7 On",
+      "callCount": 2
+    },
+    "step4": {
+      "waitModeEnabled": false,
+      "origPressed": "false",
+      "dockPressed": "false",
+      "dockLabel": "Wait for Me",
+      "callCount": 2
+    },
+    "step5NonSongOn": {
+      "waitModeEnabled": true,
+      "callCount": 2
+    },
+    "afterRerenderCalls": 2
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "runId": "vf-c01-20261203T141109Z-a0decd7b",
+  "evidenceLabel": "developer supplemental evidence submitted for independent architect review",
+  "criterion": "C02 / R13-09",
+  "viewport": "390x844",
+  "theme": "bright",
+  "titleSourceString": "10,000 Reasons (Bless the Lord O My Soul) \u2014 Extended Congregation Arrangement",
+  "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c02_r13_09_long_title_390x844.png",
+  "timestamp": "2026-12-03T14:11:15.934704+00:00",
+  "audit": {
+    "sessionToken": "vf-c01-20261203T141109Z-a0decd7b",
+    "domIdentityMatch": true,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "horizontalOverflow": false,
+    "title": {
+      "visible": true,
+      "innerText": "10,000 Reasons (Bless the Lord O My Soul) \u2014 Extended Congregation Arrangement",
+      "textContent": "10,000 Reasons (Bless the Lord O My Soul) \u2014 Extended Congregation Arrangement",
+      "whiteSpace": "normal",
+      "textOverflow": "clip",
+      "overflow": "visible",
+      "clientWidth": 366,
+      "scrollWidth": 366,
+      "clientHeight": 35,
+      "scrollHeight": 35,
+      "renderedLineCount": 2
+    },
+    "stageSongContextMeta": {
+      "visible": true,
+      "text": "Bar 1/20"
+    },
+    "visibleBarReadoutCount": 1,
+    "barReadoutMatches": [
+      "Bar 1/20"
+    ],
+    "activeSectionBadge": {
+      "visible": true,
+      "text": "Chorus 1"
+    },
+    "clippingOrOverlap": []
+  }
+}
