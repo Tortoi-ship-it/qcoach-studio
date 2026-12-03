@@ -1,0 +1,20 @@
+# QCoach Studio — M5.5.3 R1.1 Acceptance Traceability Matrix
+
+| ID | Severity | Requirement | Code Location(s) | Test / Evidence File(s) | Status |
+|---|---|---|---|---|---|
+| `R11-CTA-01` | P1 | Learn hero remains sole visually dominant CTA when drill target equals active Guided Path next step | `index.html` (`renderLearnPathView`, `nextStepMatchesCanonicalHero`) | `tests/m5_5_3_r1_1_remediation_regression.test.js` (`R11-CTA-01/02/03`), `M5_5_3_R1_1_VISUAL_EVIDENCE/r11_desktop_1440x900_light.png` | **PASS** |
+| `R11-CTA-02` | P1 | Extra standalone green `Continue:` control not rendered for same activity | `index.html` (`guidedHeaderContinueHtml`) | `tests/m5_5_3_r1_1_remediation_regression.test.js` (`R11-CTA-01/02/03`), `r11_dom_evidence.json` (`duplicateContinueButtonCount: 0`) | **PASS** |
+| `R11-CTA-03` | P1 | Guided Path lesson tile remains present, operable & curriculum rules unchanged | `index.html` (`stepsHtml`) | `R11-CTA-01/02/03`, `r11_dom_evidence.json` (`activeLessonTilePresent: true`) | **PASS** |
+| `R11-CTA-04` | P1 | Non-drill canonical recommendation & Stage-resume states remain coherent; Guided Path control subordinate | `index.html` (`guidedHeaderContinueHtml`, `syncLearnResumeHeroPrecedence`) | `R11-CTA-04`, `M553-02`, `r11_resume_390x844_dark.png` | **PASS** |
+| `R11-A11Y-01` | P1 | `#m5LiveAnnouncer` exists outside entire default-closed achievements disclosure subtree | `index.html` (direct child of `<main>`) | `R11-A11Y-01/02` (balanced `<details>` parser), `r11_dom_evidence.json` (`insideAnyDetails: false`) | **PASS** |
+| `R11-A11Y-02` | P1 | Persistent region retains `sr-only`, `aria-live="polite"`, `aria-atomic="true"`, outside hidden/aria-hidden/inert | `index.html` (`<main>` -> `#m5LiveAnnouncer`) | `R11-A11Y-01/02`, `M5_5_3_R1_1_ACCESSIBILITY_REPORT.md`, `r11_dom_evidence.json` | **PASS** |
+| `R11-A11Y-03` | P1 | Newly unlocked achievement announced once to persistent region; duplicate render does not re-announce | `index.html` + untouched `src/core/achievement-ui.js` | `R11-A11Y-03/04`, `r11_achievements_closed_live_announcer_1440x900_light.png` | **PASS** |
+| `R11-A11Y-04` | P1 | Achievement catalogue, award keys, persistence, trust & dashboard rendering unchanged | `src/core/achievement-*` (untouched) | `M5_5_3_R1_1_CHANGE_INVENTORY.md` + all M5 suites + `r11_achievements_opened_1440x900_light.png` | **PASS** |
+| `R11-DOC-01` | P2 | Root README identifies M5.5.3 R1.1 and accurately describes Learn, Stage, version & SW cache | `README.md` | `R11-DOC-01/02/03` | **PASS** |
+| `R11-DOC-02` | P2 | README test counts match final raw test output; stale M5.5.2-as-current removed | `README.md` (`32` test files / `63` runs) | `R11-DOC-01/02/03` vs `M5_5_3_R1_1_RAW_TEST_LOG.txt` | **PASS** |
+| `R11-DOC-03` | P2 | Root historic inventory labelled historical; current R1.1 inventory reconciles with diff | `FILE_CHANGE_INVENTORY.md`, `M5_5_3_R1_1_CHANGE_INVENTORY.md` | `R11-DOC-01/02/03` + automated diff reconciliation | **PASS** |
+| `R11-REG-01` | P1 | All M0–M5.5.3 existing tests plus new R1.1 regressions pass; 0 skipped | `tests/*.test.js` (`32` files) | `M5_5_3_R1_1_RAW_TEST_LOG.txt` (`63/63` passed, `0` failed, `0` skipped) | **PASS** |
+| `R11-REG-02` | P1 | Pack validation, syntax/secret scan, checksum validation & ZIP CRC pass | `scripts/*`, `CHECKSUMS_SHA256.txt` | `M5_5_3_R1_1_RAW_TEST_LOG.txt`, `sha256sum -c`, `unzip -t` | **PASS** |
+| `R11-SCOPE-01` | P1 | No protected Stage, dashboard, instrument, pack, schema, Supabase, storage, M3/M4/M5 logic changed | Protected paths untouched | Automated byte-for-byte diff check in `M5_5_3_R1_1_CHANGE_INVENTORY.md` | **PASS** |
+| `R11-REL-01` | P1 | Complete return ZIP includes source, reports, tests/evidence, manifest & checksums | `QCoach_Studio_v7.5.5_M5.5.3_R1_1_Learn_Workspace_Redesign.zip` | `M5_5_3_R1_1_RELEASE_MANIFEST.md`, `CHECKSUMS_SHA256.txt` | **PASS** |
+| `R11-REL-02` | P1 | No GitHub, Supabase production writes, publication, deployment or app-store submission | Governance compliance | Confirmed in implementation report & manifest | **PASS** |

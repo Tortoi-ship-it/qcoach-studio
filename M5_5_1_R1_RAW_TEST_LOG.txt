@@ -1,0 +1,465 @@
+=== QCoach Studio M5.5.1 R1 Raw Verification & Test Log ===
+Date: 2026-12-02
+Immediate Input ZIP SHA-256: 0734c3746be3a467d7ae2f9f6ee70a53903fed8740d8327151a97d6ff234ec1b
+Original M5 v1.6 Baseline SHA-256: 947fbaf9e108aa4af76a137a3273a5f8af201ee47379dd33fd18d624edd83c73
+Node version: v18.20.4
+Python version: Python 3.11.2
+
+$ sha256sum 06_SOURCE_BASELINE/QCoach_Studio_v7.5.5_M5_v1.6_corrected_test_baseline.zip
+947fbaf9e108aa4af76a137a3273a5f8af201ee47379dd33fd18d624edd83c73  06_SOURCE_BASELINE/QCoach_Studio_v7.5.5_M5_v1.6_corrected_test_baseline.zip
+EXIT_CODE=0
+
+$ python3 scripts/validate_and_build_packs.py --check
+Validated syllabus.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_bass.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_guitar.json: 8 units, 62 drills across 7 panes.
+Validated syllabus_harmonica.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_harmonium.json: 8 units, 60 drills across 7 panes.
+Validated syllabus_piano.json: 8 units, 60 drills across 7 panes.
+Validated 6 pack(s) | 216 unique songs | 194 YouTube-synced | 0 error(s).
+EXIT_CODE=0
+
+$ python3 scripts/check_syntax_and_secrets.py
+OK: Checked syntax of 4 inline script block(s) in index.html + sw.js + 38 src/ module(s) (0 errors).
+OK: Secret scan passed across 54 client files (0 secrets/hard-coded admin credentials found).
+EXIT_CODE=0
+
+$ node tests/m5_5_1_r1_corrective_regression.test.js
+=== QCoach Studio M5.5.1 R1 Deterministic Corrective Regression Suite ===
+  ✓ R1-T01: Same-identity rapid selection (dark -> bright) converges to bright locally and remotely
+  ✓ R1-T02: Older updateUser resolving after newer intent cannot clear pending marker or publish synced
+  ✓ R1-T03: Three rapid selections coalesce middle intent (dark skipped) and retry cannot replay obsolete intent
+  ✓ R1-T04: Account switch during in-flight write isolates A from B and preserves A pending marker under A UID
+  ✓ R1-T05: Logout during in-flight write applies guest immediately and discards old account completion
+  ✓ R1-T06: Cached account first paint preserves UID bright theme through head bootstrap, init(), and confirmation
+  ✓ R1-T07: Cached UID mismatch (hint A, confirmed B) switches immediately to B preference
+  ✓ R1-T08: Cached session offline/unavailable retains provisional cache (not synced); confirmed logout applies guest
+  ✓ R1-T09: Fresh guest with no cached auth hint defaults to System and persists guest selections
+  ✓ R1-T10: Nested unrelated user_metadata survives updateUser; app_metadata untouched
+  ✓ R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only, and retains unrelated origin caches
+ALL 11/11 M5.5.1 R1 DETERMINISTIC REGRESSION TESTS PASSED!
+EXIT_CODE=0
+
+$ node --test tests/*.test.js
+TAP version 13
+# === QCoach Studio M0 Application Regression Tests ===
+#   ✓ Clicking a daily practice plan block does NOT mark it complete
+#   ✓ Abandoning or switching to an unrelated drill does NOT mark the plan block complete
+#   ✓ Completing launched exercise marks ONLY its associated block complete (even if learner does not pass)
+#   ✓ Weak-spot focus block (drill-auto-weakspot) and song milestone complete independently
+#   ✓ Completion on a different instrument or account does NOT complete another plan
+#   ✓ Launching a drill without completing does NOT call recordDailyPracticeStreak in index.html
+#   ✓ Qualifying completions increment streak once per local day, continue on consecutive days, and reset after a gap
+#   ✓ Separate accounts and guests have isolated streaks; switching all 6 instruments shares the account streak
+#   ✓ Legacy global streak migrates once to guest and never leaks into signed-in accounts
+#   ✓ Local calendar date helper respects local timezones (America/Los_Angeles vs Asia/Kolkata)
+#   ✓ Forged localStorage role and former bootstrap email do NOT grant admin access
+#   ✓ Admin access requires backend-confirmed role + matching user ID + online state; sign-out/switch resets it
+#   ✓ Server-verified local scorecard is not overwritten by client upsert
+#   ✓ Admin song approval/rejection checks both Supabase error and affected row count
+#   ✓ Outdated embedded QCOACH_SUPABASE_SCHEMA_SQL is removed from index.html
+#   ✓ All six instruments remain active in QCOACH_INSTRUMENT_PROFILES and EMBEDDED_ALL_SYLLABI_BACKUP
+# ALL 16/16 M0 APPLICATION REGRESSION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m0_app_regression.test.js
+ok 1 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m0_app_regression.test.js
+  ---
+  duration_ms: 458.126902
+  ...
+# === QCoach Studio M1 Architecture & Six-Instrument Tests ===
+#   ✓ Instrument registry contains all six instruments in canonical order with active status
+#   ✓ Six instruments preserve distinct playing and notation models (not forced into one model)
+#   ✓ Every instrument can be selected and provides placement stages, exam pools, and chord/sync APIs
+#   ✓ All six instrument syllabus files exist on disk and pass M1.4 syllabus contract validation
+#   ✓ packs/manifest.json and all 6 hosted song packs pass M1.4 song & manifest contracts
+#   ✓ Switching instruments clears transient drill/plan/exam state with zero leakage
+#   ✓ Rapid instrument switching ignores stale in-flight syllabus fetch responses
+#   ✓ Account and six-instrument progress are strictly isolated while account streak is shared
+#   ✓ Fail-closed auth module rejects offline, mismatched user, and service_role keys in browser config
+# [QCoach:content-loader] Syllabus fetch returned non-OK for piano { url: './packs/syllabus_piano.json', status: 404 }
+#   ✓ Contracts reject malformed content and offline/404 syllabus fetch falls back to embedded backup
+#   ✓ All index.html <script src="./src/..."> modules exist, use relative paths, and boot cleanly
+#   ✓ Navigation coordinator switches all four primary tabs and triggers audio handoff hooks
+#   ✓ sw.js bumps cache version and precaches all 20 M1 modules and all 6 instrument syllabi
+# ALL 13/13 M1 ARCHITECTURE & SIX-INSTRUMENT TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m1_architecture_and_instruments.test.js
+ok 2 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m1_architecture_and_instruments.test.js
+  ---
+  duration_ms: 147.914851
+  ...
+# === QCoach Studio M2.3-R1.1 Latest-Selection Precedence Tests ===
+#   ✓ R1.1-01: Local newer than cloud (Piano Dec 2 vs Guitar Dec 1) -> Piano remains active and signals cloud sync
+#   ✓ R1.1-02: Cloud newer than local (Guitar Dec 1 vs Piano Dec 2) -> Cloud Piano updates local state with exact Dec 2 timestamp
+#   ✓ R1.1-03: Local preference exists, cloud preference absent -> local remains active and triggers cloud upload
+#   ✓ R1.1-04: Cloud preference exists, local preference absent -> cloud applied and persisted locally without upload loop
+#   ✓ R1.1-05: Neither local nor cloud preference exists -> preserves first-run onboarding flow
+#   ✓ R1.1-06: Guest preference is unaffected by cloud hydration
+#   ✓ R1.1-07: Account A preference cannot affect Account B
+#   ✓ R1.1-08: Older asynchronous cloud response cannot overwrite a newer local selection made during in-flight request
+#   ✓ R1.1-09: Local preference winning builds cloud sync patch with newer instrument & exact UTC selection timestamp (no refresh on routine sync)
+#   ✓ R1.1-10: Cloud preference winning updates local persistence and subsequent hydration is a loop-safe no-op
+#   ✓ R1.1-11: Equal timestamps (including timezone offset equivalents) do not cause synchronization loops
+#   ✓ R1.1-12: Missing or invalid timestamps are handled safely and conservatively
+#   ✓ R1.1-13: Full sequence (Guest Guitar -> A signs in -> A Piano -> B signs in -> B Ukulele -> A signs in again) + R1.1 wiring
+# ALL 13/13 M2.3-R1.1 LATEST-SELECTION PRECEDENCE TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_r1_1_latest_selection_precedence.test.js
+ok 3 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_r1_1_latest_selection_precedence.test.js
+  ---
+  duration_ms: 124.851937
+  ...
+# === QCoach Studio M2.3-R1 Instrument Preference Isolation Tests ===
+#   ✓ Group A — Account isolation: Account A selects Guitar, Account B selects Piano, Account A restores Guitar & B retains Piano
+#   ✓ Group B — Guest isolation: Guest Ukulele preserved across Account A Guitar/Piano sign-in and sign-out
+#   ✓ Group C — First-run behaviour: New account with historical progress on 1 instrument + different global browser instrument does NOT silently confirm browser instrument
+#   ✓ Group D — Persistence: Account A Guitar persists across simulated refresh and logout/login while Account B remains unchanged
+#   ✓ Group E — Async synchronization: Delayed profile hydration beats guest preference, stale async responses are discarded, account switch invalidates prior state
+#   ✓ Group F — Progress integrity: Multi-instrument & multi-account progress preserved across instrument and account switches
+#   ✓ Section 2.C Full Sequence & Wiring: Guest Guitar -> A signs in -> A Piano -> B signs in -> B Ukulele -> A signs in (Piano) -> Sign out (Guest Guitar)
+# ALL 7/7 M2.3-R1 INSTRUMENT PREFERENCE ISOLATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_r1_preference_isolation.test.js
+ok 4 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_r1_preference_isolation.test.js
+  ---
+  duration_ms: 133.676144
+  ...
+# === QCoach Studio M2.3 Unified Learn & First-Run Setup Tests ===
+#   ✓ NAV-01/NAV-02/NAV-03: Default route is Learn; exactly 4 visible primary tabs (learn, stage, songbook, tuner); no Home tab
+#   ✓ NAV-04/NAV-05/NAV-06: Legacy home route aliases safely to learn; no duplicate \#viewHome; Stage/Songs/Tuner/Learn cycle works
+#   ✓ LEARN-01/LEARN-02/GUEST-01/GUEST-03: Unified Learn hero merges next action, real progress, sync & migration without auth gate
+#   ✓ GUEST-02/LEARN-03/LEARN-04: Guest local lesson persistence works; launching/abandoning never fabricates pass/completion
+#   ✓ ONB-01/ONB-02/ONB-03: New guest AND new signed-in user see onboarding; default-only ukulele is NOT confirmed
+#   ✓ ONB-04/ONB-08: All 6 instruments selectable with equal prominence; optional goals preserved; routes to learn/songbook
+#   ✓ ONB-05/ONB-06/ONB-07: Legacy deliberate choices & confirmed cloud preferences suppress repeat prompts without resetting data
+#   ✓ SET-01/SET-02/SET-03/SET-04: Settings is sole post-onboarding learning switcher; Learn has no picker; Tuner override isolated
+#   ✓ SYNC-01/SYNC-02/SYNC-03/SYNC-04/SYNC-05: Profile learning_state preserves unrelated keys, writes confirmation marker only when confirmed, and reports offline/online truthfully
+#   ✓ PROG-01/PROG-02/PROG-03/PROG-04: Six instruments across Guest, Account A, Account B remain strictly isolated; rapid switching cleans transient state
+#   ✓ REC-01/REC-02/REC-03/REC-04/REC-05/REC-06/REC-07: One recommendation engine powers hero & up-next, enforces unlock rules, handles goals & completed path
+#   ✓ PWA-01/PWA-02: Release version 7.2.4-m2.3, milestone M2.3, SW cache and precache assets aligned
+#   ✓ ACCESS-01/ACCESS-02/ACCESS-03/VIEW-01/VIEW-02: ARIA dialog/labels, focus management, keyboard Escape, and responsive layout classes present
+# ALL 13/13 M2.3 UNIFIED LEARN & ONBOARDING TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_unified_learn_and_onboarding.test.js
+ok 5 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_3_unified_learn_and_onboarding.test.js
+  ---
+  duration_ms: 134.565853
+  ...
+# === QCoach Studio M2 Final Remediation (v7.2.2) Tests ===
+#   ✓ V722-A1: Successful read-back verification across all 6 instruments & ledger written ONLY AFTER progress verification
+#   ✓ V722-A2: Missing instrument_learning_states record fails verification and never writes completed ledger
+#   ✓ V722-A3: Missing drill_scorecards record fails verification and never writes completed ledger
+#   ✓ V722-A4: Missing song_progress record fails verification and never writes completed ledger
+#   ✓ V722-A5: Supabase SELECT { error }, rejected SELECT promise, and incomplete ledger all fail verification
+#   ✓ V722-A6: Partial write + failed verification can be safely retried without duplicating records
+#   ✓ V722-B1: M2 SQL grants least-privilege INSERT & UPDATE on public.song_progress.instrument and pgTAP tests it under authenticated role
+#   ✓ V722-C1: Manual sync feedback displays success ONLY on confirmed { ok: true } and surfaces failures truthfully
+#   ✓ V723-1: Profile exists but has incorrect daily_streak -> fails verification, ledger NOT written
+#   ✓ V723-2: Instrument state exists but has incorrect proficiency JSON -> fails verification
+#   ✓ V723-3: Instrument state exists but has incorrect dailyPlans -> fails verification
+#   ✓ V723-4: Scorecard exists but has incorrect best_score -> fails verification
+#   ✓ V723-5: Scorecard exists but has incorrect attempt_count -> fails verification
+#   ✓ V723-6: Song record exists but has incorrect best_listen_score -> fails verification
+#   ✓ V723-7: Song record exists but has incorrect stars -> fails verification
+#   ✓ V723-8: Song record exists but has incorrect max_clean_bpm -> fails verification
+#   ✓ V723-9: Song record exists but has incorrect instrument identifier -> fails verification
+#   ✓ V723-10: Migration ledger exists but has incorrect snapshot_version -> fails verification
+#   ✓ V723-11: Migration ledger exists but has incorrect completed_at timestamp or status -> fails verification
+#   ✓ V723-12: Reordered JSON keys and normalized PostgreSQL +00:00 timestamps pass deep verification cleanly
+# ALL 20/20 M2 FINAL REMEDIATION (v7.2.2) TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_final_remediation_v722.test.js
+ok 6 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_final_remediation_v722.test.js
+  ---
+  duration_ms: 135.091675
+  ...
+# === QCoach Studio M2 Remediation Integration Tests ===
+#   ✓ Blocker-A1: Migration persists ALL SIX instruments to M2 backend tables and marks completed only after verification
+#   ✓ Blocker-A2: Missing writer, Supabase { error }, rejected promise, missing response, and partial failure NEVER mark completed
+#   ✓ Blocker-B1: Song progress sync writes instrument field & composite conflict key user_id,instrument,song_norm_key across all 6 instruments
+#   ✓ Blocker-B2: Song progress sync surfaces Supabase errors and preserves local progress when offline
+#   ✓ Blocker-C1: Auth lifecycle calls get_my_entitlements(), passes snapshot to dashboard, resets on sign-out & account switch, and fails closed
+#   ✓ SyncStatus: Dashboard never claims "Synced" before confirmed sync; surfaces timestamp and failures truthfully
+#   ✓ AppWiring: index.html wires cloud-sync.js for migration, song_progress, entitlements, and truthful sync status
+# ALL 7/7 M2 REMEDIATION INTEGRATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_remediation_integration.test.js
+ok 7 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_remediation_integration.test.js
+  ---
+  duration_ms: 129.686808
+  ...
+# === QCoach Studio M2 UX, Migration & Entitlements Tests ===
+#   ✓ WP-A1: New guest can start without registration across all 6 instruments equally
+#   ✓ WP-A2: Onboarding dismissal, returning guest, reopen, and unavailable storage degrade safely
+#   ✓ WP-B1: All 6 real instrument syllabi produce valid deterministic new-learner starting actions
+#   ✓ WP-B2: Returning learner resumes interrupted activity or advances to next unpassed drill; offline degrades safely
+#   ✓ WP-B3: Navigation supports 4 visible tabs (learn, stage, songbook, tuner), aliases legacy home->learn, and preserves accessibility attributes
+#   ✓ WP-C1: Allowlisted snapshot covers all 6 instruments and excludes secrets/tokens/config keys
+#   ✓ WP-C2: Empty account + non-empty guest, idempotent retry, and network failure recovery (simulated remote)
+#   ✓ WP-C3: Conflict rules preserve stronger account state, server_verified provenance, and malformed legacy safety
+#   ✓ WP-C4: Declining merge preserves guest snapshot; Account A -> Sign Out -> Account B has zero leakage
+#   ✓ WP-D1: Plan catalogue exposes only Free active/visible with integer minor units; pro is disabled placeholder
+#   ✓ WP-E1: Entitlements fail closed on tampering, offline, expired, canceled, mismatched userId, and unauthenticated
+#   ✓ WP-F1: Disabled mock billing adapter cannot charge, verify live webhooks, or grant entitlements
+#   ✓ M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and SQL/Edge Function source invariants hold
+# ALL 13/13 M2 UX, MIGRATION & ENTITLEMENTS TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_ux_migration_and_entitlements.test.js
+ok 8 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m2_ux_migration_and_entitlements.test.js
+  ---
+  duration_ms: 138.890397
+  ...
+# === QCoach Studio M3.1 Runtime Integration & Integrity Tests ===
+#   ✓ INT-01/INT-05: Truthful Learn strip shows "Choose a starting point" before placement; index.html routes Quick Placement through M3 runtime (not legacy modal)
+#   ✓ INT-02/INT-06: Beginner journey -> direct Novice -> saves placement and routes directly to Unit 1 drill
+#   ✓ INT-03/INT-06: Experienced band player -> 2 probes -> Band Player routes directly to Unit 5 drill without lower-level gate
+#   ✓ INT-04/INT-05: Unsure adaptive early stop, skip/mic-denied fallback, and recalibration preserving history
+#   ✓ INT-07/INT-09/INT-10/INT-12/INT-14: Live independent exercise enforces all 7 aids off, permits metronome, feeds live PCM, preserves shared Stage mic, restores Guided settings & outputs honest feedback
+#   ✓ INT-10/INT-11/INT-13: M3-exclusive mic stream IS stopped; mid-attempt aid & interruption downgrade; non-mic fallback is honest and non-punitive
+#   ✓ INT-08/INT-15: All 6 instruments route to distinct calibrated rubrics & adapters; uncalibrated task does NOT silently apply universal 75
+#   ✓ INT-16/INT-17: evidenceCount increments ONCE; duplicate attemptId is a true no-op; conflicting same attemptId is rejected & surfaced
+#   ✓ INT-18/INT-19/INT-20: Out-of-order offline demos sort chronologically for 2nd demo & >=7d retention; repeated merge deduplicates history
+#   ✓ INT-21/INT-22: Cloud hydration validates schema/whitelist/sizes; selective queue ack clears ONLY synced attempt IDs
+# ALL 10/10 M3.1 RUNTIME INTEGRATION & INTEGRITY TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_1_runtime_integration_and_integrity.test.js
+ok 9 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_1_runtime_integration_and_integrity.test.js
+  ---
+  duration_ms: 216.984982
+  ...
+# === QCoach Studio M3.2.1.1 Chord Progression Duration & Repetition Integrity Tests ===
+#   ✓ T01 (C03/C04/C06): Expected progression preserves adjacent duplicates and derives bar/timing provenance from real syllabus metadata
+#   ✓ T02 (C05/C20): Target without authoritative meter/tempo/duration metadata invents NO timing target and yields formative/unassessable
+#   ✓ T03 (C03/C11/C12): Expected C,C,F,G vs observed C,F,G CANNOT pass Independent mastery
+#   ✓ T04 (C03/C07/C08/C11): Expected C,C,F,G with distinct re-articulated segments & intra-bar strums PASSES
+#   ✓ T05 (C09/C15/C19): One sustained C segment covering 2 bars OR missing re-articulation evidence yields formative/unassessable (never passes)
+#   ✓ T06 (C14/C19): Correct chord labels with shortened segment duration CANNOT pass duration-dependent mastery
+#   ✓ T07 (C10): Duplicate analyser frames with identical windowId are deduplicated and never double-counted
+#   ✓ T08 (C16/C17): Extra/unmatched events, wrong order, omitted occurrence, ambiguous, silence, clipping all FAIL mastery
+#   ✓ T09 (C04/C13/C24/C25): Real drill-ch-dm (Dm,Dm,Em,Em,Dm,Dm,Em,Em) across Ukulele, Guitar, Piano, Harmonium via full runtime path
+#   ✓ T10 (C21/C22/C23/C24): Non-repeated progressions, one-chord tasks, Bass exclusion, and Harmonica real drills
+#   ✓ T11 (C18/C25/C26/C27): Distinct score/confidence/evidence/mastery, account/instrument/session isolation, no raw audio persistence, non-blocking Guided Path, and index.html wiring
+# ALL 11/11 M3.2.1.1 PROGRESSION DURATION & REPETITION INTEGRITY TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_1_progression_repetition_duration.test.js
+ok 10 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_1_progression_repetition_duration.test.js
+  ---
+  duration_ms: 299.376342
+  ...
+# === QCoach Studio M3.2.1.2 Live Chord Classification & Progression Integration Tests ===
+#   ✓ M3212-01 (A02/A03/A16): Every chord in Ukulele, Guitar, Piano, and Harmonium syllabi is covered by instrument candidate vocabulary and parses without silent coercion
+#   ✓ M3212-02 (A05/A09–A15): E7, A7, Cmaj7, Fmaj7, G6, Am7, Dm7 are accurately classified from synthetic PCM and distinguished from simpler triads
+#   ✓ M3212-03 (A07/A08/A09): Real drill-ch-g7 (G7,G7,C,C,E7,E7,Am,Am) executes full live PCM->classifier->progression path across Ukulele, Guitar, Piano, Harmonium
+#   ✓ M3212-04 (A04/A06): Target-only candidate list is rejected; unknown/unsupported chord symbols are NOT simplified and yield unassessable/formative
+#   ✓ M3212-05 (A18/A19): Confusable pitch-class-equivalent chords and smeared clusters produce ambiguity/low confidence and cannot award mastery
+#   ✓ M3212-06 (A20/A21): Guitar capo=2 transposition and spread voicings remain accurate with full candidate vocabulary
+#   ✓ M3212-07 (A17/A22/A23/A24): Bass and monophonic Harmonica never enter polyphonic chord path; Harmonica chord path enforces native blow/draw vocabulary
+#   ✓ M3212-08 (A25–A31): Switching drill/instrument/account never reuses candidates; M3.2.1.1 repetition/duration, signal-quality negatives, and zero raw audio hold
+# ALL 8/8 M3.2.1.2 LIVE CHORD CLASSIFICATION & PROGRESSION INTEGRATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_2_chord_classification_integration.test.js
+ok 11 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_2_chord_classification_integration.test.js
+  ---
+  duration_ms: 302.192265
+  ...
+# === QCoach Studio M3.2.1 Corrective Verification Tests (WP A, WP B, WP C) ===
+#   ✓ A02–A14: Every prohibited control ID in inventory exists in actual index.html; click, keyboard, dynamic DOM, and programmatic bypasses taint/block; btnMuteBeat permitted; settings restored
+#   ✓ A15–A20: Scale/melody drills require full ordered sequence & exact octave; tonic-only, repeated-tonic, missing note, wrong order, wrong octave, extra notes, silence, noise, and unverified scale FAIL mastery
+#   ✓ A21–A26: Multi-chord progressions require full ordered changes; first-chord-only, missing chord, wrong order, wrong chord, silence, noise FAIL mastery; Bass excluded from polyphonic chord progression
+# ALL 3/3 M3.2.1 CORRECTIVE VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_corrective_verification.test.js
+ok 12 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_1_corrective_verification.test.js
+  ---
+  duration_ms: 625.53576
+  ...
+# === QCoach Studio M3.2 Evidence Fidelity & Live App Harness Tests ===
+#   ✓ M32-01/M32-03/M32-04: Clicking real index.html placement buttons records self_check provenance, provisional status, low confidence, and isIndependentMastery=false
+#   ✓ M32-02/M32-05: Real UI Beginner direct route opens Unit 1 immediately; Skip/No-Mic routes stay immediate & non-punitive
+#   ✓ M32-06/M32-07/M32-10/M32-11: Multi-window capture evaluates earlier valid frames even if final frame is silence; real onsets + drill beat grid produce timing score; memory stays bounded
+#   ✓ M32-08/M32-09/M32-12: Bass low-freq min-window guard; all-silence returns unassessable; missing onsets never fabricate rhythm score
+#   ✓ M32-13/M32-14/M32-15: Real syllabus drills from all 6 instruments normalize accurately; ambiguous Bass/Harmonica drills do not invent notes
+#   ✓ M32-16..M32-20: Independent Mode enforces REAL index.html state properties, permits metronome, downgrades on real aid click, restores on cancel/nav, and downgrades when unenforceable
+#   ✓ M32-21..M32-25: Same-session reuse, 30-min idle rotation, reload persistence, account/instrument isolation, and end-to-end 2-session mastery
+#   ✓ M32-26: All task-specific rubrics are labelled provisional_heuristic (never empirically calibrated)
+# ALL 8/8 M3.2 EVIDENCE FIDELITY & LIVE APP HARNESS TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_fidelity_and_live_harness.test.js
+ok 13 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_2_fidelity_and_live_harness.test.js
+  ---
+  duration_ms: 260.453036
+  ...
+# === QCoach Studio M3 Music Assessment & Competency Tests ===
+#   ✓ LVL-01: Exact eight QCoach level labels preserved in order across contracts and all 6 syllabi
+#   ✓ LVL-02: No Trinity / ABRSM / RSL certification or equivalence claims in M3 modules
+#   ✓ PL-01/PL-05: Beginner bypasses diagnostic and enters Novice immediately (0 tasks, 0s)
+#   ✓ PL-02/PL-07: Experienced band musician gets accelerated placement to Band Player with no lower-level gate
+#   ✓ PL-03/PL-05: Unsure learner gets short adaptive placement with difficulty adjustment and early stop <= 4 tasks
+#   ✓ PL-04: Placement is non-blocking on skip, mic denied, low confidence, and offline
+#   ✓ PL-06: Provisional placement can be refined/recalibrated without losing history
+#   ✓ CP-01/CP-02: Uneven strengths/gaps are preserved and level is not a naive average
+#   ✓ CP-03: Transferable musical knowledge is hypothesis-only and never assumes instrument physical technique
+#   ✓ AS-01/AS-02/AS-03: Independent mode permits metronome only; prohibited assistance or interruption downgrades attempt
+#   ✓ AS-04/AS-05/AS-06: Silence, clipping, noise, and permission denial yield Low/Unassessable — NEVER musical failure
+#   ✓ INS-01: Ukulele chord (C major) + strum beat alignment synthetic fixture
+#   ✓ INS-02: Guitar chord with capo=2 transposition (G shape -> sounds as A major) synthetic fixture
+#   ✓ INS-03: Piano melody (A4=440Hz) + onset timing synthetic fixture
+#   ✓ INS-04: Bass dedicated low-fundamental pitch (E1=41.20Hz with strong 2nd harmonic) + duration fixture
+#   ✓ INS-05: Harmonica single-note purity (C5=523.25Hz) + detuned note detection fixture
+#   ✓ INS-06/INS-07: Harmonium Sargam/Western melody + explicit physical-technique non-claims on all 6 instruments
+#   ✓ MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions + >=7d UTC retention; skip/fail preserves history and never blocks Guided Path
+#   ✓ DATA-01..DATA-05: Guest local, Account A/B isolation, offline queue persistence, and idempotent sync merge
+#   ✓ DATA-06 & SEC-01/SEC-02: Legacy drill_scorecards_v2 compatibility, server_verified protection, and mic track release
+# ALL 20/20 M3 MUSIC ASSESSMENT & COMPETENCY TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_music_assessment_and_competency.test.js
+ok 14 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m3_music_assessment_and_competency.test.js
+  ---
+  duration_ms: 204.722595
+  ...
+# === QCoach Studio M4 C-01 Sibling-Tier BPM Regression Tests ===
+#   ✓ C01-01: Across all 6 real syllabi, sibling-tier substitution suppresses original-drill BPM override and preserves sibling authoritative BPM
+#   ✓ C01-02: Real index.html Learn UI launch metadata uses sibling authoritative BPM on substitution and bounded BPM when no tier change
+#   ✓ C01-03: BPM adjustment remains strictly gated on authoritative timing metadata
+# ALL 3/3 M4 C-01 SIBLING-TIER BPM REGRESSION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_c01_sibling_tier_bpm_regression.test.js
+ok 15 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_c01_sibling_tier_bpm_regression.test.js
+  ---
+  duration_ms: 150.217485
+  ...
+# === QCoach Studio M4 Core Personalised Practice Tests ===
+#   ✓ A01: Strict guest/account (A/B) and six-instrument isolation via real assessmentStore
+#   ✓ A02: Deduplicates attemptId, excludes malformed/wrong-instrument, and bounds history scan to 250
+#   ✓ A03: Low confidence, unassessable, mic denied, silence, clipping, self-check, interrupted, and ambiguous chords NEVER create weak spot
+#   ✓ A04 & A15: Six-instrument parity with canonical dimensions, rubrics, and Bass/Harmonica non-chord isolation
+#   ✓ A05: Explainability contract, deterministic repeat output, and deterministic tie-breakers
+#   ✓ A06 & A07: Locked tasks never recommended; sparse/new learner gets honest fallback; Guided Path intact
+#   ✓ A08 & A09: Adaptive difficulty hysteresis, one-step movement, BPM timing guardrails, and zero grade/mastery mutation
+#   ✓ A10 & A11: Revision scheduling is deterministic, local-date/DST-safe, handles future/invalid timestamps, and NEVER mutates M3 mastery
+# ALL 8/8 M4 CORE PERSONALISED PRACTICE TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_personalised_practice_core.test.js
+ok 16 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_personalised_practice_core.test.js
+  ---
+  duration_ms: 176.154989
+  ...
+# === QCoach Studio M4 Song-to-Skill & Learn UI Integration Tests ===
+#   ✓ A12 & A15: Positive chord-vocabulary song links for Ukulele, Guitar, Piano, Harmonium & native Harmonica chord drill
+#   ✓ A12 & A15 (Negative): Bass, Harmonica single-note/scale, and melody drills NEVER fabricate chord-only skill links
+#   ✓ A13 & A14: Real index.html renderWeeklyPracticePlan & completion-only scoping runtime test
+#   ✓ A16 & A17: Offline/corrupt-storage/missing-pack resilience, SW precache, version alignment, and zero raw audio persistence
+# ALL 4/4 M4 SONG-LINKS & LEARN UI INTEGRATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_song_links_and_learn_ui_integration.test.js
+ok 17 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m4_song_links_and_learn_ui_integration.test.js
+  ---
+  duration_ms: 150.055494
+  ...
+# === QCoach Studio M5.5.1 Design System & Theme Foundation Tests ===
+#   ✓ T-01/T-02: Canonical preference enum (system/light/dark/bright), invalid fallback, and System default
+#   ✓ T-03/T-04: System follows OS light/dark changes live; explicit Light/Dark/Bright ignore OS changes
+#   ✓ T-06/T-07: Guest preference applies immediately without reload and persists in qcoach_theme_pref_v2
+#   ✓ T-14: One-time legacy migration maps auto/light/dark/gray/invalid accurately without relabeling gray as bright
+#   ✓ T-08/T-10/T-12: Signed-in round-trip uses user_metadata, preserves unrelated keys, and never inherits guest preference
+#   ✓ T-09/T-11: Account A/B isolation, logout restores guest, and stale async hydration is discarded
+#   ✓ T-13: Offline or failed sync retains local account choice, reports pending/error, and retries safely
+#   ✓ T-05/T-15/T-16/T-17/T-18/T-19: Semantic tokens, WCAG AA contrast, Settings controls, no persistent header switcher, 6 instruments
+#   ✓ Zero-Flash Head Bootstrap executes synchronously for guest, legacy migration, and cached UID without cross-account leakage
+# ALL 9/9 M5.5.1 DESIGN SYSTEM & THEME TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_5_1_design_system_and_theme_foundation.test.js
+ok 18 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_5_1_design_system_and_theme_foundation.test.js
+  ---
+  duration_ms: 178.96902
+  ...
+# === QCoach Studio M5.5.1 R1 Deterministic Corrective Regression Suite ===
+#   ✓ R1-T01: Same-identity rapid selection (dark -> bright) converges to bright locally and remotely
+#   ✓ R1-T02: Older updateUser resolving after newer intent cannot clear pending marker or publish synced
+#   ✓ R1-T03: Three rapid selections coalesce middle intent (dark skipped) and retry cannot replay obsolete intent
+#   ✓ R1-T04: Account switch during in-flight write isolates A from B and preserves A pending marker under A UID
+#   ✓ R1-T05: Logout during in-flight write applies guest immediately and discards old account completion
+#   ✓ R1-T06: Cached account first paint preserves UID bright theme through head bootstrap, init(), and confirmation
+#   ✓ R1-T07: Cached UID mismatch (hint A, confirmed B) switches immediately to B preference
+#   ✓ R1-T08: Cached session offline/unavailable retains provisional cache (not synced); confirmed logout applies guest
+#   ✓ R1-T09: Fresh guest with no cached auth hint defaults to System and persists guest selections
+#   ✓ R1-T10: Nested unrelated user_metadata survives updateUser; app_metadata untouched
+#   ✓ R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only, and retains unrelated origin caches
+# ALL 11/11 M5.5.1 R1 DETERMINISTIC REGRESSION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_5_1_r1_corrective_regression.test.js
+ok 19 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_5_1_r1_corrective_regression.test.js
+  ---
+  duration_ms: 115.692997
+  ...
+# === QCoach Studio M5 Core Rules & Six-Instrument Parity Tests ===
+#   ✓ M5-01: Catalogue schema, semver versioning, deterministic ordering, and all 5 Charter outcome families
+#   ✓ M5-02: Improvement rewards enforce 5pp boundary, 2+2 obs, reliability, comparability, and no regression
+#   ✓ M5-03: Personal bests partition strictly by instrument/task/rubric/metric and respect timing & song guardrails
+#   ✓ M5-04: Musical milestones consume M3 read-only (deep-equality) and require M4 exact completion matcher
+#   ✓ M5-05: 3/7/14 qualifying local-calendar practice days (consecutive vs total, DST/midnight, duplicates, multi-instrument)
+#   ✓ M5-12: Trust class transitions forbid client/guest escalation to server_verified and distinguish activity validation
+#   ✓ M5-06 (Section B): Equal six-instrument integration against real syllabi and assessment contracts
+# ALL 7/7 M5 CORE RULES & SIX-INSTRUMENT TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_achievement_core_and_rules.test.js
+ok 20 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_achievement_core_and_rules.test.js
+  ---
+  duration_ms: 121.531091
+  ...
+# === QCoach Studio M5 Persistence, Sync, Security & UI Tests ===
+#   ✓ M5-07: Guest offline achievements stay local, instrument-scoped, and strictly guest_local
+#   ✓ M5-08: Optional explicit guest import retains guest_local origin, caps trust at client_reported, is idempotent, and preserves account precedence
+#   ✓ M5-09/M5-10/M5-13: Signed-in two-account isolation, offline outbox retry, mid-flight account switch, and server-ledger reconciliation
+#   ✓ M5-11 (Section E Static Audit): M5 SQL migration & pgTAP enforce RLS, zero client writes, auth.uid() RPC, and anti-abuse rules
+#   ✓ M5-15/M5-16: All 10 UI states, one-time aria-live unlock announcement, non-manipulative copy, and zero raw audio / secrets
+# ALL 5/5 M5 PERSISTENCE, SYNC, SECURITY & UI TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_persistence_sync_and_security.test.js
+ok 21 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_persistence_sync_and_security.test.js
+  ---
+  duration_ms: 135.986655
+  ...
+# === QCoach Studio M5 Remediation Verification Suite (7.5.1-m5) ===
+#   ✓ P1-A (R-01/R-02/R-03/R-04): Forged exactMatcherConfirmed, mismatched instrument, backdated dates, and guest import NEVER mint server_validated_activity
+#   ✓ P1-B (R-05/R-06/R-07/R-12): All 5 M5 outcome families persist durably and rehydrate on clean Browser B across all 6 instruments with Account B isolation
+#   ✓ P2-A (R-08/R-09): Concurrent duplicate event submission is API-idempotent and changed payload returns deterministic EVENT_ID_PAYLOAD_CONFLICT
+#   ✓ P2-B (R-10/R-13): Achievement detail modal enforces focus entry, Tab/Shift+Tab trap, inert background, Escape & Close focus restoration
+# ALL 4/4 M5 REMEDIATION VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_trust_persistence_concurrency_a11y.test.js
+ok 22 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_trust_persistence_concurrency_a11y.test.js
+  ---
+  duration_ms: 143.223696
+  ...
+# === QCoach Studio M5 Remediation v1.1 Verification Suite (7.5.2-m5) ===
+#   ✓ P1-A (R-02): Uncorroborated and guest_import events create ZERO achievement_day_facts; corroborated events create account + instrument day facts once
+#   ✓ P1-B (R-04): Song plan-block corroboration matches exact expected Song A vs Song B and fails closed without dailyPlanExpected
+#   ✓ P1-C (R-05/R-06/R-07): Exhaustive ID-to-family mapping, strict typed evidence_refs, cross-account ownership, and server-controlled guest origin
+#   ✓ P2-D (R-13): Explicit guest import immediately syncs online, stays pending offline and retries on reconnect, with origin/trust preserved and Account B isolated
+# ALL 4/4 M5 REMEDIATION v1.1 VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v11_corroboration_song_schema_import_sync.test.js
+ok 23 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v11_corroboration_song_schema_import_sync.test.js
+  ---
+  duration_ms: 124.979051
+  ...
+# === QCoach Studio M5 Remediation v1.2 Verification Suite (7.5.3-m5) ===
+#   ✓ P1-A (R12-01): Empty/default/zero-progress/stale drill_scorecards & song_progress rows DO NOT corroborate; qualifying completions DO
+#   ✓ P1-B (R12-02): Authoritative IANA timezone fails closed when unset, enforces year/DST boundaries, rejects conflicting browser dates, and blocks evidence/timestamp reuse
+#   ✓ P2-A (R12-03): Resumable multi-batch guest import handles 0, 1, 50, 51, 65, and 105 awards across all 6 instruments with mid-batch failure/retry & account switch
+#   ✓ P2-B (R12-04): DB-backed evidence_refs (event/scorecard/song) reject orphan, cross-account, and wrong-instrument refs; accept valid owned refs
+# ALL 4/4 M5 REMEDIATION v1.2 VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v12_qualifying_tz_multibatch_evidence.test.js
+ok 24 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v12_qualifying_tz_multibatch_evidence.test.js
+  ---
+  duration_ms: 180.088614
+  ...
+# === QCoach Studio M5 Remediation v1.3 Verification Suite (7.5.4-m5) ===
+#   ✓ P1-A (R13-01/R13-02/R13-03): Failed drill with score=70 and minimal 1-star song score DO NOT corroborate; canonical passed drill & 2+ star completed song DO
+#   ✓ P1-B (R13-04/R13-05): Missing timezone keeps plan_block_completed strictly client_reported; provisionAccountTimezone() provisions & caches valid IANA timezone
+#   ✓ P2-A (R13-07/R13-08/R13-09): Immutable parent batch_total, exact index set, BATCH_PAYLOAD_CONFLICT, and client requiring server all_batches_completed=true
+# ALL 3/3 M5 REMEDIATION v1.3 VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v13_canonical_tz_manifest.test.js
+ok 25 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v13_canonical_tz_manifest.test.js
+  ---
+  duration_ms: 133.905012
+  ...
+# === QCoach Studio M5 Remediation v1.4 Verification Suite (7.5.5-m5) ===
+#   ✓ P1-A (v1.4): SQL defines read-only RLS achievement_drill_thresholds with 100% parity to all 6 syllabi (362 canonical drills) and zero NULL plan-block wildcard
+#   ✓ P1-A (v1.4): Zero-score passed=true, below-task-threshold with spoofed unit_num, unknown drill_id, and NULL/mismatched dailyPlanExpected ALL fail closed; canonical threshold & exact identity corroborate
+#   ✓ P2-A (v1.4): Real client syncPendingGuestImports() NEVER acknowledges a server-rejected or BATCH_PAYLOAD_CONFLICT batch and retries it cleanly
+# Summary: 3 passed, 0 failed.
+# ALL 3/3 M5 REMEDIATION v1.4 VERIFICATION TESTS PASSED!
+# Subtest: /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v14_drill_threshold_plan_ack.test.js
+ok 26 - /working_dir/c_dea5319639a0e36e/artifacts/file_generation/ttl=63d/intermediate/r1_work/tests/m5_remediation_v14_drill_threshold_plan_ack.test.js
+  ---
+  duration_ms: 148.909313
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5085.93802
+EXIT_CODE=0
