@@ -18,6 +18,14 @@
     baselineReleaseId: '7.2.4-m2.3-R1.1',
     previousWorkingReleaseId: '7.4.1-m4',
     milestone: 'M5',
+    designSystemMilestone: 'M5.5.1',
+    designSystemVersion: '7.5.5-m5.5.1-r1.1',
+    stageMilestone: 'M5.5.2',
+    stageArchitectureVersion: '7.5.5-m5.5.2',
+    stageRevision: 'R1.2',
+    learnWorkspaceMilestone: 'M5.5.3',
+    learnWorkspaceVersion: '7.5.5-m5.5.3',
+    serviceWorkerCacheName: 'qcoach-studio-v7-5-5-m5-5-3',
     arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
@@ -38,6 +46,10 @@
     supabaseConfig: 'qcoach_supabase_config_v1',
     preferredMix: 'qcoach_preferred_mix_v2',
     themePreference: 'qcoach_theme_pref_v1',
+    themePreferenceV2: 'qcoach_theme_pref_v2',
+    themePreferenceLegacy: 'qcoach_theme_pref',
+    themeAccountCachePrefix: 'qcoach_theme_pref_v2:user:',
+    themeAccountPendingPrefix: 'qcoach_theme_sync_pending_v2:user:',
     guitarCapo: 'qcoach_guitar_capo_v1',
     harmoniumLabelMode: 'qcoach_harmonium_label_mode_v1',
     harmoniumSaPc: 'qcoach_harmonium_sa_pc_v1',
@@ -59,7 +71,9 @@
     transferableKnowledgeSuffix: 'transfer_v1',
     // M5 versioned achievement storage prefixes
     m5GuestPrefix: 'qcoach_m5_guest_',
-    m5AccountPrefix: 'qcoach_m5_acct_'
+    m5AccountPrefix: 'qcoach_m5_acct_',
+    // M5.5.2 account- and instrument-scoped Stage resume suffix
+    stageResumeSuffix: 'stage_resume_v1'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({

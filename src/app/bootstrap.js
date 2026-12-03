@@ -21,6 +21,7 @@
       'storage',
       'stateStore',
       'navigation',
+      'appearance',
       'auth',
       'practiceSession',
       'contentLoader',
@@ -59,10 +60,15 @@
       missingInstruments.push(...expectedInstruments);
     }
 
+    const stageNamespaces = ['activityDescriptor', 'stageRenderers', 'activityRegistry', 'stageShell'];
+    const missingStageNamespaces = stageNamespaces.filter((ns) => !QCoach[ns]);
+
     return {
       ok: missing.length === 0 && missingInstruments.length === 0,
       missingNamespaces: missing,
       missingInstruments,
+      stageArchitectureReady: missingStageNamespaces.length === 0,
+      missingStageNamespaces,
       registeredInstruments: QCoach.instruments && typeof QCoach.instruments.listIds === 'function'
         ? QCoach.instruments.listIds()
         : []
