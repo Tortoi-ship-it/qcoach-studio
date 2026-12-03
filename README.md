@@ -1,7 +1,7 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
-**Release:** `v7.5.5-m5` / Learn Workspace Redesign `M5.5.3 R1.2` (`7.5.5-m5.5.3`, narrow accessibility-visibility corrective candidate built on the `M5.5.3 R1.1` correction baseline, accepted `M5.5.1 R1.1` design system, and accepted `M5.5.2 R1.2` Universal Stage architecture) — Publication Status: **NOT AUTHORISED** (Architect Review Candidate)
+**Release:** `QCoach v7.5.5` (`v7.5.5-m5` / **M5.5.4** Focused Musician UX & Coach Presence, `7.5.5-m5.5.4`, built on architect-accepted `M5.5.3 R1.2` [lineage: `M5.5.3 R1.1`, `M5.5.2 R1.2`, `M5.5.1 R1.1`]) — Publication Status: **NOT AUTHORISED** (Architect Review Candidate)
 
 ---
 
@@ -11,41 +11,31 @@ QCoach Studio is built on a simple, deeply held conviction: **music and musical 
 
 Every feature in this app — from chord diagrams and strumming grooves to the Conservatory Coach and Songbook — exists to serve that purpose: helping players of every level grow in musical excellence so their playing can be offered in worship, gratitude, and joy.
 
-### Musical Character & Songbook Ethos
-- **Contemporary at heart, rooted in craft:** QCoach Studio is designed for today's players — spanning modern praise & worship, contemporary gospel, classic hymns, acoustic folk, and current genres such as Christian hip-hop whenever they glorify God — while honoring musical discipline and classical heritage.
-- **Thoughtfully curated Songbook:** Centered on Christian praise & worship, gospel, Catholic & classic hymns, and faith-rooted music in English, Romanized Hindi, Romanized Marathi, and beyond — alongside wholesome, uplifting songs that honorably celebrate human love, joy, sorrow, gratitude, and life's deeper relationships.
-
 ---
 
 ## Key Features
-- **Broad Learn Workspace Redesign (`M5.5.3 R1.2` — Default Landing View):** Calm, musician-first Learn launchpad organised around a strict Priority 1→4 hierarchy: one dominant canonical next-action hero (`#learnHeroCard`, backed solely by `QCoach.dashboard` with coherent Stage resume precedence and no duplicate Guided Path `Continue:` CTA), a simple truthful progress strip (`#learnProgressSummaryStrip`), clear **Guided Path** / **Skill Gym** switching with programmatic `aria-pressed` semantics, and progressively disclosed supporting guidance (`Coach's Note`, `Today's 10-Min Plan`, `Readiness & 4 Pillars`, `Placement & Check Mode`, `Achievements & Milestones`) paired with a persistent `#m5LiveAnnouncer` polite live region outside collapsed disclosures and backed by a locally authored `.sr-only` CSS utility that remains visually hidden even when the external Tailwind CDN is unavailable.
-- **Universal Stage & Activity Architecture (`M5.5.2 R1.2` — Accepted):** Shared musician-centric Stage shell (`src/stage/`), validated activity descriptors and registry, explicit 6-instrument × 4-activity renderer adapters (Guided Lesson, Skill Gym, Song Practice, Assessment), strict Play/Done/Next and account-scoped Interrupt/Resume lifecycles, Stage-owned microphone lifecycle cleanup, and immutable engine-session origin identity across playback and Wait Mode continuations.
-- **Design System & Four-Mode Appearance Foundation (`M5.5.1 R1.1` — Accepted):** Semantic CSS token architecture (`--qc-*`) supporting **System** (default, live OS light/dark tracking), **Light**, **Dark**, and a distinct **Bright** palette. Appearance controls live exclusively in **Settings → Appearance** (reached via the three-dot `⋮` menu). Guest preference persists locally (`qcoach_theme_pref_v2`), while signed-in preference syncs across devices via Supabase Auth `user_metadata.qcoach_preferences.appearance.themePreference` with per-UID serialized write ordering, cached-account zero-flash startup preservation, and strict guest/account isolation.
-- **First-Run Instrument Setup & Settings-Only Switching (M2.3):** New guests and newly signed-in learners without a confirmed instrument preference choose one of six instruments with equal prominence on first use, while existing deliberate selections and per-instrument progress are preserved intact. Post-onboarding instrument changes live exclusively in **Settings → My Learning Setup**.
-- **Six-Instrument Conservatory Coach (Grade 1–8 · Pass / Merit / Distinction):** Equal first-class support for **Ukulele**, **Guitar**, **Piano**, **Bass**, **Harmonica**, and **Harmonium** with multi-subject proficiency tracking (**Precision**, **Timing**, **Fluency**, and **Reading** for Grades 6–8), Gate-Pass Exams, and **⚡ Jump Here** unit exams.
-- **Competency Assessment, Personalised Practice & Achievements (M3–M5):** Independent audio-backed placement/competency checks (`assessment-*`), explainable 10-minute practice plans (`personalised-practice.js`), and trust-verified achievements (`achievement-*`).
-- **Modular Zero-Build Architecture (M1):** Clean separation of shared application services (`src/core/`), six instrument modules (`src/instruments/`), and shell bootstrap (`src/app/bootstrap.js`) with zero required build tools and full GitHub Pages / offline PWA compatibility.
-- **Interactive Stage & Real-Time Mic Listening:** Live chord detection, adaptive noise gate, High-G / Low-G precision Tuner, Wait-for-Me mode, and bar-by-bar post-play diagnosis.
-- **Fuzzy & Romanized Devanagari Songbook Search:** Search by title, artist/band, or lyrics with typo tolerance and Hindi/Marathi transliteration matching.
-- **Offline-First PWA with Cloud Sync:** Works offline via Service Worker (`sw.js`, cache key `qcoach-studio-v7-5-5-m5-5-3`) + IndexedDB, with optional Supabase sync for cloud-synced drill scorecards (`drill_scorecards`, stored as `client_reported` by default while reserving `server_verified` for trusted server-side assessment), song mastery, and moderated community song requests.
-- **Fail-Safe Copyright Policy:** Only verified Public Domain works store full lyrics; copyrighted works default automatically to chords + time-synced cues + YouTube reference.
+- **Focused Musician UX & Integrated Voice + Text Coach (`M5.5.4` — Candidate):**
+  - **Stage-Only Control Ownership:** Beat/pattern cues and the Play/Pause-only transport dock live strictly inside Stage (`#viewStage`) and are hidden and `inert` on Learn, Songs, and Tuner. Restart, manual BPM `+/-`, BPM readout, speed presets, and Auto-Ramp are removed from active Stage (manual Tempo remains in Settings).
+  - **Calm Focused Stage:** Quiet corner musical task title, dominant current chord/note + Up Next + notation/fingering + lyrics/bar timeline + melody contour, contextual `YouTube Sync` and `Wait for Me`, and completion-only `Done` / `Next` actions.
+  - **Simplified Learn Workspace:** Single recommended next action with concise drill progress (`0 / 48`), plain **Lessons** / **Practice** labels, consolidated **Your progress** disclosure, and zero plan/instrument/routine-sync clutter on the hero.
+  - **Integrated Primary Teacher (Voice + Text Default):** Consistent `QCoach` teacher across Learn and Stage backed by QCoach-owned `src/core/coach-speech.js` (`voice_text` default, `voice_only`, `text_only`; guest-local and account-scoped isolation; exact caption/speech parity; no page-load autoplay; active-playing speech suppression; graceful text fallback).
+  - **Clean Shared Header & Friendly Settings:** Shared header shows `QCoach`, safe learner display name (`Guest` / `Learner` / trusted non-email profile name — never email), and selected practice level (`Beginner` / `Intermediate` / `Advanced`, preserving internal `expert`). Settings displays central `QCoach v7.5.5` + `Settings & Configuration`.
+  - **Songs & Tuner:** Songs keeps search primary with a collapsed `Filters` disclosure; Tuner preserves its clean workflow and layout free of global practice controls.
+- **Universal Stage & Activity Architecture (`M5.5.2 R1.2` — Accepted):** Shared Stage shell (`src/stage/`), 6-instrument × 4-activity renderer adapters, immutable origin binding, account-scoped Interrupt/Resume, and Stage-owned mic cleanup.
+- **Design System & Four-Mode Appearance (`M5.5.1 R1.1` — Accepted):** Semantic `--qc-*` tokens across **System**, **Light**, **Dark**, and **Bright** themes.
+- **Six-Instrument Conservatory Coach (Grade 1–8) & Offline-First PWA:** Equal first-class support for **Ukulele**, **Guitar**, **Piano**, **Bass**, **Harmonica**, and **Harmonium** with Service Worker cache key `qcoach-studio-v7-5-5-m5-5-4-r1-3-1` (retiring older `qcoach-studio-*` caches safely; lineage includes `qcoach-studio-v7-5-5-m5-5-3`).
 
 ---
 
 ## Project Layout
 
-- `index.html` — Application shell, locally guaranteed `.sr-only` visually-hidden utility, semantic design tokens (`#qcoachDesignTokens`, `#qcoachThemeStyles`), synchronous zero-flash theme bootstrap, M5.5.3 Learn workspace, persistent `#m5LiveAnnouncer`, Stage/Songbook/Tuner views, first-run onboarding modal, and Settings drawer.
-- `src/core/` — Shared modules (`config`, `diagnostics`, `date-utils`, `contracts`, `storage`, `state`, `navigation`, `supabase-auth`, `practice-session`, `content-loader`, `ui-components` [includes `QCoach.appearance`], `onboarding`, `dashboard`, `progress-migration`, `plan-catalogue`, `entitlements`, `billing-boundary`, `cloud-sync`, `assessment-*`, `personalised-practice`, `achievement-*`).
-- `src/stage/` — Accepted M5.5.2 R1.2 Universal Stage shell (`activity-descriptor.js`, `instrument-renderers.js`, `activity-registry.js`, `stage-shell.js`, `stage-dom-adapter.js`).
-- `src/instruments/` — Instrument registry (`registry.js`), six dedicated instrument modules (`ukulele.js`, `guitar.js`, `piano.js`, `bass.js`, `harmonica.js`, `harmonium.js`), and registration entrypoint (`index.js`).
-- `src/app/bootstrap.js` — Application shell startup verification (including `appearance` and all 6 instruments) and service worker registration.
-- `packs/` — Six instrument syllabi (`syllabus*.json`), six song packs, and `manifest.json`.
-- `sw.js` & `manifest.webmanifest` — Offline PWA service worker (`qcoach-studio-v7-5-5-m5-5-3` with scoped QCoach-only old-cache retirement) and six-instrument web app manifest.
-- `supabase/` — Canonical M0–M5 database schema, migrations (untouched in M5.5.x), pgTAP security tests, and migration-safety instructions (`supabase/MIGRATION_INSTRUCTIONS.md`).
-- `tests/` — Automated M0 through M5.5.3 R1.2 test suites (`33` test files / `67` Node test runs, including `m5_5_3_learn_workspace_redesign.test.js`, `m5_5_3_r1_1_remediation_regression.test.js`, and `m5_5_3_r1_2_accessible_live_region_visibility.test.js`).
-- `M5_5_3_R1_2_CHANGE_INVENTORY.md` — Current M5.5.3 R1.2 source delta reconciled against the M5.5.3 R1.1 baseline (`M5_5_3_R1_1_CHANGE_INVENTORY.md` and `FILE_CHANGE_INVENTORY.md` are retained as historical records).
-- `docs/` — Architecture maps and data contracts (`M1`–`M4`).
-- `06_SOURCE_BASELINE/` — Verified immutable M5 v1.6 source baseline archive (`QCoach_Studio_v7.5.5_M5_v1.6_corrected_test_baseline.zip`).
+- `index.html` — Application shell, local `.sr-only` utility, semantic design tokens, zero-flash theme bootstrap, M5.5.4 shared header, Stage-owned transport, focused Stage, simplified Learn, Songs, Tuner, and Settings drawer.
+- `src/core/` — Shared modules including `config.js` (`displayVersion: '7.5.5'`), `navigation.js` (Stage-only control ownership), `coach-speech.js` (M5.5.4 Voice + Text adapter & safe display-name/level helpers), `dashboard.js`, `achievement-ui.js`, and all M0–M5 engines.
+- `src/stage/` — Accepted M5.5.2 R1.2 Universal Stage shell and renderers.
+- `src/instruments/` — Six instrument modules (`ukulele`, `guitar`, `piano`, `bass`, `harmonica`, `harmonium`).
+- `sw.js` — Offline PWA service worker (`qcoach-studio-v7-5-5-m5-5-4-r1-3-1`).
+- `tests/` — Automated M0 through M5.5.4 test suites (`39` test files / `94` Node test runs, including `m5_5_4_focused_musician_ux_and_coach_presence.test.js`, `visual_fidelity_v1.test.js`, and `visual_fidelity_v1_correction_01.test.js`).
+- `M5_5_4_CHANGE_INVENTORY.md` — Current M5.5.4 source delta reconciled against the accepted M5.5.3 R1.2 GitHub UAT baseline (historical `M5_5_3_R1_2_CHANGE_INVENTORY.md`, `M5_5_3_R1_1_CHANGE_INVENTORY.md`, and `FILE_CHANGE_INVENTORY.md` retained for lineage).
 
 ---
 
@@ -54,22 +44,64 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 ```bash
 python3 scripts/validate_and_build_packs.py --check
 python3 scripts/check_syntax_and_secrets.py
-node --test tests/m5_5_3_learn_workspace_redesign.test.js
-node --test tests/m5_5_3_r1_1_remediation_regression.test.js
-node --test tests/m5_5_3_r1_2_accessible_live_region_visibility.test.js
+node --test tests/m5_5_4_focused_musician_ux_and_coach_presence.test.js
 node --test tests/*.test.js
 sha256sum -c CHECKSUMS_SHA256.txt
 ```
 
+Publication is **NOT AUTHORISED** until independent architect review and owner approval.
+
 ---
 
-## Deploying to GitHub Pages (Owner-Only Manual Steps After Approval)
+## M5.5.4 R1.1 — UX Completion & Valid Stage Verification (Pending Architect Review)
 
-Publication is **NOT AUTHORISED** until architect acceptance and owner approval. Once approved, no terminal or build step is needed:
+- **Product display version:** `QCoach v7.5.5`
+- **Internal revision / SW cache:** `M5.5.4 R1.1` / `qcoach-studio-v7-5-5-m5-5-4-r1-1`
+- **Key fixes:** Real Learn/Songs-to-Stage activity launch wiring & fallback CSS specificity (`F-01`), Learn primary-surface simplification & plain language (`F-02`), contextual Voice + Text teacher lifecycle integration (`F-03`), conditional Stage `Up Next Diagram` hiding & clean HTTPS secure-origin visual evidence (`F-04`).
+- **Manual Owner GitHub Upload (only after independent architect acceptance):**
+  1. Download and unzip `QCoach_Studio_v7.5.5_M5.5.4_R1_1_UX_Completion_and_Valid_Stage_Verification.zip` on your computer.
+  2. Open your `Tortoi-ship-it/qcoach-studio` repository on GitHub in your browser on the `main` branch.
+  3. Click **Add file → Upload files**, drag all extracted source files and folders (`index.html`, `sw.js`, `manifest.webmanifest`, `src/`, `packs/`, `icons/`, `scripts/`, `tests/`, `supabase/`, `docs/`) into the upload box, enter a short commit message (e.g. `M5.5.4 R1.1 UX completion`), and click **Commit changes**.
 
-1. Unzip the approved QCoach Studio ZIP file to a folder on your computer.
-2. Open your repository in a web browser: `https://github.com/Tortoi-ship-it/qcoach-studio` (ensure you are on the `main` branch).
-3. Click **Add file** → **Upload files**.
-4. Drag and drop the extracted application files and folders (excluding `06_SOURCE_BASELINE/` if you prefer not to upload the historical baseline archive) into the GitHub upload area.
-5. Enter a clear commit message (for example, `M5.5.3 R1.2: Learn Workspace Accessibility Visibility Correction (v7.5.5-m5.5.3)`), keep **Commit directly to the `main` branch** selected, and click **Commit changes**.
-6. Wait 1–2 minutes for GitHub Pages to publish, then open `https://tortoi-ship-it.github.io/qcoach-studio/` and perform a hard refresh (**Ctrl + Shift + R**) without clearing browser storage.
+---
+
+## M5.5.4 R1.2 — Final Stage & Language Polish (Pending Architect Review)
+
+- **Product display version:** `QCoach v7.5.5`
+- **Internal revision / SW cache:** `M5.5.4 R1.2` / `qcoach-studio-v7-5-5-m5-5-4-r1-2`
+- **Key polish:** Permanently hidden legacy Stage assessment banner (`R12-01`), single canonical Stage title with compact Bar readout (`R12-02`), plain learner-facing Learn/Coach copy (`Start Here`, `Steady Down-Strumming`, `R12-03`), and accurate DOM-presence vs rendered-visibility evidence sidecars (`R12-04`).
+
+---
+
+## M5.5.4 R1.3 — Single Stage Heading Correction (TECHNICALLY ACCEPTED — 2026-12-03)
+
+- **Product display version:** `QCoach v7.5.5`
+- **Internal revision / SW cache:** `M5.5.4 R1.3` / `qcoach-studio-v7-5-5-m5-5-4-r1-3`
+- **Architect decision:** Technically accepted by independent architect on 2026-12-03 after the original R13-05 same-session lifecycle and R13-09 long-title mobile evidence gaps were closed by the Visual Fidelity V1 Correction 01 return. Owner UAT remains pending; publication is not authorised until owner approval.
+- **Key fix:** Ensures `#qcStageShellTitle` is the sole visible Stage task/song title and `#stageSongContextMeta` holds the sole visible `Bar n/total` readout, while `#activeSectionBadge` renders only genuinely distinct song section names (e.g. `Chorus 1`) or stays cleanly hidden.
+
+---
+
+## Visual Fidelity V1 (`QCOACH-VISUAL-FIDELITY-V1` — TECHNICALLY ACCEPTED; OWNER UAT PENDING)
+
+- **Status:** Technically accepted by the independent architect on 2026-12-03, including Correction 01. Owner UAT and owner publication approval remain outstanding. Production-authenticated/data-writing UAT is restricted pending an explicitly approved isolated staging environment.
+- **Display Version:** `7.5.5` (unchanged) | **Service Worker Cache Key:** `qcoach-studio-v7-5-5-m5-5-4-r1-3-1`
+- **Global Theme System:** Semantic `--qc-*` palettes mapped to the artist's three visual families (`dark` → Artist Dark, `light` → Artist Medium, `bright` → Artist Bright, `system` → OS-reactive Dark/Light) with WCAG 2.2 AA contrast.
+- **Shared Responsive Shell:** Single adaptive `<nav id="qcPrimaryNav">` rendering as a 4-destination bottom dock on portrait (`< 768px`) and a compact horizontal header strip on tablet/desktop (`>= 768px`).
+- **Four Principal Destinations:**
+  - **Learn:** Welcoming greeting, canonical next-action hero with six locally bundled warm sketch-style SVG instrument illustrations (`assets/illustrations/*.svg`), truthful progress card, six subordinate shortcut tiles, readiness bar, and QCoach teacher note.
+  - **Songs:** Prominent search, `All Songs / Favourites / Recent` segmented views, Browse by Language cards, deterministic level-matched recommendations, and client-local account/guest-isolated Favourites and Recently Played history (capped at 20 unique IDs, genuine play starts only; no cross-device cloud sync).
+  - **Stage:** Compact segmented view strip (`Chords / Bars / Strum / Melody / YouTube`), owner-authorised four-chord rolling-window / final-four progression strip using instrument-specific diagrams for all six instruments, strumming pattern card, and R1.3 single-title / single-bar-readout invariants preserved.
+  - **Tuner:** Illustrated dropdown restricted strictly to supported chromatic string instruments (**Ukulele**, **Guitar**, **Bass**), central gauge, target-string reference rows, and contextual Ukulele High-G / Low-G presets (no decorative Custom tuning editor).
+- **Reports & Evidence:** See `VISUAL_FIDELITY_V1_IMPLEMENTATION_REPORT.md`, `VISUAL_FIDELITY_V1_CHANGE_INVENTORY.md`, `VISUAL_FIDELITY_V1_ACCEPTANCE_TRACEABILITY.md`, `VISUAL_FIDELITY_V1_QA_REPORT.md`, `VISUAL_FIDELITY_V1_KNOWN_LIMITATIONS.md`, `VISUAL_FIDELITY_V1_RELEASE_MANIFEST.md`, `VISUAL_FIDELITY_V1_RAW_TEST_LOG.txt`, `VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/`, and `R13_GATE_SUPPLEMENTAL_EVIDENCE/`.
+
+---
+
+## Visual Fidelity V1 — Correction 01 (`QCOACH-VISUAL-FIDELITY-V1-CORRECTION-01` — TECHNICALLY ACCEPTED; OWNER UAT PENDING)
+
+- **Status:** Narrow corrective return technically accepted by the independent architect on 2026-12-03. C01, C02 and C03 are closed. M5.5.4 R1.3 is technically accepted. Owner UAT and owner publication approval remain outstanding.
+- **Closed Findings (`ARCHITECT_REVIEW_FINDINGS.md`):**
+  - **C01:** Wait for Me uses canonical `state.waitModeEnabled` exclusively; dock proxy delegates once to `#btnToggleWaitMode`; genuine song Recent recording is centralized on the real `OFF → ON` transition only.
+  - **C02:** Removed `truncate` / `ellipsis` / `nowrap` on `#qcStageShellTitle` and `.qc-stage-shell-title` so full long titles wrap legibly across lines at `360×800` and `390×844` with zero clipping, overlap, or horizontal overflow.
+  - **C03:** Added runnable zero-dependency same-session Chromium CDP verification script (`python3 scripts/verify_r13_same_session_and_c01_c02.py`) capturing continuous-session 5-step R13-05 and mobile R13-09 supplemental evidence under `R13_GATE_SUPPLEMENTAL_EVIDENCE/`.
+- **Reports & Logs:** See `VISUAL_FIDELITY_V1_CORRECTION_01_*` reports, `tests/visual_fidelity_v1_correction_01.test.js`, and `ARCHITECT_ACCEPTANCE_RECORD_2026-12-03.md`.
