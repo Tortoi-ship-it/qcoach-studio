@@ -1,0 +1,21 @@
+# QCoach Studio M5.5.4 R1.1 — Release Manifest
+
+- **Candidate Archive:** `QCoach_Studio_v7.5.5_M5.5.4_R1_1_UX_Completion_and_Valid_Stage_Verification.zip`
+- **Authorization Status:** `NOT AUTHORISED` — pending independent architect review and owner UAT
+- **Working Baseline Archive:** `QCoach_Studio_v7.5.5_M5.5.4_Focused_Musician_UX_and_Coach_Presence.zip`
+- **Working Baseline SHA-256:** `96f6b3630ceda56c8e2fce92edc096c11232447363da450eeab908388d81aa46`
+- **Product Display Version:** `7.5.5`
+- **Internal Milestone / Revision:** `M5.5.4` / `R1.1` (`7.5.5-m5.5.4-r1.1`)
+- **Service Worker Cache Name:** `qcoach-studio-v7-5-5-m5-5-4-r1-1`
+- **Environment Versions:**
+  - Node.js: `v18.20.4`
+  - Python: `3.11.2`
+  - Chromium: `156.0.8078.73`
+- **Validation Commands & Exact Totals:**
+  - `python3 scripts/validate_and_build_packs.py --check` -> 6 packs, 216 unique songs, 194 YouTube-synced, 0 errors
+  - `python3 scripts/check_syntax_and_secrets.py` -> 4 inline script blocks + `sw.js` + 44 `src/` modules (0 errors); 60 client files secret scan (0 findings)
+  - `node --test tests/*.test.js` -> **77 passed, 0 failed, 0 skipped** (35 test files)
+- **Visual & Browser Evidence:** `M5_5_4_R1_1_VISUAL_EVIDENCE/` (15 real HTTPS secure-origin PNGs + 15 per-screenshot JSON sidecars + `all_six_instruments_stage_state.json`)
+- **Protected Boundaries:** 58/58 protected files (`src/stage/*`, `src/instruments/*`, `packs/*`, `supabase/*`, core engines) verified unchanged against working baseline.
+- **Limitations:** Live-device audio TTS and screen-reader narration not executed in headless Linux container (see `M5_5_4_R1_1_KNOWN_LIMITATIONS.md`).
+- **Remote / Production Actions:** None. No GitHub, deployment, publication, or Supabase actions were performed.
