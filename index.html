@@ -926,6 +926,11 @@
         </div>
         <div id="weeklyPlanBlocks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" role="list" aria-label="Personalised practice plan blocks"></div>
       </section>
+      <!-- M5 Gamification & Motivation Surface (Explainable, Accessible, Non-Manipulative) -->
+      <section id="learnM5MotivationCard" aria-label="Motivation and Achievements" class="q-card rounded-2xl p-4 border border-amber-500/35 bg-[#121212]/70 space-y-3">
+        <div id="m5MotivationContent" class="text-xs text-qmuted">Loading achievements…</div>
+        <div id="m5LiveAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+      </section>
       <!-- Top Mode Switcher Bar (Clean, Single-Row Navigation) -->
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-[#121212] border border-[#2C2C2E]">
@@ -2302,6 +2307,18 @@
     </div>
   </footer>
 
+  <div id="m5DetailModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="m5DetailModalTitle">
+    <div id="m5DetailModalDialog" class="q-card rounded-2xl max-w-2xl w-full max-h-[82vh] overflow-y-auto p-5 border border-amber-500/40 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="m5DetailModalTitle" tabindex="-1" class="text-sm font-black text-amber-300 uppercase font-mono focus:outline-none focus:ring-2 focus:ring-amber-300 rounded">🏅 Achievements &amp; Personal Bests</h2>
+        <button id="btnM5CloseDetail" type="button" class="min-h-[34px] px-3 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-[#2C2C2E] text-xs font-bold text-qtext focus:outline-none focus:ring-2 focus:ring-amber-300">Close</button>
+      </div>
+      <div id="m5DetailModalBody" class="space-y-3 text-xs text-qtext"></div>
+      <div class="flex justify-end pt-2 border-t border-[#2C2C2E]">
+        <button id="btnM5DoneDetail" type="button" class="min-h-[34px] px-4 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-black focus:outline-none focus:ring-2 focus:ring-amber-300">Done</button>
+      </div>
+    </div>
+  </div>
   <!-- Hidden HTML5 Audio Element for MP3 / Local Audio Playback -->
   <audio id="hiddenAudioPlayer" class="hidden"></audio>
   <script id="embeddedSongbookData" type="application/json">[]</script>
@@ -2331,6 +2348,10 @@
   <script src="./src/core/assessment-store.js"></script>
   <script src="./src/core/assessment-runtime.js"></script>
   <script src="./src/core/personalised-practice.js"></script>
+  <script src="./src/core/achievement-catalogue.js"></script>
+  <script src="./src/core/achievement-engine.js"></script>
+  <script src="./src/core/achievement-store.js"></script>
+  <script src="./src/core/achievement-ui.js"></script>
   <script src="./src/instruments/registry.js"></script>
   <script src="./src/instruments/ukulele.js"></script>
   <script src="./src/instruments/guitar.js"></script>
@@ -10219,6 +10240,15 @@
           if (m3Done && typeof renderM3PostAttemptFeedback === 'function') renderM3PostAttemptFeedback(m3Done.feedback);
           if (typeof updateM3LearnStripUi === 'function') updateM3LearnStripUi();
         }
+        if (typeof QCoach !== 'undefined' && QCoach.achievementStore && typeof QCoach.achievementStore.recordQualifyingEvent === 'function') {
+          QCoach.achievementStore.recordQualifyingEvent({
+            eventType: 'drill_complete',
+            instrumentId: getActiveInstrument(),
+            sourceRef: String(state.activeDrillMeta.id),
+            score: finalPct,
+            meta: { unit: uNum, passed: !!evalOutcome.passedAllSubjects }
+          }, { user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null });
+        }
         if (typeof logPracticeEvent === 'function') {
           logPracticeEvent(isJump ? 'jump_exam_attempt' : 'drill_complete', {
             entityId: state.activeDrillMeta.id,
@@ -10232,6 +10262,15 @@
           });
         }
       } else if (song && typeof logPracticeEvent === 'function') {
+        if (typeof QCoach !== 'undefined' && QCoach.achievementStore && typeof QCoach.achievementStore.recordQualifyingEvent === 'function') {
+          QCoach.achievementStore.recordQualifyingEvent({
+            eventType: 'song_complete',
+            instrumentId: getActiveInstrument(),
+            sourceRef: normalizeSongTitleKey(song.title),
+            score: finalPct,
+            meta: { songTitle: song.title, chartType: 'chord_chart', comparableMetadata: true }
+          }, { user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null });
+        }
         logPracticeEvent('song_complete', {
           entityId: normalizeSongTitleKey(song.title),
           entityTitle: song.title,
@@ -12130,8 +12169,19 @@
           localStorage.setItem(todayKey, JSON.stringify(doneMap));
         }
       } catch (e) {}
+      if (typeof QCoach !== 'undefined' && QCoach.achievementStore && typeof QCoach.achievementStore.recordQualifyingEvent === 'function') {
+        QCoach.achievementStore.recordQualifyingEvent({
+          eventType: 'plan_block_complete',
+          instrumentId: ctx.instrument,
+          sourceRef: String(ctx.blockKey || cid),
+          localDate: ctx.date,
+          meta: { exactMatcherConfirmed: true, blockKey: ctx.blockKey, expectedDrillId: ctx.expectedDrillId }
+        }, { user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null, instrumentId: ctx.instrument });
+      }
       clearPendingPracticePlanContext();
       if (typeof renderWeeklyPracticePlan === 'function') renderWeeklyPracticePlan();
+      if (typeof renderM5MotivationCard === 'function') renderM5MotivationCard();
+      if (typeof renderM5MotivationCard === 'function') renderM5MotivationCard();
       return true;
     }
 
@@ -14566,6 +14616,120 @@
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function renderM5MotivationCard(uiStateOverride) {
+      const container = document.getElementById('m5MotivationContent');
+      if (!container || typeof QCoach === 'undefined' || !QCoach.achievementStore || !QCoach.achievementUi) return;
+      const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+      const user = (typeof qcoachCloudUser !== 'undefined') ? qcoachCloudUser : null;
+      const syllabus = { guidedUnits: (typeof QCOACH_GUIDED_UNITS !== 'undefined' ? QCOACH_GUIDED_UNITS : []), drillLibrary: (typeof QCOACH_DRILL_LIBRARY !== 'undefined' ? QCOACH_DRILL_LIBRARY : {}) };
+      const scorecards = (typeof getDrillScorecardsMap === 'function') ? getDrillScorecardsMap() : {};
+      const snapshot = QCoach.achievementStore.buildAchievementSnapshot({
+        user,
+        instrumentId: activeInst,
+        syllabus,
+        scorecards
+      });
+      const guestImportSummary = user ? QCoach.achievementStore.getImportableGuestSummary({ user }) : null;
+      container.innerHTML = QCoach.achievementUi.renderDashboardSectionHtml(snapshot, {
+        uiState: uiStateOverride || null,
+        guestImportSummary
+      });
+      const liveEl = document.getElementById('m5LiveAnnouncer');
+      QCoach.achievementUi.announceNewUnlocksOnce(snapshot.awards, liveEl);
+
+      const btnImport = document.getElementById('btnM5ImportGuestAwards');
+      if (btnImport && user) {
+        btnImport.addEventListener('click', async () => {
+          btnImport.disabled = true;
+          const res = await QCoach.achievementStore.importAndSyncGuestAchievements({
+            user,
+            supabaseClient: typeof qcoachSupabaseClient !== 'undefined' ? qcoachSupabaseClient : null,
+            navigator,
+            explicitUserConsent: true,
+            getActiveUserId: () => (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser && qcoachCloudUser.id) || null
+          });
+          if (liveEl && res && res.syncMessage) liveEl.textContent = res.syncMessage;
+          renderM5MotivationCard();
+        });
+      }
+      const btnRetry = document.getElementById('btnM5RetrySync');
+      if (btnRetry && user) {
+        btnRetry.addEventListener('click', async () => {
+          await syncM5AchievementsQuietly();
+          renderM5MotivationCard();
+        });
+      }
+      const btnDetail = document.getElementById('btnM5OpenDetail');
+      const modal = document.getElementById('m5DetailModalBackdrop');
+      const modalDialog = document.getElementById('m5DetailModalDialog');
+      const modalTitle = document.getElementById('m5DetailModalTitle');
+      const modalBody = document.getElementById('m5DetailModalBody');
+      const btnClose = document.getElementById('btnM5CloseDetail');
+      const btnDone = document.getElementById('btnM5DoneDetail');
+      if (modal && !window.__qcoachM5ModalCtrl && QCoach.achievementUi && typeof QCoach.achievementUi.createAchievementModalController === 'function') {
+        window.__qcoachM5ModalCtrl = QCoach.achievementUi.createAchievementModalController({
+          modalEl: modal,
+          dialogEl: modalDialog || modal,
+          headingEl: modalTitle,
+          closeBtnEl: btnClose,
+          backgroundEl: document.getElementById('viewLearnPath'),
+          documentObj: document
+        });
+        if (btnClose) btnClose.addEventListener('click', () => window.__qcoachM5ModalCtrl.close());
+        if (btnDone) btnDone.addEventListener('click', () => window.__qcoachM5ModalCtrl.close());
+        document.addEventListener('keydown', (ev) => window.__qcoachM5ModalCtrl.handleKeydown(ev));
+      }
+      if (btnDetail && modalBody && window.__qcoachM5ModalCtrl) {
+        btnDetail.addEventListener('click', () => {
+          const awardsHtml = snapshot.awards.length
+            ? snapshot.awards.map((a) => QCoach.achievementUi.renderAwardCardHtml(a)).join('')
+            : '<p class="text-qmuted">No achievements earned yet. Complete your first drill or practice block to begin.</p>';
+          modalBody.innerHTML = awardsHtml;
+          window.__qcoachM5ModalCtrl.open(btnDetail);
+        });
+      }
+    }
+
+    async function syncM5AchievementsQuietly() {
+      if (typeof QCoach === 'undefined' || !QCoach.achievementStore) return;
+      if (typeof qcoachCloudUser === 'undefined' || !qcoachCloudUser || !qcoachSupabaseClient) return;
+      const uid = qcoachCloudUser.id;
+      if (typeof QCoach.achievementStore.provisionAccountTimezone === 'function') {
+        await QCoach.achievementStore.provisionAccountTimezone({
+          user: qcoachCloudUser,
+          supabaseClient: qcoachSupabaseClient,
+          navigator,
+          getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
+        });
+      }
+      await QCoach.achievementStore.flushAchievementOutbox({
+        user: qcoachCloudUser,
+        supabaseClient: qcoachSupabaseClient,
+        navigator,
+        getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
+      });
+      await QCoach.achievementStore.syncPendingGuestImports({
+        user: qcoachCloudUser,
+        supabaseClient: qcoachSupabaseClient,
+        navigator,
+        getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
+      });
+      await QCoach.achievementStore.syncClientReportedAwards({
+        user: qcoachCloudUser,
+        supabaseClient: qcoachSupabaseClient,
+        navigator,
+        syllabus: { guidedUnits: (typeof QCOACH_GUIDED_UNITS !== 'undefined' ? QCOACH_GUIDED_UNITS : []), drillLibrary: (typeof QCOACH_DRILL_LIBRARY !== 'undefined' ? QCOACH_DRILL_LIBRARY : {}) },
+        getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
+      });
+      await QCoach.achievementStore.pullAccountAchievementLedger({
+        user: qcoachCloudUser,
+        supabaseClient: qcoachSupabaseClient,
+        navigator,
+        getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
+      });
+      if (qcoachCloudUser && qcoachCloudUser.id === uid) renderM5MotivationCard();
+    }
+
     function renderWeeklyPracticePlan() {
       const wrap = document.getElementById('weeklyPlanBlocks');
       const badge = document.getElementById('weeklyPlanProgressBadge');
@@ -15564,6 +15728,7 @@
               await checkAndPromptGuestMigration(qcoachSupabaseClient, u);
             }
             if (typeof flushLocalSongRequestsToCloud === 'function') await flushLocalSongRequestsToCloud();
+            if (typeof syncM5AchievementsQuietly === 'function') await syncM5AchievementsQuietly();
             if (qcoachCloudUser && qcoachCloudUser.id === u.id && typeof window.qcoachEvaluateFirstRunOnboarding === 'function') {
               window.qcoachEvaluateFirstRunOnboarding();
             }

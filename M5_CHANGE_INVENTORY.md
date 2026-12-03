@@ -1,0 +1,30 @@
+# M5 Change Inventory (`7.5.5-m5` vs `7.5.4-m5`)
+
+- **Added (`1`):**
+  - `tests/m5_remediation_v14_drill_threshold_plan_ack.test.js`
+- **Modified (`24`):**
+  - `CHECKSUMS_SHA256.txt`
+  - `M5_ACCEPTANCE_TRACEABILITY.md`
+  - `M5_CHANGE_INVENTORY.md`
+  - `M5_IMPLEMENTATION_REPORT.md`
+  - `M5_KNOWN_LIMITATIONS.md`
+  - `M5_QA_AND_TEST_REPORT.md`
+  - `M5_RAW_TEST_LOG.txt`
+  - `M5_RELEASE_MANIFEST.md`
+  - `M5_SECURITY_DATA_INTEGRITY_REPORT.md`
+  - `src/core/achievement-store.js`
+  - `src/core/config.js`
+  - `supabase/migrations/20261202120000_m5_achievements_and_motivation.sql`
+  - `supabase/migrations/M5_MIGRATION_PRECHECKS_AND_ROLLBACK.md`
+  - `supabase/tests/m5_achievements_security.pgtap.sql`
+  - `sw.js`
+  - `tests/m2_3_r1_preference_isolation.test.js`
+  - `tests/m2_3_unified_learn_and_onboarding.test.js`
+  - `tests/m2_ux_migration_and_entitlements.test.js`
+  - `tests/m3_2_1_1_progression_repetition_duration.test.js`
+  - `tests/m3_2_1_2_chord_classification_integration.test.js`
+  - `tests/m4_song_links_and_learn_ui_integration.test.js`
+  - `tests/m5_persistence_sync_and_security.test.js`
+  - `tests/m5_remediation_v12_qualifying_tz_multibatch_evidence.test.js`
+  - `tests/m5_remediation_v13_canonical_tz_manifest.test.js`
+- **Removed (`0`):** None (`0`)
