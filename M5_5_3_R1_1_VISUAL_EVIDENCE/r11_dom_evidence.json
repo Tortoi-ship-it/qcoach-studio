@@ -1,0 +1,35 @@
+{
+  "desktopAudit": {
+    "heroTitle": "C Major Mastery",
+    "heroCtaText": "\u25b6 Start Learning",
+    "duplicateContinueButtonCount": 0,
+    "activeLessonTilePresent": true,
+    "activeLessonTileId": "drill-ch-c",
+    "overflowPx": 0
+  },
+  "mobileAudit": {
+    "overflowPx": 0,
+    "ctaHeight": 44
+  },
+  "resumeAudit": {
+    "resumeVisible": true,
+    "primaryBtnDemoted": true,
+    "overflowPx": 0
+  },
+  "liveAnnouncerAudit": {
+    "achievementsDisclosureOpen": false,
+    "liveRegionExists": true,
+    "liveRegionParentTag": "MAIN",
+    "insideAnyDetails": false,
+    "insideHiddenAncestor": false,
+    "ariaLive": "polite",
+    "ariaAtomic": "true",
+    "hasSrOnly": true,
+    "announcedText": "Achievement unlocked: First Clean Run. Completed your first clean drill run."
+  },
+  "achievementsOpenedAudit": {
+    "achievementsDisclosureOpen": true,
+    "motivationCardVisible": true,
+    "overflowPx": 0
+  }
+}

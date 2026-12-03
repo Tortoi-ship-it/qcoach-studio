@@ -1,0 +1,198 @@
+{
+  "milestone": "M5.5.3 R1.2",
+  "browser": "Chromium 156.0.8078.73 built on Debian GNU/Linux 12 (bookworm)",
+  "cdnBlocking": {
+    "method": "CDP Network.setBlockedURLs",
+    "blockedPatterns": [
+      "*://cdn.tailwindcss.com/*",
+      "*tailwindcss*",
+      "*fonts.googleapis.com*",
+      "*fonts.gstatic.com*"
+    ],
+    "blockedNetworkEvents": [
+      {
+        "scenario": "desktop_1440x900_cdn_blocked",
+        "url": "https://cdn.tailwindcss.com/3.4.17",
+        "blockedReason": "inspector",
+        "errorText": ""
+      },
+      {
+        "scenario": "desktop_1440x900_cdn_blocked",
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        "blockedReason": null,
+        "errorText": "net::ERR_CERT_AUTHORITY_INVALID"
+      },
+      {
+        "scenario": "desktop_1440x900_cdn_blocked",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap",
+        "blockedReason": "inspector",
+        "errorText": ""
+      },
+      {
+        "scenario": "desktop_1440x900_cdn_blocked",
+        "url": "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js",
+        "blockedReason": null,
+        "errorText": "net::ERR_CERT_AUTHORITY_INVALID"
+      },
+      {
+        "scenario": "mobile_360x800_cdn_blocked",
+        "url": "https://cdn.tailwindcss.com/3.4.17",
+        "blockedReason": "inspector",
+        "errorText": ""
+      },
+      {
+        "scenario": "mobile_360x800_cdn_blocked",
+        "url": "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        "blockedReason": null,
+        "errorText": "net::ERR_CERT_AUTHORITY_INVALID"
+      },
+      {
+        "scenario": "mobile_360x800_cdn_blocked",
+        "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap",
+        "blockedReason": "inspector",
+        "errorText": ""
+      }
+    ],
+    "windowTailwindTypeof": "undefined"
+  },
+  "scenarios": {
+    "desktop_1440x900_cdn_blocked": {
+      "themeApplied": null,
+      "windowTailwindTypeof": "undefined",
+      "onceOnlyAnnouncementCheck": {
+        "usedRealModule": true,
+        "firstCallCount": 1,
+        "secondCallCount": 0
+      },
+      "elementAttributes": {
+        "id": "m5LiveAnnouncer",
+        "className": "sr-only",
+        "ariaLive": "polite",
+        "ariaAtomic": "true",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "textContent": "Achievement unlocked: First Clean Run. Completed your first clean drill run."
+      },
+      "ancestryAudit": {
+        "parentTag": "MAIN",
+        "insideAnyDetails": false,
+        "insideHiddenAncestor": false,
+        "insideAriaHiddenAncestor": false,
+        "insideInertAncestor": false,
+        "achievementsDisclosureOpen": false
+      },
+      "computedStyle": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0px",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0px, 0px, 0px, 0px)",
+        "clipPath": "inset(50%)",
+        "whiteSpace": "nowrap",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "borderTopWidth": "0px"
+      },
+      "boundingClientRect": {
+        "width": 1,
+        "height": 1,
+        "top": 105,
+        "left": 100,
+        "right": 101,
+        "bottom": 106
+      },
+      "documentMetrics": {
+        "viewportWidth": 1440,
+        "viewportHeight": 900,
+        "scrollWidth": 1434,
+        "clientWidth": 1434,
+        "horizontalOverflowPx": 0,
+        "scrollHeight": 919,
+        "clientHeight": 900
+      },
+      "accessibilityTreeNode": {
+        "ignored": false,
+        "role": "generic",
+        "properties": {
+          "live": "polite",
+          "atomic": true,
+          "relevant": "additions text"
+        }
+      },
+      "screenshot": "M5_5_3_R1_2_VISUAL_EVIDENCE/r12_desktop_1440x900_cdn_blocked.png"
+    },
+    "mobile_360x800_cdn_blocked": {
+      "themeApplied": null,
+      "windowTailwindTypeof": "undefined",
+      "onceOnlyAnnouncementCheck": {
+        "usedRealModule": true,
+        "firstCallCount": 1,
+        "secondCallCount": 0
+      },
+      "elementAttributes": {
+        "id": "m5LiveAnnouncer",
+        "className": "sr-only",
+        "ariaLive": "polite",
+        "ariaAtomic": "true",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "textContent": "Achievement unlocked: First Clean Run. Completed your first clean drill run."
+      },
+      "ancestryAudit": {
+        "parentTag": "MAIN",
+        "insideAnyDetails": false,
+        "insideHiddenAncestor": false,
+        "insideAriaHiddenAncestor": false,
+        "insideInertAncestor": false,
+        "achievementsDisclosureOpen": false
+      },
+      "computedStyle": {
+        "position": "absolute",
+        "width": "1px",
+        "height": "1px",
+        "padding": "0px",
+        "margin": "-1px",
+        "overflow": "hidden",
+        "clip": "rect(0px, 0px, 0px, 0px)",
+        "clipPath": "inset(50%)",
+        "whiteSpace": "nowrap",
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "borderTopWidth": "0px"
+      },
+      "boundingClientRect": {
+        "width": 1,
+        "height": 1,
+        "top": 95.5,
+        "left": 7,
+        "right": 8,
+        "bottom": 96.5
+      },
+      "documentMetrics": {
+        "viewportWidth": 360,
+        "viewportHeight": 800,
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "horizontalOverflowPx": 0,
+        "scrollHeight": 1094,
+        "clientHeight": 800
+      },
+      "accessibilityTreeNode": {
+        "ignored": false,
+        "role": "generic",
+        "properties": {
+          "live": "polite",
+          "atomic": true,
+          "relevant": "additions text"
+        }
+      },
+      "screenshot": "M5_5_3_R1_2_VISUAL_EVIDENCE/r12_mobile_360x800_cdn_blocked.png"
+    }
+  }
+}
