@@ -1,0 +1,548 @@
+{
+  "taskId": "QCOACH-VISUAL-FIDELITY-V1",
+  "totalCaptures": 54,
+  "anyHorizontalOverflow": false,
+  "timestamp": "2026-12-03T12:51:23.639950+00:00",
+  "captures": [
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_390x844_dark_ukulele.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "learn-primary-dark",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_390x844_dark_all.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "songs-all-dark",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_390x844_dark_song_start.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "stage-song-start-dark",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_390x844_dark_ukulele.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "tuner-ukulele-dark",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_390x844_light_ukulele.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "learn-primary-light",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_390x844_light_all.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "songs-all-light",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_390x844_light_song_start.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "stage-song-start-light",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_390x844_light_ukulele.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "tuner-ukulele-light",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_390x844_bright_ukulele.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "learn-primary-bright",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_390x844_bright_all.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "songs-all-bright",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_390x844_bright_song_start.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "stage-song-start-bright",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_390x844_bright_ukulele.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "tuner-ukulele-bright",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_360x800_dark.png",
+      "page": "learn",
+      "viewport": "360x800",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-learn-360x800",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_360x800_light.png",
+      "page": "songbook",
+      "viewport": "360x800",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "responsive-songs-360x800",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_360x800_bright.png",
+      "page": "stage",
+      "viewport": "360x800",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "responsive-stage-360x800",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_360x800_dark.png",
+      "page": "tuner",
+      "viewport": "360x800",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-tuner-360x800",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_430x932_dark.png",
+      "page": "learn",
+      "viewport": "430x932",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-learn-430x932",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_430x932_light.png",
+      "page": "songbook",
+      "viewport": "430x932",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "responsive-songs-430x932",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_430x932_bright.png",
+      "page": "stage",
+      "viewport": "430x932",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "responsive-stage-430x932",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_430x932_dark.png",
+      "page": "tuner",
+      "viewport": "430x932",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-tuner-430x932",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_1024x768_dark.png",
+      "page": "learn",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-learn-1024x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_1024x768_light.png",
+      "page": "songbook",
+      "viewport": "1024x768",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "responsive-songs-1024x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_1024x768_bright.png",
+      "page": "stage",
+      "viewport": "1024x768",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "responsive-stage-1024x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_1024x768_dark.png",
+      "page": "tuner",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-tuner-1024x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_1366x768_dark.png",
+      "page": "learn",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-learn-1366x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_1366x768_light.png",
+      "page": "songbook",
+      "viewport": "1366x768",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "responsive-songs-1366x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_1366x768_bright.png",
+      "page": "stage",
+      "viewport": "1366x768",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "responsive-stage-1366x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_1366x768_dark.png",
+      "page": "tuner",
+      "viewport": "1366x768",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-tuner-1366x768",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_1440x900_dark.png",
+      "page": "learn",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-learn-1440x900",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_1440x900_light.png",
+      "page": "songbook",
+      "viewport": "1440x900",
+      "theme": "light",
+      "instrument": "ukulele",
+      "scenario": "responsive-songs-1440x900",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_1440x900_bright.png",
+      "page": "stage",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "responsive-stage-1440x900",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_1440x900_dark.png",
+      "page": "tuner",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "responsive-tuner-1440x900",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_ukulele_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "learn-instrument-ukulele",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_guitar_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "guitar",
+      "scenario": "learn-instrument-guitar",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_piano_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "piano",
+      "scenario": "learn-instrument-piano",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_bass_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "bass",
+      "scenario": "learn-instrument-bass",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_harmonica_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "harmonica",
+      "scenario": "learn-instrument-harmonica",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/learn_instrument_harmonium_390x844_dark.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "harmonium",
+      "scenario": "learn-instrument-harmonium",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_instrument_ukulele_390x844_dark.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "tuner-instrument-ukulele",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_instrument_guitar_390x844_dark.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "guitar",
+      "scenario": "tuner-instrument-guitar",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/tuner_instrument_bass_390x844_dark.png",
+      "page": "tuner",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "bass",
+      "scenario": "tuner-instrument-bass",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_favourites_empty_390x844_dark.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "songs-favourites-empty",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_recent_empty_390x844_dark.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "songs-recent-empty",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_favourites_populated_390x844_dark.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "songs-favourites-populated",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/songs_recent_populated_390x844_dark.png",
+      "page": "songbook",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "songs-recent-populated",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_four_chord_start_390x844_dark.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "stage-four-chord-start",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_four_chord_middle_390x844_dark.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "stage-four-chord-middle",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/stage_four_chord_final_four_390x844_dark.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "stage-four-chord-final-four",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "VISUAL_FIDELITY_V1_VISUAL_EVIDENCE/secondary_settings_drawer_390x844_bright.png",
+      "page": "learn",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "secondary-settings-drawer-bright",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/r13_05_step1_launch_390x844.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "r13-05-launch",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/r13_05_step2_bar_advance_390x844.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "r13-05-bar-advance",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/r13_05_step3_activity_switch_390x844.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "r13-05-activity-switch",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/r13_09_long_title_mobile_360x800.png",
+      "page": "stage",
+      "viewport": "360x800",
+      "theme": "dark",
+      "instrument": "ukulele",
+      "scenario": "r13-09-long-title-360x800",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    },
+    {
+      "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/r13_09_long_title_mobile_390x844.png",
+      "page": "stage",
+      "viewport": "390x844",
+      "theme": "bright",
+      "instrument": "ukulele",
+      "scenario": "r13-09-long-title-390x844",
+      "horizontalOverflow": false,
+      "primaryNavCount": 1
+    }
+  ]
+}
