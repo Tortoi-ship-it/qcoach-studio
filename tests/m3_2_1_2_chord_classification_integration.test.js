@@ -439,8 +439,8 @@ test('M3212-08 (A25–A31): Switching drill/instrument/account never reuses cand
   assert(!dumped.includes('Float32Array') && !dumped.includes('"pcm"'), 'No raw audio may ever be persisted');
   assert.strictEqual(store.loadInstrumentAssessmentState({ storage: mem, user: userA, instrumentId: 'ukulele' }).attempts.length, 2);
   assert.strictEqual(store.loadInstrumentAssessmentState({ storage: mem, user: userB, instrumentId: 'ukulele' }).attempts.length, 0);
-  assert.strictEqual(config.APP_META.releaseId, '7.4.1-m4');
-  assert.strictEqual(config.APP_META.milestone, 'M4');
+  assert.strictEqual(config.APP_META.releaseId, '7.5.5-m5');
+  assert.strictEqual(config.APP_META.milestone, 'M5');
 
   runtime.setIndependentModeRequested(false);
 });

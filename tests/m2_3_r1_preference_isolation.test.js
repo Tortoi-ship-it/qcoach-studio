@@ -372,7 +372,7 @@ test('Section 2.C Full Sequence & Wiring: Guest Guitar -> A signs in -> A Piano 
   assert.strictEqual(registry.getActiveId(mem, null), 'guitar');
 
   // Verify M2.3-R1 metadata & index.html wiring
-  assert.strictEqual(config.APP_META.releaseId, '7.4.1-m4');
+  assert.strictEqual(config.APP_META.releaseId, '7.5.5-m5');
   assert(html.includes('QCoach.onboarding.applyHydratedCloudPreference('), 'index.html must apply cloud preference via applyHydratedCloudPreference');
   assert(html.includes('QCoach.onboarding.invalidateAccountHydration('), 'index.html must invalidate hydration epoch on auth change/sign-out');
   assert(html.includes('QCoach.storage.getActiveInstrumentId(localStorage, QCoach.instruments, activeUser)'), 'index.html getActiveInstrument must delegate to context-isolated storage');

@@ -282,9 +282,9 @@ test('A16 & A17: Offline/corrupt-storage/missing-pack resilience, SW precache, v
   assert.strictEqual(fallbackPlan.blocks.length, 4);
 
   // Version & SW cache/precache check
-  assert.strictEqual(config.APP_META.version, '7.4.1-m4');
-  assert.strictEqual(config.APP_META.milestone, 'M4');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-4-1-m4'"), 'sw.js CACHE_NAME must be bumped for M4');
+  assert.strictEqual(config.APP_META.version, '7.5.5-m5');
+  assert.strictEqual(config.APP_META.milestone, 'M5');
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5'"), 'sw.js CACHE_NAME must be bumped for M4');
   assert(swSource.includes("'./src/core/personalised-practice.js'"), 'sw.js CORE_ASSETS must precache personalised-practice.js');
 
   // Zero raw audio persistence or network fetch in M4 module

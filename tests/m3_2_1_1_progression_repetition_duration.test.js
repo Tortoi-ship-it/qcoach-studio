@@ -547,8 +547,8 @@ test('T11 (C18/C25/C26/C27): Distinct score/confidence/evidence/mastery, account
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   assert(html.includes('rearticulationDetected: Boolean(isStrumOnset)'), 'index.html must pass rearticulationDetected to assessmentRuntime.feedLivePcmFrame');
   assert(html.includes('windowId: `live_${Math.round(nowMs)}`'), 'index.html must pass windowId for frame deduplication');
-  assert.strictEqual(config.APP_META.releaseId, '7.4.1-m4');
-  assert.strictEqual(config.APP_META.milestone, 'M4');
+  assert.strictEqual(config.APP_META.releaseId, '7.5.5-m5');
+  assert.strictEqual(config.APP_META.milestone, 'M5');
 
   runtime.setIndependentModeRequested(false);
 });
