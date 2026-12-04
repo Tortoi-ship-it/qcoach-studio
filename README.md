@@ -2,6 +2,7 @@
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
 **Release:** `QCoach v7.5.5` (`v7.5.5-m5` / **M5.5.4** Focused Musician UX & Coach Presence, `7.5.5-m5.5.4`, built on architect-accepted `M5.5.3 R1.2` [lineage: `M5.5.3 R1.1`, `M5.5.2 R1.2`, `M5.5.1 R1.1`]) — Publication Status: **NOT AUTHORISED** (Architect Review Candidate)
+**Candidate Workstream:** `Stage Visual Reconstruction V1` (Correction 01 — controlled, unnumbered workstream on accepted Visual Fidelity V1 Correction 01 / M5.5.4 R1.3 baseline) — **NOT ARCHITECT-ACCEPTED · NOT OWNER-APPROVED · NOT AUTHORISED FOR PUBLICATION**
 
 ---
 
