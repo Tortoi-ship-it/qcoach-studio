@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';
+const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-6-r1';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,15 @@ const CORE_ASSETS = [
   './src/core/state.js',
   './src/core/navigation.js',
   './src/core/coach-speech.js',
+  './src/coach/specialist-registry.js',
+  './src/coach/evidence-adapter.js',
+  './src/coach/decision-engine.js',
+  './src/coach/phrase-library.js',
+  './src/coach/language-composer.js',
+  './src/coach/coach-profile.js',
+  './src/coach/speech-engine.js',
+  './src/coach/teacher-orchestrator.js',
+  './src/coach/coach-integration.js',
   './src/core/visual-fidelity.js',
   './src/core/supabase-auth.js',
   './src/core/practice-session.js',
@@ -66,8 +75,20 @@ const CORE_ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {}));
-  self.skipWaiting();
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    try {
+      await cache.addAll(CORE_ASSETS);
+    } catch (error) {
+      try {
+        await caches.delete(CACHE_NAME);
+      } catch (_) {
+        // Best-effort cleanup of incomplete candidate cache; preserve original install error.
+      }
+      throw error;
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {

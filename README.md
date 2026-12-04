@@ -24,7 +24,7 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
   - **Songs & Tuner:** Songs keeps search primary with a collapsed `Filters` disclosure; Tuner preserves its clean workflow and layout free of global practice controls.
 - **Universal Stage & Activity Architecture (`M5.5.2 R1.2` — Accepted):** Shared Stage shell (`src/stage/`), 6-instrument × 4-activity renderer adapters, immutable origin binding, account-scoped Interrupt/Resume, and Stage-owned mic cleanup.
 - **Design System & Four-Mode Appearance (`M5.5.1 R1.1` — Accepted):** Semantic `--qc-*` tokens across **System**, **Light**, **Dark**, and **Bright** themes.
-- **Six-Instrument Conservatory Coach (Grade 1–8) & Offline-First PWA:** Equal first-class support for **Ukulele**, **Guitar**, **Piano**, **Bass**, **Harmonica**, and **Harmonium** with Service Worker cache key `qcoach-studio-v7-5-5-m5-5-4-r1-3-1` (retiring older `qcoach-studio-*` caches safely; lineage includes `qcoach-studio-v7-5-5-m5-5-3`).
+- **Six-Instrument Conservatory Coach (Grade 1–8) & Offline-First PWA:** Equal first-class support for **Ukulele**, **Guitar**, **Piano**, **Bass**, **Harmonica**, and **Harmonium** with Service Worker cache key `qcoach-studio-v7-5-5-m5-6-r1` (retiring older `qcoach-studio-*` caches safely; lineage includes `qcoach-studio-v7-5-5-m5-6-r1` and `qcoach-studio-v7-5-5-m5-5-3`).
 
 ---
 
@@ -34,7 +34,7 @@ Every feature in this app — from chord diagrams and strumming grooves to the C
 - `src/core/` — Shared modules including `config.js` (`displayVersion: '7.5.5'`), `navigation.js` (Stage-only control ownership), `coach-speech.js` (M5.5.4 Voice + Text adapter & safe display-name/level helpers), `dashboard.js`, `achievement-ui.js`, and all M0–M5 engines.
 - `src/stage/` — Accepted M5.5.2 R1.2 Universal Stage shell and renderers.
 - `src/instruments/` — Six instrument modules (`ukulele`, `guitar`, `piano`, `bass`, `harmonica`, `harmonium`).
-- `sw.js` — Offline PWA service worker (`qcoach-studio-v7-5-5-m5-5-4-r1-3-1`).
+- `sw.js` — Offline PWA service worker (`qcoach-studio-v7-5-5-m5-6-r1`).
 - `tests/` — Automated M0 through M5.5.4 test suites (`39` test files / `94` Node test runs, including `m5_5_4_focused_musician_ux_and_coach_presence.test.js`, `visual_fidelity_v1.test.js`, and `visual_fidelity_v1_correction_01.test.js`).
 - `M5_5_4_CHANGE_INVENTORY.md` — Current M5.5.4 source delta reconciled against the accepted M5.5.3 R1.2 GitHub UAT baseline (historical `M5_5_3_R1_2_CHANGE_INVENTORY.md`, `M5_5_3_R1_1_CHANGE_INVENTORY.md`, and `FILE_CHANGE_INVENTORY.md` retained for lineage).
 
@@ -86,7 +86,7 @@ Publication is **NOT AUTHORISED** until independent architect review and owner a
 ## Visual Fidelity V1 (`QCOACH-VISUAL-FIDELITY-V1` — TECHNICALLY ACCEPTED; OWNER UAT PENDING)
 
 - **Status:** Technically accepted by the independent architect on 2026-12-03, including Correction 01. Owner UAT and owner publication approval remain outstanding. Production-authenticated/data-writing UAT is restricted pending an explicitly approved isolated staging environment.
-- **Display Version:** `7.5.5` (unchanged) | **Service Worker Cache Key:** `qcoach-studio-v7-5-5-m5-5-4-r1-3-1`
+- **Display Version:** `7.5.5` (unchanged) | **Service Worker Cache Key:** `qcoach-studio-v7-5-5-m5-6-r1`
 - **Global Theme System:** Semantic `--qc-*` palettes mapped to the artist's three visual families (`dark` → Artist Dark, `light` → Artist Medium, `bright` → Artist Bright, `system` → OS-reactive Dark/Light) with WCAG 2.2 AA contrast.
 - **Shared Responsive Shell:** Single adaptive `<nav id="qcPrimaryNav">` rendering as a 4-destination bottom dock on portrait (`< 768px`) and a compact horizontal header strip on tablet/desktop (`>= 768px`).
 - **Four Principal Destinations:**
