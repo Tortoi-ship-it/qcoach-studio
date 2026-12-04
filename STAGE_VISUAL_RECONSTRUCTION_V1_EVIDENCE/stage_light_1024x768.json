@@ -1,0 +1,157 @@
+{
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "scrollWidth": 1024,
+  "clientWidth": 1024,
+  "horizontalOverflow": false,
+  "dataTheme": "bright",
+  "dataThemePref": "bright",
+  "bodyHasStageActive": true,
+  "titleText": "Where Can I Go",
+  "subtitleText": "Play along \u00b7 Sword of the Spirit Worship",
+  "barReadout": "Where Can I Go Sword of the Spirit Worship Bar 1/20",
+  "upNextText": "Up Next: G",
+  "audioContextText": "Karaoke \u00b7 Beat Only",
+  "waitPressed": "false",
+  "fourChordCount": 4,
+  "fourCards": [
+    {
+      "chord": "C",
+      "active": true,
+      "hasSvg": true,
+      "width": 85
+    },
+    {
+      "chord": "G",
+      "active": false,
+      "hasSvg": true,
+      "width": 85
+    },
+    {
+      "chord": "Am",
+      "active": false,
+      "hasSvg": true,
+      "width": 85
+    },
+    {
+      "chord": "F",
+      "active": false,
+      "hasSvg": true,
+      "width": 85
+    }
+  ],
+  "strumStepCount": 6,
+  "lyricLineCount": 3,
+  "rects": {
+    "heading": {
+      "visible": true,
+      "top": 71,
+      "bottom": 112,
+      "left": 24,
+      "right": 1000,
+      "width": 976,
+      "height": 40
+    },
+    "segmentBar": {
+      "visible": true,
+      "top": 121,
+      "bottom": 155,
+      "left": 24,
+      "right": 1000,
+      "width": 976,
+      "height": 34
+    },
+    "fourChordPanel": {
+      "visible": true,
+      "top": 163,
+      "bottom": 290,
+      "left": 586,
+      "right": 1000,
+      "width": 414,
+      "height": 126
+    },
+    "strumCard": {
+      "visible": true,
+      "top": 298,
+      "bottom": 366,
+      "left": 586,
+      "right": 1000,
+      "width": 414,
+      "height": 68
+    },
+    "lyricsContourCard": {
+      "visible": true,
+      "top": 163,
+      "bottom": 450,
+      "left": 24,
+      "right": 570,
+      "width": 546,
+      "height": 286
+    },
+    "pitchContourWrap": {
+      "visible": true,
+      "top": 337,
+      "bottom": 439,
+      "left": 39,
+      "right": 556,
+      "width": 517,
+      "height": 102
+    },
+    "bottomDock": {
+      "visible": true,
+      "top": 459,
+      "bottom": 546,
+      "left": 24,
+      "right": 1000,
+      "width": 976,
+      "height": 87
+    },
+    "primaryNav": {
+      "visible": true,
+      "top": 6,
+      "bottom": 50,
+      "left": 405,
+      "right": 782,
+      "width": 377,
+      "height": 44
+    },
+    "youtubePanel": {
+      "visible": false,
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "height": 0
+    },
+    "legacyHost": {
+      "visible": false,
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "height": 0
+    },
+    "nowChordCard": {
+      "visible": false,
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "height": 0
+    },
+    "nextChordCard": {
+      "visible": false,
+      "top": 0,
+      "bottom": 0,
+      "left": 0,
+      "right": 0,
+      "width": 0,
+      "height": 0
+    }
+  }
+}

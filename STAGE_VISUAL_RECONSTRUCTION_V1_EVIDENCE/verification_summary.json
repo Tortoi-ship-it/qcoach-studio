@@ -1,0 +1,233 @@
+{
+  "runAt": "2026-12-04T07:26:27.164866+00:00",
+  "captures": {
+    "stage_dark_390x844": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 672,
+      "navTop": 776,
+      "youtubeVisible": false
+    },
+    "stage_dark_360x780": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 660,
+      "navTop": 712,
+      "youtubeVisible": false
+    },
+    "stage_dark_412x892": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 674,
+      "navTop": 824,
+      "youtubeVisible": false
+    },
+    "stage_dark_430x932": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 674,
+      "navTop": 864,
+      "youtubeVisible": false
+    },
+    "stage_dark_1024x768": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 546,
+      "navTop": 6,
+      "youtubeVisible": false
+    },
+    "stage_dark_1440x900": {
+      "horizontalOverflow": false,
+      "dataTheme": "dark",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 546,
+      "navTop": 6,
+      "youtubeVisible": false
+    },
+    "stage_medium_390x844": {
+      "horizontalOverflow": false,
+      "dataTheme": "light",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 672,
+      "navTop": 776,
+      "youtubeVisible": false
+    },
+    "stage_medium_360x780": {
+      "horizontalOverflow": false,
+      "dataTheme": "light",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 660,
+      "navTop": 712,
+      "youtubeVisible": false
+    },
+    "stage_light_390x844": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 672,
+      "navTop": 776,
+      "youtubeVisible": false
+    },
+    "stage_light_360x780": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 660,
+      "navTop": 712,
+      "youtubeVisible": false
+    },
+    "stage_light_412x892": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 674,
+      "navTop": 824,
+      "youtubeVisible": false
+    },
+    "stage_light_430x932": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 674,
+      "navTop": 864,
+      "youtubeVisible": false
+    },
+    "stage_light_1024x768": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 546,
+      "navTop": 6,
+      "youtubeVisible": false
+    },
+    "stage_light_1440x900": {
+      "horizontalOverflow": false,
+      "dataTheme": "bright",
+      "fourChordCount": 4,
+      "strumStepCount": 6,
+      "lyricLineCount": 3,
+      "legacyNowVisible": false,
+      "dockBottom": 546,
+      "navTop": 6,
+      "youtubeVisible": false
+    }
+  },
+  "youtubeBelowFold": {
+    "closedInitially": true,
+    "expandedAfterClick": true,
+    "ytBelowDock": true,
+    "dockBottomDocY": 672,
+    "ytTopDocY": 692
+  },
+  "instruments": {
+    "ukulele": {
+      "instrumentAttr": "ukulele",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 142 165"
+    },
+    "guitar": {
+      "instrumentAttr": "guitar",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 183 165"
+    },
+    "bass": {
+      "instrumentAttr": "bass",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 142 178"
+    },
+    "piano": {
+      "instrumentAttr": "piano",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 252 88"
+    },
+    "harmonium": {
+      "instrumentAttr": "harmonium",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 252 88"
+    },
+    "harmonica": {
+      "instrumentAttr": "harmonica",
+      "cardCount": 4,
+      "svgCount": 4,
+      "sampleViewBox": "0 0 240 84"
+    }
+  },
+  "themeMapping": {
+    "radios": [
+      {
+        "pref": "dark",
+        "label": "Dark"
+      },
+      {
+        "pref": "light",
+        "label": "Medium"
+      },
+      {
+        "pref": "bright",
+        "label": "Light"
+      },
+      {
+        "pref": "system",
+        "label": "System"
+      }
+    ],
+    "sysDark": "dark",
+    "sysLight": "bright",
+    "labels": {
+      "system": "System",
+      "light": "Medium",
+      "dark": "Dark",
+      "bright": "Light"
+    }
+  },
+  "consoleErrors": []
+}
