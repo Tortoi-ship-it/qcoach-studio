@@ -1,5 +1,5 @@
 {
-  "runId": "vf-c01-20261203T141109Z-a0decd7b",
+  "runId": "vf-c01-20261204T072550Z-72e28661",
   "evidenceType": "developer supplemental evidence submitted for independent architect review",
   "criterion": "C03 / R13-05",
   "step": "step1_launch",
@@ -7,9 +7,9 @@
   "viewport": "390x844",
   "theme": "dark",
   "screenshotPath": "R13_GATE_SUPPLEMENTAL_EVIDENCE/c03_r13_05_step1_launch.png",
-  "timestamp": "2026-12-03T14:11:13.202087+00:00",
+  "timestamp": "2026-12-04T07:25:52.835943+00:00",
   "audit": {
-    "sessionToken": "vf-c01-20261203T141109Z-a0decd7b",
+    "sessionToken": "vf-c01-20261204T072550Z-72e28661",
     "domIdentityMatch": true,
     "scrollWidth": 390,
     "innerWidth": 390,
@@ -21,10 +21,10 @@
       "whiteSpace": "normal",
       "textOverflow": "clip",
       "overflow": "visible",
-      "clientWidth": 106,
-      "scrollWidth": 106,
-      "clientHeight": 18,
-      "scrollHeight": 18,
+      "clientWidth": 280,
+      "scrollWidth": 280,
+      "clientHeight": 21,
+      "scrollHeight": 21,
       "renderedLineCount": 1
     },
     "stageSongContextMeta": {

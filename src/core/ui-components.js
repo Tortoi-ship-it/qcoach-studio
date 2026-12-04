@@ -70,17 +70,19 @@
     gray: 'dark'
   });
 
+  // Stage Visual Reconstruction V1: User-facing labels mapped onto preserved persisted keys:
+  // dark -> Dark, light -> Medium (warm cocoa), bright -> Light (warm ivory), system -> System (Dark/Light only).
   const PREFERENCE_LABELS = Object.freeze({
     system: 'System',
-    light: 'Light',
+    light: 'Medium',
     dark: 'Dark',
-    bright: 'Bright'
+    bright: 'Light'
   });
 
   const THEME_LABELS = Object.freeze({
-    light: 'Light',
+    light: 'Medium',
     dark: 'Dark',
-    bright: 'Bright'
+    bright: 'Light'
   });
 
   function isPlainObject(val) {
@@ -113,25 +115,26 @@
 
   function detectSystemTheme(opts) {
     const options = opts || {};
+    // System resolves strictly to Dark ('dark') or Light ('bright'), never Medium ('light').
     if (typeof options.systemPrefersDark === 'boolean') {
-      return options.systemPrefersDark ? 'dark' : 'light';
+      return options.systemPrefersDark ? 'dark' : 'bright';
     }
     const mm = options.matchMedia || (typeof root.matchMedia === 'function' ? root.matchMedia.bind(root) : null);
     if (typeof mm === 'function') {
       try {
         const darkQuery = mm('(prefers-color-scheme: dark)');
         if (darkQuery && typeof darkQuery.matches === 'boolean') {
-          return darkQuery.matches ? 'dark' : 'light';
+          return darkQuery.matches ? 'dark' : 'bright';
         }
       } catch (e) {}
       try {
         const lightQuery = mm('(prefers-color-scheme: light)');
         if (lightQuery && typeof lightQuery.matches === 'boolean') {
-          return lightQuery.matches ? 'light' : 'dark';
+          return lightQuery.matches ? 'bright' : 'dark';
         }
       } catch (e) {}
     }
-    return 'light';
+    return 'bright';
   }
 
   function resolveTheme(preference, opts) {
