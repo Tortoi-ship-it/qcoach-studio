@@ -527,7 +527,7 @@ test('R1-T10: Nested unrelated user_metadata survives updateUser; app_metadata u
 
 // R1-T11: Service Worker lifecycle (unique cache key, install precache, scoped activate cleanup, fetch cache write)
 test('R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only, and retains unrelated origin caches', async () => {
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';"), 'sw.js must advance CACHE_NAME to v7-5-5-m5-5-1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-6-r1';"), 'sw.js must advance CACHE_NAME to v7-5-5-m5-5-1');
 
   const cacheStore = new Map([
     ['qcoach-studio-v7-5-5-m5', new Map()],
@@ -567,12 +567,12 @@ test('R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only
     Promise
   });
 
-  // 1. Install precaches into qcoach-studio-v7-5-5-m5-5-4-r1-3-1
+  // 1. Install precaches into qcoach-studio-v7-5-5-m5-6-r1
   let installPromise;
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await installPromise;
   assert.strictEqual(addedAll.length, 1);
-  assert.strictEqual(addedAll[0].name, 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1');
+  assert.strictEqual(addedAll[0].name, 'qcoach-studio-v7-5-5-m5-6-r1');
 
   // 2. Activate deletes ONLY old qcoach-studio-* caches and RETAINS unrelated-origin-cache-v1
   let activatePromise;
@@ -580,9 +580,9 @@ test('R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only
   await activatePromise;
   assert.deepStrictEqual(deletedCaches.sort(), ['qcoach-studio-v7-4-1-m4', 'qcoach-studio-v7-5-5-m5']);
   assert.strictEqual(cacheStore.has('unrelated-origin-cache-v1'), true, 'Unrelated origin cache must not be deleted');
-  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-5-4-r1-3-1'), true);
+  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-6-r1'), true);
 
-  // 3. Fetch writes successful same-origin response into qcoach-studio-v7-5-5-m5-5-4-r1-3-1
+  // 3. Fetch writes successful same-origin response into qcoach-studio-v7-5-5-m5-6-r1
   let fetchPromise;
   listeners.fetch({
     request: { method: 'GET', url: 'https://tortoi-ship-it.github.io/qcoach-studio/index.html' },
@@ -591,7 +591,7 @@ test('R1-T11: sw.js uses unique M5.5.1 cache key, retires old QCoach caches only
   await fetchPromise;
   await flushMicrotasks();
   assert.strictEqual(putEntries.length, 1);
-  assert.strictEqual(putEntries[0].name, 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1');
+  assert.strictEqual(putEntries[0].name, 'qcoach-studio-v7-5-5-m5-6-r1');
 });
 
 

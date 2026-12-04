@@ -285,6 +285,6 @@ test('VF-040/VF-041: Tuner dropdown lists only Guitar, Bass, Ukulele with local 
 test('VF-060: Visual Fidelity V1 task ID and SW cache metadata are aligned without inventing a milestone number', () => {
   assert.strictEqual(config.APP_META.visualFidelityTaskId, 'QCOACH-VISUAL-FIDELITY-V1');
   assert.strictEqual(config.APP_META.displayVersion, '7.5.5');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-6-r1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-6-r1';"));
 });
