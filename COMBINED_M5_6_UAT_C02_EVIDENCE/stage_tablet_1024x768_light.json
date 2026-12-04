@@ -1,0 +1,11 @@
+{
+  "viewport": {
+    "width": 1024,
+    "height": 768
+  },
+  "theme": "light",
+  "horizontalOverflow": false,
+  "twoColumnSideBySide": true,
+  "refLeft": 24,
+  "lyricsLeft": 493
+}

@@ -1,0 +1,249 @@
+{
+  "runId": "rem-r1-r2-20261204T092750Z",
+  "timestampUtc": "2026-12-04T09:27:59.051231+00:00",
+  "status": "PASS",
+  "vmPolicyNote": "Sandboxed VM Chromium blocks direct http://127.0.0.1 and https:// navigation with net::ERR_BLOCKED_BY_ADMINISTRATOR; both browser runs use CDP Page.setDocumentContent and are explicitly labeled as harness captures.",
+  "insecureHarnessChecks": {
+    "contextLabel": "harness_only_about_blank_insecure",
+    "consoleErrors": 0,
+    "trace": [
+      {
+        "step": "1_insecure_initial_load",
+        "context": "harness_only_about_blank_insecure",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": false,
+          "listenEnabled": false,
+          "activeTab": "learn",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 0,
+            "deduplicated": 0,
+            "updated": 0,
+            "dismissed": 0,
+            "cleared": 0,
+            "announcements": 0
+          }
+        }
+      },
+      {
+        "step": "2_insecure_repeated_passive_stage_mounts",
+        "context": "harness_only_about_blank_insecure",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": false,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 0,
+            "deduplicated": 0,
+            "updated": 0,
+            "dismissed": 0,
+            "cleared": 0,
+            "announcements": 0
+          }
+        }
+      },
+      {
+        "step": "3_insecure_explicit_mic_action_x3",
+        "context": "harness_only_about_blank_insecure",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": false,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 1,
+          "notices": [
+            {
+              "key": "mic_notice",
+              "role": "status",
+              "ariaLive": "polite",
+              "text": "Microphone API unavailable here \u2014 open QCoach on your HTTPS GitHub Pages URL.",
+              "hasDismissBtn": true
+            }
+          ],
+          "stats": {
+            "created": 1,
+            "deduplicated": 2,
+            "updated": 0,
+            "dismissed": 0,
+            "cleared": 0,
+            "announcements": 1
+          }
+        }
+      },
+      {
+        "step": "4_insecure_instrument_switch_clears_notice",
+        "context": "harness_only_about_blank_insecure",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": false,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 1,
+            "deduplicated": 2,
+            "updated": 0,
+            "dismissed": 1,
+            "cleared": 1,
+            "announcements": 1
+          }
+        }
+      },
+      {
+        "step": "5_insecure_user_dismiss_clears_notice",
+        "context": "harness_only_about_blank_insecure",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": false,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 2,
+            "deduplicated": 2,
+            "updated": 0,
+            "dismissed": 2,
+            "cleared": 1,
+            "announcements": 2
+          }
+        }
+      }
+    ]
+  },
+  "simulatedHttpsMediaChecks": {
+    "contextLabel": "harness_simulated_https_media_devices",
+    "consoleErrors": 0,
+    "trace": [
+      {
+        "step": "1_sim_https_working_mic_stage",
+        "context": "harness_simulated_https_media_devices",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": true,
+          "listenEnabled": true,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 0,
+            "deduplicated": 0,
+            "updated": 0,
+            "dismissed": 0,
+            "cleared": 0,
+            "announcements": 0
+          }
+        }
+      },
+      {
+        "step": "2_sim_https_permission_denied_deduped",
+        "context": "harness_simulated_https_media_devices",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": true,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 1,
+          "notices": [
+            {
+              "key": "mic_notice",
+              "role": "status",
+              "ariaLive": "polite",
+              "text": "Microphone permission denied \u2014 allow microphone access in your browser settings to enable listening.",
+              "hasDismissBtn": true
+            }
+          ],
+          "stats": {
+            "created": 1,
+            "deduplicated": 2,
+            "updated": 0,
+            "dismissed": 0,
+            "cleared": 0,
+            "announcements": 1
+          }
+        }
+      },
+      {
+        "step": "3_sim_https_device_unavailable_updated_in_place",
+        "context": "harness_simulated_https_media_devices",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": true,
+          "listenEnabled": false,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 1,
+          "notices": [
+            {
+              "key": "mic_notice",
+              "role": "status",
+              "ariaLive": "polite",
+              "text": "No microphone detected \u2014 connect a microphone to enable real-time listening.",
+              "hasDismissBtn": true
+            }
+          ],
+          "stats": {
+            "created": 2,
+            "deduplicated": 4,
+            "updated": 1,
+            "dismissed": 1,
+            "cleared": 1,
+            "announcements": 3
+          }
+        }
+      },
+      {
+        "step": "4_sim_https_condition_resolved_clears_notice",
+        "context": "harness_simulated_https_media_devices",
+        "state": {
+          "isSecureContext": false,
+          "origin": "null",
+          "protocol": "about:",
+          "hasMediaDevices": true,
+          "listenEnabled": true,
+          "activeTab": "stage",
+          "configCacheKey": "qcoach-studio-v7-5-5-m5-6-r1",
+          "noticeCount": 0,
+          "notices": [],
+          "stats": {
+            "created": 2,
+            "deduplicated": 4,
+            "updated": 1,
+            "dismissed": 2,
+            "cleared": 2,
+            "announcements": 3
+          }
+        }
+      }
+    ]
+  }
+}

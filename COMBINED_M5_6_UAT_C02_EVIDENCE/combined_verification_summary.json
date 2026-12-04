@@ -1,0 +1,219 @@
+{
+  "runAt": "2026-12-04T09:27:42.678124+00:00",
+  "partA_liveCoach": {
+    "introIdentity": "QCoach",
+    "introAutoplaySuppressed": true,
+    "captionAfterIntro": "Up next for Ukulele: C Major Mastery. Strum cleanly. Press Play when you are ready.",
+    "abandonSkipped": true,
+    "debriefOutcome": "strength_and_improvement",
+    "captionAfterDebrief": "You finished C Major Mastery. Your chord accuracy reached 91% in this session. Focus next on strumming rhythm (68% in this session). Next recommended step: A Minor (Am) Mastery.",
+    "liveRegionUpdated": true,
+    "nextActivityId": "drill-ch-am",
+    "nextUsesStageContract": true,
+    "helpSuppressedDuringPlay": true,
+    "helpAfterStopReason": "spoken",
+    "isolation": {
+      "guest": "text_only",
+      "acctA": "voice_only",
+      "acctB": "voice_text"
+    }
+  },
+  "partB1_lightContrast": {
+    "theme": "bright",
+    "textOnPage": 16.07,
+    "textOnSurface": 18.37,
+    "mutedOnSurface": 9.47,
+    "accentTextOnSurface": 6.56,
+    "accentContrastOnAccent": 7.42,
+    "successTextOnSurface": 9.11,
+    "infoTextOnSurface": 7.56,
+    "dangerTextOnSurface": 8.31,
+    "disabledTextOnDisabled": 6.24
+  },
+  "partB2_responsive": {
+    "portrait_360x800": {
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "theme": "bright",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": false,
+      "refLeft": 12,
+      "lyricsLeft": 12
+    },
+    "portrait_390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": false,
+      "refLeft": 12,
+      "lyricsLeft": 12
+    },
+    "landscape_phone_844x390": {
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "theme": "dark",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": true,
+      "refLeft": 24,
+      "lyricsLeft": 407
+    },
+    "landscape_phone_915x412": {
+      "viewport": {
+        "width": 915,
+        "height": 412
+      },
+      "theme": "bright",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": true,
+      "refLeft": 24,
+      "lyricsLeft": 441
+    },
+    "tablet_1024x768": {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": true,
+      "refLeft": 24,
+      "lyricsLeft": 493
+    },
+    "desktop_1280x800": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "theme": "bright",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": true,
+      "refLeft": 50,
+      "lyricsLeft": 615
+    },
+    "desktop_1440x900": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "horizontalOverflow": false,
+      "twoColumnSideBySide": true,
+      "refLeft": 130,
+      "lyricsLeft": 695
+    }
+  },
+  "partB3_strumRemoved": {
+    "segs": [
+      "chords",
+      "bars",
+      "melody",
+      "youtube"
+    ],
+    "hasStrumTab": false,
+    "strumCardPresent": true,
+    "strumVisibleInChords": true
+  },
+  "partB4_melodySixInstruments": {
+    "ukulele": {
+      "instrument": "ukulele",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C4",
+        "B4",
+        "C4",
+        "F4"
+      ],
+      "patternEyebrow": "Plucking Pattern",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    },
+    "guitar": {
+      "instrument": "guitar",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C3",
+        "B3",
+        "C3",
+        "F3"
+      ],
+      "patternEyebrow": "Plucking Pattern",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    },
+    "bass": {
+      "instrument": "bass",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C4",
+        "B4",
+        "C4",
+        "F4"
+      ],
+      "patternEyebrow": "Plucking Pattern",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    },
+    "piano": {
+      "instrument": "piano",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C4",
+        "B4",
+        "C4",
+        "F4"
+      ],
+      "patternEyebrow": "Note Articulation",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    },
+    "harmonium": {
+      "instrument": "harmonium",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C4",
+        "B4",
+        "C4",
+        "F4"
+      ],
+      "patternEyebrow": "Note Articulation",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    },
+    "harmonica": {
+      "instrument": "harmonica",
+      "stageMode": "melody",
+      "noteCardCount": 4,
+      "notes": [
+        "C4",
+        "B4",
+        "C4",
+        "F4"
+      ],
+      "patternEyebrow": "Note Articulation",
+      "legacyHidden": true,
+      "horizontalOverflow": false
+    }
+  },
+  "partB5_instrumentSwitch": {
+    "guitarHeader": "Guitar (Beginner)",
+    "guitarHeroTitle": "E Minor (Em) Mastery",
+    "pianoHeader": "Piano (Beginner)",
+    "pianoHeroTitle": "C Major Scale (C4\u2013C5 Thumb-Under)",
+    "immediateHeaderChanged": true,
+    "immediateHeroChanged": true,
+    "pianoArtUpdated": true
+  },
+  "consoleErrors": []
+}
