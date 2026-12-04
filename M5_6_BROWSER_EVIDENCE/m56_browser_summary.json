@@ -1,0 +1,78 @@
+{
+  "runAt": "2026-12-04T08:21:09.726854+00:00",
+  "captures": {
+    "m56_ukulele_voice_text_dark_390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "instrument": "ukulele",
+      "modality": "voice_text",
+      "activityId": "drill-ch-c",
+      "teacherIdentity": "QCoach",
+      "introText": "Up next for Ukulele: C Major Mastery. Keep a steady beat. Press Play when you are ready.",
+      "autoplaySuppressed": true,
+      "speechCapabilities": {
+        "available": true,
+        "voicesLoaded": false,
+        "voiceCount": 0,
+        "pauseResume": true,
+        "offline": "unknown",
+        "rateControl": true,
+        "pitchControl": true,
+        "lastError": null
+      },
+      "consoleErrorCount": 0
+    },
+    "m56_piano_voice_only_light_390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "instrument": "piano",
+      "modality": "voice_only",
+      "activityId": "drill-ch-c",
+      "teacherIdentity": "QCoach",
+      "introText": "Up next for Piano: C Major Triad (C\u2013E\u2013G). Keep a steady beat. Press Play when you are ready.",
+      "autoplaySuppressed": true,
+      "speechCapabilities": {
+        "available": true,
+        "voicesLoaded": false,
+        "voiceCount": 0,
+        "pauseResume": true,
+        "offline": "unknown",
+        "rateControl": true,
+        "pitchControl": true,
+        "lastError": null
+      },
+      "consoleErrorCount": 0
+    },
+    "m56_bass_text_only_bright_390x844": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "bright",
+      "instrument": "bass",
+      "modality": "text_only",
+      "activityId": "drill-ch-c",
+      "teacherIdentity": "QCoach",
+      "introText": "Up next for Bass: C Root & Fifth Mastery (A:3 / D:5). Keep a steady beat. Press Play when you are ready.",
+      "autoplaySuppressed": true,
+      "speechCapabilities": {
+        "available": true,
+        "voicesLoaded": false,
+        "voiceCount": 0,
+        "pauseResume": true,
+        "offline": "unknown",
+        "rateControl": true,
+        "pitchControl": true,
+        "lastError": null
+      },
+      "consoleErrorCount": 0
+    }
+  },
+  "consoleErrors": []
+}

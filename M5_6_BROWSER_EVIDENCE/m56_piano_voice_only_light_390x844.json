@@ -1,0 +1,24 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "light",
+  "instrument": "piano",
+  "modality": "voice_only",
+  "activityId": "drill-ch-c",
+  "teacherIdentity": "QCoach",
+  "introText": "Up next for Piano: C Major Triad (C\u2013E\u2013G). Keep a steady beat. Press Play when you are ready.",
+  "autoplaySuppressed": true,
+  "speechCapabilities": {
+    "available": true,
+    "voicesLoaded": false,
+    "voiceCount": 0,
+    "pauseResume": true,
+    "offline": "unknown",
+    "rateControl": true,
+    "pitchControl": true,
+    "lastError": null
+  },
+  "consoleErrorCount": 0
+}

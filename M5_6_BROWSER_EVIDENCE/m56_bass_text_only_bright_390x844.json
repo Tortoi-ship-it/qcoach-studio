@@ -1,0 +1,24 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "theme": "bright",
+  "instrument": "bass",
+  "modality": "text_only",
+  "activityId": "drill-ch-c",
+  "teacherIdentity": "QCoach",
+  "introText": "Up next for Bass: C Root & Fifth Mastery (A:3 / D:5). Keep a steady beat. Press Play when you are ready.",
+  "autoplaySuppressed": true,
+  "speechCapabilities": {
+    "available": true,
+    "voicesLoaded": false,
+    "voiceCount": 0,
+    "pauseResume": true,
+    "offline": "unknown",
+    "rateControl": true,
+    "pitchControl": true,
+    "lastError": null
+  },
+  "consoleErrorCount": 0
+}
