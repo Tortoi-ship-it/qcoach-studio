@@ -1,0 +1,1991 @@
+[
+  {
+    "songId": "bonus-0",
+    "title": "Jesus Loves Me",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Jesus Loves Me: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-0.webp",
+    "pngPath": "./assets/artwork/song_bonus-0.png"
+  },
+  {
+    "songId": "bonus-1",
+    "title": "Amazing Love (You Are My King)",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Amazing Love (You Are My King): Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-1.webp",
+    "pngPath": "./assets/artwork/song_bonus-1.png"
+  },
+  {
+    "songId": "bonus-10",
+    "title": "Pass It On",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "Pass It On: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_bonus-10.webp",
+    "pngPath": "./assets/artwork/song_bonus-10.png"
+  },
+  {
+    "songId": "bonus-11",
+    "title": "Bind Us Together",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Bind Us Together: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-11.webp",
+    "pngPath": "./assets/artwork/song_bonus-11.png"
+  },
+  {
+    "songId": "bonus-12",
+    "title": "Spirit of the Living God",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Spirit of the Living God: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_bonus-12.webp",
+    "pngPath": "./assets/artwork/song_bonus-12.png"
+  },
+  {
+    "songId": "bonus-13",
+    "title": "Victory Chant (Hail Jesus)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Victory Chant (Hail Jesus): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_bonus-13.webp",
+    "pngPath": "./assets/artwork/song_bonus-13.png"
+  },
+  {
+    "songId": "bonus-14",
+    "title": "Father, I Adore You",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Father, I Adore You: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_bonus-14.webp",
+    "pngPath": "./assets/artwork/song_bonus-14.png"
+  },
+  {
+    "songId": "bonus-15",
+    "title": "We Fall Down",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "We Fall Down: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_bonus-15.webp",
+    "pngPath": "./assets/artwork/song_bonus-15.png"
+  },
+  {
+    "songId": "bonus-16",
+    "title": "Step by Step (O God You Are My God)",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Step by Step (O God You Are My God): Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_bonus-16.webp",
+    "pngPath": "./assets/artwork/song_bonus-16.png"
+  },
+  {
+    "songId": "bonus-17",
+    "title": "Days of Elijah",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Days of Elijah: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_bonus-17.webp",
+    "pngPath": "./assets/artwork/song_bonus-17.png"
+  },
+  {
+    "songId": "bonus-18",
+    "title": "I Will Call Upon the Lord",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "I Will Call Upon the Lord: Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_bonus-18.webp",
+    "pngPath": "./assets/artwork/song_bonus-18.png"
+  },
+  {
+    "songId": "bonus-19",
+    "title": "My Life Is in You, Lord",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "My Life Is in You, Lord: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_bonus-19.webp",
+    "pngPath": "./assets/artwork/song_bonus-19.png"
+  },
+  {
+    "songId": "bonus-2",
+    "title": "Trading My Sorrows",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Trading My Sorrows: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_bonus-2.webp",
+    "pngPath": "./assets/artwork/song_bonus-2.png"
+  },
+  {
+    "songId": "bonus-20",
+    "title": "Jesus, Name Above All Names",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Jesus, Name Above All Names: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_bonus-20.webp",
+    "pngPath": "./assets/artwork/song_bonus-20.png"
+  },
+  {
+    "songId": "bonus-21",
+    "title": "Majesty (Worship His Majesty)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Majesty (Worship His Majesty): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_bonus-21.webp",
+    "pngPath": "./assets/artwork/song_bonus-21.png"
+  },
+  {
+    "songId": "bonus-22",
+    "title": "Surely the Presence of the Lord",
+    "isSacred": true,
+    "sceneId": "cedar_forest",
+    "visualConcept": "Surely the Presence of the Lord: Layered evergreen cedar silhouettes against an amber evening mist",
+    "webpPath": "./assets/artwork/song_bonus-22.webp",
+    "pngPath": "./assets/artwork/song_bonus-22.png"
+  },
+  {
+    "songId": "bonus-23",
+    "title": "Christ Be Beside Me (St. Patrick)",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Christ Be Beside Me (St. Patrick): Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_bonus-23.webp",
+    "pngPath": "./assets/artwork/song_bonus-23.png"
+  },
+  {
+    "songId": "bonus-24",
+    "title": "Lead Me, Guide Me",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Lead Me, Guide Me: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_bonus-24.webp",
+    "pngPath": "./assets/artwork/song_bonus-24.png"
+  },
+  {
+    "songId": "bonus-25",
+    "title": "Immaculate Conception (O Sanctissima)",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Immaculate Conception (O Sanctissima): Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-25.webp",
+    "pngPath": "./assets/artwork/song_bonus-25.png"
+  },
+  {
+    "songId": "bonus-26",
+    "title": "Soul of My Savior (Anima Christi)",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Soul of My Savior (Anima Christi): Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_bonus-26.webp",
+    "pngPath": "./assets/artwork/song_bonus-26.png"
+  },
+  {
+    "songId": "bonus-27",
+    "title": "O Sacrament Most Holy",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "O Sacrament Most Holy: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_bonus-27.webp",
+    "pngPath": "./assets/artwork/song_bonus-27.png"
+  },
+  {
+    "songId": "bonus-28",
+    "title": "Sing of Mary, Pure and Lowly",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Sing of Mary, Pure and Lowly: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_bonus-28.webp",
+    "pngPath": "./assets/artwork/song_bonus-28.png"
+  },
+  {
+    "songId": "bonus-29",
+    "title": "Hail Mary: Gentle Woman",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "Hail Mary: Gentle Woman: Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_bonus-29.webp",
+    "pngPath": "./assets/artwork/song_bonus-29.png"
+  },
+  {
+    "songId": "bonus-3",
+    "title": "Better Is One Day",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Better Is One Day: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_bonus-3.webp",
+    "pngPath": "./assets/artwork/song_bonus-3.png"
+  },
+  {
+    "songId": "bonus-30",
+    "title": "Ave Maria (Schubert)",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Ave Maria (Schubert): Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_bonus-30.webp",
+    "pngPath": "./assets/artwork/song_bonus-30.png"
+  },
+  {
+    "songId": "bonus-31",
+    "title": "Christ Be Our Light",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "Christ Be Our Light: Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_bonus-31.webp",
+    "pngPath": "./assets/artwork/song_bonus-31.png"
+  },
+  {
+    "songId": "bonus-32",
+    "title": "Gather Us In",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Gather Us In: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-32.webp",
+    "pngPath": "./assets/artwork/song_bonus-32.png"
+  },
+  {
+    "songId": "bonus-33",
+    "title": "All Are Welcome (Let Us Build)",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "All Are Welcome (Let Us Build): Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-33.webp",
+    "pngPath": "./assets/artwork/song_bonus-33.png"
+  },
+  {
+    "songId": "bonus-34",
+    "title": "Blest Are They",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "Blest Are They: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_bonus-34.webp",
+    "pngPath": "./assets/artwork/song_bonus-34.png"
+  },
+  {
+    "songId": "bonus-35",
+    "title": "You Are Near (Psalm 139)",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "You Are Near (Psalm 139): Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_bonus-35.webp",
+    "pngPath": "./assets/artwork/song_bonus-35.png"
+  },
+  {
+    "songId": "bonus-36",
+    "title": "Shepherd of Souls",
+    "isSacred": true,
+    "sceneId": "shepherd_pasture",
+    "visualConcept": "Shepherd of Souls: Quiet sunlit pasture hillside with winding creek and cypress silhouettes",
+    "webpPath": "./assets/artwork/song_bonus-36.webp",
+    "pngPath": "./assets/artwork/song_bonus-36.png"
+  },
+  {
+    "songId": "bonus-37",
+    "title": "Gift of Finest Wheat",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "Gift of Finest Wheat: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_bonus-37.webp",
+    "pngPath": "./assets/artwork/song_bonus-37.png"
+  },
+  {
+    "songId": "bonus-38",
+    "title": "Ubi Caritas (Where Charity and Love)",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Ubi Caritas (Where Charity and Love): Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-38.webp",
+    "pngPath": "./assets/artwork/song_bonus-38.png"
+  },
+  {
+    "songId": "bonus-39",
+    "title": "I Am the Bread of Life",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "I Am the Bread of Life: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_bonus-39.webp",
+    "pngPath": "./assets/artwork/song_bonus-39.png"
+  },
+  {
+    "songId": "bonus-4",
+    "title": "Draw Me Close to You",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Draw Me Close to You: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_bonus-4.webp",
+    "pngPath": "./assets/artwork/song_bonus-4.png"
+  },
+  {
+    "songId": "bonus-40",
+    "title": "Lord of All Hopefulness",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Lord of All Hopefulness: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_bonus-40.webp",
+    "pngPath": "./assets/artwork/song_bonus-40.png"
+  },
+  {
+    "songId": "bonus-41",
+    "title": "Come, Holy Ghost (Veni Creator)",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Come, Holy Ghost (Veni Creator): Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_bonus-41.webp",
+    "pngPath": "./assets/artwork/song_bonus-41.png"
+  },
+  {
+    "songId": "bonus-42",
+    "title": "O Sacred Head, Surrounded",
+    "isSacred": true,
+    "sceneId": "shepherd_pasture",
+    "visualConcept": "O Sacred Head, Surrounded: Quiet sunlit pasture hillside with winding creek and cypress silhouettes",
+    "webpPath": "./assets/artwork/song_bonus-42.webp",
+    "pngPath": "./assets/artwork/song_bonus-42.png"
+  },
+  {
+    "songId": "bonus-43",
+    "title": "Were You There?",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Were You There?: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_bonus-43.webp",
+    "pngPath": "./assets/artwork/song_bonus-43.png"
+  },
+  {
+    "songId": "bonus-45",
+    "title": "Alleluia! Sing to Jesus",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Alleluia! Sing to Jesus: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_bonus-45.webp",
+    "pngPath": "./assets/artwork/song_bonus-45.png"
+  },
+  {
+    "songId": "bonus-46",
+    "title": "Crown Him King of Kings",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Crown Him King of Kings: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_bonus-46.webp",
+    "pngPath": "./assets/artwork/song_bonus-46.png"
+  },
+  {
+    "songId": "bonus-47",
+    "title": "Open Our Eyes, Lord",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Open Our Eyes, Lord: Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_bonus-47.webp",
+    "pngPath": "./assets/artwork/song_bonus-47.png"
+  },
+  {
+    "songId": "bonus-48",
+    "title": "He Is Lord",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "He Is Lord: Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_bonus-48.webp",
+    "pngPath": "./assets/artwork/song_bonus-48.png"
+  },
+  {
+    "songId": "bonus-49",
+    "title": "Emmanuel (His Name Is Called)",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Emmanuel (His Name Is Called): Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_bonus-49.webp",
+    "pngPath": "./assets/artwork/song_bonus-49.png"
+  },
+  {
+    "songId": "bonus-5",
+    "title": "Breathe (This Is the Air I Breathe)",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "Breathe (This Is the Air I Breathe): Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_bonus-5.webp",
+    "pngPath": "./assets/artwork/song_bonus-5.png"
+  },
+  {
+    "songId": "bonus-50",
+    "title": "Glorify Thy Name",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Glorify Thy Name: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_bonus-50.webp",
+    "pngPath": "./assets/artwork/song_bonus-50.png"
+  },
+  {
+    "songId": "bonus-51",
+    "title": "Jesus, Lover of My Soul",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Jesus, Lover of My Soul: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-51.webp",
+    "pngPath": "./assets/artwork/song_bonus-51.png"
+  },
+  {
+    "songId": "bonus-52",
+    "title": "Refiner's Fire (Purify My Heart)",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "Refiner's Fire (Purify My Heart): Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_bonus-52.webp",
+    "pngPath": "./assets/artwork/song_bonus-52.png"
+  },
+  {
+    "songId": "bonus-6",
+    "title": "I Love You, Lord",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "I Love You, Lord: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-6.webp",
+    "pngPath": "./assets/artwork/song_bonus-6.png"
+  },
+  {
+    "songId": "bonus-7",
+    "title": "Sanctuary (Lord Prepare Me)",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Sanctuary (Lord Prepare Me): Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_bonus-7.webp",
+    "pngPath": "./assets/artwork/song_bonus-7.png"
+  },
+  {
+    "songId": "bonus-8",
+    "title": "Create in Me a Clean Heart",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Create in Me a Clean Heart: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-8.webp",
+    "pngPath": "./assets/artwork/song_bonus-8.png"
+  },
+  {
+    "songId": "bonus-9",
+    "title": "Change My Heart, O God",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Change My Heart, O God: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_bonus-9.webp",
+    "pngPath": "./assets/artwork/song_bonus-9.png"
+  },
+  {
+    "songId": "cath-abba-father",
+    "title": "Abba, Father",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Abba, Father: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_cath-abba-father.webp",
+    "pngPath": "./assets/artwork/song_cath-abba-father.png"
+  },
+  {
+    "songId": "cath-be-not-afraid",
+    "title": "Be Not Afraid",
+    "isSacred": true,
+    "sceneId": "cedar_forest",
+    "visualConcept": "Be Not Afraid: Layered evergreen cedar silhouettes against an amber evening mist",
+    "webpPath": "./assets/artwork/song_cath-be-not-afraid.webp",
+    "pngPath": "./assets/artwork/song_cath-be-not-afraid.png"
+  },
+  {
+    "songId": "cath-city-of-god",
+    "title": "City of God",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "City of God: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_cath-city-of-god.webp",
+    "pngPath": "./assets/artwork/song_cath-city-of-god.png"
+  },
+  {
+    "songId": "cath-gloria-in-excelsis",
+    "title": "Gloria in Excelsis Deo (Angels)",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Gloria in Excelsis Deo (Angels): Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_cath-gloria-in-excelsis.webp",
+    "pngPath": "./assets/artwork/song_cath-gloria-in-excelsis.png"
+  },
+  {
+    "songId": "cath-here-i-am-lord",
+    "title": "Here I Am, Lord",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "Here I Am, Lord: Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_cath-here-i-am-lord.webp",
+    "pngPath": "./assets/artwork/song_cath-here-i-am-lord.png"
+  },
+  {
+    "songId": "cath-holy-god-we-praise",
+    "title": "Holy God, We Praise Thy Name",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Holy God, We Praise Thy Name: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_cath-holy-god-we-praise.webp",
+    "pngPath": "./assets/artwork/song_cath-holy-god-we-praise.png"
+  },
+  {
+    "songId": "cath-immaculate-mary",
+    "title": "Immaculate Mary (Ave Maria)",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Immaculate Mary (Ave Maria): Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_cath-immaculate-mary.webp",
+    "pngPath": "./assets/artwork/song_cath-immaculate-mary.png"
+  },
+  {
+    "songId": "cath-kyrie-eleison",
+    "title": "Kyrie Eleison (Lord Have Mercy)",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Kyrie Eleison (Lord Have Mercy): Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_cath-kyrie-eleison.webp",
+    "pngPath": "./assets/artwork/song_cath-kyrie-eleison.png"
+  },
+  {
+    "songId": "cath-lord-is-my-hope",
+    "title": "The Lord Is My Hope",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "The Lord Is My Hope: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_cath-lord-is-my-hope.webp",
+    "pngPath": "./assets/artwork/song_cath-lord-is-my-hope.png"
+  },
+  {
+    "songId": "cath-on-eagles-wings",
+    "title": "On Eagle's Wings",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "On Eagle's Wings: Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_cath-on-eagles-wings.webp",
+    "pngPath": "./assets/artwork/song_cath-on-eagles-wings.png"
+  },
+  {
+    "songId": "cath-one-bread-one-body",
+    "title": "One Bread, One Body",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "One Bread, One Body: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_cath-one-bread-one-body.webp",
+    "pngPath": "./assets/artwork/song_cath-one-bread-one-body.png"
+  },
+  {
+    "songId": "cath-panis-angelicus",
+    "title": "Panis Angelicus",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Panis Angelicus: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_cath-panis-angelicus.webp",
+    "pngPath": "./assets/artwork/song_cath-panis-angelicus.png"
+  },
+  {
+    "songId": "cath-pescador",
+    "title": "Lord, You Have Come to the Lakeshore",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Lord, You Have Come to the Lakeshore: Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_cath-pescador.webp",
+    "pngPath": "./assets/artwork/song_cath-pescador.png"
+  },
+  {
+    "songId": "cath-prayer-of-st-francis",
+    "title": "Prayer of St. Francis (Make Me)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Prayer of St. Francis (Make Me): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_cath-prayer-of-st-francis.webp",
+    "pngPath": "./assets/artwork/song_cath-prayer-of-st-francis.png"
+  },
+  {
+    "songId": "cath-salve-regina",
+    "title": "Salve Regina (Hail, Holy Queen)",
+    "isSacred": true,
+    "sceneId": "lotus_pond",
+    "visualConcept": "Salve Regina (Hail, Holy Queen): Opening lotus petals resting on calm reflective pond water",
+    "webpPath": "./assets/artwork/song_cath-salve-regina.webp",
+    "pngPath": "./assets/artwork/song_cath-salve-regina.png"
+  },
+  {
+    "songId": "cath-seek-ye-first",
+    "title": "Seek Ye First",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Seek Ye First: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_cath-seek-ye-first.webp",
+    "pngPath": "./assets/artwork/song_cath-seek-ye-first.png"
+  },
+  {
+    "songId": "cath-table-of-plenty",
+    "title": "Table of Plenty",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "Table of Plenty: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_cath-table-of-plenty.webp",
+    "pngPath": "./assets/artwork/song_cath-table-of-plenty.png"
+  },
+  {
+    "songId": "cath-take-and-receive",
+    "title": "Take and Receive (Suscipe)",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Take and Receive (Suscipe): Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_cath-take-and-receive.webp",
+    "pngPath": "./assets/artwork/song_cath-take-and-receive.png"
+  },
+  {
+    "songId": "cath-tantum-ergo",
+    "title": "Tantum Ergo Sacramentum",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Tantum Ergo Sacramentum: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_cath-tantum-ergo.webp",
+    "pngPath": "./assets/artwork/song_cath-tantum-ergo.png"
+  },
+  {
+    "songId": "cath-taste-and-see",
+    "title": "Taste and See",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "Taste and See: Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_cath-taste-and-see.webp",
+    "pngPath": "./assets/artwork/song_cath-taste-and-see.png"
+  },
+  {
+    "songId": "classic-0",
+    "title": "How Great Thou Art",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "How Great Thou Art: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_classic-0.webp",
+    "pngPath": "./assets/artwork/song_classic-0.png"
+  },
+  {
+    "songId": "classic-1",
+    "title": "It Is Well with My Soul",
+    "isSacred": true,
+    "sceneId": "living_river",
+    "visualConcept": "It Is Well with My Soul: Flowing moonlit river winding through terraced valley banks",
+    "webpPath": "./assets/artwork/song_classic-1.webp",
+    "pngPath": "./assets/artwork/song_classic-1.png"
+  },
+  {
+    "songId": "classic-10",
+    "title": "Come, Thou Fount of Every Blessing",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Come, Thou Fount of Every Blessing: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-10.webp",
+    "pngPath": "./assets/artwork/song_classic-10.png"
+  },
+  {
+    "songId": "classic-11",
+    "title": "In Christ Alone",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "In Christ Alone: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_classic-11.webp",
+    "pngPath": "./assets/artwork/song_classic-11.png"
+  },
+  {
+    "songId": "classic-12",
+    "title": "Before the Throne of God Above",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Before the Throne of God Above: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-12.webp",
+    "pngPath": "./assets/artwork/song_classic-12.png"
+  },
+  {
+    "songId": "classic-13",
+    "title": "I Surrender All",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "I Surrender All: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_classic-13.webp",
+    "pngPath": "./assets/artwork/song_classic-13.png"
+  },
+  {
+    "songId": "classic-14",
+    "title": "Turn Your Eyes Upon Jesus",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Turn Your Eyes Upon Jesus: Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_classic-14.webp",
+    "pngPath": "./assets/artwork/song_classic-14.png"
+  },
+  {
+    "songId": "classic-15",
+    "title": "He's Got the Whole World in His Hands",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "He's Got the Whole World in His Hands: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-15.webp",
+    "pngPath": "./assets/artwork/song_classic-15.png"
+  },
+  {
+    "songId": "classic-16",
+    "title": "When the Saints Go Marching In",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "When the Saints Go Marching In: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-16.webp",
+    "pngPath": "./assets/artwork/song_classic-16.png"
+  },
+  {
+    "songId": "classic-17",
+    "title": "Swing Low, Sweet Chariot",
+    "isSacred": true,
+    "sceneId": "cedar_forest",
+    "visualConcept": "Swing Low, Sweet Chariot: Layered evergreen cedar silhouettes against an amber evening mist",
+    "webpPath": "./assets/artwork/song_classic-17.webp",
+    "pngPath": "./assets/artwork/song_classic-17.png"
+  },
+  {
+    "songId": "classic-18",
+    "title": "Kumbaya, My Lord",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "Kumbaya, My Lord: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_classic-18.webp",
+    "pngPath": "./assets/artwork/song_classic-18.png"
+  },
+  {
+    "songId": "classic-19",
+    "title": "This Little Light of Mine",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "This Little Light of Mine: Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_classic-19.webp",
+    "pngPath": "./assets/artwork/song_classic-19.png"
+  },
+  {
+    "songId": "classic-2",
+    "title": "Holy, Holy, Holy (Nicaea)",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "Holy, Holy, Holy (Nicaea): Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_classic-2.webp",
+    "pngPath": "./assets/artwork/song_classic-2.png"
+  },
+  {
+    "songId": "classic-20",
+    "title": "I Have Decided to Follow Jesus",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "I Have Decided to Follow Jesus: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-20.webp",
+    "pngPath": "./assets/artwork/song_classic-20.png"
+  },
+  {
+    "songId": "classic-21",
+    "title": "Crown Him with Many Crowns",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Crown Him with Many Crowns: Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_classic-21.webp",
+    "pngPath": "./assets/artwork/song_classic-21.png"
+  },
+  {
+    "songId": "classic-22",
+    "title": "Praise to the Lord, the Almighty",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Praise to the Lord, the Almighty: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_classic-22.webp",
+    "pngPath": "./assets/artwork/song_classic-22.png"
+  },
+  {
+    "songId": "classic-23",
+    "title": "A Mighty Fortress Is Our God",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "A Mighty Fortress Is Our God: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-23.webp",
+    "pngPath": "./assets/artwork/song_classic-23.png"
+  },
+  {
+    "songId": "classic-24",
+    "title": "O Come, O Come, Emmanuel",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "O Come, O Come, Emmanuel: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_classic-24.webp",
+    "pngPath": "./assets/artwork/song_classic-24.png"
+  },
+  {
+    "songId": "classic-25",
+    "title": "Joy to the World",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Joy to the World: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-25.webp",
+    "pngPath": "./assets/artwork/song_classic-25.png"
+  },
+  {
+    "songId": "classic-26",
+    "title": "O Come, All Ye Faithful",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "O Come, All Ye Faithful: Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_classic-26.webp",
+    "pngPath": "./assets/artwork/song_classic-26.png"
+  },
+  {
+    "songId": "classic-27",
+    "title": "Hark! The Herald Angels Sing",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Hark! The Herald Angels Sing: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_classic-27.webp",
+    "pngPath": "./assets/artwork/song_classic-27.png"
+  },
+  {
+    "songId": "classic-28",
+    "title": "Away in a Manger",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Away in a Manger: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-28.webp",
+    "pngPath": "./assets/artwork/song_classic-28.png"
+  },
+  {
+    "songId": "classic-29",
+    "title": "What Child Is This",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "What Child Is This: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-29.webp",
+    "pngPath": "./assets/artwork/song_classic-29.png"
+  },
+  {
+    "songId": "classic-3",
+    "title": "Great Is Thy Faithfulness",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Great Is Thy Faithfulness: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_classic-3.webp",
+    "pngPath": "./assets/artwork/song_classic-3.png"
+  },
+  {
+    "songId": "classic-30",
+    "title": "Christ the Lord Is Risen Today",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Christ the Lord Is Risen Today: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-30.webp",
+    "pngPath": "./assets/artwork/song_classic-30.png"
+  },
+  {
+    "songId": "classic-31",
+    "title": "Because He Lives",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Because He Lives: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-31.webp",
+    "pngPath": "./assets/artwork/song_classic-31.png"
+  },
+  {
+    "songId": "classic-32",
+    "title": "How Deep the Father's Love for Us",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "How Deep the Father's Love for Us: Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_classic-32.webp",
+    "pngPath": "./assets/artwork/song_classic-32.png"
+  },
+  {
+    "songId": "classic-33",
+    "title": "Forever (Give Thanks to the Lord)",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Forever (Give Thanks to the Lord): Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_classic-33.webp",
+    "pngPath": "./assets/artwork/song_classic-33.png"
+  },
+  {
+    "songId": "classic-34",
+    "title": "Our God (Water You Turned Into Wine)",
+    "isSacred": true,
+    "sceneId": "living_river",
+    "visualConcept": "Our God (Water You Turned Into Wine): Flowing moonlit river winding through terraced valley banks",
+    "webpPath": "./assets/artwork/song_classic-34.webp",
+    "pngPath": "./assets/artwork/song_classic-34.png"
+  },
+  {
+    "songId": "classic-35",
+    "title": "Whom Shall I Fear (God of Angel Armies)",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Whom Shall I Fear (God of Angel Armies): Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-35.webp",
+    "pngPath": "./assets/artwork/song_classic-35.png"
+  },
+  {
+    "songId": "classic-36",
+    "title": "Cornerstone (My Hope Is Built)",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Cornerstone (My Hope Is Built): Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-36.webp",
+    "pngPath": "./assets/artwork/song_classic-36.png"
+  },
+  {
+    "songId": "classic-37",
+    "title": "Hosanna (Praise Is Rising)",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Hosanna (Praise Is Rising): Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_classic-37.webp",
+    "pngPath": "./assets/artwork/song_classic-37.png"
+  },
+  {
+    "songId": "classic-38",
+    "title": "Everlasting God (Strength Will Rise)",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Everlasting God (Strength Will Rise): Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-38.webp",
+    "pngPath": "./assets/artwork/song_classic-38.png"
+  },
+  {
+    "songId": "classic-39",
+    "title": "Lord, I Need You",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "Lord, I Need You: Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_classic-39.webp",
+    "pngPath": "./assets/artwork/song_classic-39.png"
+  },
+  {
+    "songId": "classic-4",
+    "title": "Silent Night",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "Silent Night: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_classic-4.webp",
+    "pngPath": "./assets/artwork/song_classic-4.png"
+  },
+  {
+    "songId": "classic-40",
+    "title": "Christ Is Risen",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Christ Is Risen: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-40.webp",
+    "pngPath": "./assets/artwork/song_classic-40.png"
+  },
+  {
+    "songId": "classic-41",
+    "title": "Your Grace Is Enough",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Your Grace Is Enough: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-41.webp",
+    "pngPath": "./assets/artwork/song_classic-41.png"
+  },
+  {
+    "songId": "classic-42",
+    "title": "Holy Spirit (There's Nothing Worth More)",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "Holy Spirit (There's Nothing Worth More): Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_classic-42.webp",
+    "pngPath": "./assets/artwork/song_classic-42.png"
+  },
+  {
+    "songId": "classic-43",
+    "title": "Reckless Love",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Reckless Love: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-43.webp",
+    "pngPath": "./assets/artwork/song_classic-43.png"
+  },
+  {
+    "songId": "classic-44",
+    "title": "Living Hope",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Living Hope: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-44.webp",
+    "pngPath": "./assets/artwork/song_classic-44.png"
+  },
+  {
+    "songId": "classic-45",
+    "title": "King of Kings",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "King of Kings: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_classic-45.webp",
+    "pngPath": "./assets/artwork/song_classic-45.png"
+  },
+  {
+    "songId": "classic-46",
+    "title": "Graves into Gardens",
+    "isSacred": true,
+    "sceneId": "lotus_pond",
+    "visualConcept": "Graves into Gardens: Opening lotus petals resting on calm reflective pond water",
+    "webpPath": "./assets/artwork/song_classic-46.webp",
+    "pngPath": "./assets/artwork/song_classic-46.png"
+  },
+  {
+    "songId": "classic-47",
+    "title": "Firm Foundation (He Won't)",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Firm Foundation (He Won't): Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-47.webp",
+    "pngPath": "./assets/artwork/song_classic-47.png"
+  },
+  {
+    "songId": "classic-48",
+    "title": "Gratitude",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Gratitude: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-48.webp",
+    "pngPath": "./assets/artwork/song_classic-48.png"
+  },
+  {
+    "songId": "classic-49",
+    "title": "Holy Forever",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Holy Forever: Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_classic-49.webp",
+    "pngPath": "./assets/artwork/song_classic-49.png"
+  },
+  {
+    "songId": "classic-5",
+    "title": "Joyful, Joyful, We Adore Thee",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Joyful, Joyful, We Adore Thee: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-5.webp",
+    "pngPath": "./assets/artwork/song_classic-5.png"
+  },
+  {
+    "songId": "classic-50",
+    "title": "I Speak Jesus",
+    "isSacred": true,
+    "sceneId": "mountain_peak",
+    "visualConcept": "I Speak Jesus: Sunlit alpine granite peaks rising above mist-filled ridges",
+    "webpPath": "./assets/artwork/song_classic-50.webp",
+    "pngPath": "./assets/artwork/song_classic-50.png"
+  },
+  {
+    "songId": "classic-51",
+    "title": "Thank You Jesus for the Blood",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Thank You Jesus for the Blood: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_classic-51.webp",
+    "pngPath": "./assets/artwork/song_classic-51.png"
+  },
+  {
+    "songId": "classic-52",
+    "title": "Praise (Let Everything That Has Breath)",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Praise (Let Everything That Has Breath): Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-52.webp",
+    "pngPath": "./assets/artwork/song_classic-52.png"
+  },
+  {
+    "songId": "classic-53",
+    "title": "The Blessing",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "The Blessing: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-53.webp",
+    "pngPath": "./assets/artwork/song_classic-53.png"
+  },
+  {
+    "songId": "classic-54",
+    "title": "Do It Again",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Do It Again: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-54.webp",
+    "pngPath": "./assets/artwork/song_classic-54.png"
+  },
+  {
+    "songId": "classic-55",
+    "title": "Yet Not I But Through Christ in Me",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Yet Not I But Through Christ in Me: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-55.webp",
+    "pngPath": "./assets/artwork/song_classic-55.png"
+  },
+  {
+    "songId": "classic-56",
+    "title": "Ancient of Days",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Ancient of Days: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_classic-56.webp",
+    "pngPath": "./assets/artwork/song_classic-56.png"
+  },
+  {
+    "songId": "classic-57",
+    "title": "Christ Our Hope in Life and Death",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Christ Our Hope in Life and Death: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_classic-57.webp",
+    "pngPath": "./assets/artwork/song_classic-57.png"
+  },
+  {
+    "songId": "classic-58",
+    "title": "Is He Worthy?",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Is He Worthy?: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-58.webp",
+    "pngPath": "./assets/artwork/song_classic-58.png"
+  },
+  {
+    "songId": "classic-59",
+    "title": "He Will Hold Me Fast",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "He Will Hold Me Fast: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_classic-59.webp",
+    "pngPath": "./assets/artwork/song_classic-59.png"
+  },
+  {
+    "songId": "classic-6",
+    "title": "Abide With Me",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "Abide With Me: Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_classic-6.webp",
+    "pngPath": "./assets/artwork/song_classic-6.png"
+  },
+  {
+    "songId": "classic-60",
+    "title": "Come Behold the Wondrous Mystery",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Come Behold the Wondrous Mystery: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_classic-60.webp",
+    "pngPath": "./assets/artwork/song_classic-60.png"
+  },
+  {
+    "songId": "classic-61",
+    "title": "All Creatures of Our God and King",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "All Creatures of Our God and King: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_classic-61.webp",
+    "pngPath": "./assets/artwork/song_classic-61.png"
+  },
+  {
+    "songId": "classic-62",
+    "title": "Be Thou My Vision",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Be Thou My Vision: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-62.webp",
+    "pngPath": "./assets/artwork/song_classic-62.png"
+  },
+  {
+    "songId": "classic-63",
+    "title": "Oceans of Grace (Psalm 23)",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "Oceans of Grace (Psalm 23): Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_classic-63.webp",
+    "pngPath": "./assets/artwork/song_classic-63.png"
+  },
+  {
+    "songId": "classic-64",
+    "title": "Shout to the Lord",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Shout to the Lord: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_classic-64.webp",
+    "pngPath": "./assets/artwork/song_classic-64.png"
+  },
+  {
+    "songId": "classic-65",
+    "title": "Above All",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Above All: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_classic-65.webp",
+    "pngPath": "./assets/artwork/song_classic-65.png"
+  },
+  {
+    "songId": "classic-66",
+    "title": "I Could Sing of Your Love Forever",
+    "isSacred": true,
+    "sceneId": "stone_bridge",
+    "visualConcept": "I Could Sing of Your Love Forever: Arched stone footbridge reflected in still golden twilight water",
+    "webpPath": "./assets/artwork/song_classic-66.webp",
+    "pngPath": "./assets/artwork/song_classic-66.png"
+  },
+  {
+    "songId": "classic-67",
+    "title": "Shine, Jesus, Shine",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "Shine, Jesus, Shine: Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_classic-67.webp",
+    "pngPath": "./assets/artwork/song_classic-67.png"
+  },
+  {
+    "songId": "classic-68",
+    "title": "As the Deer",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "As the Deer: Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_classic-68.webp",
+    "pngPath": "./assets/artwork/song_classic-68.png"
+  },
+  {
+    "songId": "classic-69",
+    "title": "El Shaddai",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "El Shaddai: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_classic-69.webp",
+    "pngPath": "./assets/artwork/song_classic-69.png"
+  },
+  {
+    "songId": "classic-7",
+    "title": "Nearer, My God, to Thee",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Nearer, My God, to Thee: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-7.webp",
+    "pngPath": "./assets/artwork/song_classic-7.png"
+  },
+  {
+    "songId": "classic-70",
+    "title": "Awesome God",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Awesome God: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_classic-70.webp",
+    "pngPath": "./assets/artwork/song_classic-70.png"
+  },
+  {
+    "songId": "classic-71",
+    "title": "Thy Word",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Thy Word: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_classic-71.webp",
+    "pngPath": "./assets/artwork/song_classic-71.png"
+  },
+  {
+    "songId": "classic-8",
+    "title": "Blessed Assurance",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Blessed Assurance: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_classic-8.webp",
+    "pngPath": "./assets/artwork/song_classic-8.png"
+  },
+  {
+    "songId": "classic-9",
+    "title": "What a Friend We Have in Jesus",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "What a Friend We Have in Jesus: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_classic-9.webp",
+    "pngPath": "./assets/artwork/song_classic-9.png"
+  },
+  {
+    "songId": "en-danny-boy",
+    "title": "Danny Boy",
+    "isSacred": false,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Danny Boy: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_en-danny-boy.webp",
+    "pngPath": "./assets/artwork/song_en-danny-boy.png"
+  },
+  {
+    "songId": "hindi-aa-pavitra-aatma",
+    "title": "Aa Pavitra Aatma (Pavitra Aatma Aa)",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "Aa Pavitra Aatma (Pavitra Aatma Aa): Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_hindi-aa-pavitra-aatma.webp",
+    "pngPath": "./assets/artwork/song_hindi-aa-pavitra-aatma.png"
+  },
+  {
+    "songId": "hindi-aradhana-yeshu-tera-naam",
+    "title": "Aradhana (Yeshu Tera Naam)",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "Aradhana (Yeshu Tera Naam): Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_hindi-aradhana-yeshu-tera-naam.webp",
+    "pngPath": "./assets/artwork/song_hindi-aradhana-yeshu-tera-naam.png"
+  },
+  {
+    "songId": "hindi-bhar-de-mujhe-apne-aatma-se",
+    "title": "Bhar De (Mujhe Apne Aatma Se)",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "Bhar De (Mujhe Apne Aatma Se): Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_hindi-bhar-de-mujhe-apne-aatma-se.webp",
+    "pngPath": "./assets/artwork/song_hindi-bhar-de-mujhe-apne-aatma-se.png"
+  },
+  {
+    "songId": "hindi-chattan-yeshu-meri-chattan",
+    "title": "Chattan (Yeshu Meri Chattan Hai)",
+    "isSacred": true,
+    "sceneId": "mountain_peak",
+    "visualConcept": "Chattan (Yeshu Meri Chattan Hai): Sunlit alpine granite peaks rising above mist-filled ridges",
+    "webpPath": "./assets/artwork/song_hindi-chattan-yeshu-meri-chattan.webp",
+    "pngPath": "./assets/artwork/song_hindi-chattan-yeshu-meri-chattan.png"
+  },
+  {
+    "songId": "hindi-dhanyavaad-ke-saath-stuti-gaoonga",
+    "title": "Dhanyavaad Ke Saath Stuti Gaoonga",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Dhanyavaad Ke Saath Stuti Gaoonga: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_hindi-dhanyavaad-ke-saath-stuti-gaoonga.webp",
+    "pngPath": "./assets/artwork/song_hindi-dhanyavaad-ke-saath-stuti-gaoonga.png"
+  },
+  {
+    "songId": "hindi-dil-se-aradhana-karoon",
+    "title": "Dil Se Aradhana Karoon",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "Dil Se Aradhana Karoon: Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_hindi-dil-se-aradhana-karoon.webp",
+    "pngPath": "./assets/artwork/song_hindi-dil-se-aradhana-karoon.png"
+  },
+  {
+    "songId": "hindi-hoshanna-tu-rajaon-ka-raja",
+    "title": "Hoshanna (Tu Rajaon Ka Raja)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Hoshanna (Tu Rajaon Ka Raja): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_hindi-hoshanna-tu-rajaon-ka-raja.webp",
+    "pngPath": "./assets/artwork/song_hindi-hoshanna-tu-rajaon-ka-raja.png"
+  },
+  {
+    "songId": "hindi-krus-par-kurbaan-hai",
+    "title": "Krus Par Kurbaan Hai (Yeshu Masih)",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Krus Par Kurbaan Hai (Yeshu Masih): Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_hindi-krus-par-kurbaan-hai.webp",
+    "pngPath": "./assets/artwork/song_hindi-krus-par-kurbaan-hai.png"
+  },
+  {
+    "songId": "hindi-mahima-ho-teri-sada-sarvada",
+    "title": "Mahima Ho Teri (Sada Sarvada)",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Mahima Ho Teri (Sada Sarvada): Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_hindi-mahima-ho-teri-sada-sarvada.webp",
+    "pngPath": "./assets/artwork/song_hindi-mahima-ho-teri-sada-sarvada.png"
+  },
+  {
+    "songId": "hindi-stuti-aradhana-upar-jaati-hai",
+    "title": "Stuti Aradhana Upar Jaati Hai",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Stuti Aradhana Upar Jaati Hai: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_hindi-stuti-aradhana-upar-jaati-hai.webp",
+    "pngPath": "./assets/artwork/song_hindi-stuti-aradhana-upar-jaati-hai.png"
+  },
+  {
+    "songId": "hindi-tera-lahu-bada-keemti-hai",
+    "title": "Tera Lahu Bada Keemti Hai",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Tera Lahu Bada Keemti Hai: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_hindi-tera-lahu-bada-keemti-hai.webp",
+    "pngPath": "./assets/artwork/song_hindi-tera-lahu-bada-keemti-hai.png"
+  },
+  {
+    "songId": "hindi-tere-paas-aata-hoon",
+    "title": "Tere Paas Aata Hoon",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Tere Paas Aata Hoon: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_hindi-tere-paas-aata-hoon.webp",
+    "pngPath": "./assets/artwork/song_hindi-tere-paas-aata-hoon.png"
+  },
+  {
+    "songId": "hindi-tu-hi-mera-yeshu-tu-hai-mahan",
+    "title": "Tu Hi Mera (Yeshu Tu Hai Mahan)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Tu Hi Mera (Yeshu Tu Hai Mahan): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_hindi-tu-hi-mera-yeshu-tu-hai-mahan.webp",
+    "pngPath": "./assets/artwork/song_hindi-tu-hi-mera-yeshu-tu-hai-mahan.png"
+  },
+  {
+    "songId": "hindi-yeshu-masih-tere-jaisa-koi-nahi",
+    "title": "Yeshu Masih Tere Jaisa Koi Nahi",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Yeshu Masih Tere Jaisa Koi Nahi: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_hindi-yeshu-masih-tere-jaisa-koi-nahi.webp",
+    "pngPath": "./assets/artwork/song_hindi-yeshu-masih-tere-jaisa-koi-nahi.png"
+  },
+  {
+    "songId": "hindi-yeshu-naam-mein-hai-changai",
+    "title": "Yeshu Naam Mein Hai Changai",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Yeshu Naam Mein Hai Changai: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_hindi-yeshu-naam-mein-hai-changai.webp",
+    "pngPath": "./assets/artwork/song_hindi-yeshu-naam-mein-hai-changai.png"
+  },
+  {
+    "songId": "marathi-aaradhana-karu-ya",
+    "title": "Aaradhana Karu Ya (Prabhuchi)",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "Aaradhana Karu Ya (Prabhuchi): Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_marathi-aaradhana-karu-ya.webp",
+    "pngPath": "./assets/artwork/song_marathi-aaradhana-karu-ya.png"
+  },
+  {
+    "songId": "marathi-devache-prem-kiti-mahan",
+    "title": "Devache Prem Kiti Mahan",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Devache Prem Kiti Mahan: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_marathi-devache-prem-kiti-mahan.webp",
+    "pngPath": "./assets/artwork/song_marathi-devache-prem-kiti-mahan.png"
+  },
+  {
+    "songId": "marathi-dhanyavad-prabhu",
+    "title": "Dhanyavad Prabhu (Kiti Karu Tujhe)",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Dhanyavad Prabhu (Kiti Karu Tujhe): Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_marathi-dhanyavad-prabhu.webp",
+    "pngPath": "./assets/artwork/song_marathi-dhanyavad-prabhu.png"
+  },
+  {
+    "songId": "marathi-he-prabhu-yeshu",
+    "title": "He Prabhu Yeshu (Tujhya Charani)",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "He Prabhu Yeshu (Tujhya Charani): Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_marathi-he-prabhu-yeshu.webp",
+    "pngPath": "./assets/artwork/song_marathi-he-prabhu-yeshu.png"
+  },
+  {
+    "songId": "marathi-jai-jai-yeshu",
+    "title": "Jai Jai Yeshu (Hallelujah)",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "Jai Jai Yeshu (Hallelujah): Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_marathi-jai-jai-yeshu.webp",
+    "pngPath": "./assets/artwork/song_marathi-jai-jai-yeshu.png"
+  },
+  {
+    "songId": "marathi-krusavarati",
+    "title": "Krusavarati (Yeshune Pran Dila)",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Krusavarati (Yeshune Pran Dila): Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_marathi-krusavarati.webp",
+    "pngPath": "./assets/artwork/song_marathi-krusavarati.png"
+  },
+  {
+    "songId": "marathi-mauli-mariya",
+    "title": "Mauli Mariya (Ave Maria Marathi)",
+    "isSacred": true,
+    "sceneId": "cathedral_bell",
+    "visualConcept": "Mauli Mariya (Ave Maria Marathi): Bronze sanctuary bell framed inside an arched stone belfry",
+    "webpPath": "./assets/artwork/song_marathi-mauli-mariya.webp",
+    "pngPath": "./assets/artwork/song_marathi-mauli-mariya.png"
+  },
+  {
+    "songId": "marathi-maza-yeshu-jivant-aahe",
+    "title": "Maza Yeshu Jivant Aahe",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "Maza Yeshu Jivant Aahe: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_marathi-maza-yeshu-jivant-aahe.webp",
+    "pngPath": "./assets/artwork/song_marathi-maza-yeshu-jivant-aahe.png"
+  },
+  {
+    "songId": "marathi-pavitra-aatmya-ye",
+    "title": "Pavitra Aatmya Ye (Majhya Hrudayat)",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Pavitra Aatmya Ye (Majhya Hrudayat): Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_marathi-pavitra-aatmya-ye.webp",
+    "pngPath": "./assets/artwork/song_marathi-pavitra-aatmya-ye.png"
+  },
+  {
+    "songId": "marathi-prabhu-tu-maza-rakshanhar",
+    "title": "Prabhu Tu Maza Rakshanhar",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Prabhu Tu Maza Rakshanhar: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_marathi-prabhu-tu-maza-rakshanhar.webp",
+    "pngPath": "./assets/artwork/song_marathi-prabhu-tu-maza-rakshanhar.png"
+  },
+  {
+    "songId": "marathi-stuti-karu-ya",
+    "title": "Stuti Karu Ya (Prabhu Yeshuchi)",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Stuti Karu Ya (Prabhu Yeshuchi): Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_marathi-stuti-karu-ya.webp",
+    "pngPath": "./assets/artwork/song_marathi-stuti-karu-ya.png"
+  },
+  {
+    "songId": "marathi-tilak-aaj-mi-khrista-pahila",
+    "title": "Aaj Mi Khrista Pahila",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Aaj Mi Khrista Pahila: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_marathi-tilak-aaj-mi-khrista-pahila.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-aaj-mi-khrista-pahila.png"
+  },
+  {
+    "songId": "marathi-tilak-khrist-guru-mauli",
+    "title": "Khrist Guru Mauli",
+    "isSacred": true,
+    "sceneId": "temple_courtyard",
+    "visualConcept": "Khrist Guru Mauli: Ornate Indian sanctuary archway glowing with warm courtyard light",
+    "webpPath": "./assets/artwork/song_marathi-tilak-khrist-guru-mauli.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-khrist-guru-mauli.png"
+  },
+  {
+    "songId": "marathi-tilak-khristarpanamastu",
+    "title": "Khristarpanamastu",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "Khristarpanamastu: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_marathi-tilak-khristarpanamastu.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-khristarpanamastu.png"
+  },
+  {
+    "songId": "marathi-tilak-kiti-god-kiti-god",
+    "title": "Kiti God, Kiti God",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Kiti God, Kiti God: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_marathi-tilak-kiti-god-kiti-god.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-kiti-god-kiti-god.png"
+  },
+  {
+    "songId": "marathi-tilak-mann-aikena",
+    "title": "Mann Aikena",
+    "isSacred": true,
+    "sceneId": "mountain_peak",
+    "visualConcept": "Mann Aikena: Sunlit alpine granite peaks rising above mist-filled ridges",
+    "webpPath": "./assets/artwork/song_marathi-tilak-mann-aikena.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-mann-aikena.png"
+  },
+  {
+    "songId": "marathi-tilak-paani-dya-paani",
+    "title": "Paani Dya Paani, Trushit Mi",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Paani Dya Paani, Trushit Mi: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_marathi-tilak-paani-dya-paani.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-paani-dya-paani.png"
+  },
+  {
+    "songId": "marathi-tilak-pahila-ka-prabhu-khrista",
+    "title": "Pahila Ka Prabhu Khrista",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "Pahila Ka Prabhu Khrista: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_marathi-tilak-pahila-ka-prabhu-khrista.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-pahila-ka-prabhu-khrista.png"
+  },
+  {
+    "songId": "marathi-tilak-pushkal-ajuni-una",
+    "title": "Pushkal Ajuni Una",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Pushkal Ajuni Una: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_marathi-tilak-pushkal-ajuni-una.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-pushkal-ajuni-una.png"
+  },
+  {
+    "songId": "marathi-tilak-tav-sahavas-ghadava",
+    "title": "Tav Sahavas Ghadava",
+    "isSacred": true,
+    "sceneId": "night_constellation",
+    "visualConcept": "Tav Sahavas Ghadava: Crescent moon and serene constellation arc over peaceful hills",
+    "webpPath": "./assets/artwork/song_marathi-tilak-tav-sahavas-ghadava.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-tav-sahavas-ghadava.png"
+  },
+  {
+    "songId": "marathi-tilak-ya-pudhe-prabhu-tu-majha",
+    "title": "Ya Pudhe Prabhu Tu Majha",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Ya Pudhe Prabhu Tu Majha: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_marathi-tilak-ya-pudhe-prabhu-tu-majha.webp",
+    "pngPath": "./assets/artwork/song_marathi-tilak-ya-pudhe-prabhu-tu-majha.png"
+  },
+  {
+    "songId": "marathi-tuzhya-krupene",
+    "title": "Tuzhya Krupene (Mi Jivant Aahe)",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Tuzhya Krupene (Mi Jivant Aahe): Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_marathi-tuzhya-krupene.webp",
+    "pngPath": "./assets/artwork/song_marathi-tuzhya-krupene.png"
+  },
+  {
+    "songId": "marathi-tuzhya-vina-prabhu",
+    "title": "Tuzhya Vina Prabhu (Koni Nahi Maza)",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "Tuzhya Vina Prabhu (Koni Nahi Maza): Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_marathi-tuzhya-vina-prabhu.webp",
+    "pngPath": "./assets/artwork/song_marathi-tuzhya-vina-prabhu.png"
+  },
+  {
+    "songId": "marathi-yeshu-maza-raja",
+    "title": "Yeshu Maza Raja (Yeshu Maza Prabhu)",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Yeshu Maza Raja (Yeshu Maza Prabhu): Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_marathi-yeshu-maza-raja.webp",
+    "pngPath": "./assets/artwork/song_marathi-yeshu-maza-raja.png"
+  },
+  {
+    "songId": "marathi-yeshu-naam-goad",
+    "title": "Yeshu Naam Goad (Ati Sundar Naam)",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Yeshu Naam Goad (Ati Sundar Naam): Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_marathi-yeshu-naam-goad.webp",
+    "pngPath": "./assets/artwork/song_marathi-yeshu-naam-goad.png"
+  },
+  {
+    "songId": "song-amazing-grace-waltz-002",
+    "title": "Amazing Grace (3/4 Waltz)",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Amazing Grace (3/4 Waltz): Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_song-amazing-grace-waltz-002.webp",
+    "pngPath": "./assets/artwork/song_song-amazing-grace-waltz-002.png"
+  },
+  {
+    "songId": "song-island-breeze-68-003",
+    "title": "Morning Lighthouse (6/8)",
+    "isSacred": false,
+    "sceneId": "golden_diya",
+    "visualConcept": "Morning Lighthouse (6/8): Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_song-island-breeze-68-003.webp",
+    "pngPath": "./assets/artwork/song_song-island-breeze-68-003.png"
+  },
+  {
+    "songId": "song-where-can-i-go-001",
+    "title": "Where Can I Go",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "Where Can I Go: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_song-where-can-i-go-001.webp",
+    "pngPath": "./assets/artwork/song_song-where-can-i-go-001.png"
+  },
+  {
+    "songId": "sots-a-new-spirit",
+    "title": "A New Spirit",
+    "isSacred": true,
+    "sceneId": "soaring_dove",
+    "visualConcept": "A New Spirit: Graceful white wings soaring across an expansive twilight sky",
+    "webpPath": "./assets/artwork/song_sots-a-new-spirit.webp",
+    "pngPath": "./assets/artwork/song_sots-a-new-spirit.png"
+  },
+  {
+    "songId": "sots-all-blessing-all-glory",
+    "title": "All Blessing, All Glory",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "All Blessing, All Glory: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_sots-all-blessing-all-glory.webp",
+    "pngPath": "./assets/artwork/song_sots-all-blessing-all-glory.png"
+  },
+  {
+    "songId": "sots-all-that-is-good",
+    "title": "All That Is Good",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "All That Is Good: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_sots-all-that-is-good.webp",
+    "pngPath": "./assets/artwork/song_sots-all-that-is-good.png"
+  },
+  {
+    "songId": "sots-amen-our-hearts-cry",
+    "title": "Amen, Our Hearts Cry",
+    "isSacred": true,
+    "sceneId": "campfire_folk",
+    "visualConcept": "Amen, Our Hearts Cry: Warm glowing hearth embers rising into a starry evening sky",
+    "webpPath": "./assets/artwork/song_sots-amen-our-hearts-cry.webp",
+    "pngPath": "./assets/artwork/song_sots-amen-our-hearts-cry.png"
+  },
+  {
+    "songId": "sots-arise-o-lord",
+    "title": "Arise, O Lord",
+    "isSacred": true,
+    "sceneId": "dawn_sunburst",
+    "visualConcept": "Arise, O Lord: Warm sunburst breaking over layered terracotta horizon ridges",
+    "webpPath": "./assets/artwork/song_sots-arise-o-lord.webp",
+    "pngPath": "./assets/artwork/song_sots-arise-o-lord.png"
+  },
+  {
+    "songId": "sots-create-in-me-psalm51",
+    "title": "Create in Me (Psalm 51)",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Create in Me (Psalm 51): Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_sots-create-in-me-psalm51.webp",
+    "pngPath": "./assets/artwork/song_sots-create-in-me-psalm51.png"
+  },
+  {
+    "songId": "sots-fill-me",
+    "title": "Fill Me",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Fill Me: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_sots-fill-me.webp",
+    "pngPath": "./assets/artwork/song_sots-fill-me.png"
+  },
+  {
+    "songId": "sots-glorious-and-mighty",
+    "title": "Glorious and Mighty",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "Glorious and Mighty: Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_sots-glorious-and-mighty.webp",
+    "pngPath": "./assets/artwork/song_sots-glorious-and-mighty.png"
+  },
+  {
+    "songId": "sots-god-alone",
+    "title": "God Alone",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "God Alone: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_sots-god-alone.webp",
+    "pngPath": "./assets/artwork/song_sots-god-alone.png"
+  },
+  {
+    "songId": "sots-hail-the-conqueror",
+    "title": "Hail the Conqueror",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "Hail the Conqueror: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_sots-hail-the-conqueror.webp",
+    "pngPath": "./assets/artwork/song_sots-hail-the-conqueror.png"
+  },
+  {
+    "songId": "sots-holy-holy-holy-lord",
+    "title": "Holy, Holy, Holy Lord (All Hail)",
+    "isSacred": true,
+    "sceneId": "bread_and_wheat",
+    "visualConcept": "Holy, Holy, Holy Lord (All Hail): Golden wheat sheaves arching beneath a warm harvest moon",
+    "webpPath": "./assets/artwork/song_sots-holy-holy-holy-lord.webp",
+    "pngPath": "./assets/artwork/song_sots-holy-holy-holy-lord.png"
+  },
+  {
+    "songId": "sots-i-delight-in-your-will",
+    "title": "I Delight in Your Will",
+    "isSacred": true,
+    "sceneId": "golden_diya",
+    "visualConcept": "I Delight in Your Will: Warm clay oil lamp casting concentric golden ripples of light",
+    "webpPath": "./assets/artwork/song_sots-i-delight-in-your-will.webp",
+    "pngPath": "./assets/artwork/song_sots-i-delight-in-your-will.png"
+  },
+  {
+    "songId": "sots-i-saw-the-king",
+    "title": "I Saw the King",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "I Saw the King: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_sots-i-saw-the-king.webp",
+    "pngPath": "./assets/artwork/song_sots-i-saw-the-king.png"
+  },
+  {
+    "songId": "sots-living-sacrifice",
+    "title": "Living Sacrifice",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "Living Sacrifice: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_sots-living-sacrifice.webp",
+    "pngPath": "./assets/artwork/song_sots-living-sacrifice.png"
+  },
+  {
+    "songId": "sots-more-of-you",
+    "title": "More of You",
+    "isSacred": true,
+    "sceneId": "lighthouse_beacon",
+    "visualConcept": "More of You: Coastal lighthouse beam sweeping over twilight harbor waters",
+    "webpPath": "./assets/artwork/song_sots-more-of-you.webp",
+    "pngPath": "./assets/artwork/song_sots-more-of-you.png"
+  },
+  {
+    "songId": "sots-my-glorious-victor",
+    "title": "My Glorious Victor",
+    "isSacred": true,
+    "sceneId": "royal_diadem",
+    "visualConcept": "My Glorious Victor: Dignified royal diadem resting inside a luminous warm medallion",
+    "webpPath": "./assets/artwork/song_sots-my-glorious-victor.webp",
+    "pngPath": "./assets/artwork/song_sots-my-glorious-victor.png"
+  },
+  {
+    "songId": "sots-seated-on-the-throne",
+    "title": "Seated on the Throne",
+    "isSacred": true,
+    "sceneId": "ocean_waves",
+    "visualConcept": "Seated on the Throne: Layered rolling ocean swells under a luminous horizon moon",
+    "webpPath": "./assets/artwork/song_sots-seated-on-the-throne.webp",
+    "pngPath": "./assets/artwork/song_sots-seated-on-the-throne.png"
+  },
+  {
+    "songId": "sots-song-of-patrick",
+    "title": "Song of Patrick",
+    "isSacred": true,
+    "sceneId": "acoustic_ukulele",
+    "visualConcept": "Song of Patrick: Warm acoustic wooden soundhole with vibrating golden strings",
+    "webpPath": "./assets/artwork/song_sots-song-of-patrick.webp",
+    "pngPath": "./assets/artwork/song_sots-song-of-patrick.png"
+  },
+  {
+    "songId": "sots-strong-the-chains",
+    "title": "Strong the Chains",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "Strong the Chains: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_sots-strong-the-chains.webp",
+    "pngPath": "./assets/artwork/song_sots-strong-the-chains.png"
+  },
+  {
+    "songId": "sots-the-lord-is-my-rock",
+    "title": "The Lord Is My Rock",
+    "isSacred": true,
+    "sceneId": "mountain_peak",
+    "visualConcept": "The Lord Is My Rock: Sunlit alpine granite peaks rising above mist-filled ridges",
+    "webpPath": "./assets/artwork/song_sots-the-lord-is-my-rock.webp",
+    "pngPath": "./assets/artwork/song_sots-the-lord-is-my-rock.png"
+  },
+  {
+    "songId": "sots-there-is-power",
+    "title": "There Is Power",
+    "isSacred": true,
+    "sceneId": "living_river",
+    "visualConcept": "There Is Power: Flowing moonlit river winding through terraced valley banks",
+    "webpPath": "./assets/artwork/song_sots-there-is-power.webp",
+    "pngPath": "./assets/artwork/song_sots-there-is-power.png"
+  },
+  {
+    "songId": "sots-we-come-to-you",
+    "title": "We Come to You",
+    "isSacred": true,
+    "sceneId": "compass_journey",
+    "visualConcept": "We Come to You: Golden trail winding toward a glowing distant horizon pass",
+    "webpPath": "./assets/artwork/song_sots-we-come-to-you.webp",
+    "pngPath": "./assets/artwork/song_sots-we-come-to-you.png"
+  },
+  {
+    "songId": "sots-your-glorious-grace",
+    "title": "Your Glorious Grace",
+    "isSacred": true,
+    "sceneId": "rain_rainbow",
+    "visualConcept": "Your Glorious Grace: Luminous prism arc spanning gentle rain-washed valley hills",
+    "webpPath": "./assets/artwork/song_sots-your-glorious-grace.webp",
+    "pngPath": "./assets/artwork/song_sots-your-glorious-grace.png"
+  },
+  {
+    "songId": "xmas-angels-from-realms",
+    "title": "Angels from the Realms of Glory",
+    "isSacred": true,
+    "sceneId": "celestial_herald",
+    "visualConcept": "Dignified celestial angels heralding from luminous amber clouds above quiet twilight hills",
+    "webpPath": "./assets/artwork/song_angels_from_the_realms_of_glory.webp",
+    "pngPath": "./assets/artwork/song_angels_from_the_realms_of_glory.png"
+  },
+  {
+    "songId": "xmas-come-thou-long-expected",
+    "title": "Come, Thou Long-Expected Jesus",
+    "isSacred": true,
+    "sceneId": "calvary_sunrise",
+    "visualConcept": "Come, Thou Long-Expected Jesus: Dignified wooden cross silhouetted against a warm breaking dawn",
+    "webpPath": "./assets/artwork/song_xmas-come-thou-long-expected.webp",
+    "pngPath": "./assets/artwork/song_xmas-come-thou-long-expected.png"
+  },
+  {
+    "songId": "xmas-feliz-navidad",
+    "title": "Feliz Navidad",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "Feliz Navidad: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_xmas-feliz-navidad.webp",
+    "pngPath": "./assets/artwork/song_xmas-feliz-navidad.png"
+  },
+  {
+    "songId": "xmas-first-noel",
+    "title": "The First Noel",
+    "isSacred": true,
+    "sceneId": "shepherds_starlight",
+    "visualConcept": "Peaceful shepherds and resting sheep on a Bethlehem hillside gazing up at the guiding star",
+    "webpPath": "./assets/artwork/song_the_first_noel.webp",
+    "pngPath": "./assets/artwork/song_the_first_noel.png"
+  },
+  {
+    "songId": "xmas-go-tell-it",
+    "title": "Go Tell It on the Mountain",
+    "isSacred": true,
+    "sceneId": "open_psalter",
+    "visualConcept": "Go Tell It on the Mountain: Open illuminated songbook with curved musical staff ribbons rising",
+    "webpPath": "./assets/artwork/song_xmas-go-tell-it.webp",
+    "pngPath": "./assets/artwork/song_xmas-go-tell-it.png"
+  },
+  {
+    "songId": "xmas-little-drummer-boy",
+    "title": "The Little Drummer Boy",
+    "isSacred": true,
+    "sceneId": "drummer_rhythm",
+    "visualConcept": "The Little Drummer Boy: Concentric acoustic percussion rings radiating warm amber resonance",
+    "webpPath": "./assets/artwork/song_xmas-little-drummer-boy.webp",
+    "pngPath": "./assets/artwork/song_xmas-little-drummer-boy.png"
+  },
+  {
+    "songId": "xmas-mary-did-you-know",
+    "title": "Mary, Did You Know?",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "Mary, Did You Know?: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_xmas-mary-did-you-know.webp",
+    "pngPath": "./assets/artwork/song_xmas-mary-did-you-know.png"
+  },
+  {
+    "songId": "xmas-o-holy-night",
+    "title": "O Holy Night",
+    "isSacred": true,
+    "sceneId": "nativity_starlight",
+    "visualConcept": "Serene midnight sky over quiet Bethlehem stone rooftops illuminated by a single radiant golden star",
+    "webpPath": "./assets/artwork/song_o_holy_night.webp",
+    "pngPath": "./assets/artwork/song_o_holy_night.png"
+  },
+  {
+    "songId": "xmas-o-little-town",
+    "title": "O Little Town of Bethlehem",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "O Little Town of Bethlehem: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_xmas-o-little-town.webp",
+    "pngPath": "./assets/artwork/song_xmas-o-little-town.png"
+  },
+  {
+    "songId": "xmas-we-wish-you",
+    "title": "We Wish You a Merry Christmas",
+    "isSacred": true,
+    "sceneId": "star_bethlehem",
+    "visualConcept": "We Wish You a Merry Christmas: Radiant winter star shining down on quiet stone village hills",
+    "webpPath": "./assets/artwork/song_xmas-we-wish-you.webp",
+    "pngPath": "./assets/artwork/song_xmas-we-wish-you.png"
+  }
+]
