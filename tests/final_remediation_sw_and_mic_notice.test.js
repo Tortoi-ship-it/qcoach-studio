@@ -15,7 +15,7 @@ const swSource = fs.readFileSync(SW_PATH, 'utf8');
 const htmlSource = fs.readFileSync(HTML_PATH, 'utf8');
 const configSource = fs.readFileSync(CONFIG_PATH, 'utf8');
 
-const EXPECTED_CACHE_KEY = 'qcoach-studio-v7-5-5-m5-9-r1-2';
+const EXPECTED_CACHE_KEY = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';
 const PRIOR_CACHE_KEY = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';
 
 // Helper: load src/core/config.js into sandbox

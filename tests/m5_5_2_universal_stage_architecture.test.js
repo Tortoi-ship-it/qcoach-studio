@@ -483,14 +483,14 @@ test('M552-16, M552-17, M552-21: Stage styles use --qc-* tokens with zero raw he
   assert.strictEqual(config.APP_META.designSystemMilestone, 'M5.5.1');
   assert.strictEqual(config.APP_META.stageMilestone, 'M5.5.2');
   assert.strictEqual(config.APP_META.stageArchitectureVersion, '7.5.5-m5.5.2');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-2');
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
 
   const bootHealth = bootstrapMod.verifyCoreArchitecture();
   assert.strictEqual(bootHealth.stageArchitectureReady, true);
   assert.deepStrictEqual(bootHealth.missingStageNamespaces, []);
 
   // 4. Service worker retires previous M5.5.1 cache while keeping unrelated origin caches
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
   assert(swSource.includes("'./src/stage/activity-descriptor.js'"));
   assert(swSource.includes("'./src/stage/instrument-renderers.js'"));
   assert(swSource.includes("'./src/stage/activity-registry.js'"));

@@ -74,7 +74,7 @@ function createFakeElement(id) {
 test('M5.9-01: Primary navigation remains strictly 4 tabs (learn, stage, songbook, tuner) and never includes secondary screens', () => {
   assert.deepStrictEqual(Array.from(navigation.VALID_TABS), ['learn', 'stage', 'songbook', 'tuner']);
   assert.deepStrictEqual(Object.keys(navigation.TAB_VIEW_IDS), ['learn', 'stage', 'songbook', 'tuner']);
-  assert.strictEqual(secondaryScreens.SECONDARY_SCREEN_IDS.length, 8);
+  assert.strictEqual(secondaryScreens.SECONDARY_SCREEN_IDS.length, 10);
   for (const sid of secondaryScreens.SECONDARY_SCREEN_IDS) {
     assert.strictEqual(navigation.VALID_TABS.includes(sid), false, `Secondary screen ${sid} must not be in VALID_TABS`);
   }
@@ -118,7 +118,7 @@ test('M5.9-02: Secondary navigation opens, marks background inert/aria-hidden, r
   assert.strictEqual(zoneHeader.getAttribute('aria-hidden'), 'true');
   assert.strictEqual(zoneHeader.hasAttribute('inert'), true);
   assert.strictEqual(zoneDock.hasAttribute('inert'), true);
-  assert.strictEqual(stageState.isPlaying, true, 'Opening secondary screen must not stop Stage playback');
+  assert.strictEqual(stageState.isPlaying, false, 'M5.9 R1.3.1: Opening secondary screen from Stage must auto-pause playback');
   assert.strictEqual(stageState.currentBarIndex, 5);
 
   // Escape closes and restores focus + background interactivity
@@ -133,7 +133,7 @@ test('M5.9-02: Secondary navigation opens, marks background inert/aria-hidden, r
   assert.strictEqual(host.hasAttribute('inert'), true);
   assert.strictEqual(zoneHeader.hasAttribute('inert'), false);
   assert.strictEqual(triggerBtn.focused, true, 'Focus must restore to invoking trigger');
-  assert.strictEqual(stageState.isPlaying, true, 'Closing secondary screen must preserve Stage playback');
+  assert.strictEqual(stageState.isPlaying, false, 'M5.9 R1.3.1: Closing secondary screen must NOT auto-resume Stage playback');
 });
 
 test('M5.9-03: Welcome screen shows only for genuine first-run and bypasses returning learners; zero registration wall', () => {
@@ -320,7 +320,7 @@ test('M5.9-10: Settings, Coach Preferences, Service Worker M5.9 cache hygiene, a
   assert(html.includes('id="btnLearnOpenMyProgress"'));
   assert(html.includes('id="btnLearnOpenReadiness"'));
   assert(html.includes('<script src="./src/core/secondary-screens.js"></script>'));
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-2');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
   assert(swSource.includes("'./src/core/secondary-screens.js'"));
 });

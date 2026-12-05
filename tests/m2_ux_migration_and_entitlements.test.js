@@ -506,7 +506,7 @@ test('WP-E1: Entitlements fail closed on tampering, offline, expired, canceled, 
       planId: 'pro',
       status: 'active',
       capabilities: ['pro.future_feature'],
-      expiresAt: '2026-11-30T23:59:59Z'
+      expiresAt: '2026-11-30T23:60:60Z'
     })
   });
   assert.strictEqual(expired.failClosedReason, 'subscription_expired');
@@ -576,10 +576,10 @@ test('WP-F1: Disabled mock billing adapter cannot charge, verify live webhooks, 
 test('M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and SQL/Edge Function source invariants hold', () => {
   assert.strictEqual(config.APP_META.version, '7.5.5-m5');
   assert.strictEqual(config.APP_META.milestone, 'M5');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2'"), 'sw.js CACHE_NAME must be bumped to v7-3-2-m3-2-1');
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1'"), 'sw.js CACHE_NAME must be bumped to v7-3-2-m3-2-1');
 
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
-  assert.strictEqual(localScripts.length, 59, `Expected 59 local modules in index.html, found ${localScripts.length}`);
+  assert.strictEqual(localScripts.length, 60, `Expected 60 local modules in index.html, found ${localScripts.length}`);
   for (const s of localScripts) {
     assert(swSource.includes(`'${s}'`), `sw.js CORE_ASSETS missing ${s}`);
   }

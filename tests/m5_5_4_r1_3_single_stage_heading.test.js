@@ -204,6 +204,6 @@ test('R13-11: M5.5.4 R1.3 internal config and SW cache metadata updated while di
   assert.strictEqual(configMod.APP_META.focusedUxMilestone, 'M5.5.4');
   assert.strictEqual(configMod.APP_META.focusedUxRevision, 'R1.3');
   assert.strictEqual(configMod.APP_META.focusedUxVersion, '7.5.5-m5.5.4-r1.3');
-  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-2');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
+  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
 });

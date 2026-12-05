@@ -1,0 +1,143 @@
+{
+  "generatedAt": "2026-12-05T05:36:01.104518+00:00",
+  "milestone": "M5.9 R1.3",
+  "checks": {
+    "guided_path": {
+      "screenId": "guided-path",
+      "units": 8,
+      "lessons": 6
+    },
+    "skill_gym_ukulele_index": {
+      "cats": [
+        "chords",
+        "transitions",
+        "strumming",
+        "warmup",
+        "scales",
+        "earkeys",
+        "songs"
+      ]
+    },
+    "skill_gym_ukulele_strumming": {
+      "count": 14,
+      "first": "drill-st-down",
+      "hasIsland": true
+    },
+    "stage_4_4_rhythm_grid": {
+      "activeTab": "stage",
+      "meter": "4/4",
+      "steps": [
+        {
+          "count": "1",
+          "stroke": "D",
+          "isBeat": true,
+          "isRest": false,
+          "active": false
+        },
+        {
+          "count": "&",
+          "stroke": "REST",
+          "isBeat": false,
+          "isRest": true,
+          "active": false
+        },
+        {
+          "count": "2",
+          "stroke": "D",
+          "isBeat": true,
+          "isRest": false,
+          "active": false
+        },
+        {
+          "count": "&",
+          "stroke": "U",
+          "isBeat": false,
+          "isRest": false,
+          "active": true
+        },
+        {
+          "count": "3",
+          "stroke": "REST",
+          "isBeat": true,
+          "isRest": true,
+          "active": false
+        },
+        {
+          "count": "&",
+          "stroke": "U",
+          "isBeat": false,
+          "isRest": false,
+          "active": false
+        },
+        {
+          "count": "4",
+          "stroke": "D",
+          "isBeat": true,
+          "isRest": false,
+          "active": false
+        },
+        {
+          "count": "&",
+          "stroke": "U",
+          "isBeat": false,
+          "isRest": false,
+          "active": false
+        }
+      ],
+      "legend": "D \u2193 Down \u00b7 U \u2191 Up \u00b7 \u2014 Rest"
+    },
+    "stage_3_4_rhythm_grid": {
+      "meter": "3/4",
+      "counts": [
+        "1",
+        "&",
+        "2",
+        "&",
+        "3",
+        "&"
+      ]
+    },
+    "stage_6_8_rhythm_grid": {
+      "meter": "6/8",
+      "counts": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    "skill_gym_piano_triads": {
+      "cats": [
+        "chords",
+        "transitions",
+        "strumming",
+        "warmup",
+        "scales",
+        "earkeys",
+        "songs",
+        "triads"
+      ]
+    },
+    "r1_2_mobile_preservation": {
+      "ctaBottom": 405,
+      "navTop": 728,
+      "vh": 800
+    }
+  },
+  "screenshots": [
+    "guided_path_desktop_1440x900.png",
+    "guided_path_mobile_390x844.png",
+    "skill_gym_index_desktop_1440x900.png",
+    "skill_gym_index_mobile_390x844.png",
+    "skill_gym_strumming_mobile_390x844.png",
+    "skill_gym_strumming_desktop_1440x900.png",
+    "stage_rhythm_4_4_island_dark.png",
+    "stage_rhythm_3_4_waltz_dark.png",
+    "stage_rhythm_6_8_rolling_dark.png",
+    "skill_gym_piano_triads_light.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

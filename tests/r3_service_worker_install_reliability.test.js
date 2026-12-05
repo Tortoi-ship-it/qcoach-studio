@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const SW_PATH = path.join(ROOT, 'sw.js');
 const swSource = fs.readFileSync(SW_PATH, 'utf8');
 
-const EXPECTED_CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';
+const EXPECTED_CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';
 const PREDECESSOR_CACHE_NAME = 'qcoach-studio-v7-5-5-m5-5-4-r1-3-1';
 const UNRELATED_CACHE_NAME = 'other-app-cache';
 

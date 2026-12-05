@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-12-05T06:34:38.151925+00:00",
+  "milestone": "M5.9 R1.3.1",
+  "triggers": {
+    "stage_to_learn_song": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 2,
+        "sub": 3,
+        "songId": "song-where-can-i-go-001"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "primary_tab:learn",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 2,
+        "sub": 3,
+        "songId": "song-where-can-i-go-001"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 2,
+        "sub": 3,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 2,
+        "sub": 3
+      }
+    },
+    "stage_to_songs_drill": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 1,
+        "sub": 4,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "primary_tab:songbook",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 1,
+        "sub": 4,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 1,
+        "sub": 4,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 1,
+        "sub": 4
+      }
+    },
+    "stage_to_tuner_guided": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 1,
+        "sub": 2,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "primary_tab:tuner",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 1,
+        "sub": 2,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 1,
+        "sub": 2,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 1,
+        "sub": 2
+      }
+    },
+    "stage_to_guided_path": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 1,
+        "sub": 5,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "secondary_screen:guided-path",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 1,
+        "sub": 5,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 1,
+        "sub": 5,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 1,
+        "sub": 5
+      }
+    },
+    "stage_to_skill_gym_countin": {
+      "before": {
+        "isPlaying": false,
+        "isCountingDown": true,
+        "bar": 0,
+        "sub": 0,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "secondary_screen:skill-gym",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 0,
+        "sub": 0,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 0,
+        "sub": 0,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 0,
+        "sub": 0
+      }
+    },
+    "browser_popstate": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 2,
+        "sub": 1,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "browser_history",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 2,
+        "sub": 1,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 2,
+        "sub": 1,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 2,
+        "sub": 1
+      }
+    },
+    "instrument_switch": {
+      "before": {
+        "isPlaying": true,
+        "isCountingDown": false,
+        "bar": 1,
+        "sub": 3,
+        "songId": "qcoach-active-drill"
+      },
+      "after": {
+        "isPlaying": false,
+        "isCountingDown": false,
+        "isPaused": true,
+        "pausedReason": "instrument_switch",
+        "rafId": null,
+        "countdownTimerId": null,
+        "bar": 1,
+        "sub": 3,
+        "songId": "qcoach-active-drill"
+      },
+      "returned": {
+        "activeTab": "stage",
+        "isPlaying": false,
+        "isPaused": true,
+        "bar": 1,
+        "sub": 3,
+        "playLabel": "PLAY"
+      },
+      "resumed": {
+        "isPlaying": true,
+        "isPaused": false,
+        "bar": 1,
+        "sub": 3
+      }
+    }
+  },
+  "screenshots": [
+    "r131_song_to_learn_1_stage_playing.png",
+    "r131_song_to_learn_2_departed_paused.png",
+    "r131_song_to_learn_3_returned_stage_paused.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

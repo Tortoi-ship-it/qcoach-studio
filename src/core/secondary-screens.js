@@ -32,8 +32,31 @@
     'my-progress',
     'achievements',
     'settings',
-    'coach-preferences'
+    'coach-preferences',
+    'guided-path',
+    'skill-gym'
   ]);
+
+  // M5.9 R1.3 Reviewed deterministic Triads allowlist (explicit triad-focused drills only; zero loose substring matching)
+  const TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT = Object.freeze({
+    piano: Object.freeze(['drill-ch-c', 'drill-ch-am', 'drill-ch-f', 'drill-ch-g', 'drill-ch-dm', 'drill-wu-buzz']),
+    harmonium: Object.freeze(['drill-ch-c', 'drill-ch-am', 'drill-ch-f', 'drill-ch-g', 'drill-ch-dm', 'drill-wu-buzz']),
+    ukulele: Object.freeze([]),
+    guitar: Object.freeze([]),
+    bass: Object.freeze([]),
+    harmonica: Object.freeze([])
+  });
+
+  const SKILL_GYM_CATEGORY_META = Object.freeze({
+    chords: Object.freeze({ label: 'Chords', icon: '◈', desc: 'Chord shapes, voicings and clean tone' }),
+    transitions: Object.freeze({ label: 'Transitions', icon: '⇄', desc: 'Smooth chord-to-chord changes in time' }),
+    strumming: Object.freeze({ label: 'Strumming', bassLabel: 'Plucking & Groove', keysLabel: 'Rhythm & Groove', icon: '≋', desc: 'Beat-aligned rhythm and groove patterns' }),
+    warmup: Object.freeze({ label: 'Warm-Up', icon: '☀', desc: 'Finger dexterity, control and tone prep' }),
+    scales: Object.freeze({ label: 'Scales & Melody', icon: '♪', desc: 'Melodic accuracy, scales and phrasing' }),
+    earkeys: Object.freeze({ label: 'Ear & Keys', icon: '◉', desc: 'Ear training, intervals and musical keys' }),
+    songs: Object.freeze({ label: 'Song Practice', icon: '♫', desc: 'Applied musical phrases and song drills' }),
+    triads: Object.freeze({ label: 'Triads', icon: '△', desc: 'Focused major and minor triad voicings' })
+  });
 
   const SUPPORTED_INSTRUMENTS = Object.freeze([
     Object.freeze({ id: 'ukulele', name: 'Ukulele', fullName: 'Concert Ukulele', subtitle: '4-String · G-C-E-A', svg: './assets/illustrations/ukulele.svg', artwork: './assets/instruments/ukulele.png' }),
@@ -123,6 +146,22 @@
       dataOwner: 'QCoach.coachSpeech (getModality / setModality / speechEngine)',
       storageScope: 'qcoach_coach_modality_v1 (guest) / qcoach_coach_modality_v1:user:<uid> (account)',
       classification: 'B'
+    }),
+    'guided-path': Object.freeze({
+      screenId: 'guided-path',
+      title: 'Guided Path',
+      entryPoint: 'Learn -> Guided Path shortcut tile',
+      dataOwner: 'QCOACH_GRADE_SPECS + active syllabus guidedUnits/drillLibrary + QCoach.dashboard + drill_scorecards_v2',
+      storageScope: 'Account- and instrument-scoped',
+      classification: 'A'
+    }),
+    'skill-gym': Object.freeze({
+      screenId: 'skill-gym',
+      title: 'Skill Gym',
+      entryPoint: 'Learn -> Skill Gym shortcut tile',
+      dataOwner: 'Active instrument syllabus drillLibrary + reviewed TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT + drill_scorecards_v2',
+      storageScope: 'Account- and instrument-scoped',
+      classification: 'A'
     })
   });
 
@@ -135,6 +174,8 @@
     selectedInstrumentDraft: 'ukulele',
     activeProgressTab: 'overview',
     activeAchievementFilter: 'all',
+    selectedSkillGymCategory: null,
+    lastSkillGymReturn: null,
     backgroundSnapshots: [],
     historyPushed: false,
     keyHandler: null,
@@ -334,6 +375,265 @@
       totalLessons,
       doneLessons,
       hasSyllabusUnits: guidedUnits.length > 0
+    };
+  }
+
+  function flattenDrillLibrary(drillLibrary) {
+    const byId = new Map();
+    if (!drillLibrary || typeof drillLibrary !== 'object') return byId;
+    Object.keys(drillLibrary).forEach((catKey) => {
+      const list = drillLibrary[catKey];
+      if (!Array.isArray(list)) return;
+      list.forEach((d) => {
+        if (d && d.id) byId.set(String(d.id), { ...d, _categoryKey: catKey });
+      });
+    });
+    return byId;
+  }
+
+  function buildGuidedPathViewModel(ctx) {
+    const c = ctx || {};
+    const instId = (typeof c.instrumentId === 'string' && c.instrumentId.trim()) ? c.instrumentId.trim().toLowerCase() : 'ukulele';
+    const instLabel = c.instrumentLabel || (SUPPORTED_INSTRUMENTS.find((i) => i.id === instId)?.name) || 'Ukulele';
+    const gradeSpecs = (c.gradeSpecs && typeof c.gradeSpecs === 'object')
+      ? c.gradeSpecs
+      : ((typeof root.QCOACH_GRADE_SPECS !== 'undefined' && root.QCOACH_GRADE_SPECS) ? root.QCOACH_GRADE_SPECS : null);
+    const syllabus = c.syllabus || null;
+    const guidedUnits = (syllabus && Array.isArray(syllabus.guidedUnits))
+      ? [...syllabus.guidedUnits].sort((a, b) => (Number(a.unit) || 0) - (Number(b.unit) || 0))
+      : [];
+
+    if (!hasCanonicalGradeSpecs(gradeSpecs) || guidedUnits.length === 0) {
+      return {
+        screenId: 'guided-path',
+        title: 'Guided Path',
+        instrumentId: instId,
+        instrumentLabel: instLabel,
+        hasCanonicalCurriculum: false,
+        unavailableReason: 'Canonical Grade 1–8 Guided Path curriculum is currently unavailable for this instrument.',
+        verifiedGrade: null,
+        units: [],
+        doneLessons: 0,
+        totalLessons: 0
+      };
+    }
+
+    const stats = c.learnStats || {};
+    const verifiedGrade = Math.max(1, Math.min(8, Number(stats.verifiedGrade) || 1));
+    const gradeAttainments = (stats.gradeAttainments && typeof stats.gradeAttainments === 'object') ? stats.gradeAttainments : {};
+    const scorecards = (c.scorecards && typeof c.scorecards === 'object') ? c.scorecards : {};
+    const dash = QCoach.dashboard || null;
+    const drillsById = flattenDrillLibrary(syllabus.drillLibrary);
+
+    let totalLessons = 0;
+    let doneLessons = 0;
+    const units = guidedUnits.map((u) => {
+      const unitNum = Number(u.unit) || 1;
+      const spec = gradeSpecs[unitNum] || gradeSpecs[String(unitNum)] || { label: `Grade ${unitNum}` };
+      const lessonIds = Array.isArray(u.lessonIds) ? u.lessonIds : [];
+      const unlocked = unitNum <= verifiedGrade;
+      const attainmentRaw = gradeAttainments[String(unitNum)] || gradeAttainments[unitNum] || null;
+      const attainment = typeof attainmentRaw === 'string' ? attainmentRaw : (attainmentRaw && attainmentRaw.band ? attainmentRaw.band : null);
+
+      let unitDone = 0;
+      const lessons = lessonIds.map((lid, idx) => {
+        const drillObj = drillsById.get(String(lid)) || null;
+        const passed = (dash && typeof dash.isDrillPassed === 'function')
+          ? Boolean(dash.isDrillPassed(lid, scorecards))
+          : Boolean(scorecards[lid] && scorecards[lid].passed === true);
+        if (passed) unitDone += 1;
+        return {
+          id: String(lid),
+          order: idx + 1,
+          title: (drillObj && drillObj.title) ? drillObj.title : String(lid),
+          focus: (drillObj && drillObj.focus) ? drillObj.focus : '',
+          bpm: (drillObj && drillObj.bpm) ? Number(drillObj.bpm) : null,
+          meter: (drillObj && drillObj.meter) ? String(drillObj.meter) : '4/4',
+          passed,
+          launchable: unlocked && Boolean(drillObj),
+          drill: drillObj
+        };
+      });
+      totalLessons += lessons.length;
+      doneLessons += unitDone;
+
+      const status = unitNum < verifiedGrade ? 'completed' : (unitNum === verifiedGrade ? 'current' : 'locked');
+      return {
+        unit: unitNum,
+        gradeLabel: spec.label || `Grade ${unitNum}`,
+        title: u.title || `Unit ${unitNum}`,
+        status,
+        unlocked,
+        attainment,
+        doneCount: unitDone,
+        totalCount: lessons.length,
+        lessons
+      };
+    });
+
+    return {
+      screenId: 'guided-path',
+      title: 'Guided Path',
+      instrumentId: instId,
+      instrumentLabel: instLabel,
+      hasCanonicalCurriculum: true,
+      unavailableReason: null,
+      verifiedGrade,
+      units,
+      doneLessons,
+      totalLessons
+    };
+  }
+
+  function resolveCategoryDisplayLabel(catKey, instrumentId) {
+    const meta = SKILL_GYM_CATEGORY_META[catKey];
+    if (!meta) return catKey.charAt(0).toUpperCase() + catKey.slice(1);
+    if (catKey === 'strumming') {
+      if (instrumentId === 'bass') return meta.bassLabel;
+      if (instrumentId === 'piano' || instrumentId === 'harmonium' || instrumentId === 'harmonica') return meta.keysLabel;
+    }
+    return meta.label;
+  }
+
+  function buildSkillGymCategoriesViewModel(ctx) {
+    const c = ctx || {};
+    const instId = (typeof c.instrumentId === 'string' && c.instrumentId.trim()) ? c.instrumentId.trim().toLowerCase() : 'ukulele';
+    const instLabel = c.instrumentLabel || (SUPPORTED_INSTRUMENTS.find((i) => i.id === instId)?.name) || 'Ukulele';
+    const syllabus = c.syllabus || null;
+    const drillLibrary = (syllabus && syllabus.drillLibrary && typeof syllabus.drillLibrary === 'object') ? syllabus.drillLibrary : null;
+    const scorecards = (c.scorecards && typeof c.scorecards === 'object') ? c.scorecards : {};
+    const dash = QCoach.dashboard || null;
+
+    if (!drillLibrary) {
+      return {
+        screenId: 'skill-gym',
+        title: 'Skill Gym',
+        instrumentId: instId,
+        instrumentLabel: instLabel,
+        hasDrillLibrary: false,
+        unavailableReason: 'Skill Gym drills are currently unavailable for this instrument.',
+        categories: []
+      };
+    }
+
+    const categories = [];
+    const drillsById = flattenDrillLibrary(drillLibrary);
+
+    Object.keys(drillLibrary).forEach((catKey) => {
+      const list = drillLibrary[catKey];
+      if (!Array.isArray(list) || list.length === 0) return;
+      const validDrills = list.filter((d) => d && d.id);
+      if (validDrills.length === 0) return;
+      const meta = SKILL_GYM_CATEGORY_META[catKey] || { icon: '◆', desc: 'Practice drills' };
+      let passedCount = 0;
+      validDrills.forEach((d) => {
+        const ok = (dash && typeof dash.isDrillPassed === 'function')
+          ? Boolean(dash.isDrillPassed(d.id, scorecards))
+          : Boolean(scorecards[d.id] && scorecards[d.id].passed === true);
+        if (ok) passedCount += 1;
+      });
+      categories.push({
+        key: catKey,
+        label: resolveCategoryDisplayLabel(catKey, instId),
+        icon: meta.icon,
+        description: meta.desc,
+        drillCount: validDrills.length,
+        passedCount,
+        isDerivedFilter: false
+      });
+    });
+
+    const triadAllowlist = TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT[instId] || [];
+    const triadDrills = triadAllowlist.map((id) => drillsById.get(id)).filter(Boolean);
+    if (triadDrills.length > 0) {
+      let triadPassed = 0;
+      triadDrills.forEach((d) => {
+        const ok = (dash && typeof dash.isDrillPassed === 'function')
+          ? Boolean(dash.isDrillPassed(d.id, scorecards))
+          : Boolean(scorecards[d.id] && scorecards[d.id].passed === true);
+        if (ok) triadPassed += 1;
+      });
+      const tMeta = SKILL_GYM_CATEGORY_META.triads;
+      categories.push({
+        key: 'triads',
+        label: tMeta.label,
+        icon: tMeta.icon,
+        description: tMeta.desc,
+        drillCount: triadDrills.length,
+        passedCount: triadPassed,
+        isDerivedFilter: true,
+        includedDrillIds: triadDrills.map((d) => d.id)
+      });
+    }
+
+    return {
+      screenId: 'skill-gym',
+      title: 'Skill Gym',
+      instrumentId: instId,
+      instrumentLabel: instLabel,
+      hasDrillLibrary: categories.length > 0,
+      unavailableReason: categories.length > 0 ? null : 'No Skill Gym categories are available for this instrument.',
+      categories
+    };
+  }
+
+  function buildSkillGymCategoryDrillsViewModel(ctx, categoryKey) {
+    const c = ctx || {};
+    const instId = (typeof c.instrumentId === 'string' && c.instrumentId.trim()) ? c.instrumentId.trim().toLowerCase() : 'ukulele';
+    const instLabel = c.instrumentLabel || (SUPPORTED_INSTRUMENTS.find((i) => i.id === instId)?.name) || 'Ukulele';
+    const syllabus = c.syllabus || null;
+    const drillLibrary = (syllabus && syllabus.drillLibrary && typeof syllabus.drillLibrary === 'object') ? syllabus.drillLibrary : null;
+    const scorecards = (c.scorecards && typeof c.scorecards === 'object') ? c.scorecards : {};
+    const dash = QCoach.dashboard || null;
+    const normCat = typeof categoryKey === 'string' ? categoryKey.trim().toLowerCase() : '';
+
+    if (!drillLibrary || !normCat) {
+      return {
+        screenId: 'skill-gym',
+        categoryKey: normCat,
+        categoryLabel: resolveCategoryDisplayLabel(normCat || 'drills', instId),
+        instrumentId: instId,
+        instrumentLabel: instLabel,
+        hasDrills: false,
+        unavailableReason: 'No drills are available in this category for the active instrument.',
+        drills: []
+      };
+    }
+
+    let rawList = [];
+    if (normCat === 'triads') {
+      const drillsById = flattenDrillLibrary(drillLibrary);
+      const allowlist = TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT[instId] || [];
+      rawList = allowlist.map((id) => drillsById.get(id)).filter(Boolean);
+    } else if (Array.isArray(drillLibrary[normCat])) {
+      rawList = drillLibrary[normCat].filter((d) => d && d.id);
+    }
+
+    const drills = rawList.map((d) => {
+      const passed = (dash && typeof dash.isDrillPassed === 'function')
+        ? Boolean(dash.isDrillPassed(d.id, scorecards))
+        : Boolean(scorecards[d.id] && scorecards[d.id].passed === true);
+      return {
+        id: String(d.id),
+        title: d.title || String(d.id),
+        focus: d.focus || '',
+        bpm: d.bpm ? Number(d.bpm) : null,
+        meter: d.meter ? String(d.meter) : '4/4',
+        strumCode: d.strumCode ? String(d.strumCode) : null,
+        passed,
+        drill: d
+      };
+    });
+
+    return {
+      screenId: 'skill-gym',
+      categoryKey: normCat,
+      categoryLabel: resolveCategoryDisplayLabel(normCat, instId),
+      instrumentId: instId,
+      instrumentLabel: instLabel,
+      hasDrills: drills.length > 0,
+      unavailableReason: drills.length > 0 ? null : `No ${resolveCategoryDisplayLabel(normCat, instId)} drills are available for ${instLabel}.`,
+      drills
     };
   }
 
@@ -958,6 +1258,143 @@
     `;
   }
 
+  function renderGuidedPathHtml(vm) {
+    if (!vm || !vm.hasCanonicalCurriculum || !Array.isArray(vm.units) || vm.units.length === 0) {
+      return `
+        <div class="qc-sec-screen qc-sec-guided-path" data-secondary-screen="guided-path" data-guided-path-unavailable="true">
+          ${renderSecondaryTopBar((vm && vm.title) || 'Guided Path')}
+          <div class="qc-sec-body">
+            <div class="qc-sec-card space-y-2 py-6 text-center" role="status">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-warning-text);">Curriculum Unavailable</div>
+              <div class="text-base font-black" style="color: var(--qc-color-text);">Guided Path data is not loaded</div>
+              <p class="text-xs max-w-md mx-auto" style="color: var(--qc-color-text-muted);">${escapeHtml((vm && vm.unavailableReason) || 'Canonical curriculum data is unavailable.')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const unitsHtml = vm.units.map((u) => {
+      const statusText = u.status === 'completed'
+        ? (u.attainment || 'Completed')
+        : (u.status === 'current' ? 'Current Grade' : 'Locked');
+      const lessonsHtml = u.lessons.map((l) => `
+        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);">
+          <div class="min-w-0 flex-1">
+            <div class="text-xs sm:text-sm font-bold truncate" style="color: var(--qc-color-text);">${l.order}. ${escapeHtml(l.title)}</div>
+            <div class="text-[11px] truncate" style="color: var(--qc-color-text-muted);">${escapeHtml([l.focus, l.bpm ? `${l.bpm} BPM` : '', l.meter].filter(Boolean).join(' · '))}</div>
+          </div>
+          ${l.launchable
+            ? `<button type="button" class="min-h-[36px] px-3 py-1 rounded-full text-xs font-extrabold shrink-0" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);" data-guided-lesson-id="${escapeHtml(l.id)}">${l.passed ? 'Replay' : 'Start'}</button>`
+            : `<span class="text-[11px] font-mono font-bold shrink-0" style="color: var(--qc-color-text-muted);">🔒 Locked</span>`
+          }
+        </li>
+      `).join('');
+
+      return `
+        <section class="qc-sec-card space-y-2.5" data-guided-unit="${u.unit}" data-unit-status="${u.status}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-accent-text);">${escapeHtml(u.gradeLabel)}</div>
+              <h2 class="text-sm sm:text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(u.title)}</h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-mono font-bold" style="color: var(--qc-color-text-muted);">${u.doneCount}/${u.totalCount}</span>
+              <span class="qc-journey-status-pill qc-journey-status-pill--${u.status}">${escapeHtml(statusText)}</span>
+            </div>
+          </div>
+          <ul class="space-y-1.5" aria-label="${escapeHtml(u.gradeLabel)} lessons">${lessonsHtml}</ul>
+        </section>
+      `;
+    }).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-guided-path" data-secondary-screen="guided-path" data-instrument="${escapeHtml(vm.instrumentId)}">
+        ${renderSecondaryTopBar(`${vm.title} · ${vm.instrumentLabel}`)}
+        <div class="qc-sec-body space-y-3">
+          <div class="qc-sec-card flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Canonical Grade 1–8 Curriculum</div>
+              <div class="text-sm sm:text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(vm.instrumentLabel)} · Grade ${vm.verifiedGrade}</div>
+            </div>
+            <span class="text-xs font-mono font-bold" style="color: var(--qc-color-accent-text);">${vm.doneLessons} / ${vm.totalLessons} lessons passed</span>
+          </div>
+          ${unitsHtml}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSkillGymHtml(catVm, drillsVm) {
+    if (drillsVm && drillsVm.categoryKey) {
+      const listHtml = drillsVm.hasDrills
+        ? drillsVm.drills.map((d) => `
+            <li class="qc-sec-card flex items-center justify-between gap-3" data-skill-drill-row="${escapeHtml(d.id)}">
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-black truncate" style="color: var(--qc-color-text);">${escapeHtml(d.title)}</span>
+                  ${d.passed ? `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: var(--qc-color-success-soft); color: var(--qc-color-success-text);">Passed</span>` : ''}
+                </div>
+                <p class="text-xs" style="color: var(--qc-color-text-muted);">${escapeHtml([d.focus, d.bpm ? `${d.bpm} BPM` : '', d.meter].filter(Boolean).join(' · '))}</p>
+              </div>
+              <button type="button" class="min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);" data-skill-drill-id="${escapeHtml(d.id)}" data-skill-category="${escapeHtml(drillsVm.categoryKey)}">▶ Practice</button>
+            </li>
+          `).join('')
+        : `<li class="qc-sec-card text-xs text-center py-6" data-skill-gym-unavailable="true" style="color: var(--qc-color-text-muted);">${escapeHtml(drillsVm.unavailableReason || 'No drills available.')}</li>`;
+
+      return `
+        <div class="qc-sec-screen qc-sec-skill-gym" data-secondary-screen="skill-gym" data-skill-gym-view="category-drills" data-skill-category="${escapeHtml(drillsVm.categoryKey)}" data-instrument="${escapeHtml(drillsVm.instrumentId)}">
+          <header class="qc-sec-topbar">
+            <button type="button" id="btnQcSkillGymBackToIndex" class="qc-sec-back-btn" aria-label="Back to Skill Gym categories" title="Back to Skill Gym categories">‹</button>
+            <h1 id="qcSecondaryHeading" tabindex="-1" class="qc-sec-topbar-title">${escapeHtml(drillsVm.categoryLabel)} · ${escapeHtml(drillsVm.instrumentLabel)}</h1>
+            <button type="button" id="btnQcSecondaryBack" class="qc-sec-back-btn" aria-label="Close Skill Gym">✕</button>
+          </header>
+          <div class="qc-sec-body space-y-3">
+            <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">${drillsVm.drills.length} ${drillsVm.drills.length === 1 ? 'drill' : 'drills'} in ${escapeHtml(drillsVm.categoryLabel)}</div>
+            <ul class="space-y-2" aria-label="${escapeHtml(drillsVm.categoryLabel)} drills">${listHtml}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    if (!catVm || !catVm.hasDrillLibrary || !Array.isArray(catVm.categories) || catVm.categories.length === 0) {
+      return `
+        <div class="qc-sec-screen qc-sec-skill-gym" data-secondary-screen="skill-gym" data-skill-gym-view="index" data-skill-gym-unavailable="true">
+          ${renderSecondaryTopBar((catVm && catVm.title) || 'Skill Gym')}
+          <div class="qc-sec-body">
+            <div class="qc-sec-card space-y-2 py-6 text-center" role="status">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-warning-text);">Unavailable</div>
+              <div class="text-base font-black" style="color: var(--qc-color-text);">No Skill Gym drills available</div>
+              <p class="text-xs max-w-md mx-auto" style="color: var(--qc-color-text-muted);">${escapeHtml((catVm && catVm.unavailableReason) || 'Active instrument drill library is empty.')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    const cardsHtml = catVm.categories.map((cat) => `
+      <button type="button" class="qc-sec-card text-left space-y-1.5 transition hover:opacity-95" data-skill-category-btn="${escapeHtml(cat.key)}" data-drill-count="${cat.drillCount}">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-lg" aria-hidden="true" style="color: var(--qc-color-accent);">${escapeHtml(cat.icon)}</span>
+          <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-full" style="background: var(--qc-color-surface-subtle); color: var(--qc-color-text-muted);">${cat.drillCount} drills</span>
+        </div>
+        <div class="text-sm sm:text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(cat.label)}</div>
+        <p class="text-xs" style="color: var(--qc-color-text-muted);">${escapeHtml(cat.description)}</p>
+        <div class="text-[11px] font-mono font-bold" style="color: var(--qc-color-accent-text);">${cat.passedCount} / ${cat.drillCount} passed →</div>
+      </button>
+    `).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-skill-gym" data-secondary-screen="skill-gym" data-skill-gym-view="index" data-instrument="${escapeHtml(catVm.instrumentId)}">
+        ${renderSecondaryTopBar(`${catVm.title} · ${catVm.instrumentLabel}`)}
+        <div class="qc-sec-body space-y-3">
+          <p class="text-xs sm:text-sm" style="color: var(--qc-color-text-muted);">Choose a practice category for <strong>${escapeHtml(catVm.instrumentLabel)}</strong>. Every category below comes directly from your instrument's drill library.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" role="list" aria-label="Skill Gym categories">${cardsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderLevelReadinessHtml(vm) {
     const checklistHtml = vm.checklist.length > 0
       ? vm.checklist.map((item) => `
@@ -1314,6 +1751,15 @@
       html = renderMyProgressHtml(buildMyProgressViewModel(ctx), controllerState.activeProgressTab);
     } else if (screenId === 'achievements') {
       html = renderAchievementsHtml(buildAchievementsViewModel(ctx));
+    } else if (screenId === 'guided-path') {
+      html = renderGuidedPathHtml(buildGuidedPathViewModel(ctx));
+    } else if (screenId === 'skill-gym') {
+      const catVm = buildSkillGymCategoriesViewModel(ctx);
+      const selCat = controllerState.selectedSkillGymCategory;
+      const validCat = selCat && catVm.categories.some((c) => c.key === selCat) ? selCat : null;
+      if (selCat && !validCat) controllerState.selectedSkillGymCategory = null;
+      const drillsVm = validCat ? buildSkillGymCategoryDrillsViewModel(ctx, validCat) : null;
+      html = renderSkillGymHtml(catVm, drillsVm);
     }
     host.innerHTML = html;
     bindScreenInteractions(doc, host, screenId, ctxOverrides);
@@ -1355,6 +1801,60 @@
           if (authBtn) authBtn.click();
         });
       }
+    }
+
+    if (screenId === 'guided-path') {
+      const ctxNow = collectLiveContext(ctxOverrides);
+      const drillsById = flattenDrillLibrary(ctxNow.syllabus && ctxNow.syllabus.drillLibrary);
+      host.querySelectorAll('[data-guided-lesson-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lid = btn.getAttribute('data-guided-lesson-id');
+          const drill = lid ? drillsById.get(lid) : null;
+          if (!drill) return;
+          closeSecondaryScreen({ document: doc, restoreFocus: false });
+          if (typeof root.launchInteractiveDrill === 'function') {
+            root.launchInteractiveDrill({ ...drill, isSkillGym: false });
+          }
+        });
+      });
+    }
+
+    if (screenId === 'skill-gym') {
+      const backToIdxBtn = host.querySelector('#btnQcSkillGymBackToIndex');
+      if (backToIdxBtn) {
+        backToIdxBtn.addEventListener('click', () => {
+          controllerState.selectedSkillGymCategory = null;
+          renderActiveScreenIntoHost(doc, 'skill-gym', ctxOverrides);
+          focusHeading(host);
+        });
+      }
+      host.querySelectorAll('[data-skill-category-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const catKey = btn.getAttribute('data-skill-category-btn');
+          if (!catKey) return;
+          controllerState.selectedSkillGymCategory = catKey;
+          renderActiveScreenIntoHost(doc, 'skill-gym', ctxOverrides);
+          focusHeading(host);
+        });
+      });
+      const ctxNow = collectLiveContext(ctxOverrides);
+      const drillsById = flattenDrillLibrary(ctxNow.syllabus && ctxNow.syllabus.drillLibrary);
+      host.querySelectorAll('[data-skill-drill-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const did = btn.getAttribute('data-skill-drill-id');
+          const catKey = btn.getAttribute('data-skill-category') || controllerState.selectedSkillGymCategory;
+          const drill = did ? drillsById.get(did) : null;
+          if (!drill) return;
+          controllerState.lastSkillGymReturn = {
+            categoryKey: catKey,
+            instrumentId: ctxNow.instrumentId
+          };
+          closeSecondaryScreen({ document: doc, restoreFocus: false });
+          if (typeof root.launchInteractiveDrill === 'function') {
+            root.launchInteractiveDrill({ ...drill, isSkillGym: true, skillGymCategory: catKey });
+          }
+        });
+      });
     }
 
     if (screenId === 'instrument-selection') {
@@ -1453,6 +1953,18 @@
     const doc = o.document || (typeof document !== 'undefined' ? document : null);
     const appState = o.state || (QCoach.stateStore && typeof QCoach.stateStore.getAppState === 'function' ? QCoach.stateStore.getAppState() : null);
 
+    // M5.9 R1.3.1 Mandatory Stage Exit Auto-Pause on any secondary screen activation
+    if (typeof root.pauseStageOnExit === 'function') {
+      root.pauseStageOnExit('secondary_screen:' + norm);
+    } else if (typeof o.onStageExit === 'function') {
+      o.onStageExit('secondary_screen:' + norm);
+    } else if (appState && (appState.isPlaying || appState.isCountingDown)) {
+      appState.isPlaying = false;
+      appState.isCountingDown = false;
+      appState.isPaused = true;
+      appState.pausedReason = 'secondary_screen:' + norm;
+    }
+
     // Settings and Coach Preferences reuse the existing Settings drawer (#settingsModalBackdrop)
     if (norm === 'settings' || norm === 'coach-preferences') {
       if (controllerState.activeScreenId) {
@@ -1495,6 +2007,9 @@
     }
     if (norm === 'my-progress' && o.initialTab) {
       controllerState.activeProgressTab = o.initialTab;
+    }
+    if (norm === 'skill-gym') {
+      controllerState.selectedSkillGymCategory = o.initialCategory ? String(o.initialCategory).trim().toLowerCase() : null;
     }
 
     const host = renderActiveScreenIntoHost(doc, norm, o.context);
@@ -1602,22 +2117,35 @@
     }
   }
 
+  function consumeLastSkillGymReturn(activeInstrumentId) {
+    const ret = controllerState.lastSkillGymReturn;
+    controllerState.lastSkillGymReturn = null;
+    if (!ret || (activeInstrumentId && ret.instrumentId && ret.instrumentId !== activeInstrumentId)) return null;
+    return ret;
+  }
+
   const secondaryScreensModule = Object.freeze({
     SECONDARY_SCREEN_IDS,
     SUPPORTED_INSTRUMENTS,
     ACHIEVEMENT_FAMILY_FILTERS,
     PROGRESS_TABS,
+    TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT,
+    SKILL_GYM_CATEGORY_META,
     getScreenTraceability,
     getActiveSecondaryScreen,
     buildWelcomeViewModel,
     buildInstrumentSelectionViewModel,
     buildMyJourneyViewModel,
+    buildGuidedPathViewModel,
+    buildSkillGymCategoriesViewModel,
+    buildSkillGymCategoryDrillsViewModel,
     buildLevelReadinessViewModel,
     buildMyProgressViewModel,
     buildAchievementsViewModel,
     buildCoachPreferencesViewModel,
     openSecondaryScreen,
     closeSecondaryScreen,
+    consumeLastSkillGymReturn,
     syncCoachPreferencesUi
   });
 

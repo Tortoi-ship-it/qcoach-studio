@@ -172,10 +172,10 @@ test('M5.9-R1.1-05: My Journey requires canonical Grade 1-8 curriculum without s
   secondaryScreens.closeSecondaryScreen({ document: fakeDoc, restoreFocus: false });
 });
 
-test('M5.9-R1.1-06: SW cache key bumped cleanly to qcoach-studio-v7-5-5-m5-9-r1-2 and protected M5.6/M5.7/M5.8 modules remain intact', () => {
+test('M5.9-R1.1-06: SW cache key bumped cleanly to qcoach-studio-v7-5-5-m5-9-r1-3-1 and protected M5.6/M5.7/M5.8 modules remain intact', () => {
   assert.strictEqual(config.APP_META.displayVersion, '7.5.5');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-2');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
   for (const mod of ['src/coach/qa-engine.js', 'src/coach/guided-practice.js', 'src/coach/longitudinal-engine.js']) {
     assert.strictEqual(fs.existsSync(path.join(ROOT, mod)), true, `Protected module missing: ${mod}`);
   }

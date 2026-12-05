@@ -2121,12 +2121,53 @@
       line-height: 1.15;
     }
     .qc-strum-arrows-row {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 0.22rem;
+      margin-top: 0.35rem;
+      padding: 0;
+    }
+    .qc-strum-step {
+      padding: 0.28rem 0.12rem;
+      border-radius: 0.55rem;
+      border: 1px solid transparent;
+      background: color-mix(in srgb, var(--qc-color-surface-subtle) 55%, transparent);
+    }
+    .qc-strum-step[data-is-beat="true"] {
+      border-color: var(--qc-color-border);
+      background: var(--qc-color-surface-subtle);
+    }
+    .qc-strum-step[data-is-rest="true"] .qc-strum-step-letter {
+      color: var(--qc-color-text-muted);
+      opacity: 0.72;
+    }
+    .qc-strum-count {
+      font-size: 0.66rem;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.1;
+      color: var(--qc-color-text-muted);
+      font-weight: 600;
+    }
+    .qc-strum-step[data-is-beat="true"] .qc-strum-count {
+      color: var(--qc-stage-accent);
+      font-weight: 900;
+    }
+    .qc-strum-step[data-active-step="true"] .qc-strum-count,
+    .qc-strum-step[data-active-step="true"] .qc-strum-step-letter,
+    .qc-strum-step[data-active-step="true"] .qc-strum-step-arrow {
+      color: var(--qc-color-accent-contrast) !important;
+      opacity: 1 !important;
+    }
+    .qc-strum-legend {
+      margin-top: 0.35rem;
+      font-size: 0.68rem;
+      color: var(--qc-color-text-muted);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.3rem;
-      margin-top: 0.3rem;
-      padding: 0 0.35rem;
+      gap: 0.35rem;
     }
     .qc-strum-step[data-active-step="true"] {
       background: var(--qc-color-accent);
@@ -5336,6 +5377,7 @@
   <script src="./src/stage/instrument-renderers.js"></script>
   <script src="./src/stage/activity-registry.js"></script>
   <script src="./src/stage/stage-shell.js"></script>
+  <script src="./src/stage/rhythm-grid.js"></script>
   <script src="./src/stage/stage-dom-adapter.js"></script>
   <script src="./src/app/bootstrap.js"></script>
   <script>
@@ -7038,6 +7080,8 @@
       ytSearching: false,
       currentBarIndex: 0,
       currentSubdivisionIndex: 0,
+      isPaused: false,
+      pausedReason: null,
       loopEnabled: false,
       autoRampEnabled: false,
       loopsSinceRamp: 0,
@@ -12269,6 +12313,9 @@
       renderTopHeaderAndStickyBar();
       renderFretboardStage();
       renderTeleprompterAndContour();
+      if (window.QCoachVisualFidelityRuntime && typeof window.QCoachVisualFidelityRuntime.renderStageProgression === 'function') {
+        window.QCoachVisualFidelityRuntime.renderStageProgression();
+      }
       if (typeof updateListenStageUi === 'function') updateListenStageUi();
     }
 
@@ -12675,6 +12722,8 @@
         try { window.QCoach.coach.integration.defaultIntegration.onPlaybackStateChange(true); } catch (_) {}
       }
       if (state.isPlaying || state.isCountingDown) return;
+      state.isPaused = false;
+      state.pausedReason = null;
       if (window.QCoach && window.QCoach.coachSpeech && window.QCoach.coachSpeech.speechEngine) {
         window.QCoach.coachSpeech.speechEngine.setActivePlaying(true);
       }
@@ -16690,6 +16739,12 @@
       return chosen;
     }
 
+    window.getActiveSyllabus = function () {
+      return {
+        guidedUnits: typeof QCOACH_GUIDED_UNITS !== 'undefined' ? QCOACH_GUIDED_UNITS : [],
+        drillLibrary: typeof QCOACH_DRILL_LIBRARY !== 'undefined' ? QCOACH_DRILL_LIBRARY : {}
+      };
+    };
     function launchInteractiveDrill(drill, isAutoRamp = false) {
       if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
       if (drill && drill.sightReadingMode) {
@@ -17555,6 +17610,7 @@
         if (descEl) descEl.textContent = copy.body;
       }
     }
+    window.launchInteractiveDrill = launchInteractiveDrill;
     function launchWeakSpotAutoDrill(useWaitMode = false) {
       const weak = getWeakestChordsList(3).map(w => w.chord);
       const targets = weak.length >= 2 ? weak : (weak.length === 1 ? [weak[0], 'C'] : ['F', 'G']);
@@ -19660,6 +19716,51 @@
       }
     }
 
+    function pauseStageOnExit(reason = 'stage_exit') {
+      const wasActive = Boolean(state.isPlaying || state.isCountingDown || state.rafId || state.countdownTimerId);
+      if (!wasActive) {
+        return { paused: false, alreadyPaused: true, reason: String(reason || 'stage_exit') };
+      }
+      const preservedBar = state.currentBarIndex;
+      const preservedSub = state.currentSubdivisionIndex;
+      state.isPaused = true;
+      state.pausedReason = String(reason || 'stage_exit');
+      stopPlayback();
+      // Preserve exact transport cursor & activity identity (never reset/complete/abandon)
+      state.currentBarIndex = preservedBar;
+      state.currentSubdivisionIndex = preservedSub;
+      if (state.audioCtx && state.audioCtx.state === 'running' && typeof state.audioCtx.suspend === 'function') {
+        try { state.audioCtx.suspend().catch(() => {}); } catch (_) {}
+      }
+      if (typeof window !== 'undefined' && window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      state._lastStageExitPause = {
+        reason: state.pausedReason,
+        barIndex: preservedBar,
+        subdivisionIndex: preservedSub,
+        timestamp: Date.now()
+      };
+      if (window.QCoachVisualFidelityRuntime && typeof window.QCoachVisualFidelityRuntime.renderStageProgression === 'function') {
+        try { window.QCoachVisualFidelityRuntime.renderStageProgression(); } catch (_) {}
+      }
+      if (window.QCoach && window.QCoach.stateStore && typeof window.QCoach.stateStore.emit === 'function') {
+        try {
+          window.QCoach.stateStore.emit('stage:autoPausedOnExit', {
+            reason: state.pausedReason,
+            barIndex: preservedBar,
+            subdivisionIndex: preservedSub
+          });
+        } catch (_) {}
+      }
+      return { paused: true, alreadyPaused: false, reason: state.pausedReason, barIndex: preservedBar, subdivisionIndex: preservedSub };
+    }
+    window.pauseStageOnExit = pauseStageOnExit;
+    window.QCoach = window.QCoach || {};
+    window.QCoach.stageExitGuard = Object.freeze({ pauseOnStageExit: pauseStageOnExit });
+    window.addEventListener('popstate', () => { pauseStageOnExit('browser_history'); });
+    window.addEventListener('hashchange', () => { pauseStageOnExit('route_change'); });
+
     function stopPlayback() {
       if (window.QCoach && window.QCoach.coach && window.QCoach.coach.integration && window.QCoach.coach.integration.defaultIntegration) {
         try { window.QCoach.coach.integration.defaultIntegration.onPlaybackStateChange(false); } catch (_) {}
@@ -21397,7 +21498,10 @@
     }
 
     function switchTab(tabName) {
-      if (tabName && tabName !== 'stage' && typeof window.qcoachM3HandleInterruption === 'function') { window.qcoachM3HandleInterruption('tab_navigation'); }
+      if (tabName && tabName !== 'stage') {
+        if (typeof pauseStageOnExit === 'function') pauseStageOnExit('primary_tab:' + tabName);
+        if (typeof window.qcoachM3HandleInterruption === 'function') { window.qcoachM3HandleInterruption('tab_navigation'); }
+      }
       return QCoach.navigation.switchTab(tabName, {
         document,
         state,
@@ -22475,6 +22579,7 @@
       });
       function syncInstrumentUi(reloadSyllabus = false) {
         if (typeof clearMicNotice === 'function') clearMicNotice();
+        if (typeof pauseStageOnExit === 'function') pauseStageOnExit('instrument_switch');
         const activeId = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
         const prof = (typeof QCOACH_INSTRUMENT_PROFILES !== 'undefined' && QCOACH_INSTRUMENT_PROFILES[activeId])
           ? QCOACH_INSTRUMENT_PROFILES[activeId]
@@ -24529,11 +24634,19 @@
         tile.addEventListener('click', () => {
           const action = tile.getAttribute('data-learn-shortcut');
           if (action === 'guided-path') {
-            document.getElementById('btnLearnModePath')?.click();
-            document.getElementById('learnGuidedPathContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.QCoach && window.QCoach.secondaryScreens) {
+              window.QCoach.secondaryScreens.openSecondaryScreen('guided-path', { fromTab: state.activeTab || 'learn', triggerEl: tile });
+            } else {
+              document.getElementById('btnLearnModePath')?.click();
+              document.getElementById('learnGuidedPathContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           } else if (action === 'skill-gym') {
-            document.getElementById('btnLearnModeGym')?.click();
-            document.getElementById('learnSkillGymContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.QCoach && window.QCoach.secondaryScreens) {
+              window.QCoach.secondaryScreens.openSecondaryScreen('skill-gym', { fromTab: state.activeTab || 'learn', triggerEl: tile });
+            } else {
+              document.getElementById('btnLearnModeGym')?.click();
+              document.getElementById('learnSkillGymContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           } else if (action === 'quick-test') {
             const btn = document.getElementById('btnM3QuickPlacement') || document.getElementById('btnStartPlacementCheck');
             if (btn) btn.click();
@@ -25457,25 +25570,57 @@
           strip.appendChild(card);
         });
 
-        // Strumming Pattern Visual Card from actual song strum pattern
+        // Strumming / Bass Plucking Pattern Visual Card — canonical beat/subdivision grid (preserves all rests)
         if (strumCard && strumRow && typeof getEffectiveStrumInfo === 'function') {
-          const info = getEffectiveStrumInfo(song, curBarIdx);
-          const pattern = (info && Array.isArray(info.pattern) && info.pattern.length)
-            ? info.pattern.filter((s) => s === 'D' || s === 'U' || s === 'd' || s === 'u')
-            : [];
-          if (pattern.length > 0 && activeInst !== 'piano' && activeInst !== 'harmonium' && activeInst !== 'harmonica') {
+          const rg = window.QCoach && window.QCoach.rhythmGrid;
+          const curBarObj = bars[curBarIdx] || null;
+          const info = getEffectiveStrumInfo(song, curBarIdx, curBarObj, bars.length);
+          const rawPattern = (info && Array.isArray(info.pattern) && info.pattern.length) ? info.pattern : [];
+          const ts = (song && song.musicalMeta && song.musicalMeta.timeSignature) || { beatsPerBar: 4, subdivisionsPerBeat: 2 };
+          const effectiveBpm = (song && song.musicalMeta && song.musicalMeta.bpm)
+            ? Math.round(song.musicalMeta.bpm * ((song.autoSync && song.autoSync.playbackRate) || 1.0))
+            : 80;
+          const rhythmModel = (rg && rawPattern.length > 0)
+            ? rg.buildRhythmEvents(rawPattern, {
+                beatsPerBar: ts.beatsPerBar,
+                subdivisionsPerBeat: ts.subdivisionsPerBeat,
+                bpm: effectiveBpm,
+                instrumentId: activeInst,
+                barIndex: curBarIdx
+              })
+            : { supported: false, events: [] };
+
+          if (rhythmModel.supported && rhythmModel.events.length > 0) {
             strumCard.classList.remove('hidden');
-            if (strumMeta) strumMeta.textContent = info.label || '';
+            if (patternEyebrow) patternEyebrow.textContent = rhythmModel.eyebrow;
+            if (strumMeta) strumMeta.textContent = [rhythmModel.meterLabel, info.badge || info.label || ''].filter(Boolean).join(' · ');
             const isLivePlaying = (typeof state !== 'undefined') && !!state.isPlaying && !state.isCountingDown;
+            const isPausedMidBar = (typeof state !== 'undefined') && !state.isPlaying && !state.isCountingDown && Boolean(state.isPaused);
             const curSub = (typeof state !== 'undefined' && typeof state.currentSubdivisionIndex === 'number') ? state.currentSubdivisionIndex : 0;
-            const visibleSteps = pattern.slice(0, 8);
-            const activeStepIdx = (isLivePlaying && visibleSteps.length > 0) ? (curSub % visibleSteps.length) : -1;
-            strumRow.setAttribute('data-pattern-length', String(visibleSteps.length));
-            strumRow.innerHTML = visibleSteps.map((step, sIdx) => {
-              const up = String(step).toUpperCase() === 'U';
+            const activeStepIdx = rg.resolveActiveSlotIndex({
+              isPlaying: isLivePlaying,
+              isCountingDown: (typeof state !== 'undefined') && Boolean(state.isCountingDown),
+              isPaused: isPausedMidBar,
+              currentSubdivisionIndex: curSub,
+              totalSlots: rhythmModel.events.length
+            });
+            strumRow.style.gridTemplateColumns = `repeat(${rhythmModel.events.length}, minmax(0, 1fr))`;
+            strumRow.setAttribute('data-pattern-length', String(rhythmModel.events.length));
+            strumRow.setAttribute('data-meter', rhythmModel.meterLabel);
+            strumRow.setAttribute('data-instrument', activeInst);
+            strumRow.innerHTML = rhythmModel.events.map((ev, sIdx) => {
               const isCur = sIdx === activeStepIdx;
-              return `<div class="qc-strum-step" data-pattern-step="${sIdx}" data-active-step="${isCur ? 'true' : 'false'}"${isCur ? ' aria-current="step"' : ''}><span class="qc-strum-step-letter">${up ? 'U' : 'D'}</span><span class="qc-strum-step-arrow" aria-hidden="true">${up ? '↑' : '↓'}</span>${isCur ? '<span class="sr-only"> (current)</span>' : ''}</div>`;
+              const arrowHtml = ev.arrow ? `<span class="qc-strum-step-arrow" aria-hidden="true">${ev.arrow}</span>` : `<span class="qc-strum-step-arrow" aria-hidden="true">&nbsp;</span>`;
+              return `<div class="qc-strum-step" data-pattern-step="${sIdx}" data-count-label="${ev.countLabel}" data-stroke="${ev.stroke}" data-is-beat="${ev.isBeat ? 'true' : 'false'}" data-is-rest="${ev.isRest ? 'true' : 'false'}" data-active-step="${isCur ? 'true' : 'false'}"${isCur ? ' aria-current="step"' : ''} title="${ev.countLabel}: ${ev.meaning}"><span class="qc-strum-count">${ev.countLabel}</span><span class="qc-strum-step-letter">${ev.displaySymbol}</span>${arrowHtml}${isCur ? '<span class="sr-only"> (current)</span>' : ''}</div>`;
             }).join('');
+            let legendEl = document.getElementById('stageStrumLegend');
+            if (!legendEl) {
+              legendEl = document.createElement('div');
+              legendEl.id = 'stageStrumLegend';
+              legendEl.className = 'qc-strum-legend';
+              strumCard.appendChild(legendEl);
+            }
+            legendEl.textContent = rhythmModel.legend;
           } else {
             strumCard.classList.add('hidden');
           }
@@ -25484,11 +25629,18 @@
 
       // Wire Artist Stage Header Back & Overflow controls
       document.getElementById('btnStageArtistBack')?.addEventListener('click', () => {
+        const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+        const sgRet = (window.QCoach && window.QCoach.secondaryScreens && typeof window.QCoach.secondaryScreens.consumeLastSkillGymReturn === 'function')
+          ? window.QCoach.secondaryScreens.consumeLastSkillGymReturn(activeInst)
+          : null;
         const backBtn = document.getElementById('btnStageShellBack');
         if (backBtn && !backBtn.disabled) {
           backBtn.click();
         } else if (typeof switchTab === 'function') {
           switchTab('learn');
+        }
+        if (sgRet && sgRet.categoryKey && window.QCoach && window.QCoach.secondaryScreens) {
+          window.QCoach.secondaryScreens.openSecondaryScreen('skill-gym', { fromTab: 'learn', initialCategory: sgRet.categoryKey });
         }
       });
       document.getElementById('btnStageArtistOverflow')?.addEventListener('click', () => {
