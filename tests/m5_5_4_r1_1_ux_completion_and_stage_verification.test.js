@@ -342,6 +342,6 @@ test('R11-15/R11-20 (F-04): Conditional Up Next Diagram predicate & M5.5.4 R1.1 
   assert.strictEqual(configMod.APP_META.displayVersion, '7.5.5');
   assert.strictEqual(configMod.APP_META.focusedUxMilestone, 'M5.5.4');
   assert.strictEqual(configMod.APP_META.focusedUxRevision, 'R1.3');
-  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
+  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2';"));
 });

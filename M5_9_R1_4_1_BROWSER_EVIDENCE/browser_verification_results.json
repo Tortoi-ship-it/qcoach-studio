@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-12-05T08:38:35.910606+00:00",
+  "release": "M5.9 R1.4.1",
+  "checks": {
+    "chord_identification_flow": true,
+    "rhythm_canonical_pause_result": true,
+    "skill_self_reported_badge": true,
+    "sight_reading_piano_svg_no_hints": {
+      "hasSvg": true,
+      "staffLines": 5,
+      "clef": "treble",
+      "postBefore": false,
+      "leaksC4": false
+    },
+    "sight_reading_post_answer_reveal": true
+  },
+  "screenshots": [
+    "01_mobile_learn_nav.png",
+    "02_mobile_challenges_index.png",
+    "03_mobile_chord_id_ready.png",
+    "04_mobile_chord_id_active.png",
+    "05_mobile_chord_id_result.png",
+    "06_mobile_rhythm_paused_active.png",
+    "07_mobile_rhythm_result.png",
+    "08_mobile_skill_self_reported_active.png",
+    "09_mobile_sight_reading_piano_svg_active.png",
+    "10_desktop_sight_reading_piano_svg_active.png",
+    "11_desktop_sight_reading_result.png",
+    "12_desktop_challenges_index.png"
+  ],
+  "console_errors": [],
+  "exceptions": [],
+  "status": "PASS"
+}

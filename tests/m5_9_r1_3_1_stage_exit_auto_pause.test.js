@@ -48,8 +48,8 @@ test('M5.9-R1.3.1-01: index.html wires synchronous idempotent pauseStageOnExit a
   assert(html.includes("window.addEventListener('popstate', () => { pauseStageOnExit('browser_history'); });"), 'popstate must trigger pauseStageOnExit');
   assert(html.includes("window.addEventListener('hashchange', () => { pauseStageOnExit('route_change'); });"), 'hashchange must trigger pauseStageOnExit');
   assert(html.includes("state.audioCtx.suspend()"), 'pauseStageOnExit must suspend running Web Audio context');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2';"));
   // Scope boundary: must NOT add visibilitychange auto-pause for tab backgrounding
   assert.strictEqual(html.includes("visibilitychange', () => { pauseStageOnExit"), false);
 });

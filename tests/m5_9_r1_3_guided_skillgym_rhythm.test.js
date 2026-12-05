@@ -54,8 +54,8 @@ test('M5.9-R1.3-01: Guided Path and Skill Gym are distinct dedicated secondary p
   }
   assert(html.includes("openSecondaryScreen('guided-path'"), 'Learn Guided Path tile must open dedicated guided-path page');
   assert(html.includes("openSecondaryScreen('skill-gym'"), 'Learn Skill Gym tile must open dedicated skill-gym page');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2';"));
   assert(swSource.includes("'./src/stage/rhythm-grid.js'"));
 });
 

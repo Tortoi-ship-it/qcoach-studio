@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-12-05T11:59:30.658277+00:00",
+  "release": "M5.9 R1.4.2.1",
+  "checks": {
+    "stage_bar_clock_and_seek_separation": {
+      "chordsIdentical": true,
+      "barClockStartsIdenticalBetweenLyricSets": true,
+      "barIdxIdenticalAt15s": true,
+      "lyricOverlayChangedAt15s": true,
+      "seekLyricOnlySought": false,
+      "seekCountAfterLyricOnly": 0,
+      "pillTextLyricOnly": "Timing estimated from tempo \u00b7 Lyrics aligned",
+      "verifiedSeekSought": true,
+      "verifiedSeekTargetSec": 10,
+      "seeksRecorded": [
+        10
+      ],
+      "stageExitAutoPaused": true
+    },
+    "rhythm_early_finish_regression": {
+      "state": "incomplete"
+    }
+  },
+  "screenshots": [
+    "01_desktop_stage_estimated_lyrics_aligned.png",
+    "02_mobile_rhythm_early_incomplete.png"
+  ],
+  "console_errors": [],
+  "exceptions": [],
+  "status": "PASS"
+}

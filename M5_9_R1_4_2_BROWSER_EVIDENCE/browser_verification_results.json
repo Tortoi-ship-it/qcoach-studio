@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-05T08:54:47.862183+00:00",
+  "release": "M5.9 R1.4.2",
+  "checks": {
+    "rhythm_early_finish_incomplete": {
+      "state": "incomplete",
+      "hasIncompleteNotice": true,
+      "hasFull24": true,
+      "hasIncompleteLabel": true
+    },
+    "rhythm_natural_completion": {
+      "state": "completed",
+      "expectedActiveSlots": 24,
+      "correctResponses": 6,
+      "accuracyPct": 25
+    },
+    "youtube_sync_and_stage_invariance": {
+      "offChords": [
+        "C",
+        "G",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "C",
+        "C",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "Dm",
+        "Am",
+        "F",
+        "G7"
+      ],
+      "onChords": [
+        "C",
+        "G",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "C",
+        "C",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "Am",
+        "F",
+        "C",
+        "G",
+        "Dm",
+        "Am",
+        "F",
+        "G7"
+      ],
+      "chordsIdentical": true,
+      "refrainBar1Start": 12,
+      "refrainBar3Start": 20,
+      "refrainIsVerifiedDownbeat": false,
+      "mismatchStatus": "needs_confirmation",
+      "mismatchAccepted": false,
+      "allSixIdentical": true,
+      "cursorPreserved": true,
+      "pillText": "Video linked \u00b7 offline chords/lyrics"
+    }
+  },
+  "screenshots": [
+    "01_mobile_rhythm_early_incomplete.png",
+    "02_desktop_stage_youtube_off.png",
+    "03_desktop_stage_youtube_on.png"
+  ],
+  "console_errors": [],
+  "exceptions": [],
+  "status": "PASS"
+}

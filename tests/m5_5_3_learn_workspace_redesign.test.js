@@ -356,7 +356,7 @@ test('M553-04 (REL-01): Service Worker cache key is unique for M5.5.3 and aligne
   assert.strictEqual(configMod.APP_META.stageRevision, 'R1.2');
   assert.strictEqual(configMod.APP_META.learnWorkspaceMilestone, 'M5.5.3');
   assert.strictEqual(configMod.APP_META.learnWorkspaceVersion, '7.5.5-m5.5.3');
-  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
+  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2';"));
   assert(swSource.includes("k !== CACHE_NAME && k.startsWith('qcoach-studio-')"), 'SW must only retire QCoach caches');
 });

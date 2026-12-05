@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: M5.9-R1.4.2-A1: Early Finish after 1 bar returns Incomplete Attempt with fixed 24-slot denominator and no completed score
+ok 1 - M5.9-R1.4.2-A1: Early Finish after 1 bar returns Incomplete Attempt with fixed 24-slot denominator and no completed score
+  ---
+  duration_ms: 2.194437
+  ...
+# Subtest: M5.9-R1.4.2-A2: Early Finish after a few beats classifies as Incomplete Attempt without shrinking denominator
+ok 2 - M5.9-R1.4.2-A2: Early Finish after a few beats classifies as Incomplete Attempt without shrinking denominator
+  ---
+  duration_ms: 0.824719
+  ...
+# Subtest: M5.9-R1.4.2-A3: Natural 4-bar completion uses fixed 24-slot denominator and marks Completed
+ok 3 - M5.9-R1.4.2-A3: Natural 4-bar completion uses fixed 24-slot denominator and marks Completed
+  ---
+  duration_ms: 0.651686
+  ...
+# Subtest: M5.9-R1.4.2-A4: Repeated completion callbacks are strictly idempotent and mid-attempt config mutations cannot change denominator
+ok 4 - M5.9-R1.4.2-A4: Repeated completion callbacks are strictly idempotent and mid-attempt config mutations cannot change denominator
+  ---
+  duration_ms: 0.3116
+  ...
+# Subtest: M5.9-R1.4.2-B1: Synthetic YouTube section substitution and modulo chord assignment are completely removed
+ok 5 - M5.9-R1.4.2-B1: Synthetic YouTube section substitution and modulo chord assignment are completely removed
+  ---
+  duration_ms: 8.568393
+  ...
+# Subtest: M5.9-R1.4.2-B2: Candidate validation rejects live/cover/alternate versions and ambiguous ties
+ok 6 - M5.9-R1.4.2-B2: Candidate validation rejects live/cover/alternate versions and ambiguous ties
+  ---
+  duration_ms: 2.892017
+  ...
+# Subtest: M5.9-R1.4.2-B3: Sequence-aware lyric alignment maps repeated refrains to distinct occurrences and rejects weak matches
+ok 7 - M5.9-R1.4.2-B3: Sequence-aware lyric alignment maps repeated refrains to distinct occurrences and rejects weak matches
+  ---
+  duration_ms: 2.29578
+  ...
+# Subtest: M5.9-R1.4.2-B5: Versioned v2 cache ignores old v1 entries and invalidates when arrangement or lyrics change
+ok 8 - M5.9-R1.4.2-B5: Versioned v2 cache ignores old v1 entries and invalidates when arrangement or lyrics change
+  ---
+  duration_ms: 2.54609
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.230357

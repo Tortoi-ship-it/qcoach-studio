@@ -34,7 +34,8 @@
     'settings',
     'coach-preferences',
     'guided-path',
-    'skill-gym'
+    'skill-gym',
+    'challenges'
   ]);
 
   // M5.9 R1.3 Reviewed deterministic Triads allowlist (explicit triad-focused drills only; zero loose substring matching)
@@ -162,6 +163,14 @@
       dataOwner: 'Active instrument syllabus drillLibrary + reviewed TRIAD_DRILL_ALLOWLIST_BY_INSTRUMENT + drill_scorecards_v2',
       storageScope: 'Account- and instrument-scoped',
       classification: 'A'
+    }),
+    challenges: Object.freeze({
+      screenId: 'challenges',
+      title: 'Challenges',
+      entryPoint: 'Learn -> Challenges shortcut tile',
+      dataOwner: 'QCoach.challenges + QCoach.rhythmGrid + active instrument syllabus (session-local results only)',
+      storageScope: 'In-memory session only (zero new persistence keys)',
+      classification: 'A'
     })
   });
 
@@ -176,6 +185,12 @@
     activeAchievementFilter: 'all',
     selectedSkillGymCategory: null,
     lastSkillGymReturn: null,
+    lastGuidedPathReturn: null,
+    selectedChallengeId: null,
+    challengeUiMode: 'index', // 'index' | 'detail' | 'active' | 'result'
+    challengeTimerId: null,
+    challengePromptIndex: 0,
+    lastChallengeResult: null,
     backgroundSnapshots: [],
     historyPushed: false,
     keyHandler: null,
@@ -1346,7 +1361,7 @@
         <div class="qc-sec-screen qc-sec-skill-gym" data-secondary-screen="skill-gym" data-skill-gym-view="category-drills" data-skill-category="${escapeHtml(drillsVm.categoryKey)}" data-instrument="${escapeHtml(drillsVm.instrumentId)}">
           <header class="qc-sec-topbar">
             <button type="button" id="btnQcSkillGymBackToIndex" class="qc-sec-back-btn" aria-label="Back to Skill Gym categories" title="Back to Skill Gym categories">‹</button>
-            <h1 id="qcSecondaryHeading" tabindex="-1" class="qc-sec-topbar-title">${escapeHtml(drillsVm.categoryLabel)} · ${escapeHtml(drillsVm.instrumentLabel)}</h1>
+            <h1 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-sec-topbar-title">${escapeHtml(drillsVm.categoryLabel)} · ${escapeHtml(drillsVm.instrumentLabel)}</h1>
             <button type="button" id="btnQcSecondaryBack" class="qc-sec-back-btn" aria-label="Close Skill Gym">✕</button>
           </header>
           <div class="qc-sec-body space-y-3">
@@ -1395,6 +1410,253 @@
     `;
   }
 
+  function buildChallengesViewModel(ctx) {
+    const c = ctx || {};
+    const instId = (typeof c.instrumentId === 'string' && c.instrumentId.trim()) ? c.instrumentId.trim().toLowerCase() : 'ukulele';
+    const instLabel = c.instrumentLabel || (SUPPORTED_INSTRUMENTS.find((i) => i.id === instId)?.name) || 'Ukulele';
+    const chMod = QCoach.challenges || null;
+    const catalogue = (chMod && typeof chMod.getChallengeCatalogue === 'function')
+      ? chMod.getChallengeCatalogue({ instrumentId: instId, syllabus: c.syllabus || null })
+      : [];
+    const ctrl = chMod && chMod.defaultController;
+    const enriched = catalogue.map((item) => ({
+      ...item,
+      sessionResult: ctrl ? ctrl.getSessionResult(instId, item.id) : null
+    }));
+    return {
+      screenId: 'challenges',
+      title: 'Challenges',
+      instrumentId: instId,
+      instrumentLabel: instLabel,
+      challenges: enriched,
+      activeAttempt: ctrl ? ctrl.getAttemptSnapshot() : null
+    };
+  }
+
+  function renderChallengesHtml(vm) {
+    const selected = controllerState.selectedChallengeId
+      ? vm.challenges.find((ch) => ch.id === controllerState.selectedChallengeId) || null
+      : null;
+
+    // 1. Active Attempt View
+    if (selected && controllerState.challengeUiMode === 'active' && vm.activeAttempt && vm.activeAttempt.challengeId === selected.id) {
+      const att = vm.activeAttempt;
+      const isPaused = att.state === 'paused';
+      const pIdx = controllerState.challengePromptIndex || 0;
+      let promptHtml = '';
+      if (selected.id === 'chord-play-60s') {
+        const pool = selected.promptPool || ['C', 'G', 'Am', 'F'];
+        const target = pool[pIdx % pool.length];
+        const choices = pool.slice(0, 4).includes(target) ? pool.slice(0, 4) : [target, ...pool.filter((x) => x !== target).slice(0, 3)];
+        promptHtml = `
+          <div class="qc-sec-card space-y-3 text-center">
+            <div class="text-[11px] font-mono uppercase font-bold" style="color: var(--qc-color-text-muted);">${escapeHtml(selected.measurementLabel)}</div>
+            <div class="text-xs font-mono uppercase font-bold" style="color: var(--qc-color-accent-text);">Chord Identification Prompt #${pIdx + 1}</div>
+            <div class="text-4xl font-black" style="color: var(--qc-color-text);" data-challenge-target="${escapeHtml(target)}">${escapeHtml(target)}</div>
+            <p class="text-xs" style="color: var(--qc-color-text-muted);">Select the matching chord. Measures selected identification answers only (not acoustic instrument sound).</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              ${choices.map((ch) => `<button type="button" ${isPaused ? 'disabled' : ''} class="min-h-[44px] rounded-xl border font-black text-sm" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);" data-challenge-choice="${escapeHtml(ch)}" data-challenge-expected="${escapeHtml(target)}" data-challenge-correct="${ch === target ? 'true' : 'false'}">${escapeHtml(ch)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else if (selected.id === 'rhythm-challenge') {
+        const rg = QCoach.rhythmGrid;
+        const model = rg ? rg.buildRhythmEvents(selected.pattern, { beatsPerBar: selected.beatsPerBar, subdivisionsPerBeat: selected.subdivisionsPerBeat, bpm: selected.bpm, instrumentId: vm.instrumentId }) : null;
+        const gridHtml = model && model.supported
+          ? `<div class="grid gap-1.5" style="grid-template-columns: repeat(${model.events.length}, minmax(0, 1fr));">${model.events.map((ev) => `<div class="p-1.5 rounded-lg border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[10px] font-mono font-bold" style="color: ${ev.isBeat ? 'var(--qc-color-accent)' : 'var(--qc-color-text-muted)'};">${ev.countLabel}</div><div class="text-sm font-black" style="color: var(--qc-color-text);">${ev.displaySymbol}</div></div>`).join('')}</div>`
+          : '';
+        promptHtml = `
+          <div class="qc-sec-card space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-mono uppercase font-bold" style="color: var(--qc-color-accent-text);">Canonical Stage Rhythm Grid · ${selected.bpm} BPM (±${selected.toleranceMs || 150}ms)</div>
+              ${isPaused ? '<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: var(--qc-color-warning-soft); color: var(--qc-color-warning-text);" data-challenge-paused="true">Paused · Scoring Suspended</span>' : ''}
+            </div>
+            ${gridHtml}
+            <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Tap once per active stroke slot (skip rests). Duplicate taps on the same slot are ignored; rest or off-beat taps count as errors.</p>
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+              <button type="button" id="btnQcChallengeRhythmTap" ${isPaused ? 'disabled' : ''} class="min-h-[48px] px-6 py-2.5 rounded-full font-black text-sm" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast); opacity: ${isPaused ? '0.5' : '1'};">Tap Active Stroke</button>
+              <button type="button" id="btnQcChallengePauseResume" class="min-h-[44px] px-4 py-2 rounded-full border font-bold text-xs" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">${isPaused ? '▶ Resume' : '⏸ Pause'}</button>
+            </div>
+          </div>
+        `;
+      } else if (selected.id === 'sight-reading-challenge') {
+        const pool = selected.promptPool || [];
+        const targetObj = pool[pIdx % Math.max(1, pool.length)] || { note: 'E4', clef: 'treble', staffStep: 0, ledgerSteps: [] };
+        const choices = pool.slice(0, 4).some((x) => x.note === targetObj.note)
+          ? pool.slice(0, 4)
+          : [targetObj, ...pool.filter((x) => x.note !== targetObj.note).slice(0, 3)];
+        const staffSvg = (QCoach.challenges && typeof QCoach.challenges.renderStaffNotationSvg === 'function')
+          ? QCoach.challenges.renderStaffNotationSvg(targetObj)
+          : '';
+        const prevFb = att.lastFeedback
+          ? `<div class="text-xs font-semibold px-3 py-1.5 rounded-lg" data-sight-post-feedback="true" style="background: var(--qc-color-surface-subtle); color: var(--qc-color-text-muted);">Previous prompt: ${att.lastFeedback.correct ? '✓ Correct' : '✕ Incorrect'} — Answer was <strong>${escapeHtml(att.lastFeedback.expected)}</strong></div>`
+          : '';
+        promptHtml = `
+          <div class="qc-sec-card space-y-3 text-center">
+            <div class="text-xs font-mono uppercase font-bold" style="color: var(--qc-color-accent-text);">${escapeHtml(selected.clefScopeLabel || (targetObj.clef === 'bass' ? 'Bass · Bass Clef' : 'Piano · Treble Staff'))} · Prompt ${pIdx + 1} / ${selected.targetPrompts || 6}</div>
+            <div class="py-1" data-staff-notation-container="true">${staffSvg}</div>
+            <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Identify the note shown on the five-line staff. Answer is revealed only after you respond.</p>
+            ${prevFb}
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+              ${choices.map((item) => `<button type="button" class="min-h-[44px] rounded-xl border font-black text-sm" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);" data-challenge-choice="${escapeHtml(item.note)}" data-challenge-expected="${escapeHtml(targetObj.note)}" data-challenge-correct="${item.note === targetObj.note ? 'true' : 'false'}">${escapeHtml(item.note)}</button>`).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        promptHtml = `
+          <div class="qc-sec-card space-y-3 text-center">
+            <div class="inline-block text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full" data-self-reported-badge="true" style="background: var(--qc-color-warning-soft); color: var(--qc-color-warning-text);">Self-Reported Checkpoint · Not Verified Mastery</div>
+            <div class="text-xs font-mono uppercase font-bold" style="color: var(--qc-color-accent-text);">Skill Checkpoint ${Math.min(att.promptsAttempted + 1, selected.targetReps || 4)} / ${selected.targetReps || 4}</div>
+            <div class="text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(selected.sourceDrillTitle || selected.title)}</div>
+            <p class="text-xs" style="color: var(--qc-color-text-muted);">Self-reported checkpoints track your personal practice honesty only and do not create verified mastery, readiness, or achievement evidence.</p>
+            <div class="flex flex-wrap justify-center gap-2 pt-1">
+              <button type="button" class="min-h-[44px] px-4 py-2 rounded-full font-extrabold text-xs" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);" data-challenge-choice="clean" data-challenge-expected="clean" data-challenge-correct="true">✓ Self-Report: Clean</button>
+              <button type="button" class="min-h-[44px] px-4 py-2 rounded-full border font-bold text-xs" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);" data-challenge-choice="miss" data-challenge-expected="clean" data-challenge-correct="false">✕ Self-Report: Retry Needed</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const metricsStrip = selected.id === 'rhythm-challenge'
+        ? `<span>On-Time Slots: <strong>${att.scoredActiveSlotsCount || 0}</strong></span>
+           <span>Off-Beat/Rest Errors: <strong>${att.restOrOffBeatTaps || 0}</strong></span>
+           <span>Duplicates Ignored: <strong>${att.duplicateTapsIgnored || 0}</strong></span>`
+        : `<span>Attempted: <strong>${att.promptsAttempted}</strong></span>
+           <span>Correct: <strong>${att.correctResponses}</strong></span>
+           <span>Errors: <strong>${att.errors}</strong></span>`;
+
+      return `
+        <div class="qc-sec-screen qc-sec-challenges" data-secondary-screen="challenges" data-challenge-view="active" data-challenge-id="${escapeHtml(selected.id)}" data-challenge-state="${escapeHtml(att.state)}" data-instrument="${escapeHtml(vm.instrumentId)}">
+          <header class="qc-sec-topbar">
+            <button type="button" id="btnQcChallengeCancel" class="qc-sec-back-btn" aria-label="Cancel challenge" title="Cancel challenge">✕</button>
+            <h1 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-sec-topbar-title">${escapeHtml(selected.title)}</h1>
+            <span id="qcChallengeTimerReadout" class="text-xs font-mono font-black" style="color: var(--qc-color-accent-text);">${selected.durationMs ? (isPaused ? 'Paused' : `${Math.round(selected.durationMs / 1000)}s`) : `${att.promptsAttempted} done`}</span>
+          </header>
+          <div class="qc-sec-body space-y-3">
+            <div class="qc-sec-card flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              ${metricsStrip}
+            </div>
+            ${promptHtml}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" id="btnQcChallengeCancelFooter" class="min-h-[40px] px-4 py-1.5 rounded-full border text-xs font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">Cancel Attempt</button>
+              <button type="button" id="btnQcChallengeFinish" class="min-h-[40px] px-4 py-1.5 rounded-full text-xs font-extrabold" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);">Finish &amp; View Result</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Result Summary View
+    if (selected && controllerState.challengeUiMode === 'result' && controllerState.lastChallengeResult) {
+      const res = controllerState.lastChallengeResult;
+      const isRhythm = res.challengeId === 'rhythm-challenge';
+      const isIncomplete = Boolean(res.incomplete || res.state === 'incomplete');
+      const metricCardsHtml = isRhythm
+        ? (isIncomplete
+            ? `
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">On-Time Hits</div><div class="text-lg font-black">${res.correctResponses}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Observed / Full</div><div class="text-sm font-black">${res.elapsedActiveSlots != null ? res.elapsedActiveSlots : 0} / ${res.expectedActiveSlots != null ? res.expectedActiveSlots : 24}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Missed / Errors</div><div class="text-sm font-black">${res.missedElapsedSlots != null ? res.missedElapsedSlots : 0} / ${res.restOrOffBeatTaps || 0}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Result Status</div><div class="text-sm font-black" style="color: var(--qc-color-warning-text);">Incomplete</div></div>
+          `
+            : `
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">On-Time Slots</div><div class="text-lg font-black">${res.correctResponses}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Expected Active</div><div class="text-lg font-black">${res.expectedActiveSlots != null ? res.expectedActiveSlots : 24}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Missed / Errors</div><div class="text-sm font-black">${res.missedSlots || 0} / ${res.restOrOffBeatTaps || 0}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Accuracy</div><div class="text-lg font-black">${res.accuracyPct !== null ? `${res.accuracyPct}%` : 'No responses'}</div></div>
+          `)
+        : `
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Attempted</div><div class="text-lg font-black">${res.promptsAttempted}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Correct</div><div class="text-lg font-black">${res.correctResponses}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Accuracy</div><div class="text-lg font-black">${res.accuracyPct !== null ? `${res.accuracyPct}%` : 'No responses'}</div></div>
+            <div class="p-2.5 rounded-xl border text-center" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);"><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Elapsed</div><div class="text-lg font-black">${(res.elapsedMs / 1000).toFixed(1)}s</div></div>
+          `;
+
+      return `
+        <div class="qc-sec-screen qc-sec-challenges" data-secondary-screen="challenges" data-challenge-view="result" data-challenge-id="${escapeHtml(selected.id)}" data-measurement-type="${escapeHtml(res.measurementType || '')}" data-instrument="${escapeHtml(vm.instrumentId)}">
+          <header class="qc-sec-topbar">
+            <button type="button" id="btnQcChallengeBackToIndex" class="qc-sec-back-btn" aria-label="Back to Challenges">‹</button>
+            <h1 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-sec-topbar-title">Challenge Result</h1>
+            <button type="button" id="btnQcSecondaryBack" class="qc-sec-back-btn" aria-label="Close Challenges">✕</button>
+          </header>
+          <div class="qc-sec-body space-y-3">
+            <div class="qc-sec-card space-y-2.5" role="status" data-challenge-result-state="${isIncomplete ? 'incomplete' : 'completed'}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-mono font-bold uppercase" style="color: ${isIncomplete ? 'var(--qc-color-warning-text)' : 'var(--qc-color-success-text)'};">${isIncomplete ? 'Incomplete Attempt' : (res.expired ? 'Time Up · Completed' : 'Attempt Completed')}</div>
+                ${res.selfReported ? '<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full" data-self-reported-result="true" style="background: var(--qc-color-warning-soft); color: var(--qc-color-warning-text);">Self-Reported Only</span>' : ''}
+              </div>
+              <h2 class="text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(res.challengeTitle)} · ${escapeHtml(vm.instrumentLabel)}</h2>
+              ${isIncomplete && res.incompleteNotice ? `<div class="p-2.5 rounded-xl border text-xs font-semibold" data-incomplete-notice="true" style="background: var(--qc-color-warning-soft); border-color: var(--qc-color-warning); color: var(--qc-color-warning-text);">${escapeHtml(res.incompleteNotice)}</div>` : ''}
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                ${metricCardsHtml}
+              </div>
+              <div class="space-y-1 pt-2 border-t text-[11px]" style="border-color: var(--qc-color-border); color: var(--qc-color-text-muted);">
+                <p><strong>Measurement Type:</strong> ${escapeHtml(res.measurementLabel || res.measurementType || 'Observed Response')}</p>
+                <p><strong>Score Breakdown:</strong> ${escapeHtml(res.denominatorLabel || '')}</p>
+                <p><strong>What Was Measured:</strong> ${escapeHtml(res.measurementMethod || '')}</p>
+                <p><strong>Limitations:</strong> ${escapeHtml(res.limitation || 'Session-local in-memory result only.')}</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnQcChallengeRetry" class="min-h-[42px] px-5 py-2 rounded-full text-xs font-extrabold" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);">↻ Try Again</button>
+              <button type="button" id="btnQcChallengeDoneIndex" class="min-h-[42px] px-4 py-2 rounded-full border text-xs font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">Back to Challenges</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Challenge Detail / Instructions View
+    if (selected && controllerState.challengeUiMode === 'detail') {
+      return `
+        <div class="qc-sec-screen qc-sec-challenges" data-secondary-screen="challenges" data-challenge-view="detail" data-challenge-id="${escapeHtml(selected.id)}" data-instrument="${escapeHtml(vm.instrumentId)}">
+          <header class="qc-sec-topbar">
+            <button type="button" id="btnQcChallengeBackToIndex" class="qc-sec-back-btn" aria-label="Back to Challenges">‹</button>
+            <h1 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-sec-topbar-title">${escapeHtml(selected.title)}</h1>
+            <button type="button" id="btnQcSecondaryBack" class="qc-sec-back-btn" aria-label="Close Challenges">✕</button>
+          </header>
+          <div class="qc-sec-body space-y-3">
+            <div class="qc-sec-card space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-accent-text);">${escapeHtml(vm.instrumentLabel)} Challenge</div>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: var(--qc-color-surface-subtle); color: var(--qc-color-text-muted);">${escapeHtml(selected.measurementLabel || '')}</span>
+              </div>
+              <p class="text-sm font-semibold" style="color: var(--qc-color-text);">${escapeHtml(selected.instructions)}</p>
+              <p class="text-xs" style="color: var(--qc-color-text-muted);"><strong>What is measured:</strong> ${escapeHtml(selected.measurementMethod)}</p>
+              <p class="text-xs" style="color: var(--qc-color-text-muted);"><strong>Limitations:</strong> ${escapeHtml(selected.limitation || '')}</p>
+              ${selected.supported
+                ? `<div class="pt-2"><button type="button" id="btnQcChallengeStart" class="qc-sec-primary-cta w-full">▶ Start Challenge</button></div>`
+                : `<div class="p-3 rounded-xl border text-xs font-semibold" data-challenge-unavailable="true" role="status" style="background: var(--qc-color-warning-soft); border-color: var(--qc-color-warning); color: var(--qc-color-warning-text);">${escapeHtml(selected.unavailableReason || 'Not yet supported for this instrument.')}</div>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Challenges Index View
+    const cardsHtml = vm.challenges.map((ch) => `
+      <button type="button" class="qc-sec-card text-left space-y-1.5 transition" data-challenge-select="${escapeHtml(ch.id)}" data-challenge-supported="${ch.supported ? 'true' : 'false'}">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm sm:text-base font-black" style="color: var(--qc-color-text);">${escapeHtml(ch.title)}</span>
+          <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full" style="background: ${ch.supported ? 'var(--qc-color-success-soft)' : 'var(--qc-color-surface-subtle)'}; color: ${ch.supported ? 'var(--qc-color-success-text)' : 'var(--qc-color-text-muted)'};">${ch.supported ? 'Available' : 'Unavailable'}</span>
+        </div>
+        <p class="text-xs" style="color: var(--qc-color-text-muted);">${escapeHtml(ch.supported ? ch.subtitle : (ch.unavailableReason || ch.subtitle))}</p>
+        <div class="text-[10px] font-mono" style="color: var(--qc-color-text-muted);">${escapeHtml(ch.measurementLabel || '')}</div>
+        ${ch.sessionResult ? `<div class="text-[11px] font-mono font-bold" style="color: var(--qc-color-accent-text);">Last session result: ${escapeHtml(ch.sessionResult.denominatorLabel || `${ch.sessionResult.correctResponses}/${ch.sessionResult.promptsAttempted}`)}${ch.sessionResult.accuracyPct !== null ? ` (${ch.sessionResult.accuracyPct}%)` : ''}</div>` : ''}
+      </button>
+    `).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-challenges" data-secondary-screen="challenges" data-challenge-view="index" data-instrument="${escapeHtml(vm.instrumentId)}">
+        ${renderSecondaryTopBar(`${vm.title} · ${vm.instrumentLabel}`)}
+        <div class="qc-sec-body space-y-3">
+          <p class="text-xs sm:text-sm" style="color: var(--qc-color-text-muted);">Demonstrate your proficiency in bounded, measured attempts for <strong>${escapeHtml(vm.instrumentLabel)}</strong>. Separate from low-pressure Skill Gym practice.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="list" aria-label="Challenges list">${cardsHtml}</div>
+        </div>
+      </div>
+    `;
+  }
   function renderLevelReadinessHtml(vm) {
     const checklistHtml = vm.checklist.length > 0
       ? vm.checklist.map((item) => `
@@ -1760,6 +2022,8 @@
       if (selCat && !validCat) controllerState.selectedSkillGymCategory = null;
       const drillsVm = validCat ? buildSkillGymCategoryDrillsViewModel(ctx, validCat) : null;
       html = renderSkillGymHtml(catVm, drillsVm);
+    } else if (screenId === 'challenges') {
+      html = renderChallengesHtml(buildChallengesViewModel(ctx));
     }
     host.innerHTML = html;
     bindScreenInteractions(doc, host, screenId, ctxOverrides);
@@ -1811,6 +2075,7 @@
           const lid = btn.getAttribute('data-guided-lesson-id');
           const drill = lid ? drillsById.get(lid) : null;
           if (!drill) return;
+          controllerState.lastGuidedPathReturn = { instrumentId: ctxNow.instrumentId };
           closeSecondaryScreen({ document: doc, restoreFocus: false });
           if (typeof root.launchInteractiveDrill === 'function') {
             root.launchInteractiveDrill({ ...drill, isSkillGym: false });
@@ -1857,6 +2122,187 @@
       });
     }
 
+    if (screenId === 'challenges') {
+      const chMod = QCoach.challenges;
+      const ctrl = chMod && chMod.defaultController;
+      const ctxNow = collectLiveContext(ctxOverrides);
+      const vmNow = buildChallengesViewModel(ctxNow);
+      const clearChallengeTimer = () => {
+        if (controllerState.challengeTimerId) {
+          clearInterval(controllerState.challengeTimerId);
+          controllerState.challengeTimerId = null;
+        }
+      };
+
+      host.querySelectorAll('[data-challenge-select]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-challenge-select');
+          if (!cid) return;
+          controllerState.selectedChallengeId = cid;
+          controllerState.challengeUiMode = 'detail';
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+          focusHeading(host);
+        });
+      });
+
+      const backIdx = host.querySelector('#btnQcChallengeBackToIndex') || host.querySelector('#btnQcChallengeDoneIndex');
+      if (backIdx) {
+        backIdx.addEventListener('click', () => {
+          clearChallengeTimer();
+          controllerState.selectedChallengeId = null;
+          controllerState.challengeUiMode = 'index';
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+          focusHeading(host);
+        });
+      }
+      const doneIdx = host.querySelector('#btnQcChallengeDoneIndex');
+      if (doneIdx && doneIdx !== backIdx) {
+        doneIdx.addEventListener('click', () => {
+          clearChallengeTimer();
+          controllerState.selectedChallengeId = null;
+          controllerState.challengeUiMode = 'index';
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+          focusHeading(host);
+        });
+      }
+
+      const startBtn = host.querySelector('#btnQcChallengeStart') || host.querySelector('#btnQcChallengeRetry');
+      if (startBtn && ctrl) {
+        startBtn.addEventListener('click', () => {
+          const def = vmNow.challenges.find((c) => c.id === controllerState.selectedChallengeId);
+          const started = ctrl.startAttempt(def, ctxNow.instrumentId);
+          if (!started.ok) return;
+          controllerState.challengeUiMode = 'active';
+          controllerState.challengePromptIndex = 0;
+          controllerState.lastChallengeResult = null;
+          const activeId = started.attempt.attemptId;
+          clearChallengeTimer();
+          if (def.durationMs) {
+            controllerState.challengeTimerId = setInterval(() => {
+              const exp = ctrl.checkExpiry(activeId);
+              if (!exp.ok) { clearChallengeTimer(); return; }
+              if (exp.expired) {
+                clearChallengeTimer();
+                controllerState.lastChallengeResult = exp.result;
+                controllerState.challengeUiMode = 'result';
+                if (controllerState.activeScreenId === 'challenges') {
+                  renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+                  focusHeading(host);
+                }
+              } else {
+                const tr = host.querySelector('#qcChallengeTimerReadout');
+                if (tr) tr.textContent = `${Math.ceil((exp.remainingMs || 0) / 1000)}s`;
+              }
+            }, 250);
+          }
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+          focusHeading(host);
+        });
+      }
+
+      [host.querySelector('#btnQcChallengeCancel'), host.querySelector('#btnQcChallengeCancelFooter')].filter(Boolean).forEach((cBtn) => {
+        cBtn.addEventListener('click', () => {
+          clearChallengeTimer();
+          const cur = ctrl && ctrl.getAttemptSnapshot();
+          if (cur) ctrl.cancelAttempt(cur.attemptId);
+          controllerState.challengeUiMode = 'detail';
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+          focusHeading(host);
+        });
+      });
+
+      const finishBtn = host.querySelector('#btnQcChallengeFinish');
+      if (finishBtn && ctrl) {
+        finishBtn.addEventListener('click', () => {
+          clearChallengeTimer();
+          const cur = ctrl.getAttemptSnapshot();
+          if (!cur) return;
+          const fin = ctrl.completeAttempt(cur.attemptId);
+          if (fin.ok) {
+            controllerState.lastChallengeResult = fin.result;
+            controllerState.challengeUiMode = 'result';
+            renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+            focusHeading(host);
+          }
+        });
+      }
+
+      host.querySelectorAll('[data-challenge-choice]').forEach((choiceBtn) => {
+        choiceBtn.addEventListener('click', () => {
+          const cur = ctrl && ctrl.getAttemptSnapshot();
+          if (!cur) return;
+          const isCorrect = choiceBtn.getAttribute('data-challenge-correct') === 'true';
+          const selectedLabel = choiceBtn.getAttribute('data-challenge-choice') || null;
+          const expectedLabel = choiceBtn.getAttribute('data-challenge-expected') || null;
+          const res = ctrl.recordResponse(cur.attemptId, { correct: isCorrect, selectedLabel, expectedLabel });
+          if (!res.ok) return;
+          controllerState.challengePromptIndex = (controllerState.challengePromptIndex || 0) + 1;
+          if (res.result) {
+            clearChallengeTimer();
+            controllerState.lastChallengeResult = res.result;
+            controllerState.challengeUiMode = 'result';
+          } else if (cur.targetCount && res.attempt && res.attempt.promptsAttempted >= cur.targetCount) {
+            clearChallengeTimer();
+            const fin = ctrl.completeAttempt(cur.attemptId);
+            if (fin.ok) {
+              controllerState.lastChallengeResult = fin.result;
+              controllerState.challengeUiMode = 'result';
+            }
+          }
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+        });
+      });
+
+      const tapBtn = host.querySelector('#btnQcChallengeRhythmTap');
+      if (tapBtn && ctrl) {
+        tapBtn.addEventListener('click', () => {
+          const cur = ctrl.getAttemptSnapshot();
+          if (!cur || cur.state !== 'in_progress') return;
+          const tapRes = ctrl.recordRhythmTap(cur.attemptId);
+          if (tapRes && tapRes.result) {
+            clearChallengeTimer();
+            controllerState.lastChallengeResult = tapRes.result;
+            controllerState.challengeUiMode = 'result';
+          }
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+        });
+      }
+
+      const pauseBtn = host.querySelector('#btnQcChallengePauseResume');
+      if (pauseBtn && ctrl) {
+        pauseBtn.addEventListener('click', () => {
+          const cur = ctrl.getAttemptSnapshot();
+          if (!cur) return;
+          if (cur.state === 'in_progress') {
+            clearChallengeTimer();
+            ctrl.pauseAttempt(cur.attemptId);
+          } else if (cur.state === 'paused') {
+            const resumed = ctrl.resumeAttempt(cur.attemptId);
+            if (resumed.ok && cur.durationMs) {
+              const activeId = cur.attemptId;
+              clearChallengeTimer();
+              controllerState.challengeTimerId = setInterval(() => {
+                const exp = ctrl.checkExpiry(activeId);
+                if (!exp.ok) { clearChallengeTimer(); return; }
+                if (exp.expired) {
+                  clearChallengeTimer();
+                  controllerState.lastChallengeResult = exp.result;
+                  controllerState.challengeUiMode = 'result';
+                  if (controllerState.activeScreenId === 'challenges') {
+                    renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+                    focusHeading(host);
+                  }
+                } else {
+                  const tr = host.querySelector('#qcChallengeTimerReadout');
+                  if (tr) tr.textContent = `${Math.ceil((exp.remainingMs || 0) / 1000)}s`;
+                }
+              }, 250);
+            }
+          }
+          renderActiveScreenIntoHost(doc, 'challenges', ctxOverrides);
+        });
+      }
+    }
     if (screenId === 'instrument-selection') {
       host.querySelectorAll('[data-sec-inst]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1996,6 +2442,11 @@
       return { ok: true, screenId: norm, surface: 'settings_drawer' };
     }
 
+    // Prevent duplicate overlays on rapid repeated taps of the same secondary screen
+    if (controllerState.activeScreenId === norm && !o.forceRefresh) {
+      return { ok: true, screenId: norm, alreadyOpen: true, fromTab: controllerState.fromTab, returnContext: controllerState.returnContext };
+    }
+
     // Overlay secondary screen
     const fromTab = o.fromTab || (appState && appState.activeTab) || 'learn';
     controllerState.activeScreenId = norm;
@@ -2010,6 +2461,10 @@
     }
     if (norm === 'skill-gym') {
       controllerState.selectedSkillGymCategory = o.initialCategory ? String(o.initialCategory).trim().toLowerCase() : null;
+    }
+    if (norm === 'challenges') {
+      controllerState.selectedChallengeId = o.initialChallengeId ? String(o.initialChallengeId).trim().toLowerCase() : null;
+      controllerState.challengeUiMode = controllerState.selectedChallengeId ? 'detail' : 'index';
     }
 
     const host = renderActiveScreenIntoHost(doc, norm, o.context);
@@ -2070,6 +2525,14 @@
     const returnContext = controllerState.returnContext;
     const triggerEl = controllerState.triggerEl;
 
+    if (controllerState.challengeTimerId) {
+      clearInterval(controllerState.challengeTimerId);
+      controllerState.challengeTimerId = null;
+    }
+    if (QCoach.challenges && QCoach.challenges.defaultController) {
+      const activeCh = QCoach.challenges.defaultController.getAttemptSnapshot();
+      if (activeCh) QCoach.challenges.defaultController.cancelAttempt(activeCh.attemptId);
+    }
     controllerState.activeScreenId = null;
     controllerState.returnContext = null;
     controllerState.triggerEl = null;
@@ -2124,6 +2587,39 @@
     return ret;
   }
 
+  function consumeLastGuidedPathReturn(activeInstrumentId) {
+    const ret = controllerState.lastGuidedPathReturn;
+    controllerState.lastGuidedPathReturn = null;
+    if (!ret || (activeInstrumentId && ret.instrumentId && ret.instrumentId !== activeInstrumentId)) return null;
+    return ret;
+  }
+
+  function suspendOrCancelActiveChallenge() {
+    if (controllerState.challengeTimerId) {
+      clearInterval(controllerState.challengeTimerId);
+      controllerState.challengeTimerId = null;
+    }
+    if (QCoach.challenges && QCoach.challenges.defaultController) {
+      const activeCh = QCoach.challenges.defaultController.getAttemptSnapshot();
+      if (activeCh && (activeCh.state === 'in_progress' || activeCh.state === 'paused')) {
+        QCoach.challenges.defaultController.cancelAttempt(activeCh.attemptId);
+      }
+    }
+  }
+
+  if (QCoach.stateStore && typeof QCoach.stateStore.on === 'function') {
+    try {
+      QCoach.stateStore.on('stage:autoPausedOnExit', suspendOrCancelActiveChallenge);
+    } catch (_) {}
+  }
+  if (typeof root.addEventListener === 'function') {
+    try {
+      root.addEventListener('pagehide', suspendOrCancelActiveChallenge);
+      root.addEventListener('hashchange', suspendOrCancelActiveChallenge);
+      root.addEventListener('popstate', suspendOrCancelActiveChallenge);
+    } catch (_) {}
+  }
+
   const secondaryScreensModule = Object.freeze({
     SECONDARY_SCREEN_IDS,
     SUPPORTED_INSTRUMENTS,
@@ -2139,6 +2635,7 @@
     buildGuidedPathViewModel,
     buildSkillGymCategoriesViewModel,
     buildSkillGymCategoryDrillsViewModel,
+    buildChallengesViewModel,
     buildLevelReadinessViewModel,
     buildMyProgressViewModel,
     buildAchievementsViewModel,
@@ -2146,6 +2643,7 @@
     openSecondaryScreen,
     closeSecondaryScreen,
     consumeLastSkillGymReturn,
+    consumeLastGuidedPathReturn,
     syncCoachPreferencesUi
   });
 

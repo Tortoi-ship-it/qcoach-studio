@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: M5.9-R1.4.2.1-TestA: Changing lyric timestamps changes lyric overlay timing but NEVER moves Stage bar clock or computedBarIdx
+ok 1 - M5.9-R1.4.2.1-TestA: Changing lyric timestamps changes lyric overlay timing but NEVER moves Stage bar clock or computedBarIdx
+  ---
+  duration_ms: 9.432152
+  ...
+# Subtest: M5.9-R1.4.2.1-TestB: Lyric anchors NEVER drive manual Stage bar seeking via syncYouTubeToBar()
+ok 2 - M5.9-R1.4.2.1-TestB: Lyric anchors NEVER drive manual Stage bar seeking via syncYouTubeToBar()
+  ---
+  duration_ms: 2.471775
+  ...
+# Subtest: M5.9-R1.4.2.1-TestC: Independently verified bar-downbeat anchors drive bar transitions & seeks while lyric anchors stay independent
+ok 3 - M5.9-R1.4.2.1-TestC: Independently verified bar-downbeat anchors drive bar transitions & seeks while lyric anchors stay independent
+  ---
+  duration_ms: 2.290471
+  ...
+# Subtest: M5.9-R1.4.2.1-TestD: Estimated tempo/meter fallback preserves 4/4, 3/4, and 6/8 semantics with zero lyric influence
+ok 4 - M5.9-R1.4.2.1-TestD: Estimated tempo/meter fallback preserves 4/4, 3/4, and 6/8 semantics with zero lyric influence
+  ---
+  duration_ms: 5.676107
+  ...
+# Subtest: M5.9-R1.4.2.2-TestE: ytLyricPace (0.5, 1.0, 2.0) NEVER changes barClockStarts, avgBarDur, computedBarIdx, active chords, or musical seeks while lyric overlay responds independently
+ok 5 - M5.9-R1.4.2.2-TestE: ytLyricPace (0.5, 1.0, 2.0) NEVER changes barClockStarts, avgBarDur, computedBarIdx, active chords, or musical seeks while lyric overlay responds independently
+  ---
+  duration_ms: 11.963881
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154.554177

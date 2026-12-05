@@ -2662,7 +2662,8 @@
     .qc-sec-host {
       position: fixed;
       inset: 0;
-      z-index: 60;
+      z-index: 90;
+      pointer-events: auto;
       background: var(--qc-color-page);
       color: var(--qc-color-text);
       overflow-y: auto;
@@ -3783,13 +3784,20 @@
             <!-- Right Supporting Column: Six Subordinate Shortcut Tiles + Next Level Readiness -->
             <div class="space-y-3 min-w-0">
               <div id="learnShortcutGrid" class="qc-shortcut-grid" role="group" aria-label="Learning Shortcuts">
-                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="guided-path">
+                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="guided-path" style="touch-action: manipulation;">
                   <span class="qc-shortcut-tile-icon" aria-hidden="true">❖</span>
                   <span class="qc-shortcut-tile-title">Guided Path</span>
+                  <span class="qc-shortcut-tile-sub">Grade 1–8</span>
                 </button>
-                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="skill-gym">
+                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="skill-gym" style="touch-action: manipulation;">
                   <span class="qc-shortcut-tile-icon" aria-hidden="true">≈</span>
                   <span class="qc-shortcut-tile-title">Skill Gym</span>
+                  <span class="qc-shortcut-tile-sub">Focused Drills</span>
+                </button>
+                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="challenges" style="touch-action: manipulation;">
+                  <span class="qc-shortcut-tile-icon" aria-hidden="true">⚡</span>
+                  <span class="qc-shortcut-tile-title">Challenges</span>
+                  <span class="qc-shortcut-tile-sub">Test Your Skill</span>
                 </button>
                 <button type="button" class="qc-shortcut-tile" data-learn-shortcut="quick-test">
                   <span class="qc-shortcut-tile-icon" aria-hidden="true">☑</span>
@@ -5342,6 +5350,7 @@
   <script src="./src/coach/interactive-coach-ui.js"></script>
   <script src="./src/coach/longitudinal-engine.js"></script>
   <script src="./src/core/visual-fidelity.js"></script>
+  <script src="./src/core/challenges.js"></script>
   <script src="./src/core/secondary-screens.js"></script>
   <script src="./src/core/supabase-auth.js"></script>
   <script src="./src/core/practice-session.js"></script>
@@ -8260,58 +8269,12 @@
       });
     }
 
-    function buildYouTubeSyncSection(song, vid) {
-      if (!song || !vid || typeof PREPOPULATED_YOUTUBE_TRACKS === 'undefined') return null;
-      const track = PREPOPULATED_YOUTUBE_TRACKS[vid];
-      if (!track || !Array.isArray(track.lines) || track.lines.length < 4) return null;
-      if (song._ytSyncSectionCache && song._ytSyncSectionCacheVid === vid) {
-        return song._ytSyncSectionCache;
-      }
-      // Pull the song's real built-in chord cycle so chords match the song's key & progression
-      const origBars = [];
-      (song.sections || []).forEach(sec => (sec.bars || []).forEach(b => origBars.push(b)));
-      const fallbackChords = ['C', 'F', 'C', 'G'];
-
-      const ytBars = track.lines.map((entry, idx) => {
-        const tSec = Number(entry[0]) || 0;
-        const txt = String(entry[1] || '').trim();
-        const refBar = origBars.length > 0 ? origBars[idx % origBars.length] : null;
-        const chB = (refBar && refBar.chordBeginner) || fallbackChords[idx % fallbackChords.length];
-        const chI = (refBar && refBar.chordIntermediate) || chB;
-        const chE = (refBar && refBar.chordExpert) || chI;
-        return {
-          barIndex: idx,
-          chordBeginner: chB,
-          chordIntermediate: chI,
-          chordExpert: chE,
-          lyric: txt,
-          lyricText: txt,
-          syllables: buildSyllablesFromLyricLine(txt, song, idx, refBar),
-          syncedTimestampSec: tSec,
-          isYtFullTrackBar: true,
-          sectionPartName: 'YouTube Sync'
-        };
-      });
-      const built = {
-        id: 'sec-yt-full-sync',
-        name: 'YouTube Full Song Sync',
-        ytTrackDur: Number(track.dur) || 0,
-        bars: ytBars
-      };
-      song._ytSyncSectionCache = built;
-      song._ytSyncSectionCacheVid = vid;
-      return built;
-    }
-
+    // M5.9 R1.4.2: Synthetic YouTube section substitution removed.
+    // Offline song arrangement is always canonical for chords, bar order, section structure, and voicings.
     function getCurrentSection() {
       const song = getCurrentSong();
-      // Strictly ONLY when Sync with YouTube is ON: use full pre-baked synced lyric track if available
-      if (state.ytSyncEnabled && song && song.youtubeUrl) {
-        const ytVid = extractYouTubeVideoId(song.youtubeUrl || '');
-        const ytSec = buildYouTubeSyncSection(song, ytVid);
-        if (ytSec) return ytSec;
-      }
       const secs = Array.isArray(song.sections) && song.sections.length > 0 ? song.sections : DEFAULT_SONGS[0].sections;
+      let baseSec;
       if (state.activeSectionIndex === -1 || state.activeSectionIndex < 0) {
         const allBars = [];
         secs.forEach((sec) => {
@@ -8319,13 +8282,17 @@
             allBars.push(Object.assign({}, bar, { sectionPartName: sec.name, barIndex: allBars.length }));
           });
         });
-        return {
+        baseSec = {
           id: 'sec-full-song',
           name: 'Full Song',
           bars: allBars.length > 0 ? allBars : DEFAULT_SONGS[0].sections[0].bars
         };
+      } else {
+        baseSec = secs[state.activeSectionIndex] || secs[0];
       }
-      return secs[state.activeSectionIndex] || secs[0];
+      // Never mutate or substitute offline chords/bars when YouTube sync is enabled.
+      // Validated timed lyric overlays (if present in v2 cache) are read separately without altering chords.
+      return baseSec;
     }
 
     function transposeChordName(chordName, semitones) {
@@ -8969,85 +8936,310 @@
     /*__YT_BAR_TIMES_END__*/
 
     const YT_CAPTION_WORKER_STORAGE_KEY = 'qcoach_yt_caption_worker_url';
-    const YT_BAR_MAP_CACHE_PREFIX = 'qcoach_yt_bar_map_v1_';
+    // M5.9 R1.4.2: Versioned v2 cache keyed by videoId + songId + arrangementVersion + content fingerprint.
+    // Old qcoach_yt_bar_map_v1_* entries are strictly ignored and never override corrected alignments.
+    const YT_BAR_MAP_CACHE_PREFIX = 'qcoach_yt_bar_map_v2_';
     const ytCaptionFetchInFlight = new Set();
+
+    const YT_VERSION_MISMATCH_TERMS = [
+      'live', 'cover', 'karaoke', 'instrumental', 'remix', 'tutorial', 'lesson',
+      'nightcore', 'slowed', 'reverb', 'sped up', '8d', 'parody', 'medley', 'mashup', 'acoustic cover', 'unplugged'
+    ];
 
     function getYtCaptionWorkerUrl() {
       try { return (localStorage.getItem(YT_CAPTION_WORKER_STORAGE_KEY) || '').trim().replace(/\/+$/, ''); } catch (e) { return ''; }
     }
 
-    function getCachedYouTubeBarMap(videoId) {
-      if (!videoId) return null;
-      if (PREPOPULATED_YOUTUBE_BAR_TIMES[videoId]) {
-        return { source: 'video_locked', ...PREPOPULATED_YOUTUBE_BAR_TIMES[videoId] };
+    function normalizeLyricTokens(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/(\w)-(\w)/g, '$1$2')
+        .replace(/[^a-z0-9\s]+/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2);
+    }
+
+    function normalizeIdentityTokens(text) {
+      return String(text || '')
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, ' ')
+        .replace(/\[[^\]]*\]/g, ' ')
+        .replace(/[^a-z0-9\s]+/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2 && !['official', 'video', 'audio', 'lyrics', 'lyric', 'hd', '4k', 'song', 'music', 'mv', 'hq'].includes(w));
+    }
+
+    function computeSongArrangementFingerprint(song) {
+      if (!song) return 'none';
+      const parts = [
+        String(song.id || ''),
+        String((song.musicalMeta && song.musicalMeta.bpm) || ''),
+        String((song.musicalMeta && song.musicalMeta.timeSignature && song.musicalMeta.timeSignature.beatsPerBar) || 4)
+      ];
+      (song.sections || []).forEach((sec) => {
+        parts.push(String(sec.id || sec.name || ''));
+        (sec.bars || []).forEach((b) => {
+          parts.push(`${b.chordBeginner || ''}/${b.chordIntermediate || ''}/${b.chordExpert || ''}:${normalizeLyricTokens(b.lyricText || b.lyric || '').join('_')}`);
+        });
+      });
+      const str = parts.join('|');
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function buildYouTubeBarMapCacheKey(videoId, song) {
+      const vid = String(videoId || '').trim();
+      const sid = String((song && song.id) || 'unknown').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const ver = String((song && (song.arrangementVersion || song.version)) || 'v1').replace(/[^a-zA-Z0-9_.-]/g, '_');
+      const fp = computeSongArrangementFingerprint(song);
+      return `${YT_BAR_MAP_CACHE_PREFIX}${vid}__${sid}__${ver}__${fp}`;
+    }
+
+    function getCachedYouTubeBarMap(videoId, song) {
+      if (!videoId) return null;
+      const activeSong = song || (typeof getCurrentSong === 'function' ? getCurrentSong() : null);
+      if (!activeSong) return null;
+      const expectedFp = computeSongArrangementFingerprint(activeSong);
+      const cacheKey = buildYouTubeBarMapCacheKey(videoId, activeSong);
       try {
-        const raw = localStorage.getItem(YT_BAR_MAP_CACHE_PREFIX + videoId);
+        const raw = localStorage.getItem(cacheKey);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.barStarts) && parsed.barStarts.length >= 2) {
-            return { source: 'caption_synced', ...parsed };
+          const validVerified = parsed && parsed.mapType === 'verified_bar_anchors' && Array.isArray(parsed.verifiedBarAnchors) && parsed.verifiedBarAnchors.length >= 2;
+          const validLyric = parsed && Array.isArray(parsed.lyricAnchors) && parsed.lyricAnchors.length >= 2;
+          if (
+            parsed &&
+            parsed.version === 2 &&
+            parsed.videoId === videoId &&
+            parsed.songId === String(activeSong.id || 'unknown') &&
+            parsed.fingerprint === expectedFp &&
+            ['verified_bar_anchors', 'lyric_anchors', 'tempo_fallback'].includes(parsed.mapType) &&
+            (validVerified || validLyric)
+          ) {
+            return {
+              ...parsed,
+              // Structural enforcement: lyric-only records can NEVER carry verifiedBarAnchors
+              verifiedBarAnchors: validVerified ? parsed.verifiedBarAnchors : null,
+              isVerifiedBarDownbeat: Boolean(validVerified),
+              lyricAnchors: validLyric ? parsed.lyricAnchors : null
+            };
           }
         }
       } catch (e) {}
       return null;
     }
 
-    function saveCachedYouTubeBarMap(videoId, offsetSec, barStarts) {
-      if (!videoId || !Array.isArray(barStarts) || barStarts.length < 2) return;
+    function saveCachedYouTubeBarMap(videoId, payload, songArg) {
+      if (!videoId || !payload || typeof payload !== 'object') return null;
+      const activeSong = songArg || (typeof getCurrentSong === 'function' ? getCurrentSong() : null);
+      if (!activeSong) return null;
+
+      const mapType = ['verified_bar_anchors', 'lyric_anchors', 'tempo_fallback'].includes(payload.mapType)
+        ? payload.mapType
+        : 'lyric_anchors';
+      const verifiedBarAnchors = (mapType === 'verified_bar_anchors' && Array.isArray(payload.verifiedBarAnchors) && payload.verifiedBarAnchors.length >= 2)
+        ? payload.verifiedBarAnchors.map((v) => Number(Number(v).toFixed(2)))
+        : null;
+      const lyricAnchors = (Array.isArray(payload.lyricAnchors) && payload.lyricAnchors.length >= 2)
+        ? payload.lyricAnchors.map((a) => ({
+            barIdx: Number(a.barIdx),
+            startSec: Number(Number(a.startSec).toFixed(2)),
+            text: String(a.text || ''),
+            score: Number(Number(a.score || 0).toFixed(3))
+          }))
+        : null;
+
+      if (!verifiedBarAnchors && !lyricAnchors) return null;
+
+      // Preserve existing verifiedBarAnchors or lyricAnchors for the same key if adding the complementary layer
+      const existing = getCachedYouTubeBarMap(videoId, activeSong);
+      const mergedVerified = verifiedBarAnchors || (existing && existing.verifiedBarAnchors) || null;
+      const mergedLyric = lyricAnchors || (existing && existing.lyricAnchors) || null;
+      const mergedOverlay = (payload.lyricOverlayByBar && typeof payload.lyricOverlayByBar === 'object')
+        ? payload.lyricOverlayByBar
+        : ((existing && existing.lyricOverlayByBar) || null);
+      const resolvedMapType = mergedVerified ? 'verified_bar_anchors' : 'lyric_anchors';
+
+      const record = {
+        version: 2,
+        videoId: String(videoId),
+        songId: String(activeSong.id || 'unknown'),
+        arrangementVersion: String(activeSong.arrangementVersion || activeSong.version || 'v1'),
+        fingerprint: computeSongArrangementFingerprint(activeSong),
+        mapType: resolvedMapType,
+        isVerifiedBarDownbeat: Boolean(mergedVerified),
+        verifiedBarAnchors: mergedVerified,
+        lyricAnchors: mergedLyric,
+        lyricOverlayByBar: mergedOverlay,
+        confidence: typeof payload.confidence === 'number' ? Number(payload.confidence.toFixed(3)) : ((existing && existing.confidence) || 0),
+        coverage: typeof payload.coverage === 'number' ? Number(payload.coverage.toFixed(3)) : ((existing && existing.coverage) || 0),
+        savedAt: Date.now()
+      };
       try {
-        localStorage.setItem(YT_BAR_MAP_CACHE_PREFIX + videoId, JSON.stringify({
-          offsetSec: Number(offsetSec) || barStarts[0] || 0,
-          barStarts: barStarts.map(v => Number(Number(v).toFixed(2))),
-          savedAt: Date.now()
-        }));
+        localStorage.setItem(buildYouTubeBarMapCacheKey(videoId, activeSong), JSON.stringify(record));
       } catch (e) {}
+      return record;
     }
 
-    function normalizeLyricTokens(text) {
-      return (text || '')
-        .toLowerCase()
-        .replace(/(\w)-(\w)/g, '$1$2') // join hyphenated syllables like u-pon -> upon
-        .replace(/[^a-z0-9\s]+/g, ' ')
-        .split(/\s+/)
-        .filter(w => w.length >= 2);
+    /**
+     * M5.9 R1.4.2 B2: Rank YouTube/LRCLIB candidate recordings by normalized title, artist,
+     * language, duration plausibility, and version-mismatch penalties (reject live/cover/remix).
+     */
+    function scoreYouTubeVideoCandidate(song, candidate) {
+      if (!song || !candidate) return { accepted: false, score: 0, reasons: ['missing_input'] };
+      const reasons = [];
+      const songTitleRaw = String(song.title || '').toLowerCase();
+      const candTitleRaw = String(candidate.title || candidate.trackName || '').toLowerCase();
+      const candArtistRaw = String(candidate.artist || candidate.artistName || candidate.channel || candidate.uploaderName || '').toLowerCase();
+      const songTitleTokens = normalizeIdentityTokens(song.title || '');
+      const candTitleTokens = normalizeIdentityTokens(candidate.title || candidate.trackName || '');
+      const songArtistClean = String(song.artist || '').split('·')[0].trim();
+      const isGenericArtist = !songArtistClean || /traditional|public domain|worship|catholic|carol|hymn|folk/i.test(songArtistClean);
+      const songArtistTokens = isGenericArtist ? [] : normalizeIdentityTokens(songArtistClean);
+      const candArtistTokens = normalizeIdentityTokens(`${candArtistRaw} ${candTitleRaw}`);
+
+      // Version mismatch check: reject live/cover/remix/karaoke/etc. unless explicitly requested by song title
+      const mismatchHits = YT_VERSION_MISMATCH_TERMS.filter((term) => candTitleRaw.includes(term) && !songTitleRaw.includes(term));
+      if (mismatchHits.length > 0) {
+        return { accepted: false, score: 0.1, titleSim: 0, artistSim: 0, mismatchHits, reasons: [`version_mismatch:${mismatchHits.join(',')}`] };
+      }
+
+      // Language mismatch check when both are known
+      if (song.language && candidate.language && String(song.language).toLowerCase() !== String(candidate.language).toLowerCase()) {
+        return { accepted: false, score: 0.15, titleSim: 0, artistSim: 0, reasons: ['language_mismatch'] };
+      }
+
+      const candTitleSet = new Set(candTitleTokens);
+      const titleHits = songTitleTokens.filter((t) => candTitleSet.has(t)).length;
+      const titleSim = songTitleTokens.length > 0 ? titleHits / songTitleTokens.length : 0;
+
+      const candArtistSet = new Set(candArtistTokens);
+      const artistHits = songArtistTokens.filter((t) => candArtistSet.has(t)).length;
+      const artistSim = songArtistTokens.length > 0 ? artistHits / songArtistTokens.length : 1;
+
+      if (titleSim < 0.65) reasons.push('low_title_similarity');
+      if (!isGenericArtist && artistSim < 0.5) reasons.push('low_artist_similarity');
+
+      // Duration plausibility check (if both expected/yt duration and candidate duration are present)
+      let durBonus = 0;
+      const candDur = Number(candidate.duration || candidate.durationSec || 0);
+      const refDur = Number(candidate.referenceDurationSec || 0);
+      if (candDur > 0 && refDur > 20) {
+        const diff = Math.abs(candDur - refDur);
+        const relDiff = diff / Math.max(1, refDur);
+        if (diff > 15 && relDiff > 0.12) {
+          return { accepted: false, score: 0.2, titleSim, artistSim, reasons: ['incompatible_duration'] };
+        }
+        durBonus = diff <= 6 ? 0.1 : 0.04;
+      } else if (candDur > 0 && (candDur < 25 || candDur > 900)) {
+        reasons.push('implausible_duration');
+      }
+
+      const baseScore = isGenericArtist ? titleSim * 0.9 : (titleSim * 0.58 + artistSim * 0.34);
+      const score = Number(Math.min(1, baseScore + durBonus).toFixed(3));
+      const accepted = reasons.length === 0 && score >= 0.72 && titleSim >= 0.65 && (isGenericArtist || artistSim >= 0.5);
+      return { accepted, score, titleSim: Number(titleSim.toFixed(3)), artistSim: Number(artistSim.toFixed(3)), reasons };
     }
 
+    function selectBestYouTubeCandidate(song, candidates) {
+      if (!song || !Array.isArray(candidates) || candidates.length === 0) {
+        return { accepted: false, status: 'needs_confirmation', candidate: null, reason: 'no_candidates', ranked: [] };
+      }
+      const ranked = candidates
+        .map((c) => ({ candidate: c, eval: scoreYouTubeVideoCandidate(song, c) }))
+        .sort((a, b) => b.eval.score - a.eval.score);
+
+      const top = ranked[0];
+      const second = ranked[1] || null;
+      if (!top || !top.eval.accepted) {
+        return {
+          accepted: false,
+          status: 'needs_confirmation',
+          candidate: null,
+          reason: (top && top.eval.reasons && top.eval.reasons[0]) || 'low_confidence',
+          ranked
+        };
+      }
+      // Reject ambiguous ties where runner-up is also a distinct video within 0.12 score margin
+      if (second && second.eval.accepted && (top.eval.score - second.eval.score) < 0.12 && top.candidate.videoId !== second.candidate.videoId) {
+        return {
+          accepted: false,
+          status: 'needs_confirmation',
+          candidate: null,
+          reason: 'ambiguous_candidates',
+          ranked
+        };
+      }
+      return {
+        accepted: true,
+        status: 'validated_candidate',
+        candidate: top.candidate,
+        score: top.eval.score,
+        ranked
+      };
+    }
+
+    /**
+     * M5.9 R1.4.2 B3: Sequence-aware monotonic lyric alignment with minimum token overlap,
+     * unique segment consumption (so repeated refrains map to their distinct chronological occurrences),
+     * strict coverage & confidence gates, and zero duration scaling.
+     */
     function alignTranscriptSegmentsToBars(segments, bars, fallbackBarSec = 3.0) {
       if (!Array.isArray(segments) || !segments.length || !Array.isArray(bars) || !bars.length) return null;
       const cleanSegs = segments
-        .map(s => ({
+        .map((s) => ({
           start: Number(s.start),
+          text: String(s.text || '').trim(),
           tokens: normalizeLyricTokens(s.text || '')
         }))
-        .filter(s => Number.isFinite(s.start) && s.start >= 0 && s.tokens.length > 0)
+        .filter((s) => Number.isFinite(s.start) && s.start >= 0 && s.tokens.length > 0)
         .sort((a, b) => a.start - b.start);
       if (!cleanSegs.length) return null;
 
-      // Monotonic greedy fuzzy alignment: match each bar's lyrics forward through caption segments
-      const anchors = new Array(bars.length).fill(null);
-      let segCursor = 0;
+      const lyricBarIndices = [];
       for (let i = 0; i < bars.length; i++) {
-        const barTokens = normalizeLyricTokens(bars[i].lyricText || bars[i].lyric || '');
-        if (!barTokens.length) continue;
+        const toks = normalizeLyricTokens(bars[i].lyricText || bars[i].lyric || '');
+        if (toks.length > 0) lyricBarIndices.push({ barIdx: i, tokens: toks });
+      }
+      if (lyricBarIndices.length < 2) return null;
+
+      // Monotonic unique forward matching (each segment used at most once -> repeated refrains map to distinct occurrences)
+      const anchors = new Array(bars.length).fill(null);
+      const lyricOverlayByBar = {};
+      const matchScores = [];
+      let segCursor = 0;
+
+      for (let idx = 0; idx < lyricBarIndices.length; idx++) {
+        const { barIdx, tokens: barTokens } = lyricBarIndices[idx];
         const barSet = new Set(barTokens);
+        const minHitsRequired = barTokens.length >= 2 ? 2 : 1;
         let bestIdx = -1;
         let bestScore = 0;
-        const searchLimit = Math.min(cleanSegs.length, segCursor + 12);
+        const searchLimit = Math.min(cleanSegs.length, segCursor + 10);
         for (let j = segCursor; j < searchLimit; j++) {
           let hits = 0;
           for (const tk of cleanSegs[j].tokens) {
-            if (barSet.has(tk)) hits++;
+            if (barSet.has(tk)) hits += 1;
           }
-          const score = hits / Math.max(1, Math.min(barTokens.length, cleanSegs[j].tokens.length));
-          if (score > bestScore && hits >= 1) {
+          if (hits < minHitsRequired) continue;
+          const denom = Math.max(barTokens.length, cleanSegs[j].tokens.length);
+          const overlapRatio = hits / Math.max(1, Math.min(barTokens.length, cleanSegs[j].tokens.length));
+          const jaccard = hits / Math.max(1, denom);
+          const score = 0.65 * overlapRatio + 0.35 * jaccard;
+          if (score > bestScore) {
             bestScore = score;
             bestIdx = j;
           }
         }
-        if (bestIdx !== -1 && bestScore >= 0.4) {
-          anchors[i] = cleanSegs[bestIdx].start;
-          segCursor = bestIdx;
+        if (bestIdx !== -1 && bestScore >= 0.55) {
+          anchors[barIdx] = cleanSegs[bestIdx].start;
+          lyricOverlayByBar[barIdx] = { text: cleanSegs[bestIdx].text, startSec: cleanSegs[bestIdx].start, score: Number(bestScore.toFixed(3)) };
+          matchScores.push(bestScore);
+          segCursor = bestIdx + 1; // strictly advance past matched segment so repeated refrains bind to later occurrences
         }
       }
 
@@ -9055,39 +9247,38 @@
       for (let i = 0; i < anchors.length; i++) {
         if (anchors[i] !== null) matchedIndices.push(i);
       }
-      if (matchedIndices.length < 2) return null;
 
-      // Interpolate unmatched bars strictly monotonically between matched anchors
-      const barStarts = new Array(bars.length);
-      const firstM = matchedIndices[0];
-      const lastM = matchedIndices[matchedIndices.length - 1];
-      const avgDur = Math.max(0.8, (anchors[lastM] - anchors[firstM]) / Math.max(1, lastM - firstM));
+      const coverage = matchedIndices.length / Math.max(1, lyricBarIndices.length);
+      const confidence = matchScores.length > 0
+        ? matchScores.reduce((a, b) => a + b, 0) / matchScores.length
+        : 0;
 
-      for (let i = firstM - 1; i >= 0; i--) {
-        barStarts[i] = Math.max(0, (i === firstM - 1 ? anchors[firstM] : barStarts[i + 1]) - avgDur);
+      // Strict validation gate: reject weak or low-coverage alignments
+      if (matchedIndices.length < Math.max(2, Math.ceil(lyricBarIndices.length * 0.45)) || coverage < 0.45 || confidence < 0.55) {
+        return null;
       }
-      for (let m = 0; m < matchedIndices.length; m++) {
-        const idxA = matchedIndices[m];
-        barStarts[idxA] = anchors[idxA];
-        if (m + 1 < matchedIndices.length) {
-          const idxB = matchedIndices[m + 1];
-          const gap = idxB - idxA;
-          const step = Math.max(0.6, (anchors[idxB] - anchors[idxA]) / gap);
-          for (let k = idxA + 1; k < idxB; k++) {
-            barStarts[k] = anchors[idxA] + step * (k - idxA);
-          }
-        }
-      }
-      for (let i = lastM + 1; i < bars.length; i++) {
-        barStarts[i] = barStarts[i - 1] + avgDur;
-      }
-      // Guarantee strict monotonic progression (never backward!)
-      for (let i = 1; i < barStarts.length; i++) {
-        if (barStarts[i] < barStarts[i - 1] + 0.5) {
-          barStarts[i] = barStarts[i - 1] + 0.5;
-        }
-      }
-      return { offsetSec: barStarts[0], barStarts };
+
+      // M5.9 R1.4.2.1: Return lyric anchors ONLY — NEVER construct or emit musical barStarts from lyric timestamps.
+      const lyricAnchors = matchedIndices.map((barIdx) => ({
+        barIdx,
+        startSec: Number(anchors[barIdx].toFixed(2)),
+        text: lyricOverlayByBar[barIdx] ? lyricOverlayByBar[barIdx].text : '',
+        score: lyricOverlayByBar[barIdx] ? lyricOverlayByBar[barIdx].score : 0
+      }));
+      const lyricAnchorTimesByBar = {};
+      lyricAnchors.forEach((a) => { lyricAnchorTimesByBar[a.barIdx] = a.startSec; });
+
+      return {
+        mapType: 'lyric_anchors',
+        isVerifiedBarDownbeat: false,
+        lyricAnchors,
+        lyricAnchorTimesByBar,
+        lyricOverlayByBar,
+        matchedCount: matchedIndices.length,
+        totalLyricBars: lyricBarIndices.length,
+        coverage: Number(coverage.toFixed(3)),
+        confidence: Number(confidence.toFixed(3))
+      };
     }
 
     function parseLrcToSegments(syncedLyrics) {
@@ -9109,7 +9300,7 @@
 
     async function autoAlignYouTubeCaptionsForSong(song, videoId) {
       if (!state.ytSyncEnabled || !song || !videoId) return false;
-      if (getCachedYouTubeBarMap(videoId)) return true;
+      if (getCachedYouTubeBarMap(videoId, song)) return true;
       if (ytCaptionFetchInFlight.has(videoId)) return false;
 
       ytCaptionFetchInFlight.add(videoId);
@@ -9120,10 +9311,9 @@
       const fallbackBarSec = (ts.beatsPerBar || 4) * (60 / ((song.musicalMeta && song.musicalMeta.bpm) || 74));
 
       try {
-        // 1. Optional Cloudflare Worker (if user configured one)
         const workerUrl = getYtCaptionWorkerUrl();
         if (workerUrl) {
-          if (pill && state.ytSyncEnabled) pill.textContent = '⏳ Syncing YouTube captions…';
+          if (pill && state.ytSyncEnabled) pill.textContent = 'Checking lyric alignment…';
           try {
             const res = await fetch(`${workerUrl}?v=${encodeURIComponent(videoId)}`, { mode: 'cors' });
             if (res.ok) {
@@ -9131,20 +9321,18 @@
               const segs = Array.isArray(data && data.segments) ? data.segments : [];
               const aligned = alignTranscriptSegmentsToBars(segs, bars, fallbackBarSec);
               if (aligned) {
-                saveCachedYouTubeBarMap(videoId, aligned.offsetSec, aligned.barStarts);
-                if (pill && state.ytSyncEnabled) pill.textContent = '✓ Caption-Synced (Ready)';
+                saveCachedYouTubeBarMap(videoId, aligned, song);
+                if (pill && state.ytSyncEnabled) pill.textContent = 'Timing estimated from tempo · Lyrics aligned';
                 return true;
               }
             }
           } catch (e) {}
         }
 
-        // 2. Built-in zero-setup Duration-Matched LRCLIB Auto-Aligner (100% inside index.html)
         const cleanTitle = (song.title || '').replace(/\([^)]*\)/g, '').trim();
         const cleanArtist = (song.artist || '').split('·')[0].trim();
         if (!cleanTitle || !bars.length) return false;
 
-        // Grab YouTube's actual duration (if player ready) to pick the exact matching studio master
         let ytDur = 0;
         try { ytDur = (state.ytPlayer && state.ytPlayer.getDuration) ? state.ytPlayer.getDuration() : 0; } catch (e) {}
 
@@ -9154,146 +9342,202 @@
         }
         queries.push(`https://lrclib.net/api/search?track_name=${encodeURIComponent(cleanTitle)}`);
 
-        let candidates = [];
+        let rawCandidates = [];
         for (const qUrl of queries) {
           try {
             const r = await fetch(qUrl);
             if (!r.ok) continue;
             const arr = await r.json();
             if (Array.isArray(arr) && arr.length) {
-              candidates = arr.filter(c => c && c.syncedLyrics);
-              if (candidates.length) break;
+              rawCandidates = arr.filter((c) => c && c.syncedLyrics);
+              if (rawCandidates.length) break;
             }
           } catch (e) {}
         }
-        if (!candidates.length) return false;
+        if (!rawCandidates.length) return false;
 
-        // Rank candidates by closest duration match to the actual YouTube video!
-        let best = candidates[0];
-        if (ytDur > 20) {
-          candidates.sort((a, b) => {
-            const dA = Math.abs((Number(a.duration) || 0) - ytDur);
-            const dB = Math.abs((Number(b.duration) || 0) - ytDur);
-            return dA - dB;
-          });
-          best = candidates[0];
+        // Validate candidate title + artist + version + duration plausibility (NO duration-only matching or timestamp scaling!)
+        const evaluated = rawCandidates
+          .map((c) => ({
+            raw: c,
+            eval: scoreYouTubeVideoCandidate(song, {
+              title: c.trackName || c.name || '',
+              artist: c.artistName || '',
+              duration: Number(c.duration) || 0,
+              referenceDurationSec: ytDur
+            })
+          }))
+          .filter((item) => item.eval.accepted)
+          .sort((a, b) => b.eval.score - a.eval.score);
+
+        if (!evaluated.length) {
+          if (pill && state.ytSyncEnabled) pill.textContent = 'Video linked · offline chords/lyrics';
+          return false;
         }
 
+        const best = evaluated[0].raw;
         const lrcSegs = parseLrcToSegments(best.syncedLyrics);
         const aligned = alignTranscriptSegmentsToBars(lrcSegs, bars, fallbackBarSec);
         if (aligned) {
-          // If YouTube duration is known and differs slightly, gently scale only if within reasonable range
-          let barStarts = aligned.barStarts;
-          const lrcDur = Number(best.duration) || 0;
-          if (ytDur > 30 && lrcDur > 30 && Math.abs(ytDur - lrcDur) > 8 && Math.abs(ytDur - lrcDur) < 90) {
-            const ratio = ytDur / lrcDur;
-            if (ratio >= 0.7 && ratio <= 1.45) {
-              barStarts = barStarts.map(t => Number((t * ratio).toFixed(2)));
-            }
-          }
-          saveCachedYouTubeBarMap(videoId, barStarts[0], barStarts);
-          if (pill && state.ytSyncEnabled) pill.textContent = '✓ Auto-Synced to Video';
+          saveCachedYouTubeBarMap(videoId, aligned, song);
+          if (pill && state.ytSyncEnabled) pill.textContent = 'Timing estimated from tempo · Lyrics aligned';
           return true;
         }
+        if (pill && state.ytSyncEnabled) pill.textContent = 'Video linked · offline chords/lyrics';
       } catch (e) {
-        // Silent fallback
       } finally {
         ytCaptionFetchInFlight.delete(videoId);
       }
       return false;
     }
 
+    function buildEstimatedBarClock(song, barCount) {
+      const n = Math.max(1, Number(barCount) || 1);
+      const ts = (song && song.musicalMeta && song.musicalMeta.timeSignature) || { beatsPerBar: 4, beatUnit: 4 };
+      const beatsPerBar = Number(ts.beatsPerBar) || 4;
+      const beatUnit = Number(ts.beatUnit) || 4;
+      const bpm = Math.max(30, Number((song && song.musicalMeta && song.musicalMeta.bpm) || 74));
+      const offsetSec = Number((song && song.autoSync && song.autoSync.beatOneOffsetSec) || 0);
+      // M5.9 R1.4.2.2: Musical bar duration depends strictly on offline BPM, meter, and beat-one offset (NEVER ytLyricPace).
+      const nominalBarSec = beatsPerBar * (60 / bpm);
+      const barStarts = Array.from({ length: n }, (_, i) => Number((offsetSec + i * nominalBarSec).toFixed(3)));
+      return {
+        source: 'estimated_tempo_meter',
+        bpm,
+        beatsPerBar,
+        beatUnit,
+        offsetSec: Number(offsetSec.toFixed(3)),
+        avgBarDur: Number(nominalBarSec.toFixed(3)),
+        barStarts
+      };
+    }
+
+    /**
+     * M5.9 R1.4.2.1: Structurally separates three timing sources:
+     *   1. verifiedBarAnchors  — independently verified bar downbeats ONLY (null if absent)
+     *   2. lyricAnchors        — lyric-line timestamps for lyric overlay display/highlighting ONLY
+     *   3. estimatedBarClock   — offline BPM + meter + manual beat-one offset fallback
+     * barClockStarts is derived strictly from verifiedBarAnchors (when valid) or estimatedBarClock;
+     * lyricAnchors NEVER enter barClockStarts.
+     */
     function getYouTubeBarTimeline(song, secBars) {
-      const n = Math.max(1, secBars.length);
-      const ts = (song.musicalMeta && song.musicalMeta.timeSignature) || { beatsPerBar: 4 };
-      const nominalBarSec = (ts.beatsPerBar || 4) * (60 / ((song.musicalMeta && song.musicalMeta.bpm) || 74));
-      const vid = extractYouTubeVideoId(song.youtubeUrl || '');
-      const cached = getCachedYouTubeBarMap(vid);
+      const n = Math.max(1, Array.isArray(secBars) ? secBars.length : 1);
+      const vid = extractYouTubeVideoId((song && song.youtubeUrl) || '');
+      const cached = getCachedYouTubeBarMap(vid, song);
+      const estimatedBarClock = buildEstimatedBarClock(song, n);
 
-      // Priority 0: Full pre-baked YouTube synced lyric track (every verse/chorus/bridge anchored!)
-      const isFullYtTrack = secBars.length >= 4 && secBars[0] && secBars[0].isYtFullTrackBar;
-      if (isFullYtTrack) {
-        const rawStarts = secBars.map(b => Number(b.syncedTimestampSec) || 0);
-        const userShift = (song.autoSync && typeof song.autoSync.ytIntroShiftSec === 'number') ? song.autoSync.ytIntroShiftSec : 0;
-        const barStarts = new Array(n);
-        for (let i = 0; i < n; i++) {
-          const t = Math.max(0, rawStarts[i] + userShift);
-          barStarts[i] = (i > 0) ? Math.max(barStarts[i - 1] + 0.6, t) : t;
-        }
-        const avgDur = Math.max(1.5, (barStarts[n - 1] - barStarts[0]) / Math.max(1, n - 1));
-        return {
-          mode: 'video_locked',
-          offsetSec: barStarts[0],
-          avgBarDur: avgDur,
-          barStarts
-        };
-      }
+      const lyricAnchors = (cached && Array.isArray(cached.lyricAnchors) && cached.lyricAnchors.length > 0)
+        ? cached.lyricAnchors
+        : null;
+      const lyricOverlayByBar = (cached && cached.lyricOverlayByBar) ? cached.lyricOverlayByBar : null;
 
-      // Priority 1: Exact per-video bar timeline (pre-baked or Cloudflare Worker aligned)
-      if (cached && Array.isArray(cached.barStarts) && cached.barStarts.length >= 2) {
-        const raw = cached.barStarts;
-        const avgDur = Math.max(0.8, (raw[raw.length - 1] - raw[0]) / Math.max(1, raw.length - 1));
-        const barStarts = new Array(n);
+      const hasVerified = Boolean(
+        cached &&
+        cached.mapType === 'verified_bar_anchors' &&
+        Array.isArray(cached.verifiedBarAnchors) &&
+        cached.verifiedBarAnchors.length >= 2
+      );
+
+      let verifiedBarAnchors = null;
+      let verifiedAvgDur = estimatedBarClock.avgBarDur;
+      if (hasVerified) {
+        const raw = cached.verifiedBarAnchors;
+        verifiedAvgDur = Math.max(0.8, (raw[raw.length - 1] - raw[0]) / Math.max(1, raw.length - 1));
+        verifiedBarAnchors = new Array(n);
         for (let i = 0; i < n; i++) {
           if (i < raw.length && Number.isFinite(raw[i])) {
-            barStarts[i] = raw[i];
+            verifiedBarAnchors[i] = Number(raw[i]);
           } else {
-            barStarts[i] = (i === 0 ? (cached.offsetSec || 0) : barStarts[i - 1] + avgDur);
+            verifiedBarAnchors[i] = Number((i === 0 ? raw[0] : verifiedBarAnchors[i - 1] + verifiedAvgDur).toFixed(3));
           }
-          if (i > 0 && barStarts[i] < barStarts[i - 1] + 0.45) {
-            barStarts[i] = barStarts[i - 1] + 0.45;
+          if (i > 0 && verifiedBarAnchors[i] < verifiedBarAnchors[i - 1] + 0.45) {
+            verifiedBarAnchors[i] = Number((verifiedBarAnchors[i - 1] + 0.45).toFixed(3));
           }
         }
+      }
+
+      const barClockSource = hasVerified ? 'verified_bar_anchors' : 'estimated_tempo_meter';
+      const barClockStarts = hasVerified ? verifiedBarAnchors : estimatedBarClock.barStarts;
+      const offsetSec = hasVerified ? verifiedBarAnchors[0] : estimatedBarClock.offsetSec;
+      const avgBarDur = hasVerified ? verifiedAvgDur : estimatedBarClock.avgBarDur;
+      const statusLabel = hasVerified
+        ? 'Verified bar sync'
+        : (lyricAnchors ? 'Timing estimated from tempo · Lyrics aligned' : 'Timing estimated from tempo');
+
+      return {
+        mode: hasVerified ? 'verified_bar_anchors' : 'tempo_fallback',
+        barClockSource,
+        verifiedBarAnchors,
+        lyricAnchors,
+        lyricOverlayByBar,
+        estimatedBarClock,
+        barClockStarts,
+        hasVerifiedBarAnchors: hasVerified,
+        hasLyricAnchors: Boolean(lyricAnchors),
+        isVerifiedBarDownbeat: hasVerified,
+        isEstimated: !hasVerified,
+        statusLabel,
+        confidence: (cached && cached.confidence) || 0,
+        coverage: (cached && cached.coverage) || 0,
+        lyricPace: Number((song && song.autoSync && song.autoSync.ytLyricPace) || 1.0),
+        offsetSec,
+        avgBarDur
+      };
+    }
+
+    /**
+     * Stage musical bar-clock consumer: computes active bar strictly from timeline.barClockStarts
+     * (verifiedBarAnchors when present, otherwise estimatedBarClock). Never reads lyricAnchors.
+     */
+    function computeStageBarFromYouTubeTime(ytTime, timeline, currentBarIndex = 0, userScrubbed = false) {
+      const starts = (timeline && Array.isArray(timeline.barClockStarts)) ? timeline.barClockStarts : [0];
+      const sectionBars = Math.max(1, starts.length);
+      const offsetSec = (timeline && Number.isFinite(timeline.offsetSec)) ? timeline.offsetSec : starts[0];
+      if (ytTime < offsetSec) {
         return {
-          mode: cached.source === 'video_locked' ? 'video_locked' : 'caption_synced',
-          offsetSec: barStarts[0],
-          avgBarDur: avgDur,
-          barStarts
+          inIntro: true,
+          computedBarIdx: 0,
+          barIdx: userScrubbed ? 0 : Math.max(0, currentBarIndex),
+          curBarStart: starts[0],
+          nextBarStart: starts.length > 1 ? starts[1] : starts[0] + (timeline.avgBarDur || 3),
+          barDur: Math.max(0.5, (starts.length > 1 ? starts[1] - starts[0] : (timeline.avgBarDur || 3))),
+          clockSource: timeline.barClockSource
         };
       }
+      let computedBarIdx = 0;
+      for (let i = 0; i < sectionBars; i++) {
+        if (ytTime >= starts[i]) computedBarIdx = i;
+        else break;
+      }
+      const barIdx = userScrubbed ? computedBarIdx : Math.max(currentBarIndex, computedBarIdx);
+      const curBarStart = starts[barIdx];
+      const nextBarStart = (barIdx + 1 < sectionBars) ? starts[barIdx + 1] : (curBarStart + (timeline.avgBarDur || 3));
+      return {
+        inIntro: false,
+        computedBarIdx,
+        barIdx,
+        curBarStart,
+        nextBarStart,
+        barDur: Math.max(0.5, nextBarStart - curBarStart),
+        clockSource: timeline.barClockSource
+      };
+    }
 
-      // Priority 2: Sanitized per-bar syncedTimestampSec (strictly monotonic, never jumps backward)
-      const stamped = [];
-      for (let i = 0; i < n; i++) {
-        if (typeof secBars[i].syncedTimestampSec === 'number' && Number.isFinite(secBars[i].syncedTimestampSec)) {
-          stamped.push({ idx: i, t: secBars[i].syncedTimestampSec });
-        }
+    /**
+     * Independent lyric-overlay consumer: reads timeline.lyricAnchors only for lyric highlighting.
+     * Never updates or influences Stage musical bar index.
+     */
+    function resolveActiveLyricOverlayAtTime(ytTime, timeline) {
+      const anchors = (timeline && Array.isArray(timeline.lyricAnchors)) ? timeline.lyricAnchors : null;
+      if (!anchors || !anchors.length) return null;
+      const pace = Math.max(0.25, Number((timeline && timeline.lyricPace) || 1.0));
+      const pacedLyricTime = ytTime * pace;
+      let active = null;
+      for (let i = 0; i < anchors.length; i++) {
+        if (pacedLyricTime >= anchors[i].startSec) active = anchors[i];
+        else break;
       }
-      if (stamped.length >= 2) {
-        const offsetSec = (song.autoSync && song.autoSync.beatOneOffsetSec) || 0;
-        const firstAnchor = stamped[0];
-        const lastAnchor = stamped[stamped.length - 1];
-        const shiftSec = (firstAnchor.idx === 0) ? (offsetSec - firstAnchor.t) : 0;
-        const avgDur = (lastAnchor.idx > firstAnchor.idx && lastAnchor.t > firstAnchor.t)
-          ? Math.max(0.8, (lastAnchor.t - firstAnchor.t) / (lastAnchor.idx - firstAnchor.idx))
-          : nominalBarSec;
-        const barStarts = new Array(n);
-        for (let i = 0; i < n; i++) {
-          let val;
-          if (typeof secBars[i].syncedTimestampSec === 'number' && Number.isFinite(secBars[i].syncedTimestampSec)) {
-            val = secBars[i].syncedTimestampSec + shiftSec;
-          } else if (i === 0) {
-            val = offsetSec;
-          } else {
-            val = barStarts[i - 1] + avgDur;
-          }
-          barStarts[i] = (i > 0) ? Math.max(barStarts[i - 1] + 0.5, val) : Math.max(0, val);
-        }
-        return { mode: 'lrc_synced', offsetSec: barStarts[0], avgBarDur: avgDur, barStarts };
-      }
-
-      // Priority 3: Clean auto-paced BPM fallback
-      const offsetSec = (song.autoSync && song.autoSync.beatOneOffsetSec) || 0;
-      let ytDur = 0;
-      try { ytDur = (state.ytPlayer && state.ytPlayer.getDuration) ? state.ytPlayer.getDuration() : 0; } catch (e) {}
-      let autoPace = (song.autoSync && song.autoSync.ytLyricPace) || 1.0;
-      if (!(song.autoSync && song.autoSync.ytLyricPace) && ytDur > 30 && n * nominalBarSec > 0) {
-        const usableYtSec = Math.max(20, (ytDur - offsetSec) * 0.85);
-        if ((usableYtSec / (n * nominalBarSec)) >= 1.65) autoPace = 0.5;
-      }
-      const effBarSec = nominalBarSec / autoPace;
-      const barStarts = Array.from({ length: n }, (_, i) => offsetSec + i * effBarSec);
-      return { mode: 'tempo_synced', offsetSec, avgBarDur: effBarSec, barStarts };
+      return active;
     }
 
 
@@ -12846,43 +13090,61 @@
         paceBtn.textContent = p === 0.5 ? 'Pace: ½×' : (p === 2.0 ? 'Pace: 2×' : 'Pace: 1×');
       }
       if (statusPill) {
-        statusPill.textContent = vid
-          ? `Linked · Offset ${(song.autoSync.beatOneOffsetSec || 0).toFixed(2)}s`
-          : 'Paste a YouTube URL';
+        if (!vid) {
+          statusPill.textContent = song && song.ytNeedsConfirmation ? 'Video match needs confirmation' : 'Paste a YouTube URL';
+        } else {
+          const cachedMap = getCachedYouTubeBarMap(vid, song);
+          if (cachedMap && cachedMap.mapType === 'verified_bar_anchors' && cachedMap.verifiedBarAnchors) {
+            statusPill.textContent = 'Verified bar sync';
+          } else if (cachedMap && Array.isArray(cachedMap.lyricAnchors) && cachedMap.lyricAnchors.length > 0) {
+            statusPill.textContent = 'Timing estimated from tempo · Lyrics aligned';
+          } else {
+            statusPill.textContent = 'Video linked · offline chords/lyrics';
+          }
+        }
       }
     }
 
     async function autoFindYouTubeForSong(song, silent = false) {
       if (!song) return '';
+      // Never silently replace a user-pinned YouTube URL
+      if (song.youtubeUrlCustom && extractYouTubeVideoId(song.youtubeUrl || '')) {
+        updateStageYouTubeUi();
+        return extractYouTubeVideoId(song.youtubeUrl || '');
+      }
       const statusPill = document.getElementById('ytSyncStatusPill');
       const btnAuto = document.getElementById('btnAutoFindStageYt');
       state.ytSearching = true;
       updateStageYouTubeUi();
-      if (statusPill) statusPill.textContent = '⏳ Searching YouTube...';
+      if (statusPill) statusPill.textContent = 'Searching YouTube…';
       if (btnAuto) { btnAuto.disabled = true; btnAuto.textContent = '⏳ Finding...'; }
 
       const cleanTitle = (song.title || '').replace(/\([^)]*\)/g, '').trim();
       const cleanArtist = (song.artist || '').split('·')[0].replace(/Traditional|Worship|Catholic|Carol|Hymn/gi, '').trim();
       const q = `${cleanTitle} ${cleanArtist} song`.trim();
 
-      let foundVid = '';
+      let rawCandidates = [];
       try {
-        // 1. Official YouTube Data API v3 (if user saved a free API key — 100% reliable & instant)
         let ytKey = '';
         try { ytKey = (localStorage.getItem('qcoach_yt_api_key') || '').trim(); } catch (e) {}
         if (ytKey) {
-          const ytUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=1&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
+          const ytUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&q=${encodeURIComponent(q)}&key=${encodeURIComponent(ytKey)}`;
           const res = await safeFetch(ytUrl, {}, 3500);
           if (res && res.ok) {
             const data = await res.json();
-            if (data.items && data.items[0] && data.items[0].id && data.items[0].id.videoId) {
-              foundVid = data.items[0].id.videoId;
+            if (Array.isArray(data.items)) {
+              rawCandidates = data.items
+                .filter((it) => it && it.id && it.id.videoId)
+                .map((it) => ({
+                  videoId: it.id.videoId,
+                  title: (it.snippet && it.snippet.title) || '',
+                  artist: (it.snippet && it.snippet.channelTitle) || ''
+                }));
             }
           }
         }
 
-        // 2. Fast parallel race of public mirrors (2.5s hard cap so it NEVER hangs!)
-        if (!foundVid) {
+        if (!rawCandidates.length) {
           const endpoints = [
             `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(q)}&filter=videos`,
             `https://api.piped.private.coffee/search?q=${encodeURIComponent(q)}&filter=videos`,
@@ -12893,16 +13155,22 @@
             if (!res || !res.ok) throw new Error('bad');
             const data = await res.json();
             const items = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
-            for (const it of items) {
-              const cand = it.videoId || extractYouTubeVideoId(it.url || '');
-              if (cand && /^[a-zA-Z0-9_-]{11}$/.test(cand)) return cand;
-            }
-            throw new Error('none');
+            const mapped = items
+              .map((it) => ({
+                videoId: it.videoId || extractYouTubeVideoId(it.url || ''),
+                title: it.title || '',
+                artist: it.uploaderName || it.author || '',
+                duration: Number(it.duration || it.lengthSeconds || 0)
+              }))
+              .filter((it) => it.videoId && /^[a-zA-Z0-9_-]{11}$/.test(it.videoId))
+              .slice(0, 5);
+            if (!mapped.length) throw new Error('none');
+            return mapped;
           });
           try {
-            foundVid = await Promise.any(checks);
+            rawCandidates = await Promise.any(checks);
           } catch (e) {
-            foundVid = '';
+            rawCandidates = [];
           }
         }
       } finally {
@@ -12911,21 +13179,25 @@
       }
 
       song.ytAutoLookupAttempted = true;
-      if (foundVid) {
+      const selection = selectBestYouTubeCandidate(song, rawCandidates);
+      if (selection.accepted && selection.candidate && selection.candidate.videoId) {
+        const foundVid = selection.candidate.videoId;
         song.youtubeUrl = `https://youtu.be/${foundVid}`;
+        song.ytNeedsConfirmation = false;
         await saveSongsToIndexedDB();
         if (song.id === state.currentSongId) {
           updateStageYouTubeUi();
           if (state.ytSyncEnabled) loadYouTubeIframeApiAndCue(foundVid);
         }
-        if (!silent) showToast(`Auto-matched YouTube video for "${song.title}"!`, 'success');
+        if (!silent) showToast(`Linked YouTube video for "${song.title}" (offline chords preserved).`, 'success');
         return foundVid;
       } else {
+        song.ytNeedsConfirmation = true;
         if (song.id === state.currentSongId) {
           updateStageYouTubeUi();
-          if (statusPill) statusPill.textContent = 'Click 🔎 Search YouTube to pick a link (or add 🔑 free YT API key)';
+          if (statusPill) statusPill.textContent = 'Video match needs confirmation';
         }
-        if (!silent) showToast('Click "🔎 Search YouTube" to pick your preferred recording and paste the link.', 'info');
+        if (!silent) showToast('Video match needs confirmation — paste your preferred YouTube link.', 'info');
         return '';
       }
     }
@@ -13040,10 +13312,12 @@
     }
 
     function syncYouTubeToBar(barIdx, shouldPlay = false) {
-      if (!state.ytSyncEnabled || !state.ytPlayer || !state.ytPlayerReady) return;
+      if (!state.ytSyncEnabled || !state.ytPlayer || !state.ytPlayerReady) {
+        return { sought: false, reason: 'player_not_ready' };
+      }
       const song = getCurrentSong();
-      const vid = extractYouTubeVideoId(song.youtubeUrl || '');
-      if (!vid) return;
+      const vid = extractYouTubeVideoId((song && song.youtubeUrl) || '');
+      if (!vid) return { sought: false, reason: 'no_video' };
       try {
         if (state.ytLoadedVideoId !== vid) {
           state.ytLoadedVideoId = vid;
@@ -13051,21 +13325,39 @@
         }
         const sec = getCurrentSection();
         const timeline = getYouTubeBarTimeline(song, (sec && sec.bars) ? sec.bars : []);
-        const targetSec = barIdx <= 0 ? 0 : Math.max(0, (timeline.barStarts[barIdx] !== undefined ? timeline.barStarts[barIdx] : timeline.offsetSec));
-        state.ytLastTimeSec = targetSec;
-        const rate = song.autoSync.playbackRate || 1.0;
+        const rate = (song.autoSync && song.autoSync.playbackRate) || 1.0;
         const allowedRates = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
         const closestRate = allowedRates.reduce((a, b) => Math.abs(b - rate) < Math.abs(a - rate) ? b : a, 1);
-        state.ytPlayer.setPlaybackRate(closestRate);
-        state.ytPlayer.seekTo(targetSec, true);
-        const isBeatOnly = (song.autoSync.audioMixMode === 'beat_only');
+        if (typeof state.ytPlayer.setPlaybackRate === 'function') state.ytPlayer.setPlaybackRate(closestRate);
+        const isBeatOnly = (song.autoSync && song.autoSync.audioMixMode === 'beat_only');
         if (isBeatOnly && state.ytPlayer.mute) state.ytPlayer.mute();
         else if (!isBeatOnly && state.ytPlayer.unMute) state.ytPlayer.unMute();
+
+        // M5.9 R1.4.2.1: Seek ONLY when independently verified bar-downbeat anchors exist.
+        // Lyric-only anchors MUST NEVER drive manual musical bar seeking.
+        let sought = false;
+        let targetSec = null;
+        if (timeline.hasVerifiedBarAnchors && Array.isArray(timeline.verifiedBarAnchors) && Number.isFinite(timeline.verifiedBarAnchors[barIdx])) {
+          targetSec = Math.max(0, timeline.verifiedBarAnchors[barIdx]);
+          state.ytLastTimeSec = targetSec;
+          if (typeof state.ytPlayer.seekTo === 'function') {
+            state.ytPlayer.seekTo(targetSec, true);
+            sought = true;
+          }
+        }
         if (shouldPlay) {
-          state.ytPlayer.playVideo();
+          if (typeof state.ytPlayer.playVideo === 'function') state.ytPlayer.playVideo();
           sendYtIframeCommand('playVideo');
         }
-      } catch (e) {}
+        return {
+          sought,
+          targetSec,
+          reason: sought ? 'verified_bar_anchor_seek' : 'no_verified_bar_anchors',
+          clockSource: timeline.barClockSource
+        };
+      } catch (e) {
+        return { sought: false, reason: 'error' };
+      }
     }
 
     function sendYtIframeCommand(func, args = []) {
@@ -13171,38 +13463,29 @@
             const secBars = getCurrentSection().bars;
             const sectionBars = Math.max(1, secBars.length);
             const timeline = getYouTubeBarTimeline(activeSong, secBars);
-            const barStarts = timeline.barStarts;
             const offsetSec = timeline.offsetSec;
 
-            // Detect explicit backward scrub (>1.2s) vs normal monotonic forward playback
+            // Handle seek/scrub coherently in both directions without stale bars
             const prevYtT = typeof state.ytLastTimeSec === 'number' ? state.ytLastTimeSec : ytTime;
-            const userScrubbedBackward = (ytTime < prevYtT - 1.2);
+            const userScrubbed = (ytTime < prevYtT - 0.5) || (ytTime > prevYtT + 1.5);
             state.ytLastTimeSec = ytTime;
 
-            const modeLabel = timeline.mode === 'video_locked'
-              ? '✓ Video-Locked'
-              : (timeline.mode === 'caption_synced'
-                  ? '✓ Caption-Synced'
-                  : (timeline.mode === 'lrc_synced' ? '✓ LRC-Synced' : '♪ Tempo-Synced'));
+            // Independent lyric overlay lookup (never influences bar clock or chord transitions)
+            state.ytActiveLyricOverlay = resolveActiveLyricOverlayAtTime(ytTime, timeline);
+            const barEval = computeStageBarFromYouTubeTime(ytTime, timeline, state.currentBarIndex, userScrubbed);
+            const modeLabel = timeline.statusLabel || 'Timing estimated from tempo';
 
-            if (ytTime < offsetSec) {
-              if (pill) pill.textContent = `Intro… Beat 1 in ${(offsetSec - ytTime).toFixed(1)}s`;
-            } else {
-              let computedBarIdx = 0;
-              for (let i = 0; i < sectionBars; i++) {
-                if (ytTime >= barStarts[i]) computedBarIdx = i;
-                else break;
+            if (barEval.inIntro) {
+              if (userScrubbed && state.currentBarIndex !== 0) {
+                state.currentBarIndex = 0;
+                state.currentSubdivisionIndex = 0;
+                renderStageTick();
               }
-              // Strict monotonic guard during forward playback: never jump backward or flicker
-              const newBarIdx = userScrubbedBackward
-                ? computedBarIdx
-                : Math.max(state.currentBarIndex, computedBarIdx);
-
-              const curBarStart = barStarts[newBarIdx];
-              const nextBarStart = (newBarIdx + 1 < sectionBars)
-                ? barStarts[newBarIdx + 1]
-                : (curBarStart + timeline.avgBarDur);
-              const barDur = Math.max(0.5, nextBarStart - curBarStart);
+              if (pill) pill.textContent = `${modeLabel} · Intro (${(offsetSec - ytTime).toFixed(1)}s)`;
+            } else {
+              const newBarIdx = barEval.barIdx;
+              const curBarStart = barEval.curBarStart;
+              const barDur = barEval.barDur;
               // Beat LEDs & Strum Arrows pulse smoothly at the song's real musical BPM (never stretched over long holds!)
               const musicalBpm = (activeSong.musicalMeta.bpm || 74) * (activeSong.autoSync.playbackRate || 1.0);
               const musicalElapsed = Math.max(0, ytTime - offsetSec);
@@ -19758,6 +20041,26 @@
     window.pauseStageOnExit = pauseStageOnExit;
     window.QCoach = window.QCoach || {};
     window.QCoach.stageExitGuard = Object.freeze({ pauseOnStageExit: pauseStageOnExit });
+    window.QCoach.youtubeSync = Object.freeze({
+      YT_BAR_MAP_CACHE_PREFIX,
+      computeSongArrangementFingerprint,
+      buildYouTubeBarMapCacheKey,
+      getCachedYouTubeBarMap,
+      saveCachedYouTubeBarMap,
+      scoreYouTubeVideoCandidate,
+      selectBestYouTubeCandidate,
+      alignTranscriptSegmentsToBars,
+      parseLrcToSegments,
+      buildEstimatedBarClock,
+      getYouTubeBarTimeline,
+      computeStageBarFromYouTubeTime,
+      resolveActiveLyricOverlayAtTime,
+      getCurrentSection,
+      autoFindYouTubeForSong,
+      autoAlignYouTubeCaptionsForSong,
+      syncYouTubeToBar,
+      updateStageYouTubeUi
+    });
     window.addEventListener('popstate', () => { pauseStageOnExit('browser_history'); });
     window.addEventListener('hashchange', () => { pauseStageOnExit('route_change'); });
 
@@ -24629,50 +24932,50 @@
         });
       }
 
-      // Wire Six Learn Shortcut Tiles to Real Existing Actions/Panels
-      document.querySelectorAll('[data-learn-shortcut]').forEach((tile) => {
-        tile.addEventListener('click', () => {
-          const action = tile.getAttribute('data-learn-shortcut');
-          if (action === 'guided-path') {
-            if (window.QCoach && window.QCoach.secondaryScreens) {
-              window.QCoach.secondaryScreens.openSecondaryScreen('guided-path', { fromTab: state.activeTab || 'learn', triggerEl: tile });
-            } else {
-              document.getElementById('btnLearnModePath')?.click();
-              document.getElementById('learnGuidedPathContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          } else if (action === 'skill-gym') {
-            if (window.QCoach && window.QCoach.secondaryScreens) {
-              window.QCoach.secondaryScreens.openSecondaryScreen('skill-gym', { fromTab: state.activeTab || 'learn', triggerEl: tile });
-            } else {
-              document.getElementById('btnLearnModeGym')?.click();
-              document.getElementById('learnSkillGymContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-          } else if (action === 'quick-test') {
-            const btn = document.getElementById('btnM3QuickPlacement') || document.getElementById('btnStartPlacementCheck');
-            if (btn) btn.click();
-          } else if (action === 'my-journey') {
-            if (window.QCoach && window.QCoach.secondaryScreens) {
-              window.QCoach.secondaryScreens.openSecondaryScreen('my-journey', { fromTab: state.activeTab || 'learn', triggerEl: tile });
-            } else {
-              const det = document.getElementById('learnYourProgressDisclosure');
-              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            }
-          } else if (action === 'achievements') {
-            if (window.QCoach && window.QCoach.secondaryScreens) {
-              window.QCoach.secondaryScreens.openSecondaryScreen('achievements', { fromTab: state.activeTab || 'learn', triggerEl: tile });
-            } else {
-              const det = document.getElementById('learnAchievementsDisclosure');
-              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            }
-          } else if (action === 'next-level') {
-            if (window.QCoach && window.QCoach.secondaryScreens) {
-              window.QCoach.secondaryScreens.openSecondaryScreen('level-readiness', { fromTab: state.activeTab || 'learn', triggerEl: tile });
-            } else {
-              const det = document.getElementById('learnPlacementDisclosure') || document.getElementById('learnProgressDetailsDisclosure');
-              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-            }
+      // Resilient delegated click/tap handler for all Learn destination tiles (Guided Path, Skill Gym, Challenges, etc.)
+      document.addEventListener('click', (ev) => {
+        const tile = ev.target && typeof ev.target.closest === 'function' ? ev.target.closest('[data-learn-shortcut]') : null;
+        if (!tile) return;
+        const action = tile.getAttribute('data-learn-shortcut');
+        if (!action) return;
+        const sec = window.QCoach && window.QCoach.secondaryScreens;
+        const fromTab = (typeof state !== 'undefined' && state && state.activeTab) ? state.activeTab : 'learn';
+        if (action === 'guided-path') {
+          const res = sec ? sec.openSecondaryScreen('guided-path', { fromTab, triggerEl: tile }) : null;
+          if (!res || !res.ok) {
+            document.getElementById('btnLearnModePath')?.click();
+            document.getElementById('learnGuidedPathContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-        });
+        } else if (action === 'skill-gym') {
+          const res = sec ? sec.openSecondaryScreen('skill-gym', { fromTab, triggerEl: tile }) : null;
+          if (!res || !res.ok) {
+            document.getElementById('btnLearnModeGym')?.click();
+            document.getElementById('learnSkillGymContainer')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else if (action === 'challenges') {
+          if (sec) sec.openSecondaryScreen('challenges', { fromTab, triggerEl: tile });
+        } else if (action === 'quick-test') {
+          const btn = document.getElementById('btnM3QuickPlacement') || document.getElementById('btnStartPlacementCheck');
+          if (btn) btn.click();
+        } else if (action === 'my-journey') {
+          const res = sec ? sec.openSecondaryScreen('my-journey', { fromTab, triggerEl: tile }) : null;
+          if (!res || !res.ok) {
+            const det = document.getElementById('learnYourProgressDisclosure');
+            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }
+        } else if (action === 'achievements') {
+          const res = sec ? sec.openSecondaryScreen('achievements', { fromTab, triggerEl: tile }) : null;
+          if (!res || !res.ok) {
+            const det = document.getElementById('learnAchievementsDisclosure');
+            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }
+        } else if (action === 'next-level') {
+          const res = sec ? sec.openSecondaryScreen('level-readiness', { fromTab, triggerEl: tile }) : null;
+          if (!res || !res.ok) {
+            const det = document.getElementById('learnPlacementDisclosure') || document.getElementById('learnProgressDetailsDisclosure');
+            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          }
+        }
       });
 
       // ---- B. Songs Page: All Songs / Favourites / Recent + Language Cards + Independent Heart/Play ----
@@ -25633,6 +25936,9 @@
         const sgRet = (window.QCoach && window.QCoach.secondaryScreens && typeof window.QCoach.secondaryScreens.consumeLastSkillGymReturn === 'function')
           ? window.QCoach.secondaryScreens.consumeLastSkillGymReturn(activeInst)
           : null;
+        const gpRet = (window.QCoach && window.QCoach.secondaryScreens && typeof window.QCoach.secondaryScreens.consumeLastGuidedPathReturn === 'function')
+          ? window.QCoach.secondaryScreens.consumeLastGuidedPathReturn(activeInst)
+          : null;
         const backBtn = document.getElementById('btnStageShellBack');
         if (backBtn && !backBtn.disabled) {
           backBtn.click();
@@ -25641,6 +25947,8 @@
         }
         if (sgRet && sgRet.categoryKey && window.QCoach && window.QCoach.secondaryScreens) {
           window.QCoach.secondaryScreens.openSecondaryScreen('skill-gym', { fromTab: 'learn', initialCategory: sgRet.categoryKey });
+        } else if (gpRet && window.QCoach && window.QCoach.secondaryScreens) {
+          window.QCoach.secondaryScreens.openSecondaryScreen('guided-path', { fromTab: 'learn' });
         }
       });
       document.getElementById('btnStageArtistOverflow')?.addEventListener('click', () => {

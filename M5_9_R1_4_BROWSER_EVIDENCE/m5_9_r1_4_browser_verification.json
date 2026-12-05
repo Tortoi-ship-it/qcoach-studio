@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-05T07:09:33.313925+00:00",
+  "milestone": "M5.9 R1.4",
+  "checks": {
+    "mobile_360x800_cta": {
+      "ctaBottom": 377,
+      "navTop": 728
+    }
+  },
+  "screenshots": [
+    "learn_desktop_1440x900_bright.png",
+    "challenges_index_1440x900_bright.png",
+    "challenges_result_1440x900_bright.png",
+    "challenges_index_1024x768_dark.png",
+    "challenges_index_390x844_light.png",
+    "learn_mobile_360x800_dark.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

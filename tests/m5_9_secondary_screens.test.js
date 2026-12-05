@@ -74,7 +74,7 @@ function createFakeElement(id) {
 test('M5.9-01: Primary navigation remains strictly 4 tabs (learn, stage, songbook, tuner) and never includes secondary screens', () => {
   assert.deepStrictEqual(Array.from(navigation.VALID_TABS), ['learn', 'stage', 'songbook', 'tuner']);
   assert.deepStrictEqual(Object.keys(navigation.TAB_VIEW_IDS), ['learn', 'stage', 'songbook', 'tuner']);
-  assert.strictEqual(secondaryScreens.SECONDARY_SCREEN_IDS.length, 10);
+  assert.strictEqual(secondaryScreens.SECONDARY_SCREEN_IDS.length, 11);
   for (const sid of secondaryScreens.SECONDARY_SCREEN_IDS) {
     assert.strictEqual(navigation.VALID_TABS.includes(sid), false, `Secondary screen ${sid} must not be in VALID_TABS`);
   }
@@ -320,7 +320,7 @@ test('M5.9-10: Settings, Coach Preferences, Service Worker M5.9 cache hygiene, a
   assert(html.includes('id="btnLearnOpenMyProgress"'));
   assert(html.includes('id="btnLearnOpenReadiness"'));
   assert(html.includes('<script src="./src/core/secondary-screens.js"></script>'));
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-3-1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-3-1';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2';"));
   assert(swSource.includes("'./src/core/secondary-screens.js'"));
 });

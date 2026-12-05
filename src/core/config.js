@@ -31,7 +31,7 @@
     focusedUxRevision: 'R1.3',
     focusedUxVersion: '7.5.5-m5.5.4-r1.3',
     visualFidelityTaskId: 'QCOACH-VISUAL-FIDELITY-V1',
-    serviceWorkerCacheName: 'qcoach-studio-v7-5-5-m5-9-r1-3-1',
+    serviceWorkerCacheName: 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2',
     arrangementVersion: 44,
     defaultInstrument: 'ukulele',
     supportedInstruments: Object.freeze([
