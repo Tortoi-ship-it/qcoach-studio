@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-8-r1';
+const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,12 @@ const CORE_ASSETS = [
   './assets/illustrations/bass.svg',
   './assets/illustrations/harmonica.svg',
   './assets/illustrations/harmonium.svg',
+  './assets/instruments/ukulele.png',
+  './assets/instruments/guitar.png',
+  './assets/instruments/piano.png',
+  './assets/instruments/bass.png',
+  './assets/instruments/harmonica.png',
+  './assets/instruments/harmonium.png',
   './assets/artwork/artwork-manifest.json',
   './assets/artwork/cat_marathi.webp',
   './assets/artwork/cat_marathi.png',
@@ -484,6 +490,7 @@ const CORE_ASSETS = [
   './src/coach/interactive-coach-ui.js',
   './src/coach/longitudinal-engine.js',
   './src/core/visual-fidelity.js',
+  './src/core/secondary-screens.js',
   './src/core/supabase-auth.js',
   './src/core/practice-session.js',
   './src/core/content-loader.js',

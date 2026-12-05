@@ -1,0 +1,178 @@
+{
+  "generatedAt": "2026-12-05T04:39:43.225758+00:00",
+  "milestone": "M5.9 R1.2",
+  "viewports": {
+    "390x844_bright": {
+      "theme": "bright",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 772,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "390x844_dark": {
+      "theme": "dark",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 772,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "390x844_light": {
+      "theme": "light",
+      "viewport": {
+        "w": 390,
+        "h": 844
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 772,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "360x800_bright": {
+      "theme": "bright",
+      "viewport": {
+        "w": 360,
+        "h": 800
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 728,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "360x800_dark": {
+      "theme": "dark",
+      "viewport": {
+        "w": 360,
+        "h": 800
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 728,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "360x800_light": {
+      "theme": "light",
+      "viewport": {
+        "w": 360,
+        "h": 800
+      },
+      "heroTop": 69,
+      "heroBottom": 443,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 333,
+      "ctaBottom": 377,
+      "navTop": 728,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "360x800_dark_piano": {
+      "theme": "dark",
+      "viewport": {
+        "w": 360,
+        "h": 800
+      },
+      "heroTop": 69,
+      "heroBottom": 471,
+      "coachTop": 82,
+      "promptTop": 124,
+      "artTop": 89,
+      "artBottom": 163,
+      "artWidth": 74,
+      "artHeight": 74,
+      "ctaTop": 361,
+      "ctaBottom": 405,
+      "navTop": 728,
+      "imgLoaded": true,
+      "overflowX": false
+    },
+    "1440x900_bright_desktop": {
+      "theme": "bright",
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "heroTop": 83,
+      "heroBottom": 456,
+      "coachTop": 103,
+      "promptTop": 150,
+      "artTop": 172,
+      "artBottom": 368,
+      "artWidth": 196,
+      "artHeight": 196,
+      "ctaTop": 377,
+      "ctaBottom": 421,
+      "navTop": 6,
+      "imgLoaded": true,
+      "overflowX": false
+    }
+  },
+  "screenshots": [
+    "learn_mobile_390x844_bright.png",
+    "learn_mobile_390x844_dark.png",
+    "learn_mobile_390x844_light.png",
+    "learn_mobile_360x800_bright.png",
+    "learn_mobile_360x800_dark.png",
+    "learn_mobile_360x800_light.png",
+    "learn_mobile_360x800_dark_piano.png",
+    "learn_desktop_1440x900_bright_unchanged.png"
+  ],
+  "consoleErrors": [],
+  "exceptions": []
+}

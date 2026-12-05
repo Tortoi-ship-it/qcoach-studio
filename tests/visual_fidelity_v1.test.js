@@ -121,7 +121,7 @@ test('VF-010/VF-011/VF-012/VF-013: All six local instrument SVGs exist, are prec
   assert(swSource.includes('./src/core/visual-fidelity.js'), 'sw.js must precache visual-fidelity.js');
 
   // Learn DOM composition elements
-  assert(html.includes('Ready to make some music?'), 'Learn greeting heading present');
+  assert(html.includes('What shall we do today?'), 'Coach-first Learn prompt heading present');
   assert(html.includes('id="learnHeroInstrumentArt"'), 'Learn hero instrument illustration image present');
   assert(html.includes('id="learnArtistProgressCard"'), 'Learn artist progress card present');
   assert(html.includes('id="learnShortcutGrid"'), 'Learn 6-tile shortcut grid present');
@@ -285,6 +285,6 @@ test('VF-040/VF-041: Tuner dropdown lists only Guitar, Bass, Ukulele with local 
 test('VF-060: Visual Fidelity V1 task ID and SW cache metadata are aligned without inventing a milestone number', () => {
   assert.strictEqual(config.APP_META.visualFidelityTaskId, 'QCOACH-VISUAL-FIDELITY-V1');
   assert.strictEqual(config.APP_META.displayVersion, '7.5.5');
-  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-8-r1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-8-r1';"));
+  assert.strictEqual(config.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-9-r1-2');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
 });

@@ -25,37 +25,43 @@
       id: 'ukulele',
       label: 'Ukulele',
       src: './assets/illustrations/ukulele.svg',
-      alt: 'Warm sketch illustration of a Ukulele'
+      heroArt: './assets/instruments/ukulele.png',
+      alt: 'Concert Ukulele'
     }),
     guitar: Object.freeze({
       id: 'guitar',
       label: 'Guitar',
       src: './assets/illustrations/guitar.svg',
-      alt: 'Warm sketch illustration of a Guitar'
+      heroArt: './assets/instruments/guitar.png',
+      alt: 'Acoustic Guitar'
     }),
     piano: Object.freeze({
       id: 'piano',
       label: 'Piano',
       src: './assets/illustrations/piano.svg',
-      alt: 'Warm sketch illustration of a Piano'
+      heroArt: './assets/instruments/piano.png',
+      alt: 'Upright Piano'
     }),
     bass: Object.freeze({
       id: 'bass',
       label: 'Bass',
       src: './assets/illustrations/bass.svg',
-      alt: 'Warm sketch illustration of a Bass Guitar'
+      heroArt: './assets/instruments/bass.png',
+      alt: '4-String Bass Guitar'
     }),
     harmonica: Object.freeze({
       id: 'harmonica',
       label: 'Harmonica',
       src: './assets/illustrations/harmonica.svg',
-      alt: 'Warm sketch illustration of a 10-hole Harmonica'
+      heroArt: './assets/instruments/harmonica.png',
+      alt: '10-Hole Diatonic Harmonica'
     }),
     harmonium: Object.freeze({
       id: 'harmonium',
       label: 'Harmonium',
       src: './assets/illustrations/harmonium.svg',
-      alt: 'Warm sketch illustration of a Harmonium'
+      heroArt: './assets/instruments/harmonium.png',
+      alt: 'Worship Harmonium'
     })
   });
 

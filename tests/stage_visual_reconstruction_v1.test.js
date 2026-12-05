@@ -23,26 +23,26 @@ const uiComp = require(path.join(ROOT, 'src/core/ui-components.js'));
 const appearance = uiComp.appearance || uiComp;
 const config = require(path.join(ROOT, 'src/core/config.js'));
 
-test('SVR-01: Appearance labels map Dark/Medium/Light/System cleanly while preserving persisted keys and System->Dark|Light only', () => {
+test('SVR-01: Appearance labels map System/Light/Dark/Bright cleanly (no Medium) and System follows OS (light->Light, dark->Dark)', () => {
   assert.deepStrictEqual(Array.from(appearance.PREFERENCES), ['system', 'light', 'dark', 'bright']);
   assert.strictEqual(appearance.PREFERENCE_LABELS.dark, 'Dark');
-  assert.strictEqual(appearance.PREFERENCE_LABELS.light, 'Medium');
-  assert.strictEqual(appearance.PREFERENCE_LABELS.bright, 'Light');
+  assert.strictEqual(appearance.PREFERENCE_LABELS.light, 'Light');
+  assert.strictEqual(appearance.PREFERENCE_LABELS.bright, 'Bright');
   assert.strictEqual(appearance.PREFERENCE_LABELS.system, 'System');
 
   assert.strictEqual(appearance.THEME_LABELS.dark, 'Dark');
-  assert.strictEqual(appearance.THEME_LABELS.light, 'Medium');
-  assert.strictEqual(appearance.THEME_LABELS.bright, 'Light');
+  assert.strictEqual(appearance.THEME_LABELS.light, 'Light');
+  assert.strictEqual(appearance.THEME_LABELS.bright, 'Bright');
 
-  // System must resolve strictly to dark or bright (Light), NEVER light (Medium)
+  // System follows OS: OS dark => Dark ('dark'), OS light => Light ('light')
   assert.strictEqual(appearance.detectSystemTheme({ systemPrefersDark: true }), 'dark');
-  assert.strictEqual(appearance.detectSystemTheme({ systemPrefersDark: false }), 'bright');
-  assert.strictEqual(appearance.resolveTheme('system', { systemPrefersDark: false }), 'bright');
+  assert.strictEqual(appearance.detectSystemTheme({ systemPrefersDark: false }), 'light');
+  assert.strictEqual(appearance.resolveTheme('system', { systemPrefersDark: false }), 'light');
   assert.strictEqual(appearance.resolveTheme('system', { systemPrefersDark: true }), 'dark');
-  assert.strictEqual(appearance.formatPreferenceReadout('system', 'bright'), 'System \u2014 Light');
+  assert.strictEqual(appearance.formatPreferenceReadout('system', 'light'), 'System \u2014 Light');
   assert.strictEqual(appearance.formatPreferenceReadout('system', 'dark'), 'System \u2014 Dark');
-  assert.strictEqual(appearance.formatPreferenceReadout('light', 'light'), 'Medium');
-  assert.strictEqual(appearance.formatPreferenceReadout('bright', 'bright'), 'Light');
+  assert.strictEqual(appearance.formatPreferenceReadout('light', 'light'), 'Light');
+  assert.strictEqual(appearance.formatPreferenceReadout('bright', 'bright'), 'Bright');
 
   // Persisted keys remain readable for existing guests & accounts
   assert.strictEqual(appearance.normalizeThemePreference('light'), 'light');
@@ -50,14 +50,15 @@ test('SVR-01: Appearance labels map Dark/Medium/Light/System cleanly while prese
   assert.strictEqual(appearance.normalizeThemePreference('dark'), 'dark');
   assert.strictEqual(appearance.normalizeThemePreference('system'), 'system');
 
-  // Settings radio group displays Dark, Medium, Light, System on preserved data-theme-pref keys
+  // Settings radio group displays System, Light, Dark, Bright (no Medium)
   const radioBlockMatch = html.match(/<div id="appearanceThemeRadioGroup"[\s\S]*?<\/div>/);
   assert(radioBlockMatch, 'Missing #appearanceThemeRadioGroup');
   const radioBlock = radioBlockMatch[0];
-  assert(radioBlock.includes('data-theme-pref="dark"') && radioBlock.includes('<span>Dark</span>'));
-  assert(radioBlock.includes('data-theme-pref="light"') && radioBlock.includes('<span>Medium</span>'));
-  assert(radioBlock.includes('data-theme-pref="bright"') && radioBlock.includes('<span>Light</span>'));
   assert(radioBlock.includes('data-theme-pref="system"') && radioBlock.includes('<span>System</span>'));
+  assert(radioBlock.includes('data-theme-pref="light"') && radioBlock.includes('<span>Light</span>'));
+  assert(radioBlock.includes('data-theme-pref="dark"') && radioBlock.includes('<span>Dark</span>'));
+  assert(radioBlock.includes('data-theme-pref="bright"') && radioBlock.includes('<span>Bright</span>'));
+  assert(!radioBlock.includes('<span>Medium</span>'));
 });
 
 test('SVR-02: Stage DOM follows artist screen anatomy with single canonical title/bar and consolidated lyrics+contour card', () => {

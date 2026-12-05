@@ -171,9 +171,9 @@ test('T-01/T-02: Canonical preference enum (system/light/dark/bright), invalid f
   const ctrl = appearance.createAppearanceController({ storage, document: doc, matchMedia: mm.matchMedia, attachWindowOnline: false });
   const snap = ctrl.init();
   assert.strictEqual(snap.preference, 'system');
-  assert.strictEqual(snap.resolvedTheme, 'bright');
+  assert.strictEqual(snap.resolvedTheme, 'light');
   assert.strictEqual(snap.readout, 'System \u2014 Light');
-  assert.strictEqual(doc.attrs['data-theme'], 'bright');
+  assert.strictEqual(doc.attrs['data-theme'], 'light');
   assert.strictEqual(doc.attrs['data-theme-pref'], 'system');
   ctrl.dispose();
 });
@@ -186,7 +186,7 @@ test('T-03/T-04: System follows OS light/dark changes live; explicit Light/Dark/
   const ctrl = appearance.createAppearanceController({ storage, document: doc, matchMedia: mm.matchMedia, attachWindowOnline: false });
   ctrl.init();
 
-  assert.strictEqual(doc.attrs['data-theme'], 'bright');
+  assert.strictEqual(doc.attrs['data-theme'], 'light');
   mm.setPrefersDark(true);
   assert.strictEqual(ctrl.getState().resolvedTheme, 'dark');
   assert.strictEqual(doc.attrs['data-theme'], 'dark');
@@ -194,7 +194,7 @@ test('T-03/T-04: System follows OS light/dark changes live; explicit Light/Dark/
   assert.strictEqual(ctrl.getState().readout, 'System \u2014 Dark');
 
   mm.setPrefersDark(false);
-  assert.strictEqual(ctrl.getState().resolvedTheme, 'bright');
+  assert.strictEqual(ctrl.getState().resolvedTheme, 'light');
   assert.strictEqual(doc.classes.has('dark'), false);
 
   for (const explicit of ['light', 'dark', 'bright']) {
@@ -294,7 +294,7 @@ test('T-08/T-10/T-12: Signed-in round-trip uses user_metadata, preserves unrelat
   // Sign in as fresh Account A (no remote theme yet) -> MUST default to System, NEVER inherit guest 'bright'
   await ctrl.handleAuthIdentityChange(sb.getUserRecord('user-a'), { supabaseClient: sb.client });
   assert.strictEqual(ctrl.getState().preference, 'system');
-  assert.strictEqual(doc.attrs['data-theme'], 'bright');
+  assert.strictEqual(doc.attrs['data-theme'], 'light');
 
   // Account A selects Dark -> writes to user_metadata while preserving unrelated keys
   const writeRes = await ctrl.setPreference('dark');
@@ -551,7 +551,7 @@ test('Zero-Flash Head Bootstrap executes synchronously for guest, legacy migrati
     qcoach_cached_cloud_user_v1: JSON.stringify({ id: 'u-99' })
   }, false);
   assert.strictEqual(r3.attrs['data-theme-pref'], 'system');
-  assert.strictEqual(r3.attrs['data-theme'], 'bright');
+  assert.strictEqual(r3.attrs['data-theme'], 'light');
 
   // Cached signed-in user WITH UID-scoped cache -> applies UID cache immediately
   const r4 = runHead({

@@ -1,0 +1,1629 @@
+/**
+ * QCoach Studio — M5.9 Secondary & Onboarding Screens Controller & Renderers
+ *
+ * Implements the eight bounded M5.9 secondary/onboarding screens as a faithful,
+ * data-truthful presentation layer over existing authoritative engines:
+ *   1. welcome               — Welcome / Onboarding (first-run guest-first entry)
+ *   2. instrument-selection  — Instrument Selection (6 QCoach instruments only, local SVGs)
+ *   3. my-journey            — My Journey (Grade 1–8 curriculum & prerequisite truth)
+ *   4. level-readiness       — Level Readiness / Next Level Readiness (authoritative readiness ring & checklist)
+ *   5. my-progress           — My Progress (Overview/Skills/Practice/Tests, real metrics & chronological trend)
+ *   6. achievements          — Achievements (catalogue, real counts, family filters, honest trust/sync badges)
+ *   7. settings              — Settings (recomposed existing Settings drawer behind three-dot menu)
+ *   8. coach-preferences     — Coach Preferences (dedicated surface inside Settings, account/guest isolated)
+ *
+ * Non-negotiable guardrails:
+ * - Four primary destinations only (Learn, Songs, Stage, Tuner). Never modifies VALID_TABS or TAB_VIEW_IDS.
+ * - Zero new localStorage keys, zero derived metric caches, zero DB/schema/RLS/RPC changes.
+ * - Zero fabricated metrics, readiness percentages, achievements, milestones, or chart points.
+ * - Preserves originating primary tab, return context, focus restoration, and Stage playback/audio lifecycle.
+ * - Marks background views inert & aria-hidden while a secondary screen is active; never exposes Stage controls.
+ */
+(function (root) {
+  'use strict';
+
+  const QCoach = (root.QCoach = root.QCoach || {});
+
+  const SECONDARY_SCREEN_IDS = Object.freeze([
+    'welcome',
+    'instrument-selection',
+    'my-journey',
+    'level-readiness',
+    'my-progress',
+    'achievements',
+    'settings',
+    'coach-preferences'
+  ]);
+
+  const SUPPORTED_INSTRUMENTS = Object.freeze([
+    Object.freeze({ id: 'ukulele', name: 'Ukulele', fullName: 'Concert Ukulele', subtitle: '4-String · G-C-E-A', svg: './assets/illustrations/ukulele.svg', artwork: './assets/instruments/ukulele.png' }),
+    Object.freeze({ id: 'guitar', name: 'Guitar', fullName: 'Acoustic Guitar', subtitle: '6-String · Capo & TAB', svg: './assets/illustrations/guitar.svg', artwork: './assets/instruments/guitar.png' }),
+    Object.freeze({ id: 'piano', name: 'Piano', fullName: 'Worship Piano', subtitle: '2-Octave Keys · LH+RH', svg: './assets/illustrations/piano.svg', artwork: './assets/instruments/piano.png' }),
+    Object.freeze({ id: 'bass', name: 'Bass', fullName: '4-String Bass', subtitle: 'E-A-D-G · Root & 5th', svg: './assets/illustrations/bass.svg', artwork: './assets/instruments/bass.png' }),
+    Object.freeze({ id: 'harmonica', name: 'Harmonica', fullName: 'Diatonic Harmonica', subtitle: '10-Hole Blow/Draw · C', svg: './assets/illustrations/harmonica.svg', artwork: './assets/instruments/harmonica.png' }),
+    Object.freeze({ id: 'harmonium', name: 'Harmonium', fullName: 'Worship Harmonium', subtitle: 'Keys + Sargam · Bellows', svg: './assets/illustrations/harmonium.svg', artwork: './assets/instruments/harmonium.png' })
+  ]);
+
+  const ACHIEVEMENT_FAMILY_FILTERS = Object.freeze([
+    Object.freeze({ id: 'all', label: 'All', families: null }),
+    Object.freeze({ id: 'learning', label: 'Learning', families: Object.freeze(['musical_milestone']) }),
+    Object.freeze({ id: 'practice', label: 'Practice', families: Object.freeze(['practice_consistency']) }),
+    Object.freeze({ id: 'improvement', label: 'Improvement', families: Object.freeze(['improvement']) }),
+    Object.freeze({ id: 'personal_best', label: 'Personal Bests', families: Object.freeze(['personal_best']) })
+  ]);
+
+  const PROGRESS_TABS = Object.freeze([
+    Object.freeze({ id: 'overview', label: 'Overview' }),
+    Object.freeze({ id: 'skills', label: 'Skills' }),
+    Object.freeze({ id: 'practice', label: 'Practice' }),
+    Object.freeze({ id: 'tests', label: 'Tests' })
+  ]);
+
+  const SCREEN_TRACEABILITY = Object.freeze({
+    welcome: Object.freeze({
+      screenId: 'welcome',
+      title: 'Welcome',
+      entryPoint: 'Genuine first-run onboarding (QCoach.onboarding.shouldShowOnboarding)',
+      dataOwner: 'QCoach.onboarding',
+      storageScope: 'Existing onboarding keys (guest-local / account-scoped)',
+      classification: 'A'
+    }),
+    'instrument-selection': Object.freeze({
+      screenId: 'instrument-selection',
+      title: 'Choose your instrument',
+      entryPoint: 'First-run Get Started CTA & Settings -> My Learning Setup',
+      dataOwner: 'QCoach.onboarding + QCoach.storage + QCoach.instruments',
+      storageScope: 'qcoach_guest_active_instrument_v1 (guest) / qcoach_acct_<uid>_active_instrument_v1 (account)',
+      classification: 'A'
+    }),
+    'my-journey': Object.freeze({
+      screenId: 'my-journey',
+      title: 'My Journey',
+      entryPoint: 'Learn -> My Journey shortcut tile & Your Progress disclosure',
+      dataOwner: 'QCOACH_GRADE_SPECS + QCoach.dashboard + proficiency_v6 + drill_scorecards_v2',
+      storageScope: 'Account- and instrument-scoped',
+      classification: 'A'
+    }),
+    'level-readiness': Object.freeze({
+      screenId: 'level-readiness',
+      title: 'Next Level Readiness',
+      entryPoint: 'Learn -> Next Level Readiness shortcut tile & readiness bar card',
+      dataOwner: 'getLearnStats() (authoritative readinessPct, pillars, gradeSpec, cleanRuns) + QCoach.dashboard.computeNextRecommendedAction',
+      storageScope: 'Account- and instrument-scoped',
+      classification: 'A'
+    }),
+    'my-progress': Object.freeze({
+      screenId: 'my-progress',
+      title: 'My Progress',
+      entryPoint: 'Learn -> Your Progress card (View All) & Your Progress disclosure',
+      dataOwner: 'QCoach.dashboard + song_progress_v1 + QCoach.achievementEngine + QCoach.assessmentStore + QCoach.coach.longitudinalEngine',
+      storageScope: 'Account- and instrument-scoped',
+      classification: 'A/C (chronological trend requires >=2 real timestamped attempts; honest empty state otherwise)'
+    }),
+    achievements: Object.freeze({
+      screenId: 'achievements',
+      title: 'Achievements',
+      entryPoint: 'Learn -> Achievements & Milestones shortcut tile & disclosure View Details',
+      dataOwner: 'QCoach.achievementCatalogue + QCoach.achievementEngine + QCoach.achievementStore + QCoach.achievementUi',
+      storageScope: 'qcoach_m5_guest_* (guest) / qcoach_m5_acct_<uid>_* (account)',
+      classification: 'A'
+    }),
+    settings: Object.freeze({
+      screenId: 'settings',
+      title: 'Settings',
+      entryPoint: 'Shared top header three-dot menu (#btnOpenSettingsDrawer)',
+      dataOwner: 'Existing Settings drawer controls, QCoach.config.APP_META, QCoach.onboarding, QCoach.coachSpeech',
+      storageScope: 'Existing preference keys (no new keys)',
+      classification: 'B'
+    }),
+    'coach-preferences': Object.freeze({
+      screenId: 'coach-preferences',
+      title: 'Coach Preferences',
+      entryPoint: 'Settings -> Coach Preferences section',
+      dataOwner: 'QCoach.coachSpeech (getModality / setModality / speechEngine)',
+      storageScope: 'qcoach_coach_modality_v1 (guest) / qcoach_coach_modality_v1:user:<uid> (account)',
+      classification: 'B'
+    })
+  });
+
+  // Active controller state (in-memory only — zero localStorage persistence)
+  const controllerState = {
+    activeScreenId: null,
+    fromTab: 'learn',
+    returnContext: null,
+    triggerEl: null,
+    selectedInstrumentDraft: 'ukulele',
+    activeProgressTab: 'overview',
+    activeAchievementFilter: 'all',
+    backgroundSnapshots: [],
+    historyPushed: false,
+    keyHandler: null,
+    popstateHandler: null
+  };
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isValidScreenId(screenId) {
+    return typeof screenId === 'string' && SECONDARY_SCREEN_IDS.includes(screenId.trim().toLowerCase());
+  }
+
+  function getScreenTraceability() {
+    return SCREEN_TRACEABILITY;
+  }
+
+  function getActiveSecondaryScreen() {
+    if (!controllerState.activeScreenId) return null;
+    return {
+      screenId: controllerState.activeScreenId,
+      fromTab: controllerState.fromTab,
+      returnContext: controllerState.returnContext
+    };
+  }
+
+  // =========================================================================
+  // PURE VIEW-MODEL BUILDERS (100% READ-ONLY OVER AUTHORITATIVE SOURCES)
+  // =========================================================================
+
+  function buildWelcomeViewModel(ctx) {
+    const c = ctx || {};
+    const isSignedIn = Boolean(c.user && c.user.id);
+    const shouldShowFirstRun = typeof c.shouldShowOnboarding === 'boolean'
+      ? c.shouldShowOnboarding
+      : Boolean(QCoach.onboarding && typeof QCoach.onboarding.shouldShowOnboarding === 'function'
+        ? QCoach.onboarding.shouldShowOnboarding({
+            user: c.user || null,
+            storage: c.storage,
+            cloudLearningState: c.cloudLearningState || null,
+            cloudHasScorecards: Boolean(c.cloudHasScorecards)
+          })
+        : false);
+
+    return {
+      screenId: 'welcome',
+      brandTitle: (QCoach.config && QCoach.config.APP_META && QCoach.config.APP_META.displayName) || 'QCoach',
+      headline: 'Your Personal Music Learning Companion',
+      heroIllustration: './assets/illustrations/guitar.svg',
+      benefits: [
+        { id: 'step-by-step', icon: 'cap', text: 'Step-by-step learning' },
+        { id: 'songs', icon: 'note', text: 'Practise and play songs' },
+        { id: 'progress', icon: 'chart', text: 'Track your progress' },
+        { id: 'coach', icon: 'coach', text: 'Guidance from your Coach' }
+      ],
+      primaryCtaLabel: 'Get Started',
+      skipCtaLabel: isSignedIn ? 'Skip for Now' : 'Continue as Guest (Skip)',
+      showSignInLink: !isSignedIn,
+      isSignedIn,
+      shouldShowFirstRun
+    };
+  }
+
+  function buildInstrumentSelectionViewModel(ctx) {
+    const c = ctx || {};
+    const activeInst = (typeof c.activeInstrumentId === 'string' && c.activeInstrumentId.trim())
+      ? c.activeInstrumentId.trim().toLowerCase()
+      : 'ukulele';
+    const validIds = SUPPORTED_INSTRUMENTS.map((i) => i.id);
+    const selectedId = validIds.includes(activeInst) ? activeInst : 'ukulele';
+    const isSignedIn = Boolean(c.user && c.user.id);
+    return {
+      screenId: 'instrument-selection',
+      brandTitle: (QCoach.config && QCoach.config.APP_META && QCoach.config.APP_META.displayName) || 'QCoach',
+      heading: 'Choose your instrument',
+      subtitle: 'Pick the instrument you want to learn or practise.',
+      instruments: SUPPORTED_INSTRUMENTS.map((inst) => ({
+        ...inst,
+        selected: inst.id === selectedId
+      })),
+      selectedInstrumentId: selectedId,
+      continueCtaLabel: 'Continue',
+      isSignedIn,
+      scopeNote: isSignedIn
+        ? 'Saved to your account. You can change instruments anytime in Settings → My Learning Setup.'
+        : 'Saved on this device in guest mode. No account required to start learning.'
+    };
+  }
+
+  function hasCanonicalGradeSpecs(specs) {
+    if (!specs || typeof specs !== 'object') return false;
+    for (let g = 1; g <= 8; g++) {
+      const entry = specs[g] || specs[String(g)];
+      if (!entry || typeof entry !== 'object' || typeof entry.label !== 'string' || !entry.label.trim()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function buildMyJourneyViewModel(ctx) {
+    const c = ctx || {};
+    const gradeSpecs = (c.gradeSpecs && typeof c.gradeSpecs === 'object')
+      ? c.gradeSpecs
+      : ((typeof root.QCOACH_GRADE_SPECS !== 'undefined' && root.QCOACH_GRADE_SPECS && typeof root.QCOACH_GRADE_SPECS === 'object')
+        ? root.QCOACH_GRADE_SPECS
+        : null);
+
+    if (!hasCanonicalGradeSpecs(gradeSpecs)) {
+      return {
+        screenId: 'my-journey',
+        title: 'My Journey',
+        instrumentId: c.instrumentId || 'ukulele',
+        instrumentLabel: c.instrumentLabel || 'Ukulele',
+        hasCanonicalCurriculum: false,
+        unavailableReason: 'Canonical Grade 1–8 curriculum data is unavailable for this session. Reload QCoach or switch to an active instrument syllabus to view your grade journey.',
+        verifiedGrade: null,
+        currentMilestone: null,
+        milestones: [],
+        totalLessons: 0,
+        doneLessons: 0,
+        hasSyllabusUnits: false
+      };
+    }
+
+    const stats = c.learnStats || {};
+    const verifiedGrade = Math.max(1, Math.min(8, Number(stats.verifiedGrade) || 1));
+    const gradeAttainments = (stats.gradeAttainments && typeof stats.gradeAttainments === 'object')
+      ? stats.gradeAttainments
+      : {};
+    const syllabus = c.syllabus || null;
+    const scorecards = (c.scorecards && typeof c.scorecards === 'object') ? c.scorecards : {};
+    const dash = QCoach.dashboard || null;
+
+    const guidedUnits = (syllabus && Array.isArray(syllabus.guidedUnits))
+      ? [...syllabus.guidedUnits].sort((a, b) => (Number(a.unit) || 0) - (Number(b.unit) || 0))
+      : [];
+
+    const milestones = [];
+    for (let g = 1; g <= 8; g++) {
+      const spec = gradeSpecs[g] || gradeSpecs[String(g)];
+      const parts = String(spec.label || `Grade ${g}`).split('·').map((s) => s.trim());
+      const gradeLabel = parts[0] || `Grade ${g}`;
+      const rankTitle = parts[1] || '';
+      const unitObj = guidedUnits.find((u) => Number(u.unit) === g) || null;
+      const lessonIds = (unitObj && Array.isArray(unitObj.lessonIds)) ? unitObj.lessonIds : [];
+      let passedLessons = 0;
+      for (const lid of lessonIds) {
+        if (dash && typeof dash.isDrillPassed === 'function') {
+          if (dash.isDrillPassed(lid, scorecards)) passedLessons += 1;
+        } else if (scorecards[lid] && scorecards[lid].passed === true) {
+          passedLessons += 1;
+        }
+      }
+      const unitCompleted = unitObj && dash && typeof dash.isUnitCompleted === 'function'
+        ? dash.isUnitCompleted(unitObj, syllabus, scorecards, verifiedGrade)
+        : (g < verifiedGrade);
+
+      const isCompleted = g < verifiedGrade || Boolean(unitCompleted && g < verifiedGrade);
+      const isCurrent = g === verifiedGrade;
+      const status = isCompleted ? 'completed' : (isCurrent ? 'current' : 'locked');
+      const attainment = gradeAttainments[String(g)] || gradeAttainments[g] || null;
+
+      milestones.push({
+        grade: g,
+        gradeLabel,
+        rankTitle,
+        fullLabel: spec.label || `Grade ${g}`,
+        unitTitle: unitObj && unitObj.title ? unitObj.title : null,
+        lessonsDone: passedLessons,
+        lessonsTotal: lessonIds.length,
+        status,
+        attainment: typeof attainment === 'string' ? attainment : (attainment && attainment.band ? attainment.band : null),
+        prerequisiteSatisfied: g <= verifiedGrade
+      });
+    }
+
+    const totalLessons = milestones.reduce((acc, m) => acc + m.lessonsTotal, 0);
+    const doneLessons = milestones.reduce((acc, m) => acc + m.lessonsDone, 0);
+
+    return {
+      screenId: 'my-journey',
+      title: 'My Journey',
+      instrumentId: c.instrumentId || 'ukulele',
+      instrumentLabel: c.instrumentLabel || 'Ukulele',
+      hasCanonicalCurriculum: true,
+      unavailableReason: null,
+      verifiedGrade,
+      currentMilestone: milestones.find((m) => m.grade === verifiedGrade) || milestones[0],
+      milestones,
+      totalLessons,
+      doneLessons,
+      hasSyllabusUnits: guidedUnits.length > 0
+    };
+  }
+
+  function buildLevelReadinessViewModel(ctx) {
+    const c = ctx || {};
+    const stats = c.learnStats || null;
+    const nextAction = c.nextAction || null;
+
+    if (!stats || typeof stats !== 'object' || !stats.gradeSpec) {
+      return {
+        screenId: 'level-readiness',
+        title: 'Next Level Readiness',
+        hasAuthoritativeData: false,
+        readinessPct: null,
+        statusLabel: 'Unavailable',
+        targetExplanation: 'Complete a guided practice run to begin measuring your readiness for the next grade.',
+        checklist: [],
+        ctaLabel: (nextAction && nextAction.ctaLabel) || 'Continue Learning',
+        nextActionTitle: (nextAction && nextAction.title) || null
+      };
+    }
+
+    const verifiedGrade = Math.max(1, Math.min(8, Number(stats.verifiedGrade) || 1));
+    const rPct = Math.max(0, Math.min(100, Math.round(Number(stats.readinessPct) || 0)));
+    const spec = stats.gradeSpec;
+    const req = spec.req || { precision: 65, timing: 60, fluency: 60, reading: 0 };
+    const pillars = stats.pillars || { precision: 0, timing: 0, fluency: 0, reading: 0, samples: 0 };
+    const hasSamples = Number(pillars.samples) > 0;
+    const cleanRuns = Math.max(0, Number(stats.cleanRuns) || 0);
+    const minCleanRuns = Math.max(1, Number(spec.minCleanRuns) || 6);
+
+    const rawNextLabel = (stats.tier && stats.tier.nextLabel) ? String(stats.tier.nextLabel).trim() : '';
+    const formattedNextTarget = rawNextLabel
+      ? (/^Grade\s+\d/i.test(rawNextLabel) ? rawNextLabel : `Grade ${Math.min(8, verifiedGrade + 1)} · ${rawNextLabel}`)
+      : `Grade ${Math.min(8, verifiedGrade + 1)}`;
+    const targetExplanation = verifiedGrade >= 8
+      ? 'Grade 8 · Maestro — Building Distinction mastery'
+      : (hasSamples || cleanRuns > 0
+        ? `Working toward ${formattedNextTarget}`
+        : `Complete guided drills in Grade ${verifiedGrade} to measure readiness for ${formattedNextTarget}.`);
+
+    const checklist = [
+      {
+        id: 'coursework',
+        label: `Grade ${verifiedGrade} Coursework (${cleanRuns} / ${minCleanRuns} clean runs)`,
+        met: cleanRuns >= minCleanRuns,
+        currentValue: `${cleanRuns}/${minCleanRuns}`,
+        targetValue: `${minCleanRuns} clean runs`
+      },
+      {
+        id: 'precision',
+        label: `Precision (${hasSamples ? `${pillars.precision}%` : 'No data yet'} · Target ≥${req.precision}%)`,
+        met: hasSamples && Number(pillars.precision) >= Number(req.precision),
+        currentValue: hasSamples ? `${pillars.precision}%` : '—',
+        targetValue: `≥${req.precision}%`
+      },
+      {
+        id: 'timing',
+        label: `Timing (${hasSamples ? `${pillars.timing}%` : 'No data yet'} · Target ≥${req.timing}%)`,
+        met: hasSamples && Number(pillars.timing) >= Number(req.timing),
+        currentValue: hasSamples ? `${pillars.timing}%` : '—',
+        targetValue: `≥${req.timing}%`
+      },
+      {
+        id: 'fluency',
+        label: `Fluency (${hasSamples ? `${pillars.fluency}%` : 'No data yet'} · Target ≥${req.fluency}%)`,
+        met: hasSamples && Number(pillars.fluency) >= Number(req.fluency),
+        currentValue: hasSamples ? `${pillars.fluency}%` : '—',
+        targetValue: `≥${req.fluency}%`
+      }
+    ];
+
+    if (Number(req.reading) > 0) {
+      const readVal = Number(pillars.reading) || 0;
+      checklist.push({
+        id: 'reading',
+        label: `Sight-Reading (${readVal > 0 ? `${readVal}%` : 'No data yet'} · Target ≥${req.reading}%)`,
+        met: readVal >= Number(req.reading),
+        currentValue: readVal > 0 ? `${readVal}%` : '—',
+        targetValue: `≥${req.reading}%`
+      });
+    }
+
+    return {
+      screenId: 'level-readiness',
+      title: 'Next Level Readiness',
+      hasAuthoritativeData: true,
+      hasSamples: hasSamples || cleanRuns > 0,
+      verifiedGrade,
+      readinessPct: rPct,
+      statusLabel: (hasSamples || cleanRuns > 0) ? 'Ready' : 'Not started',
+      targetExplanation,
+      promotionBlocker: stats.promotionBlocker
+        ? (typeof stats.promotionBlocker === 'string'
+          ? stats.promotionBlocker
+          : (Array.isArray(stats.promotionBlocker.missing) && stats.promotionBlocker.missing.length
+            ? `To advance to ${stats.promotionBlocker.targetLabel || formattedNextTarget}: ${stats.promotionBlocker.missing.join(' · ')}`
+            : null))
+        : null,
+      checklist,
+      ctaLabel: (nextAction && nextAction.ctaLabel) || 'Continue Learning',
+      nextActionTitle: (nextAction && nextAction.title) || null
+    };
+  }
+
+  function buildMyProgressViewModel(ctx) {
+    const c = ctx || {};
+    const instrumentId = c.instrumentId || 'ukulele';
+    const progressSnap = c.progressSnapshot || { completedGuidedDrills: 0, totalGuidedDrills: 0 };
+    const doneLessons = Math.max(0, Number(progressSnap.completedGuidedDrills) || 0);
+    const totalLessons = Math.max(0, Number(progressSnap.totalGuidedDrills) || 0);
+    const overallPct = totalLessons > 0 ? Math.min(100, Math.round((doneLessons / totalLessons) * 100)) : 0;
+
+    const songProgressMap = (c.songProgressMap && typeof c.songProgressMap === 'object') ? c.songProgressMap : {};
+    const songsPlayedCount = Object.keys(songProgressMap).filter((k) => {
+      const entry = songProgressMap[k];
+      if (!entry) return false;
+      if (typeof entry === 'number') return entry > 0;
+      if (typeof entry === 'object') return Boolean(entry.plays > 0 || entry.bestScore > 0 || entry.completed || entry.lastPlayedAt);
+      return Boolean(entry);
+    }).length;
+
+    const m5Snapshot = c.achievementSnapshot || {};
+    const consistency = m5Snapshot.consistency || {};
+    const learnStats = c.learnStats || {};
+    const streakDays = Number.isFinite(Number(consistency.currentStreakDays))
+      ? Math.max(0, Number(consistency.currentStreakDays))
+      : Math.max(0, Number(learnStats.streak) || 0);
+
+    const assessments = Array.isArray(c.assessmentAttempts) ? c.assessmentAttempts : [];
+    const testsTakenCount = assessments.length;
+
+    // Chronological trend points: strictly derived from real timestamped assessment attempts
+    // or M5.8 longitudinal engine snapshot — NEVER fabricated.
+    const validDatedAttempts = assessments
+      .filter((a) => a && typeof a === 'object' && (a.completedAt || a.timestamp || a.createdAt))
+      .map((a) => {
+        const tsRaw = a.completedAt || a.timestamp || a.createdAt;
+        const ms = Date.parse(tsRaw);
+        const score = Number.isFinite(Number(a.overallScore))
+          ? Number(a.overallScore)
+          : (Number.isFinite(Number(a.scorePct)) ? Number(a.scorePct) : (Number.isFinite(Number(a.score)) ? Number(a.score) : null));
+        return {
+          ms,
+          iso: Number.isFinite(ms) ? new Date(ms).toISOString() : null,
+          dateLabel: Number.isFinite(ms) ? new Date(ms).toISOString().slice(5, 10) : '',
+          score: score !== null ? Math.max(0, Math.min(100, Math.round(score))) : null,
+          label: a.taskTitle || a.drillTitle || a.rubricId || 'Assessment',
+          mode: a.mode || 'guided',
+          confidence: a.confidenceLevel || a.confidence || null
+        };
+      })
+      .filter((p) => Number.isFinite(p.ms) && p.score !== null)
+      .sort((a, b) => a.ms - b.ms);
+
+    // Optional M5.8 longitudinal trend status (read-only)
+    let longitudinalStatus = null;
+    if (c.longitudinalSnapshot && typeof c.longitudinalSnapshot === 'object') {
+      longitudinalStatus = c.longitudinalSnapshot.overallStatus || c.longitudinalSnapshot.status || null;
+    }
+
+    const pillars = (learnStats && learnStats.pillars) || { precision: 0, timing: 0, fluency: 0, reading: 0, samples: 0 };
+
+    return {
+      screenId: 'my-progress',
+      title: 'My Progress',
+      instrumentId,
+      instrumentLabel: c.instrumentLabel || 'Ukulele',
+      scopeLabel: (c.user && c.user.id) ? 'Account · Instrument-scoped' : 'Guest (This device) · Instrument-scoped',
+      metrics: {
+        lessonsDone: doneLessons,
+        lessonsTotal: totalLessons,
+        lessonsText: totalLessons > 0 ? `${doneLessons} / ${totalLessons}` : '0 / 0',
+        songsPlayed: songsPlayedCount,
+        streakDays,
+        testsTaken: testsTakenCount,
+        overallPct
+      },
+      trend: {
+        points: validDatedAttempts.slice(-10),
+        hasEnoughPoints: validDatedAttempts.length >= 2,
+        unit: 'Score (%)',
+        timeBasis: 'Chronological assessment attempts (UTC date)',
+        longitudinalStatus
+      },
+      skills: {
+        hasSamples: Number(pillars.samples) > 0,
+        samples: Number(pillars.samples) || 0,
+        precision: Number(pillars.precision) || 0,
+        timing: Number(pillars.timing) || 0,
+        fluency: Number(pillars.fluency) || 0,
+        reading: Number(pillars.reading) || 0,
+        verifiedGrade: Number(learnStats.verifiedGrade) || 1,
+        tierLabel: (learnStats.tier && learnStats.tier.label) || 'Grade 1 · Novice'
+      },
+      practice: {
+        currentStreakDays: streakDays,
+        bestStreakDays: consistency.bestStreakDays != null ? Number(consistency.bestStreakDays) : null,
+        qualifyingDaysLast7: Number(consistency.qualifyingDaysLast7) || 0,
+        qualifyingDaysLast30: Number(consistency.qualifyingDaysLast30) || 0,
+        totalQualifyingDays: Number(consistency.totalQualifyingDays) || 0,
+        effortPoints: Number(learnStats.effortPoints) || 0,
+        dailyRuns: Math.min(3, Number(learnStats.dailyRuns) || 0)
+      },
+      tests: validDatedAttempts.slice().reverse().slice(0, 12)
+    };
+  }
+
+  function buildAchievementsViewModel(ctx) {
+    const c = ctx || {};
+    const snapshot = c.achievementSnapshot || { isGuest: !(c.user && c.user.id), awards: [], progress: [], consistency: {} };
+    const awards = Array.isArray(snapshot.awards) ? snapshot.awards : [];
+    const progress = Array.isArray(snapshot.progress) ? snapshot.progress : [];
+    const cat = QCoach.achievementCatalogue || null;
+    const defs = (cat && Array.isArray(cat.ACHIEVEMENT_DEFINITIONS)) ? cat.ACHIEVEMENT_DEFINITIONS : [];
+    const defById = new Map(defs.map((d) => [d.id, d]));
+
+    const activeFilter = ACHIEVEMENT_FAMILY_FILTERS.some((f) => f.id === c.filterId) ? c.filterId : 'all';
+    const filterDef = ACHIEVEMENT_FAMILY_FILTERS.find((f) => f.id === activeFilter) || ACHIEVEMENT_FAMILY_FILTERS[0];
+
+    const enrichedAwards = awards.map((a) => {
+      const def = defById.get(a.achievementId) || null;
+      const family = a.family || (def && def.family) || 'musical_milestone';
+      const trustInfo = (cat && typeof cat.getTrustDisplay === 'function')
+        ? cat.getTrustDisplay(a.trustClass)
+        : { code: a.trustClass || 'guest_local', label: 'On this device', icon: '📱', isVerifiedPerformance: false };
+      let trustLabel = trustInfo.label;
+      if (a.trustClass === 'client_reported' && a.syncState === 'local_pending') {
+        trustLabel = 'Pending sync (self-reported)';
+      }
+      return {
+        awardKey: a.awardKey || a.achievementId,
+        achievementId: a.achievementId,
+        title: a.title || (def && def.title) || 'Achievement',
+        rationale: a.rationale || (def && def.explanationTemplate) || '',
+        family,
+        instrumentId: a.instrumentId || null,
+        trustClass: a.trustClass || (snapshot.isGuest ? 'guest_local' : 'client_reported'),
+        trustLabel,
+        trustIcon: trustInfo.icon,
+        isVerifiedPerformance: Boolean(trustInfo.isVerifiedPerformance),
+        syncState: a.syncState || null,
+        origin: a.origin || null,
+        localDate: a.localDate || (a.awardedAt ? String(a.awardedAt).slice(0, 10) : ''),
+        unlocked: true
+      };
+    });
+
+    const filteredAwards = filterDef.families
+      ? enrichedAwards.filter((a) => filterDef.families.includes(a.family))
+      : enrichedAwards;
+
+    const unlockedIds = new Set(enrichedAwards.map((a) => a.achievementId));
+    const lockedCatalog = defs
+      .filter((d) => !unlockedIds.has(d.id))
+      .filter((d) => !filterDef.families || filterDef.families.includes(d.family))
+      .map((d) => ({
+        achievementId: d.id,
+        title: d.title,
+        family: d.family,
+        scope: d.scope,
+        unlocked: false,
+        hint: d.family === 'practice_consistency'
+          ? (d.explanationTemplate || 'Complete qualifying practice days.')
+          : 'Earned from qualifying practice and assessment evidence.'
+      }));
+
+    const syncBanner = (QCoach.achievementUi && typeof QCoach.achievementUi.formatSyncStatusBanner === 'function')
+      ? QCoach.achievementUi.formatSyncStatusBanner(snapshot, null)
+      : {
+          state: snapshot.isGuest ? 'guest_local' : 'synced',
+          icon: snapshot.isGuest ? '📱' : '☁️',
+          text: snapshot.isGuest
+            ? 'On this device — guest achievements stay local unless you sign in and choose to import them.'
+            : 'Account achievements synced.'
+        };
+
+    return {
+      screenId: 'achievements',
+      title: 'Achievements',
+      isGuest: Boolean(snapshot.isGuest),
+      totalUnlocked: enrichedAwards.length,
+      unlockedSummaryText: `${enrichedAwards.length} Achievement${enrichedAwards.length === 1 ? '' : 's'} Unlocked`,
+      activeFilter,
+      filters: ACHIEVEMENT_FAMILY_FILTERS,
+      syncBanner,
+      awards: filteredAwards,
+      lockedCatalog,
+      nextMilestones: progress.slice(0, 5)
+    };
+  }
+
+  function buildCoachPreferencesViewModel(ctx) {
+    const c = ctx || {};
+    const cs = QCoach.coachSpeech || null;
+    const modality = (cs && typeof cs.getModality === 'function')
+      ? cs.getModality({ user: c.user || null, storage: c.storage })
+      : 'voice_text';
+    const isSignedIn = Boolean(c.user && c.user.id);
+    return {
+      screenId: 'coach-preferences',
+      title: 'Coach Preferences',
+      modality,
+      options: [
+        { value: 'voice_text', label: 'Voice + Text', badge: 'Default', description: 'Spoken guidance paired with matching visible captions.' },
+        { value: 'voice_only', label: 'Voice Only', badge: null, description: 'Spoken cues with screen-reader transcript preserved.' },
+        { value: 'text_only', label: 'Text Only', badge: null, description: 'Quiet visual captions only — no device speech.' }
+      ],
+      scopeNote: isSignedIn
+        ? 'Account-scoped preference — isolated from guest mode and other accounts.'
+        : 'Saved locally on this device for guest mode.',
+      parityNote: 'One primary QCoach teacher across all six instruments. Every spoken cue has matching visible text and never interrupts active playing.'
+    };
+  }
+
+  // =========================================================================
+  // SVG ARTWORK HELPERS (100% LOCAL, ZERO REMOTE NETWORK CALLS)
+  // =========================================================================
+
+  function renderBenefitIconSvg(kind) {
+    if (kind === 'cap') {
+      return '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 11v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3V11"/></svg>';
+    }
+    if (kind === 'note') {
+      return '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    }
+    if (kind === 'chart') {
+      return '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5M12 16V8M17 16v-8"/></svg>';
+    }
+    return '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0114 0"/></svg>';
+  }
+
+  function renderTrophySvg() {
+    return `
+      <svg class="qc-sec-trophy-svg" viewBox="0 0 120 96" role="img" aria-label="Achievements trophy" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="qcTrophyGold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FDE047"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#B45309"/>
+          </linearGradient>
+        </defs>
+        <path d="M26 70c-10-10-12-26-4-38M22 60c-6-6-7-16-2-24M94 70c10-10 12-26 4-38M98 60c6-6 7-16 2-24" fill="none" stroke="#D97706" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+        <path d="M40 20h40v18c0 12-8.5 21-20 21s-20-9-20-21V20z" fill="url(#qcTrophyGold)" stroke="#92400E" stroke-width="2"/>
+        <path d="M40 26h-9c0 10 4 16 11 16M80 26h9c0 10-4 16-11 16" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+        <rect x="54" y="58" width="12" height="14" rx="2" fill="url(#qcTrophyGold)"/>
+        <rect x="42" y="72" width="36" height="8" rx="4" fill="url(#qcTrophyGold)" stroke="#92400E" stroke-width="1.5"/>
+        <path d="M48 26c0 9 3 18 8 23" fill="none" stroke="#FEF9C3" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    `;
+  }
+
+  function renderJourneyMountainSvg(vm) {
+    // Winding mountain trail with real Grade 1..8 nodes along the ascent
+    const nodeCoords = [
+      { x: 96,  y: 356 }, // Grade 1
+      { x: 186, y: 316 }, // Grade 2
+      { x: 112, y: 274 }, // Grade 3
+      { x: 214, y: 232 }, // Grade 4
+      { x: 126, y: 188 }, // Grade 5
+      { x: 220, y: 146 }, // Grade 6
+      { x: 144, y: 102 }, // Grade 7
+      { x: 188, y: 58  }  // Grade 8
+    ];
+
+    const nodesHtml = vm.milestones.map((m, idx) => {
+      const pt = nodeCoords[idx] || { x: 160, y: 60 };
+      const isCur = m.status === 'current';
+      const isDone = m.status === 'completed';
+      const fill = isCur ? 'var(--qc-color-success)' : (isDone ? 'var(--qc-color-accent)' : 'var(--qc-color-surface-raised)');
+      const stroke = isCur ? '#FEF08A' : (isDone ? 'var(--qc-color-accent-hover)' : 'var(--qc-color-border-strong)');
+      const textX = pt.x < 160 ? pt.x + 22 : pt.x - 22;
+      const anchor = pt.x < 160 ? 'start' : 'end';
+      const symbol = isDone ? '✓' : (isCur ? '●' : '🔒');
+      const statusSuffix = m.attainment ? ` · ${m.attainment}` : (isCur ? ' · Current' : '');
+      return `
+        <g class="qc-journey-node qc-journey-node--${m.status}" data-grade="${m.grade}">
+          ${isCur ? `<circle cx="${pt.x}" cy="${pt.y}" r="20" fill="var(--qc-color-accent)" opacity="0.28"/>` : ''}
+          <circle cx="${pt.x}" cy="${pt.y}" r="${isCur ? 14 : 11}" fill="${fill}" stroke="${stroke}" stroke-width="${isCur ? 3 : 2}"/>
+          <text x="${pt.x}" y="${pt.y + 4}" text-anchor="middle" font-size="${isCur ? 11 : 10}" font-weight="800" fill="${isCur || isDone ? '#111111' : 'var(--qc-color-text-muted)'}">${symbol}</text>
+          <text x="${textX}" y="${pt.y - 2}" text-anchor="${anchor}" font-size="11" font-weight="800" fill="var(--qc-color-text)">${escapeHtml(m.gradeLabel)}</text>
+          <text x="${textX}" y="${pt.y + 12}" text-anchor="${anchor}" font-size="9.5" font-weight="600" fill="var(--qc-color-text-muted)">${escapeHtml(m.rankTitle + statusSuffix)}</text>
+        </g>
+      `;
+    }).join('');
+
+    return `
+      <svg class="qc-journey-svg" viewBox="0 0 320 400" role="img" aria-label="Grade 1 to Grade 8 musical journey path" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="qcJourneySky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--qc-journey-sky-top, #1e293b)"/>
+            <stop offset="55%" stop-color="var(--qc-journey-sky-mid, #7c2d12)"/>
+            <stop offset="100%" stop-color="var(--qc-journey-sky-bot, #f59e0b)" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="320" height="400" rx="18" fill="url(#qcJourneySky)"/>
+        <path d="M0 240 L72 155 L146 218 L234 118 L320 205 L320 400 L0 400 Z" fill="var(--qc-journey-mtn-far, rgba(15,23,42,0.42))"/>
+        <path d="M0 305 L88 232 L166 286 L252 212 L320 278 L320 400 L0 400 Z" fill="var(--qc-journey-mtn-near, rgba(15,23,42,0.68))"/>
+        <path d="M96 356 C150 342, 200 330, 186 316 C172 300, 92 292, 112 274 C132 256, 228 248, 214 232 C200 214, 108 206, 126 188 C144 170, 232 162, 220 146 C208 128, 126 120, 144 102 C158 86, 180 74, 188 58"
+              fill="none" stroke="var(--qc-color-accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="6 6" opacity="0.88"/>
+        ${nodesHtml}
+      </svg>
+    `;
+  }
+
+  function renderReadinessRingSvg(vm) {
+    const pct = vm.hasAuthoritativeData && vm.readinessPct !== null ? vm.readinessPct : 0;
+    const r = 64;
+    const circ = 2 * Math.PI * r;
+    const dashOffset = circ * (1 - pct / 100);
+    const displayPct = vm.hasAuthoritativeData && vm.readinessPct !== null ? `${pct}%` : '—';
+    return `
+      <svg class="qc-readiness-ring-svg" viewBox="0 0 164 164" role="img" aria-label="Next Level Readiness ${escapeHtml(displayPct)}" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="qcReadinessGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--qc-color-success)"/>
+            <stop offset="100%" stop-color="var(--qc-color-accent)"/>
+          </linearGradient>
+        </defs>
+        <circle cx="82" cy="82" r="${r}" fill="none" stroke="var(--qc-color-border)" stroke-width="14"/>
+        <circle cx="82" cy="82" r="${r}" fill="none" stroke="url(#qcReadinessGrad)" stroke-width="14" stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOffset.toFixed(1)}"
+                transform="rotate(-90 82 82)"/>
+        <text x="82" y="79" text-anchor="middle" font-size="30" font-weight="900" fill="var(--qc-color-text)">${escapeHtml(displayPct)}</text>
+        <text x="82" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="var(--qc-color-text-muted)">${escapeHtml(vm.statusLabel)}</text>
+      </svg>
+    `;
+  }
+
+  function renderProgressTrendSvg(trend) {
+    if (!trend || !trend.hasEnoughPoints || !Array.isArray(trend.points) || trend.points.length < 2) {
+      return `
+        <div class="qc-sec-empty-chart" data-progress-chart-state="insufficient">
+          <p class="text-xs font-bold" style="color: var(--qc-color-text);">Not enough chronological data yet</p>
+          <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Complete at least 2 dated practice assessments on this instrument to plot a real score trend. No sample points are simulated.</p>
+        </div>
+      `;
+    }
+    const pts = trend.points;
+    const w = 320;
+    const h = 132;
+    const padX = 24;
+    const padY = 18;
+    const innerW = w - padX * 2;
+    const innerH = h - padY * 2 - 14;
+    const coords = pts.map((p, i) => {
+      const x = padX + (pts.length === 1 ? innerW / 2 : (i / (pts.length - 1)) * innerW);
+      const y = padY + innerH - (p.score / 100) * innerH;
+      return { x, y, score: p.score, dateLabel: p.dateLabel };
+    });
+    const polyline = coords.map((c) => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+    const circles = coords.map((c) => `
+      <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4" fill="var(--qc-color-accent)" stroke="var(--qc-color-surface)" stroke-width="1.5">
+        <title>${escapeHtml(c.dateLabel)}: ${c.score}%</title>
+      </circle>
+    `).join('');
+    const labels = coords.filter((_, idx) => idx === 0 || idx === coords.length - 1 || idx === Math.floor(coords.length / 2))
+      .map((c) => `<text x="${c.x.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9" fill="var(--qc-color-text-muted)">${escapeHtml(c.dateLabel)}</text>`)
+      .join('');
+
+    return `
+      <div data-progress-chart-state="plotted" data-point-count="${pts.length}">
+        <svg class="w-full h-36" viewBox="0 0 ${w} ${h}" role="img" aria-label="Chronological score trend across ${pts.length} attempts" xmlns="http://www.w3.org/2000/svg">
+          <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="var(--qc-color-border)" stroke-dasharray="3 3"/>
+          <line x1="${padX}" y1="${padY + innerH / 2}" x2="${w - padX}" y2="${padY + innerH / 2}" stroke="var(--qc-color-border)" stroke-dasharray="3 3"/>
+          <line x1="${padX}" y1="${padY + innerH}" x2="${w - padX}" y2="${padY + innerH}" stroke="var(--qc-color-border)"/>
+          <polyline fill="none" stroke="var(--qc-color-accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyline}"/>
+          ${circles}
+          ${labels}
+        </svg>
+        <p class="text-[10px] font-mono" style="color: var(--qc-color-text-muted);">${escapeHtml(trend.unit)} · ${escapeHtml(trend.timeBasis)}</p>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // SCREEN HTML RENDERERS
+  // =========================================================================
+
+  function renderSecondaryTopBar(title, opts) {
+    const o = opts || {};
+    const showBack = o.showBack !== false;
+    return `
+      <header class="qc-sec-topbar">
+        ${showBack
+          ? `<button type="button" id="btnQcSecondaryBack" class="qc-sec-back-btn" aria-label="Go back">
+               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+             </button>`
+          : '<span class="w-10" aria-hidden="true"></span>'}
+        <h2 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-sec-title">${escapeHtml(title)}</h2>
+        <span class="w-10 shrink-0" aria-hidden="true"></span>
+      </header>
+    `;
+  }
+
+  function renderWelcomeHtml(vm) {
+    const benefitsHtml = vm.benefits.map((b) => `
+      <li class="qc-welcome-benefit-row">
+        <span class="qc-welcome-benefit-icon">${renderBenefitIconSvg(b.icon)}</span>
+        <span class="text-sm font-semibold" style="color: var(--qc-color-text);">${escapeHtml(b.text)}</span>
+      </li>
+    `).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-welcome" data-secondary-screen="welcome">
+        <div class="qc-welcome-shell">
+          <div class="qc-welcome-brand">
+            <span class="qc-brand-wordmark text-xl">${escapeHtml(vm.brandTitle)}<svg class="w-5 h-5" style="color: var(--qc-color-accent);" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg></span>
+          </div>
+          <div class="qc-welcome-layout">
+            <div class="qc-welcome-hero-col">
+              <h2 id="qcSecondaryScreenHeading" tabindex="-1" class="qc-welcome-headline">${escapeHtml(vm.headline)}</h2>
+              <div class="qc-welcome-art-wrap">
+                <img src="${escapeHtml(vm.heroIllustration)}" alt="Acoustic instrument illustration" class="qc-welcome-art" width="180" height="180"/>
+              </div>
+            </div>
+            <div class="qc-welcome-copy-col">
+              <ul class="qc-welcome-benefits" aria-label="What you can do with QCoach">${benefitsHtml}</ul>
+              <div class="space-y-2.5 pt-2">
+                <button type="button" id="btnQcWelcomeGetStarted" class="qc-sec-primary-cta w-full">${escapeHtml(vm.primaryCtaLabel)}</button>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+                  <button type="button" id="btnQcWelcomeSkip" class="qc-sec-subtle-btn">${escapeHtml(vm.skipCtaLabel)}</button>
+                  ${vm.showSignInLink ? '<button type="button" id="btnQcWelcomeSignIn" class="qc-sec-link-btn">Sign In to Sync Progress</button>' : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderInstrumentSelectionHtml(vm) {
+    const cardsHtml = vm.instruments.map((inst) => `
+      <button type="button"
+              class="qc-inst-choice-card ${inst.selected ? 'qc-inst-choice-card--selected' : ''}"
+              data-sec-inst="${escapeHtml(inst.id)}"
+              aria-pressed="${inst.selected ? 'true' : 'false'}"
+              aria-label="Select ${escapeHtml(inst.fullName)}">
+        <span class="qc-inst-check-badge" aria-hidden="true">✓</span>
+        <img src="${escapeHtml(inst.svg)}" alt="" class="qc-inst-choice-svg" width="68" height="68"/>
+        <span class="qc-inst-choice-name">${escapeHtml(inst.name)}</span>
+        <span class="qc-inst-choice-sub">${escapeHtml(inst.subtitle)}</span>
+      </button>
+    `).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-inst-selection" data-secondary-screen="instrument-selection">
+        ${renderSecondaryTopBar(vm.brandTitle, { showBack: true })}
+        <div class="qc-sec-body space-y-4">
+          <div class="text-center space-y-1">
+            <h3 class="text-xl font-black tracking-tight" style="color: var(--qc-color-text);">${escapeHtml(vm.heading)}</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--qc-color-text-muted);">${escapeHtml(vm.subtitle)}</p>
+          </div>
+          <div class="qc-inst-choice-grid" role="group" aria-label="Choose your instrument">
+            ${cardsHtml}
+          </div>
+          <div class="space-y-2 pt-1 max-w-md mx-auto w-full">
+            <button type="button" id="btnQcInstContinue" class="qc-sec-primary-cta w-full">${escapeHtml(vm.continueCtaLabel)}</button>
+            <p class="text-[11px] text-center" style="color: var(--qc-color-text-muted);">${escapeHtml(vm.scopeNote)}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMyJourneyHtml(vm) {
+    if (!vm || vm.hasCanonicalCurriculum === false || !Array.isArray(vm.milestones) || vm.milestones.length === 0) {
+      return `
+        <div class="qc-sec-screen qc-sec-journey" data-secondary-screen="my-journey" data-canonical-curriculum="unavailable">
+          ${renderSecondaryTopBar((vm && vm.title) || 'My Journey')}
+          <div class="qc-sec-body">
+            <div class="qc-sec-card space-y-2 py-6 text-center" role="status" data-journey-unavailable="true">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-warning-text);">Curriculum Unavailable</div>
+              <div class="text-base font-black" style="color: var(--qc-color-text);">Canonical Grade 1–8 curriculum data is not loaded</div>
+              <p class="text-xs max-w-md mx-auto" style="color: var(--qc-color-text-muted);">${escapeHtml((vm && vm.unavailableReason) || 'Canonical Grade 1–8 curriculum data is currently unavailable.')}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    const listHtml = vm.milestones.map((m) => {
+      const badgeText = m.status === 'completed'
+        ? (m.attainment || 'Completed')
+        : (m.status === 'current' ? 'Current Grade' : 'Locked');
+      const lessonInfo = m.lessonsTotal > 0 ? `${m.lessonsDone}/${m.lessonsTotal} lessons` : 'Curriculum stage';
+      return `
+        <li class="qc-journey-row qc-journey-row--${m.status}" data-journey-grade="${m.grade}" data-journey-status="${m.status}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="qc-journey-row-dot" aria-hidden="true">${m.status === 'completed' ? '✓' : (m.status === 'current' ? '●' : '🔒')}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-black truncate" style="color: var(--qc-color-text);">${escapeHtml(m.fullLabel)}</div>
+              <div class="text-[11px] truncate" style="color: var(--qc-color-text-muted);">${escapeHtml(m.unitTitle ? `${m.unitTitle} · ${lessonInfo}` : lessonInfo)}</div>
+            </div>
+          </div>
+          <span class="qc-journey-status-pill qc-journey-status-pill--${m.status}">${escapeHtml(badgeText)}</span>
+        </li>
+      `;
+    }).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-journey" data-secondary-screen="my-journey">
+        ${renderSecondaryTopBar(vm.title)}
+        <div class="qc-sec-body qc-sec-split-layout">
+          <div class="qc-sec-card qc-journey-canvas-card">
+            <div class="flex items-center justify-between gap-2 pb-2">
+              <span class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">${escapeHtml(vm.instrumentLabel)} · Grade 1–8</span>
+              <span class="text-xs font-mono font-bold" style="color: var(--qc-color-accent-text);" data-journey-lessons="${vm.doneLessons}/${vm.totalLessons}">${vm.doneLessons} / ${vm.totalLessons} lessons</span>
+            </div>
+            ${renderJourneyMountainSvg(vm)}
+          </div>
+          <div class="space-y-3 min-w-0">
+            <div class="qc-sec-card space-y-1.5">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Where You Are Now</div>
+              <div class="text-base font-black" style="color: var(--qc-color-text);" data-journey-current-grade="${vm.verifiedGrade}">${escapeHtml(vm.currentMilestone.fullLabel)}</div>
+              <p class="text-xs" style="color: var(--qc-color-text-muted);">Future grades unlock only when prerequisite units or grade checks are genuinely passed.</p>
+            </div>
+            <ul class="space-y-2" aria-label="Grade 1 to Grade 8 milestones">${listHtml}</ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLevelReadinessHtml(vm) {
+    const checklistHtml = vm.checklist.length > 0
+      ? vm.checklist.map((item) => `
+          <li class="qc-readiness-row ${item.met ? 'qc-readiness-row--met' : ''}" data-readiness-criterion="${escapeHtml(item.id)}" data-met="${item.met ? 'true' : 'false'}">
+            <span class="qc-readiness-check" aria-hidden="true">${item.met ? '✓' : '○'}</span>
+            <span class="text-xs sm:text-sm font-semibold flex-1" style="color: var(--qc-color-text);">${escapeHtml(item.label)}</span>
+            <span class="qc-readiness-check-end" aria-hidden="true">${item.met ? '✓' : '○'}</span>
+          </li>
+        `).join('')
+      : `<li class="qc-sec-card text-xs" style="color: var(--qc-color-text-muted);">No authoritative readiness criteria available yet for this state.</li>`;
+
+    return `
+      <div class="qc-sec-screen qc-sec-readiness" data-secondary-screen="level-readiness">
+        ${renderSecondaryTopBar(vm.title)}
+        <div class="qc-sec-body qc-sec-split-layout">
+          <div class="qc-sec-card flex flex-col items-center justify-center text-center space-y-3 py-6">
+            <div data-readiness-pct="${vm.readinessPct === null ? '' : vm.readinessPct}">
+              ${renderReadinessRingSvg(vm)}
+            </div>
+            <p class="text-sm font-bold max-w-xs" style="color: var(--qc-color-text);">${escapeHtml(vm.targetExplanation)}</p>
+            ${vm.promotionBlocker ? `<p class="text-xs px-3 py-1.5 rounded-lg border" style="background: var(--qc-color-warning-soft); border-color: var(--qc-color-warning); color: var(--qc-color-warning-text);">${escapeHtml(vm.promotionBlocker)}</p>` : ''}
+          </div>
+          <div class="space-y-3 flex flex-col justify-between min-w-0">
+            <ul class="space-y-2" aria-label="Readiness criteria">${checklistHtml}</ul>
+            <div class="pt-2">
+              <button type="button" id="btnQcReadinessContinue" class="qc-sec-primary-cta w-full">${escapeHtml(vm.ctaLabel)}</button>
+              ${vm.nextActionTitle ? `<p class="text-[11px] text-center mt-1.5" style="color: var(--qc-color-text-muted);">Next up: ${escapeHtml(vm.nextActionTitle)}</p>` : ''}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderMyProgressHtml(vm, activeTab) {
+    const tab = PROGRESS_TABS.some((t) => t.id === activeTab) ? activeTab : 'overview';
+    const tabsHtml = PROGRESS_TABS.map((t) => `
+      <button type="button" role="tab" aria-selected="${t.id === tab ? 'true' : 'false'}"
+              data-progress-tab="${t.id}"
+              class="qc-sec-pill-tab ${t.id === tab ? 'qc-sec-pill-tab--active' : ''}">${escapeHtml(t.label)}</button>
+    `).join('');
+
+    let panelHtml = '';
+    if (tab === 'overview') {
+      panelHtml = `
+        <div class="qc-sec-split-layout">
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="qc-sec-metric-card" data-progress-metric="lessons">
+                <div class="text-base font-black font-mono" style="color: var(--qc-color-text);">${escapeHtml(vm.metrics.lessonsText)}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);">Lessons</div>
+              </div>
+              <div class="qc-sec-metric-card" data-progress-metric="songs">
+                <div class="text-base font-black font-mono" style="color: var(--qc-color-text);">${vm.metrics.songsPlayed}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);">Songs Played</div>
+              </div>
+              <div class="qc-sec-metric-card" data-progress-metric="streak">
+                <div class="text-base font-black font-mono" style="color: var(--qc-color-text);">${vm.metrics.streakDays} ${vm.metrics.streakDays === 1 ? 'day' : 'days'}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);">Practice Streak</div>
+              </div>
+              <div class="qc-sec-metric-card" data-progress-metric="tests">
+                <div class="text-base font-black font-mono" style="color: var(--qc-color-text);">${vm.metrics.testsTaken}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);">Tests Taken</div>
+              </div>
+            </div>
+            <div class="qc-sec-card space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span style="color: var(--qc-color-text);">Overall Progress</span>
+                <span class="font-mono" style="color: var(--qc-color-accent-text);" data-progress-metric="overall-pct">${vm.metrics.overallPct}%</span>
+              </div>
+              <div class="qc-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${vm.metrics.overallPct}" aria-label="Overall lesson progress">
+                <div class="qc-progress-fill" style="width: ${vm.metrics.overallPct}%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="qc-sec-card space-y-2">
+            <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Score Trend</div>
+            ${renderProgressTrendSvg(vm.trend)}
+          </div>
+        </div>
+      `;
+    } else if (tab === 'skills') {
+      panelHtml = `
+        <div class="qc-sec-card space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-black" style="color: var(--qc-color-text);">${escapeHtml(vm.skills.tierLabel)}</span>
+            <span class="text-xs font-mono" style="color: var(--qc-color-text-muted);">${vm.skills.samples} guided run${vm.skills.samples === 1 ? '' : 's'}</span>
+          </div>
+          ${vm.skills.hasSamples ? `
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.skills.precision}%</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Precision</div></div>
+              <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.skills.timing}%</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Timing</div></div>
+              <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.skills.fluency}%</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Fluency</div></div>
+              <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.skills.reading > 0 ? `${vm.skills.reading}%` : '—'}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Reading</div></div>
+            </div>
+          ` : `<p class="text-xs" style="color: var(--qc-color-text-muted);">No guided skill runs recorded yet for ${escapeHtml(vm.instrumentLabel)}. Complete a lesson in Stage to build your four-pillar skill profile.</p>`}
+        </div>
+      `;
+    } else if (tab === 'practice') {
+      panelHtml = `
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.currentStreakDays}d</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Current Streak</div></div>
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.bestStreakDays !== null ? `${vm.practice.bestStreakDays}d` : '—'}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Best Streak</div></div>
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.qualifyingDaysLast7} / ${vm.practice.qualifyingDaysLast30}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Last 7 / 30 Days</div></div>
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.totalQualifyingDays}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Total Qualifying Days</div></div>
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.effortPoints}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Effort Points</div></div>
+          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.dailyRuns} / 3</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Daily Ring</div></div>
+        </div>
+      `;
+    } else {
+      panelHtml = vm.tests.length > 0
+        ? `<ul class="space-y-2">${vm.tests.map((t) => `
+            <li class="qc-sec-card flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold truncate" style="color: var(--qc-color-text);">${escapeHtml(t.label)}</div>
+                <div class="text-[11px] font-mono" style="color: var(--qc-color-text-muted);">${escapeHtml(t.dateLabel)} · ${escapeHtml(t.mode)}</div>
+              </div>
+              <span class="text-sm font-black font-mono" style="color: var(--qc-color-accent-text);">${t.score}%</span>
+            </li>
+          `).join('')}</ul>`
+        : `<div class="qc-sec-card space-y-2 text-center py-5">
+             <p class="text-xs font-bold" style="color: var(--qc-color-text);">No tests recorded yet on ${escapeHtml(vm.instrumentLabel)}</p>
+             <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Run a Quick Placement or 2-Minute Check from Learn when you're ready.</p>
+           </div>`;
+    }
+
+    return `
+      <div class="qc-sec-screen qc-sec-progress" data-secondary-screen="my-progress">
+        ${renderSecondaryTopBar(vm.title)}
+        <div class="qc-sec-body space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="qc-sec-pill-bar" role="tablist" aria-label="Progress sections">${tabsHtml}</div>
+            <span class="text-[11px] font-mono" style="color: var(--qc-color-text-muted);">${escapeHtml(vm.instrumentLabel)} · ${escapeHtml(vm.scopeLabel)}</span>
+          </div>
+          <div role="tabpanel" data-progress-panel="${tab}">${panelHtml}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAchievementsHtml(vm) {
+    const filtersHtml = vm.filters.map((f) => `
+      <button type="button" role="tab" aria-selected="${f.id === vm.activeFilter ? 'true' : 'false'}"
+              data-ach-filter="${f.id}"
+              class="qc-sec-pill-tab ${f.id === vm.activeFilter ? 'qc-sec-pill-tab--active' : ''}">${escapeHtml(f.label)}</button>
+    `).join('');
+
+    const unlockedRows = vm.awards.map((a) => `
+      <article class="qc-ach-row qc-ach-row--unlocked" data-award-key="${escapeHtml(a.awardKey)}" data-trust-class="${escapeHtml(a.trustClass)}">
+        <span class="qc-ach-badge-icon" aria-hidden="true">🏅</span>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 class="text-xs sm:text-sm font-black" style="color: var(--qc-color-text);">${escapeHtml(a.title)}</h3>
+            <span class="qc-ach-trust-chip" title="${escapeHtml(a.trustLabel)}">${escapeHtml(a.trustIcon)} ${escapeHtml(a.trustLabel)}</span>
+          </div>
+          <p class="text-[11px] leading-snug" style="color: var(--qc-color-text-muted);">${escapeHtml(a.rationale)}</p>
+        </div>
+        <span class="qc-ach-status-mark" aria-label="${escapeHtml(a.trustLabel)}">${a.isVerifiedPerformance ? '★' : '✓'}</span>
+      </article>
+    `).join('');
+
+    const emptyUnlocked = vm.awards.length === 0
+      ? `<div class="qc-sec-card text-center py-4 space-y-1">
+           <p class="text-xs font-bold" style="color: var(--qc-color-text);">No achievements unlocked in this view yet.</p>
+           <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Complete guided lessons, practice blocks, or qualifying practice days to earn transparent milestones.</p>
+         </div>`
+      : '';
+
+    const lockedRows = vm.lockedCatalog.slice(0, 6).map((item) => `
+      <article class="qc-ach-row qc-ach-row--locked" data-locked-achievement="${escapeHtml(item.achievementId)}">
+        <span class="qc-ach-badge-icon opacity-50" aria-hidden="true">○</span>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <h4 class="text-xs font-bold" style="color: var(--qc-color-text);">${escapeHtml(item.title)}</h4>
+          <p class="text-[11px]" style="color: var(--qc-color-text-muted);">${escapeHtml(item.hint)}</p>
+        </div>
+        <span class="text-[10px] font-mono" style="color: var(--qc-color-text-muted);">Locked</span>
+      </article>
+    `).join('');
+
+    return `
+      <div class="qc-sec-screen qc-sec-achievements" data-secondary-screen="achievements">
+        ${renderSecondaryTopBar(vm.title)}
+        <div class="qc-sec-body space-y-4">
+          <div class="qc-sec-card flex flex-col items-center text-center space-y-2 py-4">
+            ${renderTrophySvg()}
+            <div class="text-base font-black" style="color: var(--qc-color-text);" data-achievements-unlocked-count="${vm.totalUnlocked}">${escapeHtml(vm.unlockedSummaryText)}</div>
+            <p class="text-[11px] max-w-md" style="color: var(--qc-color-text-muted);" data-achievements-sync-state="${escapeHtml(vm.syncBanner.state)}">${escapeHtml(vm.syncBanner.icon)} ${escapeHtml(vm.syncBanner.text)}</p>
+          </div>
+          <div class="qc-sec-pill-bar" role="tablist" aria-label="Achievement categories">${filtersHtml}</div>
+          <div class="space-y-2" aria-label="Unlocked achievements">
+            ${unlockedRows || emptyUnlocked}
+          </div>
+          ${lockedRows ? `
+            <div class="space-y-2 pt-1">
+              <div class="text-[11px] font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Available Milestones</div>
+              <div class="space-y-1.5">${lockedRows}</div>
+            </div>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  // =========================================================================
+  // RUNTIME OVERLAY HOST, FOCUS TRAP, INERTNESS & RETURN-CONTEXT CONTROLLER
+  // =========================================================================
+
+  function setBackgroundInert(doc, makeInert) {
+    if (!doc || typeof doc.getElementById !== 'function') return;
+    const bgIds = ['zoneHeader', 'zoneMain', 'zoneStickyBeatBar', 'zoneBottomDock'];
+    if (makeInert) {
+      controllerState.backgroundSnapshots = [];
+      for (const id of bgIds) {
+        const el = doc.getElementById(id);
+        if (!el) continue;
+        controllerState.backgroundSnapshots.push({
+          el,
+          hadAriaHidden: el.hasAttribute && el.hasAttribute('aria-hidden'),
+          prevAriaHidden: el.getAttribute ? el.getAttribute('aria-hidden') : null,
+          hadInert: el.hasAttribute && el.hasAttribute('inert')
+        });
+        if (typeof el.setAttribute === 'function') {
+          el.setAttribute('aria-hidden', 'true');
+          el.setAttribute('inert', '');
+        }
+        try { el.inert = true; } catch (_) {}
+      }
+    } else {
+      for (const snap of controllerState.backgroundSnapshots) {
+        const el = snap.el;
+        if (!el) continue;
+        if (snap.hadAriaHidden && snap.prevAriaHidden !== null) {
+          el.setAttribute('aria-hidden', snap.prevAriaHidden);
+        } else if (typeof el.removeAttribute === 'function') {
+          el.removeAttribute('aria-hidden');
+        }
+        if (!snap.hadInert) {
+          if (typeof el.removeAttribute === 'function') el.removeAttribute('inert');
+          try { el.inert = false; } catch (_) {}
+        }
+      }
+      controllerState.backgroundSnapshots = [];
+    }
+  }
+
+  function ensureHostElement(doc) {
+    if (!doc) return null;
+    let host = doc.getElementById('qcSecondaryScreenHost');
+    if (!host && doc.body && typeof doc.createElement === 'function') {
+      host = doc.createElement('div');
+      host.id = 'qcSecondaryScreenHost';
+      host.className = 'qc-sec-host hidden';
+      host.setAttribute('role', 'dialog');
+      host.setAttribute('aria-modal', 'true');
+      host.setAttribute('aria-labelledby', 'qcSecondaryScreenHeading');
+      doc.body.appendChild(host);
+    }
+    return host;
+  }
+
+  function collectLiveContext(overrides) {
+    const o = overrides || {};
+    const user = o.user !== undefined ? o.user : (typeof root.qcoachCloudUser !== 'undefined' ? root.qcoachCloudUser : null);
+    const activeInst = o.instrumentId
+      || (QCoach.storage && typeof QCoach.storage.getActiveInstrumentId === 'function'
+        ? QCoach.storage.getActiveInstrumentId(o.storage, QCoach.instruments, user)
+        : 'ukulele');
+    const instMeta = SUPPORTED_INSTRUMENTS.find((i) => i.id === activeInst) || SUPPORTED_INSTRUMENTS[0];
+    const learnStats = o.learnStats !== undefined
+      ? o.learnStats
+      : (typeof root.getLearnStats === 'function' ? root.getLearnStats() : null);
+    const unifiedVm = o.unifiedVm !== undefined
+      ? o.unifiedVm
+      : (typeof root.getUnifiedLearnViewModel === 'function' ? root.getUnifiedLearnViewModel() : null);
+    const syllabus = o.syllabus !== undefined
+      ? o.syllabus
+      : (typeof root.getActiveSyllabus === 'function'
+        ? root.getActiveSyllabus()
+        : (typeof root.QCOACH_GUIDED_UNITS !== 'undefined' && Array.isArray(root.QCOACH_GUIDED_UNITS)
+          ? { guidedUnits: root.QCOACH_GUIDED_UNITS, drillLibrary: (typeof root.QCOACH_DRILL_LIBRARY !== 'undefined' ? root.QCOACH_DRILL_LIBRARY : {}) }
+          : null));
+    const scorecards = o.scorecards !== undefined
+      ? o.scorecards
+      : (typeof root.getDrillScorecardsMap === 'function' ? root.getDrillScorecardsMap() : {});
+    const songProgressMap = o.songProgressMap !== undefined
+      ? o.songProgressMap
+      : (QCoach.storage && typeof QCoach.storage.readJson === 'function'
+        ? QCoach.storage.readJson(QCoach.storage.getActiveUserScopePrefix({ user, instrumentId: activeInst }) + 'song_progress_v1', {}, o.storage)
+        : {});
+
+    let achievementSnapshot = o.achievementSnapshot;
+    if (!achievementSnapshot && QCoach.achievementEngine && typeof QCoach.achievementEngine.getDashboardSnapshot === 'function') {
+      try {
+        achievementSnapshot = QCoach.achievementEngine.getDashboardSnapshot({ user, instrumentId: activeInst, storage: o.storage });
+      } catch (_) {}
+    }
+
+    let assessmentAttempts = o.assessmentAttempts;
+    if (!assessmentAttempts && QCoach.assessmentStore && typeof QCoach.assessmentStore.readStore === 'function') {
+      try {
+        const aStore = QCoach.assessmentStore.readStore({ user, instrumentId: activeInst, storage: o.storage });
+        assessmentAttempts = (aStore && Array.isArray(aStore.attempts)) ? aStore.attempts : [];
+      } catch (_) {
+        assessmentAttempts = [];
+      }
+    }
+
+    let longitudinalSnapshot = o.longitudinalSnapshot || null;
+    if (!longitudinalSnapshot && QCoach.coach && QCoach.coach.longitudinalEngine && typeof QCoach.coach.longitudinalEngine.getLongitudinalSnapshot === 'function') {
+      try {
+        longitudinalSnapshot = QCoach.coach.longitudinalEngine.getLongitudinalSnapshot({
+          instrumentId: activeInst,
+          user,
+          records: Array.isArray(assessmentAttempts) ? assessmentAttempts : []
+        });
+      } catch (_) {}
+    }
+
+    return {
+      user,
+      storage: o.storage,
+      instrumentId: activeInst,
+      instrumentLabel: instMeta.name,
+      activeInstrumentId: activeInst,
+      learnStats,
+      gradeSpecs: typeof root.QCOACH_GRADE_SPECS !== 'undefined' ? root.QCOACH_GRADE_SPECS : null,
+      syllabus,
+      scorecards,
+      songProgressMap,
+      progressSnapshot: (unifiedVm && unifiedVm.progressSnapshot) || { completedGuidedDrills: 0, totalGuidedDrills: 0 },
+      nextAction: (unifiedVm && unifiedVm.nextAction) || null,
+      achievementSnapshot,
+      assessmentAttempts: assessmentAttempts || [],
+      longitudinalSnapshot,
+      filterId: controllerState.activeAchievementFilter
+    };
+  }
+
+  function renderActiveScreenIntoHost(doc, screenId, ctxOverrides) {
+    const host = ensureHostElement(doc);
+    if (!host) return null;
+    const ctx = collectLiveContext(ctxOverrides);
+    let html = '';
+    if (screenId === 'welcome') {
+      html = renderWelcomeHtml(buildWelcomeViewModel(ctx));
+    } else if (screenId === 'instrument-selection') {
+      const vm = buildInstrumentSelectionViewModel({ ...ctx, activeInstrumentId: controllerState.selectedInstrumentDraft || ctx.instrumentId });
+      html = renderInstrumentSelectionHtml(vm);
+    } else if (screenId === 'my-journey') {
+      html = renderMyJourneyHtml(buildMyJourneyViewModel(ctx));
+    } else if (screenId === 'level-readiness') {
+      html = renderLevelReadinessHtml(buildLevelReadinessViewModel(ctx));
+    } else if (screenId === 'my-progress') {
+      html = renderMyProgressHtml(buildMyProgressViewModel(ctx), controllerState.activeProgressTab);
+    } else if (screenId === 'achievements') {
+      html = renderAchievementsHtml(buildAchievementsViewModel(ctx));
+    }
+    host.innerHTML = html;
+    bindScreenInteractions(doc, host, screenId, ctxOverrides);
+    return host;
+  }
+
+  function bindScreenInteractions(doc, host, screenId, ctxOverrides) {
+    const backBtn = host.querySelector('#btnQcSecondaryBack');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => closeSecondaryScreen({ document: doc, restoreFocus: true }));
+    }
+
+    if (screenId === 'welcome') {
+      const startBtn = host.querySelector('#btnQcWelcomeGetStarted');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          controllerState.selectedInstrumentDraft = collectLiveContext(ctxOverrides).instrumentId || 'ukulele';
+          controllerState.activeScreenId = 'instrument-selection';
+          renderActiveScreenIntoHost(doc, 'instrument-selection', ctxOverrides);
+          focusHeading(host);
+        });
+      }
+      const skipBtn = host.querySelector('#btnQcWelcomeSkip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => {
+          const user = typeof root.qcoachCloudUser !== 'undefined' ? root.qcoachCloudUser : null;
+          if (QCoach.onboarding && typeof QCoach.onboarding.dismissOnboarding === 'function') {
+            QCoach.onboarding.dismissOnboarding({ user });
+          }
+          closeSecondaryScreen({ document: doc, restoreFocus: true });
+          if (typeof root.renderLearnPathView === 'function') root.renderLearnPathView();
+        });
+      }
+      const signInBtn = host.querySelector('#btnQcWelcomeSignIn');
+      if (signInBtn) {
+        signInBtn.addEventListener('click', () => {
+          closeSecondaryScreen({ document: doc, restoreFocus: false });
+          const authBtn = doc.getElementById('btnOpenCloudAuth') || doc.getElementById('btnSettingsSignIn');
+          if (authBtn) authBtn.click();
+        });
+      }
+    }
+
+    if (screenId === 'instrument-selection') {
+      host.querySelectorAll('[data-sec-inst]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-sec-inst');
+          if (!id) return;
+          controllerState.selectedInstrumentDraft = id;
+          host.querySelectorAll('[data-sec-inst]').forEach((b) => {
+            const sel = b.getAttribute('data-sec-inst') === id;
+            b.classList.toggle('qc-inst-choice-card--selected', sel);
+            b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+          });
+        });
+      });
+      const contBtn = host.querySelector('#btnQcInstContinue');
+      if (contBtn) {
+        contBtn.addEventListener('click', () => {
+          const instId = controllerState.selectedInstrumentDraft || 'ukulele';
+          const user = typeof root.qcoachCloudUser !== 'undefined' ? root.qcoachCloudUser : null;
+          if (QCoach.onboarding && typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
+            QCoach.onboarding.invalidateAccountHydration(user);
+          }
+          let done = null;
+          if (QCoach.onboarding && typeof QCoach.onboarding.completeOnboarding === 'function') {
+            done = QCoach.onboarding.completeOnboarding({
+              instrumentId: instId,
+              optionalGoal: 'basics',
+              user,
+              state: typeof root.state !== 'undefined' ? root.state : undefined
+            });
+          }
+          closeSecondaryScreen({ document: doc, restoreFocus: true });
+          if (typeof root.syncInstrumentUi === 'function') root.syncInstrumentUi(true);
+          if (typeof root.renderAll === 'function') root.renderAll();
+          if (done && done.recommendedTab && typeof root.switchTab === 'function') {
+            root.switchTab(done.recommendedTab);
+          }
+          if (typeof root.syncCloudProgressQuietly === 'function') root.syncCloudProgressQuietly();
+        });
+      }
+    }
+
+    if (screenId === 'level-readiness') {
+      const contBtn = host.querySelector('#btnQcReadinessContinue');
+      if (contBtn) {
+        contBtn.addEventListener('click', () => {
+          closeSecondaryScreen({ document: doc, restoreFocus: false });
+          const primaryCta = doc.getElementById('btnLearnPrimaryCta');
+          if (primaryCta && typeof primaryCta.click === 'function') {
+            primaryCta.click();
+          }
+        });
+      }
+    }
+
+    if (screenId === 'my-progress') {
+      host.querySelectorAll('[data-progress-tab]').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          const nextTab = tabBtn.getAttribute('data-progress-tab') || 'overview';
+          controllerState.activeProgressTab = nextTab;
+          renderActiveScreenIntoHost(doc, 'my-progress', ctxOverrides);
+          const activeEl = host.querySelector(`[data-progress-tab="${nextTab}"]`);
+          if (activeEl && typeof activeEl.focus === 'function') activeEl.focus();
+        });
+      });
+    }
+
+    if (screenId === 'achievements') {
+      host.querySelectorAll('[data-ach-filter]').forEach((fBtn) => {
+        fBtn.addEventListener('click', () => {
+          const nextFilter = fBtn.getAttribute('data-ach-filter') || 'all';
+          controllerState.activeAchievementFilter = nextFilter;
+          renderActiveScreenIntoHost(doc, 'achievements', ctxOverrides);
+          const activeEl = host.querySelector(`[data-ach-filter="${nextFilter}"]`);
+          if (activeEl && typeof activeEl.focus === 'function') activeEl.focus();
+        });
+      });
+    }
+  }
+
+  function focusHeading(host) {
+    if (!host) return;
+    const target = host.querySelector('#qcSecondaryScreenHeading') || host.querySelector('button');
+    if (target && typeof target.focus === 'function') {
+      setTimeout(() => { try { target.focus(); } catch (_) {} }, 0);
+    }
+  }
+
+  function openSecondaryScreen(screenId, opts) {
+    const norm = typeof screenId === 'string' ? screenId.trim().toLowerCase() : '';
+    if (!isValidScreenId(norm)) {
+      return { ok: false, error: `Unknown secondary screen: ${screenId}` };
+    }
+    const o = opts || {};
+    const doc = o.document || (typeof document !== 'undefined' ? document : null);
+    const appState = o.state || (QCoach.stateStore && typeof QCoach.stateStore.getAppState === 'function' ? QCoach.stateStore.getAppState() : null);
+
+    // Settings and Coach Preferences reuse the existing Settings drawer (#settingsModalBackdrop)
+    if (norm === 'settings' || norm === 'coach-preferences') {
+      if (controllerState.activeScreenId) {
+        closeSecondaryScreen({ document: doc, restoreFocus: false });
+      }
+      const settingsModal = doc && doc.getElementById('settingsModalBackdrop');
+      const triggerBtn = doc && doc.getElementById('btnOpenSettingsDrawer');
+      if (settingsModal && settingsModal.classList.contains('hidden')) {
+        if (triggerBtn && typeof triggerBtn.click === 'function') {
+          triggerBtn.click();
+        } else {
+          settingsModal.classList.remove('hidden');
+        }
+      }
+      if (norm === 'coach-preferences' && doc) {
+        const practiceTab = doc.querySelector('[data-settings-tab="practice"]');
+        if (practiceTab && typeof practiceTab.click === 'function') practiceTab.click();
+        const coachSec = doc.getElementById('settingsCoachPreferencesSection');
+        if (coachSec) {
+          if (typeof coachSec.scrollIntoView === 'function') {
+            try { coachSec.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_) {}
+          }
+          const focusEl = coachSec.querySelector('[data-coach-modality-btn]') || doc.getElementById('settingsCoachModalitySelect');
+          if (focusEl && typeof focusEl.focus === 'function') {
+            setTimeout(() => { try { focusEl.focus(); } catch (_) {} }, 50);
+          }
+        }
+      }
+      return { ok: true, screenId: norm, surface: 'settings_drawer' };
+    }
+
+    // Overlay secondary screen
+    const fromTab = o.fromTab || (appState && appState.activeTab) || 'learn';
+    controllerState.activeScreenId = norm;
+    controllerState.fromTab = fromTab;
+    controllerState.returnContext = o.returnContext || null;
+    controllerState.triggerEl = o.triggerEl || (doc && doc.activeElement) || null;
+    if (norm === 'instrument-selection') {
+      controllerState.selectedInstrumentDraft = collectLiveContext(o.context).instrumentId || 'ukulele';
+    }
+    if (norm === 'my-progress' && o.initialTab) {
+      controllerState.activeProgressTab = o.initialTab;
+    }
+
+    const host = renderActiveScreenIntoHost(doc, norm, o.context);
+    if (!host) {
+      return { ok: true, screenId: norm, headless: true, fromTab };
+    }
+
+    setBackgroundInert(doc, true);
+    host.classList.remove('hidden');
+    host.removeAttribute('aria-hidden');
+    host.removeAttribute('inert');
+    try { host.inert = false; } catch (_) {}
+
+    // Focus trap & Escape handling
+    if (controllerState.keyHandler && doc && typeof doc.removeEventListener === 'function') {
+      doc.removeEventListener('keydown', controllerState.keyHandler);
+    }
+    controllerState.keyHandler = function (ev) {
+      if (!controllerState.activeScreenId) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeSecondaryScreen({ document: doc, restoreFocus: true });
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const focusables = Array.from(host.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter((el) => el.offsetParent !== null);
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && doc.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && doc.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    if (doc && typeof doc.addEventListener === 'function') {
+      doc.addEventListener('keydown', controllerState.keyHandler);
+    }
+
+    focusHeading(host);
+
+    if (QCoach.stateStore && typeof QCoach.stateStore.emit === 'function') {
+      QCoach.stateStore.emit('navigation:secondaryOpened', { screenId: norm, fromTab });
+    }
+
+    return { ok: true, screenId: norm, fromTab, returnContext: controllerState.returnContext };
+  }
+
+  function closeSecondaryScreen(opts) {
+    const o = opts || {};
+    const doc = o.document || (typeof document !== 'undefined' ? document : null);
+    const prevScreen = controllerState.activeScreenId;
+    const fromTab = controllerState.fromTab;
+    const returnContext = controllerState.returnContext;
+    const triggerEl = controllerState.triggerEl;
+
+    controllerState.activeScreenId = null;
+    controllerState.returnContext = null;
+    controllerState.triggerEl = null;
+
+    if (controllerState.keyHandler && doc && typeof doc.removeEventListener === 'function') {
+      doc.removeEventListener('keydown', controllerState.keyHandler);
+      controllerState.keyHandler = null;
+    }
+
+    if (doc) {
+      const host = doc.getElementById('qcSecondaryScreenHost');
+      if (host) {
+        host.classList.add('hidden');
+        host.setAttribute('aria-hidden', 'true');
+        host.setAttribute('inert', '');
+        try { host.inert = true; } catch (_) {}
+      }
+      setBackgroundInert(doc, false);
+    }
+
+    if (o.restoreFocus !== false && triggerEl && typeof triggerEl.focus === 'function') {
+      try { triggerEl.focus(); } catch (_) {}
+    }
+
+    if (QCoach.stateStore && typeof QCoach.stateStore.emit === 'function') {
+      QCoach.stateStore.emit('navigation:secondaryClosed', { screenId: prevScreen, fromTab });
+    }
+
+    return { ok: true, closedScreenId: prevScreen, restoredTab: fromTab, returnContext };
+  }
+
+  function syncCoachPreferencesUi(doc, user) {
+    if (!doc || !QCoach.coachSpeech) return;
+    const mode = QCoach.coachSpeech.getModality({ user: user || null });
+    if (typeof doc.querySelectorAll === 'function') doc.querySelectorAll('[data-coach-modality-btn]').forEach((btn) => {
+      const active = btn.getAttribute('data-coach-modality-btn') === mode;
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      btn.classList.toggle('qc-coach-mod-btn--active', active);
+    });
+    const scopeEl = doc.getElementById('settingsCoachScopeNote');
+    if (scopeEl) {
+      scopeEl.textContent = (user && user.id)
+        ? 'Account-scoped preference · synced separately from guest mode.'
+        : 'Saved locally on this device (guest mode).';
+    }
+  }
+
+  const secondaryScreensModule = Object.freeze({
+    SECONDARY_SCREEN_IDS,
+    SUPPORTED_INSTRUMENTS,
+    ACHIEVEMENT_FAMILY_FILTERS,
+    PROGRESS_TABS,
+    getScreenTraceability,
+    getActiveSecondaryScreen,
+    buildWelcomeViewModel,
+    buildInstrumentSelectionViewModel,
+    buildMyJourneyViewModel,
+    buildLevelReadinessViewModel,
+    buildMyProgressViewModel,
+    buildAchievementsViewModel,
+    buildCoachPreferencesViewModel,
+    openSecondaryScreen,
+    closeSecondaryScreen,
+    syncCoachPreferencesUi
+  });
+
+  QCoach.secondaryScreens = secondaryScreensModule;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = secondaryScreensModule;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

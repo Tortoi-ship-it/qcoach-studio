@@ -489,7 +489,7 @@ test('M5.8-F01: All 6 equal instruments verified independently, Bass excludes ch
 
 test('M5.8-F02: Service Worker M5.8 cache install/activate/rollback/offline lifecycle & zero network/audio in longitudinal-engine.js', async () => {
   const swSource = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-8-r1';"));
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-2';"));
   assert(swSource.includes("'./src/coach/longitudinal-engine.js'"));
 
   const modSrc = fs.readFileSync(path.join(ROOT, 'src/coach/longitudinal-engine.js'), 'utf8');
@@ -540,7 +540,7 @@ test('M5.8-F02: Service Worker M5.8 cache install/activate/rollback/offline life
   let installPromise;
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await assert.rejects(() => installPromise, /Simulated network failure/);
-  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-8-r1'), false, 'Failed install must delete incomplete M5.8 cache');
+  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-9-r1-2'), false, 'Failed install must delete incomplete M5.8 cache');
   assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-6-r1'), true, 'Prior working cache must survive failed install');
 
   // 2. Clean install precaches ./src/coach/longitudinal-engine.js & calls skipWaiting()
@@ -548,7 +548,7 @@ test('M5.8-F02: Service Worker M5.8 cache install/activate/rollback/offline life
   listeners.install({ waitUntil(p) { installPromise = p; } });
   await installPromise;
   assert.strictEqual(skipped, true);
-  assert.strictEqual(cacheStore.get('qcoach-studio-v7-5-5-m5-8-r1').has('./src/coach/longitudinal-engine.js'), true);
+  assert.strictEqual(cacheStore.get('qcoach-studio-v7-5-5-m5-9-r1-2').has('./src/coach/longitudinal-engine.js'), true);
 
   // 3. Activate retires prior qcoach-studio-v7-5-5-m5-6-r1 cache & claims clients
   let activatePromise;
@@ -556,5 +556,5 @@ test('M5.8-F02: Service Worker M5.8 cache install/activate/rollback/offline life
   await activatePromise;
   assert.strictEqual(claimed, true);
   assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-6-r1'), false, 'Old M5.6/M5.7 cache must be retired on activate');
-  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-8-r1'), true);
+  assert.strictEqual(cacheStore.has('qcoach-studio-v7-5-5-m5-9-r1-2'), true);
 });

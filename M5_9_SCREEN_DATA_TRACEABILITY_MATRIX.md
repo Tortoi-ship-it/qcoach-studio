@@ -1,0 +1,12 @@
+# M5.9 Screen-to-Source Data Traceability Matrix
+
+| # | Screen | Entry Point | Authoritative Source & Calculation Owner | Scope & Storage Keys (Reused Only) | Empty / Insufficient State | Class |
+|---|---|---|---|---|---|---|
+| 1 | Welcome / Onboarding | First-run `evaluateFirstRunOnboarding()` | `QCoach.onboarding.shouldShowOnboarding` | Existing `qcoach_onboarding_state_v2` (guest) / `qcoach_u_<uid>_qcoach_onboarding_state_v2` (account) | Returning users bypass automatically | A |
+| 2 | Instrument Selection | Welcome `Get Started` & Settings `My Learning Setup` | `QCoach.onboarding`, `QCoach.storage`, `QCoach.instruments` | `qcoach_guest_active_instrument_v1` / `qcoach_acct_<uid>_active_instrument_v1` | Defaults draft highlight to active instrument; never overwrites confirmed account pref on open | A |
+| 3 | My Journey | Learn `My Journey` shortcut tile | `QCOACH_GRADE_SPECS`, `QCOACH_GUIDED_UNITS`, `QCoach.dashboard`, `getLearnStats()` | Account & instrument-scoped `proficiency_v6`, `drill_scorecards_v2` | Shows Grade 1 Current & Grades 2–8 Locked (`0 / N lessons`) | A |
+| 4 | Level Readiness | Learn `Next Level Readiness` shortcut & card `Details` | `getLearnStats()` (`readinessPct`, `pillars`, `gradeSpec`, `cleanRuns`), `QCoach.dashboard.computeNextRecommendedAction` | Account & instrument-scoped `proficiency_v6` | `0% Not started` with `"No data yet"` checklist rows; `"Unavailable"` if stats absent | A |
+| 5 | My Progress | Learn `Your Progress` card (`View All`) | `QCoach.dashboard`, `song_progress_v1`, `QCoach.achievementEngine`, `QCoach.assessmentStore`, `QCoach.coach.longitudinalEngine` | Account & instrument-scoped existing stores | Honest `0` counts and `"Not enough chronological data yet"` chart state when `<2` dated attempts | A / C |
+| 6 | Achievements | Learn `Achievements & Milestones` shortcut | `QCoach.achievementCatalogue`, `QCoach.achievementEngine`, `QCoach.achievementUi` | `qcoach_m5_guest_*` / `qcoach_m5_acct_<uid>_*` | `0 Achievements Unlocked`, calm empty panel + available locked catalogue | A |
+| 7 | Settings | Shared header three-dot menu (`#btnOpenSettingsDrawer`) | Existing Settings drawer controls, `QCoach.config.APP_META` | Existing preference keys (zero new keys) | N/A (all controls live) | B |
+| 8 | Coach Preferences | Settings -> `Coach Preferences` section | `QCoach.coachSpeech` (`getModality`, `setModality`, `speechEngine`) | `qcoach_coach_modality_v1` (guest) / `qcoach_coach_modality_v1:user:<uid>` (account) | Defaults cleanly to `voice_text` (`Voice + Text`) | B |

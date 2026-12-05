@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="bright" data-theme-pref="system"><head>
+<html lang="en" data-theme="light" data-theme-pref="system"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -37,7 +37,7 @@
         var resolved = pref;
         if (pref === 'system') {
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          resolved = prefersDark ? 'dark' : 'bright';
+          resolved = prefersDark ? 'dark' : 'light';
         }
         var rootEl = document.documentElement;
         rootEl.setAttribute('data-theme', resolved);
@@ -1444,20 +1444,54 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 1rem;
     }
     .qc-learn-hero-copy {
       flex: 1 1 0%;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+      background: color-mix(in srgb, var(--qc-color-surface) 82%, transparent);
+      border: 1px solid var(--qc-color-border);
+      border-radius: 1rem;
+      padding: 0.9rem 1rem;
+      backdrop-filter: blur(6px);
+    }
+    .qc-coach-anchor-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .qc-coach-identity-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--qc-hero-pill-bg);
+      color: var(--qc-hero-pill-text);
+    }
+    .qc-coach-today-prompt {
+      font-size: 1.15rem;
+      line-height: 1.25;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--qc-color-text);
     }
     .qc-learn-hero-eyebrow {
       display: inline-flex;
       align-items: center;
       align-self: flex-start;
-      padding: 0.22rem 0.65rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 9999px;
       font-size: 0.68rem;
       font-weight: 800;
@@ -1468,8 +1502,12 @@
     }
     .qc-learn-hero-art-wrap {
       flex: 0 0 auto;
-      width: clamp(92px, 26vw, 138px);
-      height: clamp(92px, 26vw, 138px);
+      width: clamp(128px, 28vw, 196px);
+      height: clamp(128px, 28vw, 196px);
+      padding: 0.55rem;
+      border-radius: 1.15rem;
+      background: color-mix(in srgb, var(--qc-color-surface-subtle) 64%, transparent);
+      border: 1px solid var(--qc-color-border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1479,6 +1517,48 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.22));
+    }
+    @media (max-width: 520px) {
+      #learnHeroCard.qc-learn-hero {
+        padding: 0.75rem 0.8rem;
+      }
+      .qc-learn-hero-layout {
+        display: block;
+        position: relative;
+      }
+      .qc-learn-hero-copy {
+        padding: 0.75rem 0.85rem;
+        gap: 0.35rem;
+      }
+      .qc-learn-hero-copy .qc-coach-anchor-bar,
+      .qc-learn-hero-copy .qc-coach-today-prompt,
+      .qc-learn-hero-copy #coachWeakSpotTitle {
+        padding-right: 84px;
+      }
+      .qc-learn-hero-copy #coachWeakSpotDesc {
+        padding-top: 0.2rem;
+      }
+      .qc-coach-today-prompt {
+        font-size: 1.05rem;
+        line-height: 1.2;
+      }
+      .qc-learn-hero-art-wrap {
+        position: absolute;
+        top: 0.45rem;
+        right: 0.45rem;
+        width: 74px;
+        height: 74px;
+        padding: 0.2rem;
+        border-radius: 0.85rem;
+        z-index: 3;
+        background: color-mix(in srgb, var(--qc-color-surface-subtle) 68%, transparent);
+        border: 1px solid var(--qc-color-border);
+      }
+      .qc-learn-hero-cta-row {
+        margin-top: 0.15rem;
+        gap: 0.45rem;
+      }
     }
     .qc-learn-hero-cta-row {
       display: flex;
@@ -1966,6 +2046,20 @@
       gap: 0.38rem;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+    }
+    .qc-four-chord-strip[data-chord-layout="grid-2x2"] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.48rem;
+      overflow-x: visible;
+    }
+    .qc-four-chord-strip[data-chord-layout="grid-2x2"] .qc-four-chord-card {
+      padding: 0.45rem 0.38rem 0.38rem;
+    }
+    .qc-four-chord-strip[data-chord-layout="grid-2x2"] .qc-four-chord-svg {
+      max-width: 176px;
+    }
+    .qc-four-chord-strip[data-chord-layout="grid-2x2"] .qc-four-chord-svg svg {
+      max-height: 92px;
     }
     .qc-four-chord-card {
       background: var(--qc-stage-chord-bg);
@@ -2500,6 +2594,451 @@
       }
     }
   </style>
+  <style id="qcoachSecondaryScreenStyles">
+    /* M5.9 Secondary & Onboarding Screens + Theme-Consistent Settings (consumes semantic --qc-* tokens) */
+    :root, [data-theme="dark"] {
+      --qc-journey-sky-top: #181826;
+      --qc-journey-sky-mid: #431e18;
+      --qc-journey-sky-bot: #d97706;
+      --qc-journey-mtn-far: rgba(30, 27, 46, 0.72);
+      --qc-journey-mtn-near: rgba(15, 17, 26, 0.86);
+    }
+    [data-theme="light"] {
+      --qc-journey-sky-top: #4b3124;
+      --qc-journey-sky-mid: #855233;
+      --qc-journey-sky-bot: #d97706;
+      --qc-journey-mtn-far: rgba(74, 48, 34, 0.58);
+      --qc-journey-mtn-near: rgba(48, 31, 22, 0.76);
+    }
+    [data-theme="bright"] {
+      --qc-journey-sky-top: #bae6fd;
+      --qc-journey-sky-mid: #fde68a;
+      --qc-journey-sky-bot: #f59e0b;
+      --qc-journey-mtn-far: rgba(14, 116, 144, 0.25);
+      --qc-journey-mtn-near: rgba(21, 128, 61, 0.28);
+    }
+
+    .qc-sec-host {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--qc-color-page);
+      color: var(--qc-color-text);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .qc-sec-screen {
+      min-height: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px 32px;
+      display: flex;
+      flex-direction: column;
+    }
+    .qc-sec-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 12px;
+      background: var(--qc-color-page);
+      border-bottom: 1px solid var(--qc-color-border);
+      margin-bottom: 16px;
+    }
+    .qc-sec-back-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--qc-color-border);
+      background: var(--qc-color-surface);
+      color: var(--qc-color-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .qc-sec-back-btn:hover { background: var(--qc-color-surface-raised); border-color: var(--qc-color-accent); }
+    .qc-sec-back-btn:focus-visible { outline: 2px solid var(--qc-color-focus); outline-offset: 2px; }
+    .qc-sec-title {
+      font-size: 1.125rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: var(--qc-color-text);
+      text-align: center;
+      flex: 1;
+      outline: none;
+    }
+    .qc-sec-body { width: 100%; max-width: 100%; }
+    .qc-sec-card {
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .qc-sec-metric-card {
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .qc-sec-primary-cta {
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--qc-color-accent), var(--qc-color-accent-hover));
+      color: var(--qc-color-accent-contrast);
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--qc-shadow-md);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .qc-sec-primary-cta:hover { opacity: 0.94; }
+    .qc-sec-primary-cta:focus-visible { outline: 2px solid var(--qc-color-focus); outline-offset: 2px; }
+    .qc-sec-subtle-btn {
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: var(--qc-color-surface-subtle);
+      border: 1px solid var(--qc-color-border);
+      color: var(--qc-color-text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qc-sec-subtle-btn:hover { color: var(--qc-color-text); border-color: var(--qc-color-border-strong); }
+    .qc-sec-link-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      background: transparent;
+      border: none;
+      color: var(--qc-color-accent-text);
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Welcome */
+    .qc-welcome-shell {
+      max-width: 780px;
+      width: 100%;
+      margin: auto;
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .qc-welcome-brand { display: flex; justify-content: center; }
+    .qc-welcome-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .qc-welcome-hero-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    .qc-welcome-headline {
+      font-size: 1.65rem;
+      line-height: 1.18;
+      font-weight: 900;
+      color: var(--qc-color-text);
+      max-width: 18ch;
+      outline: none;
+    }
+    .qc-welcome-art-wrap {
+      width: 196px;
+      height: 196px;
+      border-radius: 9999px;
+      background: var(--qc-color-accent-soft);
+      border: 1px solid var(--qc-color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .qc-welcome-art { width: 100%; height: 100%; object-fit: contain; }
+    .qc-welcome-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .qc-welcome-benefit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+    }
+    .qc-welcome-benefit-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--qc-color-accent-soft);
+      color: var(--qc-color-accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Instrument Selection */
+    .qc-inst-choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .qc-inst-choice-card {
+      position: relative;
+      min-height: 136px;
+      padding: 14px 10px 12px;
+      border-radius: 16px;
+      background: var(--qc-color-surface);
+      border: 2px solid var(--qc-color-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+    .qc-inst-choice-card:hover { border-color: var(--qc-color-accent); }
+    .qc-inst-choice-card:focus-visible { outline: 2px solid var(--qc-color-focus); outline-offset: 2px; }
+    .qc-inst-choice-card--selected {
+      border-color: var(--qc-color-accent);
+      background: var(--qc-color-accent-soft);
+      box-shadow: 0 0 0 1px var(--qc-color-accent);
+    }
+    .qc-inst-check-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--qc-color-accent);
+      color: var(--qc-color-accent-contrast);
+      font-size: 12px;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .qc-inst-choice-card--selected .qc-inst-check-badge { display: inline-flex; }
+    .qc-inst-choice-svg { width: 64px; height: 64px; object-fit: contain; }
+    .qc-inst-choice-name { font-size: 0.92rem; font-weight: 900; color: var(--qc-color-text); }
+    .qc-inst-choice-sub { font-size: 0.7rem; color: var(--qc-color-text-muted); }
+
+    /* Journey, Readiness, Progress, Achievements */
+    .qc-sec-split-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .qc-journey-svg { width: 100%; max-height: 410px; display: block; border-radius: 14px; }
+    .qc-journey-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+    }
+    .qc-journey-row--current { border-color: var(--qc-color-accent); background: var(--qc-color-accent-soft); }
+    .qc-journey-row-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: var(--qc-color-surface-subtle);
+      border: 1px solid var(--qc-color-border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .qc-journey-status-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      background: var(--qc-color-surface-subtle);
+      color: var(--qc-color-text-muted);
+      border: 1px solid var(--qc-color-border);
+      white-space: nowrap;
+    }
+    .qc-journey-status-pill--current { background: var(--qc-color-success-soft); color: var(--qc-color-success-text); border-color: var(--qc-color-success); }
+    .qc-journey-status-pill--completed { background: var(--qc-color-accent-soft); color: var(--qc-color-accent-text); border-color: var(--qc-color-accent); }
+
+    .qc-readiness-ring-svg { width: 168px; height: 168px; display: block; }
+    .qc-readiness-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+    }
+    .qc-readiness-row--met { border-color: var(--qc-color-success); }
+    .qc-readiness-check, .qc-readiness-check-end {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--qc-color-surface-subtle);
+      color: var(--qc-color-text-muted);
+      flex-shrink: 0;
+    }
+    .qc-readiness-row--met .qc-readiness-check,
+    .qc-readiness-row--met .qc-readiness-check-end {
+      background: var(--qc-color-success);
+      color: #ffffff;
+    }
+
+    .qc-sec-pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .qc-sec-pill-tab {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+      color: var(--qc-color-text-muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qc-sec-pill-tab--active {
+      background: var(--qc-color-accent);
+      border-color: var(--qc-color-accent);
+      color: var(--qc-color-accent-contrast);
+    }
+    .qc-sec-empty-chart {
+      border-radius: 12px;
+      border: 1px dashed var(--qc-color-border-strong);
+      background: var(--qc-color-surface-subtle);
+      padding: 20px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .qc-sec-trophy-svg { width: 92px; height: 74px; display: block; }
+    .qc-ach-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--qc-color-surface);
+      border: 1px solid var(--qc-color-border);
+    }
+    .qc-ach-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--qc-color-accent-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .qc-ach-trust-chip {
+      font-size: 0.65rem;
+      font-family: var(--qc-font-mono);
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--qc-color-surface-subtle);
+      border: 1px solid var(--qc-color-border);
+      color: var(--qc-color-text-muted);
+    }
+    .qc-ach-status-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--qc-color-success);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Theme-consistent Settings Drawer & Coach Preferences */
+    #settingsModalBackdrop .qc-settings-drawer-panel {
+      background: var(--qc-color-page) !important;
+      border-color: var(--qc-color-border) !important;
+      color: var(--qc-color-text) !important;
+    }
+    #settingsModalBackdrop .settings-tab-panel {
+      background: var(--qc-color-surface) !important;
+      border-color: var(--qc-color-border) !important;
+    }
+    .qc-coach-mod-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .qc-coach-mod-btn {
+      min-height: 40px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--qc-color-border);
+      background: var(--qc-color-surface-subtle);
+      color: var(--qc-color-text-muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .qc-coach-mod-btn--active {
+      background: var(--qc-color-accent);
+      border-color: var(--qc-color-accent);
+      color: var(--qc-color-accent-contrast);
+    }
+
+    /* Responsive tablet & desktop adaptations */
+    @media (min-width: 768px) {
+      .qc-welcome-layout { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .qc-inst-choice-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .qc-sec-split-layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: 20px; }
+    }
+  </style>
+
 <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#f59e0b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -3121,32 +3660,56 @@
             <button id="btnLearnResumeActivity" type="button" class="qc-stage-btn qc-stage-btn--primary">▶ Resume in Stage</button>
           </section>
 
-          <!-- Welcoming Heading & Brief Introduction -->
-          <div class="qc-learn-greeting">
-            <h2 class="qc-learn-greeting-title">Ready to make some music?</h2>
-            <p class="qc-learn-greeting-sub">Continue your learning journey and build your skills.</p>
-          </div>
-
           <div class="qc-learn-top-grid">
-            <!-- Left Dominant Column: Hero + Your Progress -->
+            <!-- Left Dominant Column: Coach-First Hero + Your Progress -->
             <div class="space-y-3 min-w-0">
-              <!-- Canonical Next-Action Hero (Sole next-action source: QCoach.dashboard) -->
-              <section id="learnHeroCard" aria-label="Next Learning Step" class="qc-learn-hero space-y-3">
+              <!-- M5.9 R1.1 Coach-First Learn Hero Anchor (Sole next-action source: QCoach.dashboard) -->
+              <section id="learnHeroCard" aria-label="QCoach Today's Session" class="qc-learn-hero space-y-3" data-coach-first="true">
                 <div class="qc-learn-hero-layout">
-                  <div class="qc-learn-hero-copy">
-                    <span class="qc-learn-hero-eyebrow">Continue Learning</span>
-                    <h1 id="learnHeroNextTitle" class="text-xl sm:text-2xl font-black tracking-tight" style="color: var(--qc-color-text);">Start Learning</h1>
-                    <p id="learnHeroNextSubtitle" class="text-xs sm:text-sm" style="color: var(--qc-color-text-muted);">Your next recommended step.</p>
-                    <p id="learnHeroNextReason" class="hidden"></p>
+                  <div id="coachWeakSpotCard" aria-label="QCoach Teacher" class="qc-learn-hero-copy">
+                    <div class="qc-coach-anchor-bar">
+                      <span class="qc-coach-identity-pill"><span aria-hidden="true">🎓</span><span>QCoach</span></span>
+                      <span id="coachWeakSpotMeta" class="text-[11px] font-mono font-bold" style="color: var(--qc-color-text-muted);">Ready</span>
+                    </div>
+                    <h2 id="learnCoachPromptHeading" class="qc-coach-today-prompt">What shall we do today?</h2>
+                    <div class="space-y-0.5">
+                      <h3 id="coachWeakSpotTitle" class="text-xs sm:text-sm font-bold leading-snug" style="color: var(--qc-color-text);">Ready when you are</h3>
+                      <p id="coachWeakSpotDesc" class="text-xs leading-relaxed" style="color: var(--qc-color-text-muted);">Start your next lesson below. Use Wait for Me on Stage whenever you want time to land each chord cleanly.</p>
+                    </div>
+                    <div class="pt-1 border-t space-y-1" style="border-color: var(--qc-color-border);">
+                      <span class="qc-learn-hero-eyebrow">Recommended Next Step</span>
+                      <h1 id="learnHeroNextTitle" class="text-lg sm:text-xl font-black tracking-tight" style="color: var(--qc-color-text);">Start Learning</h1>
+                      <p id="learnHeroNextSubtitle" class="text-xs sm:text-sm" style="color: var(--qc-color-text-muted);">Your next recommended step.</p>
+                      <p id="learnHeroNextReason" class="hidden"></p>
+                    </div>
                     <div class="qc-learn-hero-cta-row">
                       <button id="btnLearnPrimaryCta" type="button" class="qc-learn-cta-primary shrink-0">
                         ▶ Continue
                       </button>
-                      <span id="learnHeroDrillsBadge" class="text-xs font-mono font-bold" style="color: var(--qc-color-text);">0 / 48 lessons</span>
+                      <button id="btnLearnAskCoachToggle" type="button" aria-expanded="false" class="min-h-[40px] px-3 py-1.5 rounded-full border text-xs font-bold transition" style="background: var(--qc-color-surface-raised); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">❓ Ask QCoach</button>
+                      <span id="learnHeroDrillsBadge" class="text-xs font-mono font-bold" style="color: var(--qc-color-text-muted);">0 / 48 lessons</span>
+                      <span id="learnCoachFallbackHint" class="hidden text-[11px]" style="color: var(--qc-color-text-muted);">Text mode active</span>
+                    </div>
+                    <div id="learnM57QaBox" class="hidden pt-2 border-t space-y-1.5" style="border-color: var(--qc-color-border);">
+                      <form id="learnM57QaForm" class="flex items-center gap-1.5">
+                        <label for="learnM57QaInput" class="sr-only">Ask QCoach a question</label>
+                        <input id="learnM57QaInput" type="text" maxlength="240" placeholder="Ask about your instrument, lessons, or tempo..." class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border text-xs focus:outline-none" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">
+                        <button type="submit" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-extrabold transition" style="background: var(--qc-color-accent); color: var(--qc-color-accent-contrast);">Ask</button>
+                      </form>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <button id="btnLearnM57RecoverTranscript" type="button" class="hidden px-2 py-0.5 rounded-md border text-[11px] font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);" aria-expanded="false">Show transcript</button>
+                        <span id="learnM57SpeechFallbackNotice" class="hidden text-[11px]" style="color: var(--qc-color-warning-text);" role="status"></span>
+                      </div>
+                      <p id="learnM57QaOutput" class="hidden text-xs leading-relaxed" style="color: var(--qc-color-text);" aria-live="polite"></p>
+                    </div>
+                    <div class="hidden" aria-hidden="true">
+                      <button id="btnCoachSmartAction" type="button" tabindex="-1"></button>
+                      <button id="btnDrillWeakSpotsWait" type="button" tabindex="-1"></button>
+                      <button id="btnDrillWeakSpots" type="button" tabindex="-1"></button>
                     </div>
                   </div>
-                  <div class="qc-learn-hero-art-wrap" aria-hidden="true">
-                    <img id="learnHeroInstrumentArt" src="./assets/illustrations/ukulele.svg" alt="" width="136" height="136" />
+                  <div class="qc-learn-hero-art-wrap" data-instrument-artwork-surface="true">
+                    <img id="learnHeroInstrumentArt" src="./assets/instruments/ukulele.png" alt="Concert Ukulele" width="180" height="180" />
                   </div>
                 </div>
 
@@ -3161,7 +3724,10 @@
               <section id="learnArtistProgressCard" aria-label="Your Progress" class="qc-artist-card space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="qc-artist-eyebrow">Your Progress</span>
-                  <span id="learnProgressLessonCount" class="text-xs font-semibold" style="color: var(--qc-color-text-muted);">0 / 48 lessons</span>
+                  <div class="flex items-center gap-2">
+                    <span id="learnProgressLessonCount" class="text-xs font-semibold" style="color: var(--qc-color-text-muted);">0 / 48 lessons</span>
+                    <button id="btnLearnOpenMyProgress" type="button" class="text-xs font-bold underline" style="color: var(--qc-color-accent-text);" aria-label="Open My Progress">View All</button>
+                  </div>
                 </div>
                 <div class="flex items-baseline justify-between gap-2">
                   <div id="learnProgressLevelTitle" class="text-base font-black" style="color: var(--qc-color-text);">Beginner · Level 1</div>
@@ -3208,7 +3774,10 @@
               <section id="learnReadinessBarCard" aria-label="Next Level Readiness" class="qc-artist-card space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <span class="qc-artist-eyebrow">Next Level Readiness</span>
-                  <span id="learnReadinessPct" class="text-sm font-black font-mono" style="color: var(--qc-color-success);">0%</span>
+                  <div class="flex items-center gap-2">
+                    <span id="learnReadinessPct" class="text-sm font-black font-mono" style="color: var(--qc-color-success);">0%</span>
+                    <button id="btnLearnOpenReadiness" type="button" class="text-xs font-bold underline" style="color: var(--qc-color-accent-text);" aria-label="Open Next Level Readiness">Details</button>
+                  </div>
                 </div>
                 <div class="qc-progress-track">
                   <div id="learnReadinessFill" class="qc-progress-fill" style="width: 0%;"></div>
@@ -3349,45 +3918,10 @@
             </section>
           </div>
 
-          <!-- PRIORITY 4: COMPACT PRIMARY TEACHER + SINGLE SECONDARY "YOUR PROGRESS" DISCLOSURE -->
-          <aside id="learnSupportingRail" aria-label="Teacher and Progress" class="space-y-3 min-w-0">
+          <!-- PRIORITY 4: SINGLE SECONDARY "YOUR PROGRESS" DISCLOSURE (Coach anchor promoted to Learn Hero) -->
+          <aside id="learnSupportingRail" aria-label="Progress Details" class="space-y-3 min-w-0">
 
-            <!-- 1. Integrated Primary Teacher (Voice + Text default; one consistent teacher across Learn & Stage) -->
-            <section id="coachWeakSpotCard" aria-label="QCoach Teacher" class="qc-learn-disclosure p-3.5 space-y-2" style="border-left: 3px solid var(--qc-color-accent);">
-              <div class="flex items-center justify-between gap-2">
-                <h2 class="text-xs font-mono font-black uppercase tracking-wider" style="color: var(--qc-color-accent);">QCoach</h2>
-                <span id="coachWeakSpotMeta" class="text-[11px] font-mono font-bold" style="color: var(--qc-color-text-muted);">Ready</span>
-              </div>
-              <h3 id="coachWeakSpotTitle" class="text-sm font-bold leading-snug" style="color: var(--qc-color-text);">Ready when you are</h3>
-              <p id="coachWeakSpotDesc" class="text-xs leading-relaxed" style="color: var(--qc-color-text-muted);">Start your next lesson above. Use Wait for Me on Stage whenever you want time to land each chord cleanly.</p>
-              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
-                <div class="flex items-center gap-1.5">
-                  <!-- Redundant Listen button removed; automatic speech follows Settings modality -->
-                  <!-- Coach modality is controlled exclusively in Settings -->
-                </div>
-                <span id="learnCoachFallbackHint" class="hidden text-[11px]" style="color: var(--qc-color-text-muted);">Text mode active</span>
-                <button id="btnLearnAskCoachToggle" type="button" aria-expanded="false" class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-[11px] font-bold transition">❓ Ask QCoach</button>
-              </div>
-              <div id="learnM57QaBox" class="hidden pt-2 border-t border-zinc-800/70 space-y-1.5">
-                <form id="learnM57QaForm" class="flex items-center gap-1.5">
-                  <label for="learnM57QaInput" class="sr-only">Ask QCoach a question</label>
-                  <input id="learnM57QaInput" type="text" maxlength="240" placeholder="Ask about your instrument, lessons, or tempo..." class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-qtext placeholder-qmuted focus:border-amber-500 focus:outline-none">
-                  <button type="submit" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-extrabold transition">Ask</button>
-                </form>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button id="btnLearnM57RecoverTranscript" type="button" class="hidden px-2 py-0.5 rounded-md bg-zinc-800 hover:bg-zinc-700 text-[11px] font-bold text-qtext border border-zinc-700" aria-expanded="false">Show transcript</button>
-                  <span id="learnM57SpeechFallbackNotice" class="hidden text-[11px] text-amber-300" role="status"></span>
-                </div>
-                <p id="learnM57QaOutput" class="hidden text-xs leading-relaxed text-qtext" aria-live="polite"></p>
-              </div>
-              <div class="hidden" aria-hidden="true">
-                <button id="btnCoachSmartAction" type="button" tabindex="-1"></button>
-                <button id="btnDrillWeakSpotsWait" type="button" tabindex="-1"></button>
-                <button id="btnDrillWeakSpots" type="button" tabindex="-1"></button>
-              </div>
-            </section>
-
-            <!-- 2. Consolidated Secondary Disclosure: Your progress -->
+            <!-- Consolidated Secondary Disclosure: Your progress -->
             <details id="learnYourProgressDisclosure" class="qc-learn-disclosure">
               <summary class="qc-learn-disclosure-summary">
                 <span>Your progress</span>
@@ -4193,7 +4727,7 @@
 
   <!-- HIDDEN THREE-DOT (⋮) SETTINGS DRAWER / MODAL (All Secondary Settings, Song Loader, Coach Toggles, 3-Tier Mode, Mixer, Cloud Sync) -->
   <div id="settingsModalBackdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-xl bg-[#1C1C1E] border-l border-[#2C2C2E] h-full overflow-y-auto p-5 flex flex-col justify-between gap-5 shadow-2xl">
+    <div class="qc-settings-drawer-panel w-full max-w-xl bg-[#1C1C1E] border-l border-[#2C2C2E] h-full overflow-y-auto p-5 flex flex-col justify-between gap-5 shadow-2xl">
       <div class="space-y-5">
         <!-- Drawer Header -->
         <div class="flex items-center justify-between border-b border-[#2C2C2E] pb-3">
@@ -4242,10 +4776,10 @@
             <span id="activeThemeReadout" class="text-[11px] font-mono text-cyan-400 font-bold" aria-live="polite">System — Light</span>
           </div>
           <div id="appearanceThemeRadioGroup" role="radiogroup" aria-labelledby="appearanceSectionHeading" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button type="button" role="radio" aria-checked="false" data-theme-pref="dark" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Dark</span></button>
-            <button type="button" role="radio" aria-checked="false" data-theme-pref="light" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Medium</span></button>
-            <button type="button" role="radio" aria-checked="false" data-theme-pref="bright" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Light</span></button>
             <button type="button" role="radio" aria-checked="true" data-theme-pref="system" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>System</span></button>
+            <button type="button" role="radio" aria-checked="false" data-theme-pref="light" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Light</span></button>
+            <button type="button" role="radio" aria-checked="false" data-theme-pref="dark" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Dark</span></button>
+            <button type="button" role="radio" aria-checked="false" data-theme-pref="bright" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Bright</span></button>
           </div>
           <div id="appearanceSyncRow" class="flex items-center justify-between gap-2 pt-1">
             <span id="appearanceSyncStatus" data-sync-state="local" role="status" aria-live="polite" class="text-[11px]">Saved on this device</span>
@@ -4266,15 +4800,29 @@
             <button type="button" data-skill="expert" class="skill-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border transition bg-zinc-900 text-qmuted border-zinc-800 hover:text-qtext">Advanced<div class="text-[11px] font-normal opacity-80">Full Chords</div></button>
           </div>
 
-          <div class="pt-2 border-t border-zinc-800 space-y-2">
+          <p class="text-[11px]" style="color: var(--qc-color-text-muted);">Practice level adapts chord complexity and pacing for your session — it is not a verified proficiency certification.</p>
+          <div id="settingsCoachPreferencesSection" class="pt-3 border-t space-y-2.5" style="border-color: var(--qc-color-border);" aria-label="Coach Preferences">
             <div class="flex items-center justify-between gap-2">
-              <label for="settingsCoachModalitySelect" class="text-xs font-bold text-qtext">Teacher Voice &amp; Text</label>
-              <select id="settingsCoachModalitySelect" class="px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-mono text-qtext focus:outline-none">
+              <div>
+                <h4 class="text-xs font-mono uppercase tracking-wider font-bold" style="color: var(--qc-color-accent-text);">Coach Preferences</h4>
+                <p id="settingsCoachScopeNote" class="text-[11px]" style="color: var(--qc-color-text-muted);">Saved locally on this device (guest mode).</p>
+              </div>
+              <select id="settingsCoachModalitySelect" aria-label="Teacher Voice and Text Modality" class="px-2.5 py-1.5 rounded-lg border text-xs font-mono focus:outline-none" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">
                 <option value="voice_text">Voice + Text (Default)</option>
                 <option value="voice_only">Voice Only</option>
                 <option value="text_only">Text Only</option>
               </select>
             </div>
+            <div class="qc-coach-mod-group" role="radiogroup" aria-label="Coach modality">
+              <button type="button" role="radio" aria-checked="true" data-coach-modality-btn="voice_text" class="qc-coach-mod-btn qc-coach-mod-btn--active">Voice + Text</button>
+              <button type="button" role="radio" aria-checked="false" data-coach-modality-btn="voice_only" class="qc-coach-mod-btn">Voice Only</button>
+              <button type="button" role="radio" aria-checked="false" data-coach-modality-btn="text_only" class="qc-coach-mod-btn">Text Only</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnSettingsStopCoachSpeech" type="button" class="flex-1 min-h-[36px] px-2.5 py-1.5 rounded-lg border text-xs font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border); color: var(--qc-color-text);">🔇 Stop / Mute Speech</button>
+              <button id="btnSettingsTestCoachCue" type="button" class="flex-1 min-h-[36px] px-2.5 py-1.5 rounded-lg border text-xs font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border); color: var(--qc-color-text);">🔊 Preview Cue</button>
+            </div>
+            <p class="text-[11px]" style="color: var(--qc-color-text-muted);">One primary QCoach teacher across all six instruments. Every spoken cue has matching visible text and never interrupts live playing.</p>
             <button id="btnStageVoiceCoach" type="button" class="hidden" aria-hidden="true" tabindex="-1">Voice Coach</button>
             <button id="btnOpenHelpModal" type="button" class="w-full py-2 px-3 rounded-xl text-xs font-bold border transition bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/40 flex items-center justify-center gap-1.5">
               <span>? Help &amp; Quick Guide</span>
@@ -4753,6 +5301,7 @@
   <script src="./src/coach/interactive-coach-ui.js"></script>
   <script src="./src/coach/longitudinal-engine.js"></script>
   <script src="./src/core/visual-fidelity.js"></script>
+  <script src="./src/core/secondary-screens.js"></script>
   <script src="./src/core/supabase-auth.js"></script>
   <script src="./src/core/practice-session.js"></script>
   <script src="./src/core/content-loader.js"></script>
@@ -15400,6 +15949,7 @@
       7: { label: 'Grade 7 · Worship Arranger',  minCleanRuns: 18, req: { precision: 80, timing: 78, fluency: 78, reading: 85 } },
       8: { label: 'Grade 8 · Maestro',           minCleanRuns: 20, req: { precision: 82, timing: 80, fluency: 80, reading: 90 } }
     };
+    window.QCOACH_GRADE_SPECS = Object.freeze(QCOACH_GRADE_SPECS);
 
     function getProficiencyProfile() {
       const def = {
@@ -22368,9 +22918,19 @@
             })
           : false;
         if (shouldShow) {
-          openOnboardingModalAccessible();
+          if (window.QCoach && window.QCoach.secondaryScreens) {
+            window.QCoach.secondaryScreens.openSecondaryScreen('welcome', { fromTab: state.activeTab || 'learn' });
+          } else {
+            openOnboardingModalAccessible();
+          }
         } else {
           closeOnboardingModalAccessible();
+          if (window.QCoach && window.QCoach.secondaryScreens) {
+            const activeSec = window.QCoach.secondaryScreens.getActiveSecondaryScreen();
+            if (activeSec && (activeSec.screenId === 'welcome' || activeSec.screenId === 'instrument-selection')) {
+              window.QCoach.secondaryScreens.closeSecondaryScreen({ restoreFocus: false });
+            }
+          }
         }
         if (typeof renderLearnPathView === 'function') renderLearnPathView();
       }
@@ -23905,11 +24465,13 @@
         const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
         const art = vf ? vf.getInstrumentIllustration(activeInst) : { label: 'Ukulele', src: './assets/illustrations/ukulele.svg' };
 
-        // Update Learn Hero Instrument Illustration (matched to selected instrument)
+        // Update Learn Hero Instrument Artwork (derived transparent PNG cutout matched to selected instrument)
         const heroImg = document.getElementById('learnHeroInstrumentArt');
-        if (heroImg && art && art.src) {
-          if (heroImg.getAttribute('src') !== art.src) heroImg.setAttribute('src', art.src);
-          heroImg.setAttribute('data-instrument', art.id || activeInst);
+        const heroArtSrc = (art && (art.heroArt || art.src)) ? (art.heroArt || art.src) : './assets/instruments/ukulele.png';
+        if (heroImg && heroArtSrc) {
+          if (heroImg.getAttribute('src') !== heroArtSrc) heroImg.setAttribute('src', heroArtSrc);
+          heroImg.setAttribute('data-instrument', (art && art.id) || activeInst);
+          if (art && art.alt) heroImg.setAttribute('alt', art.alt);
         }
 
         // Update Shared Header Instrument (Level) Context
@@ -23976,14 +24538,26 @@
             const btn = document.getElementById('btnM3QuickPlacement') || document.getElementById('btnStartPlacementCheck');
             if (btn) btn.click();
           } else if (action === 'my-journey') {
-            const det = document.getElementById('learnYourProgressDisclosure');
-            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (window.QCoach && window.QCoach.secondaryScreens) {
+              window.QCoach.secondaryScreens.openSecondaryScreen('my-journey', { fromTab: state.activeTab || 'learn', triggerEl: tile });
+            } else {
+              const det = document.getElementById('learnYourProgressDisclosure');
+              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            }
           } else if (action === 'achievements') {
-            const det = document.getElementById('learnAchievementsDisclosure');
-            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (window.QCoach && window.QCoach.secondaryScreens) {
+              window.QCoach.secondaryScreens.openSecondaryScreen('achievements', { fromTab: state.activeTab || 'learn', triggerEl: tile });
+            } else {
+              const det = document.getElementById('learnAchievementsDisclosure');
+              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            }
           } else if (action === 'next-level') {
-            const det = document.getElementById('learnPlacementDisclosure') || document.getElementById('learnProgressDetailsDisclosure');
-            if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            if (window.QCoach && window.QCoach.secondaryScreens) {
+              window.QCoach.secondaryScreens.openSecondaryScreen('level-readiness', { fromTab: state.activeTab || 'learn', triggerEl: tile });
+            } else {
+              const det = document.getElementById('learnPlacementDisclosure') || document.getElementById('learnProgressDetailsDisclosure');
+              if (det) { det.open = true; det.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            }
           }
         });
       });
@@ -24851,7 +25425,14 @@
         panel.setAttribute('data-pinned-final-four', win.isPinnedFinalFour ? 'true' : 'false');
         panel.setAttribute('data-instrument', activeInst);
 
-        strip.style.gridTemplateColumns = `repeat(${Math.max(1, win.items.length)}, minmax(0, 1fr))`;
+        const isTwoByTwoChordLayout = (activeInst === 'piano' || activeInst === 'harmonium' || activeInst === 'harmonica');
+        const chordLayoutMode = isTwoByTwoChordLayout ? 'grid-2x2' : 'horizontal';
+        panel.setAttribute('data-chord-layout', chordLayoutMode);
+        strip.setAttribute('data-chord-layout', chordLayoutMode);
+        strip.setAttribute('data-instrument', activeInst);
+        strip.style.gridTemplateColumns = (isTwoByTwoChordLayout && win.items.length > 2)
+          ? 'repeat(2, minmax(0, 1fr))'
+          : `repeat(${Math.max(1, win.items.length)}, minmax(0, 1fr))`;
         strip.innerHTML = '';
         win.items.forEach((ev, slotIdx) => {
           const isActive = slotIdx === win.activeSlot;
@@ -25533,7 +26114,52 @@
           window.QCoachM57LiveBridge.controller.render();
         }
       }
-      window.syncCoachModalityControls = syncCoachModalityControls;
+      window.syncCoachModalityControls = function () {
+        syncCoachModalityControls();
+        if (window.QCoach && window.QCoach.secondaryScreens && typeof window.QCoach.secondaryScreens.syncCoachPreferencesUi === 'function') {
+          window.QCoach.secondaryScreens.syncCoachPreferencesUi(document, getCurrentUserSafe());
+        }
+      };
+
+      // M5.9 Secondary Screen Entry Points & Coach Preferences Controls
+      document.getElementById('btnLearnOpenMyProgress')?.addEventListener('click', (ev) => {
+        if (window.QCoach && window.QCoach.secondaryScreens) {
+          window.QCoach.secondaryScreens.openSecondaryScreen('my-progress', { fromTab: state.activeTab || 'learn', triggerEl: ev.currentTarget });
+        }
+      });
+      document.getElementById('btnLearnOpenReadiness')?.addEventListener('click', (ev) => {
+        if (window.QCoach && window.QCoach.secondaryScreens) {
+          window.QCoach.secondaryScreens.openSecondaryScreen('level-readiness', { fromTab: state.activeTab || 'learn', triggerEl: ev.currentTarget });
+        }
+      });
+      if (typeof document.querySelectorAll === 'function') document.querySelectorAll('[data-coach-modality-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-coach-modality-btn');
+          if (!val || !window.QCoach || !window.QCoach.coachSpeech) return;
+          window.QCoach.coachSpeech.setModality(val, { user: getCurrentUserSafe() });
+          if (val === 'text_only') window.QCoach.coachSpeech.speechEngine.stop();
+          window.syncCoachModalityControls();
+        });
+      });
+      document.getElementById('btnSettingsStopCoachSpeech')?.addEventListener('click', () => {
+        if (window.QCoach && window.QCoach.coachSpeech && window.QCoach.coachSpeech.speechEngine) {
+          window.QCoach.coachSpeech.speechEngine.stop();
+          if (typeof showToast === 'function') showToast('Coach speech stopped.', 'info');
+        }
+      });
+      document.getElementById('btnSettingsTestCoachCue')?.addEventListener('click', () => {
+        if (window.QCoach && window.QCoach.coachSpeech && window.QCoach.coachSpeech.speechEngine) {
+          const res = window.QCoach.coachSpeech.speechEngine.deliverCue({
+            text: 'Welcome back. Ready for a steady practice session whenever you are.',
+            speak: true,
+            user: getCurrentUserSafe()
+          });
+          if (typeof showToast === 'function') {
+            showToast(res && res.fallbackToText ? 'Voice unavailable — showing text cue.' : 'Coach cue previewed.', 'info');
+          }
+        }
+      });
+      window.syncCoachModalityControls();
 
       ['learnCoachModalitySelect', 'stageCoachModalitySelect', 'settingsCoachModalitySelect'].forEach((id) => {
         const sel = document.getElementById(id);

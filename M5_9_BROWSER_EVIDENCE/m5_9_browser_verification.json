@@ -1,0 +1,410 @@
+{
+  "timestampUtc": "2026-12-05T03:18:44.450045+00:00",
+  "firstRunState": {
+    "activeSecondary": {
+      "screenId": "welcome",
+      "fromTab": "learn",
+      "returnContext": null
+    },
+    "validTabs": [
+      "learn",
+      "stage",
+      "songbook",
+      "tuner"
+    ],
+    "primaryNavCount": 4,
+    "bgInertWhileOpen": true
+  },
+  "screenshots": [
+    "m59_welcome_portrait_390x844_dark.png",
+    "m59_instrument-selection_portrait_390x844_dark.png",
+    "m59_my-journey_portrait_390x844_dark.png",
+    "m59_level-readiness_portrait_390x844_dark.png",
+    "m59_my-progress_portrait_390x844_dark.png",
+    "m59_achievements_portrait_390x844_dark.png",
+    "m59_settings_portrait_390x844_dark.png",
+    "m59_coach-preferences_portrait_390x844_dark.png",
+    "m59_welcome_portrait_390x844_light.png",
+    "m59_instrument-selection_portrait_390x844_light.png",
+    "m59_my-journey_portrait_390x844_light.png",
+    "m59_level-readiness_portrait_390x844_light.png",
+    "m59_my-progress_portrait_390x844_light.png",
+    "m59_achievements_portrait_390x844_light.png",
+    "m59_settings_portrait_390x844_light.png",
+    "m59_coach-preferences_portrait_390x844_light.png",
+    "m59_welcome_portrait_390x844_bright.png",
+    "m59_instrument-selection_portrait_390x844_bright.png",
+    "m59_my-journey_portrait_390x844_bright.png",
+    "m59_level-readiness_portrait_390x844_bright.png",
+    "m59_my-progress_portrait_390x844_bright.png",
+    "m59_achievements_portrait_390x844_bright.png",
+    "m59_settings_portrait_390x844_bright.png",
+    "m59_coach-preferences_portrait_390x844_bright.png",
+    "m59_my-progress_portrait_390x844_system_os_dark.png",
+    "m59_my-progress_portrait_390x844_system_os_light.png",
+    "m59_welcome_tablet_1024x768_dark.png",
+    "m59_instrument-selection_tablet_1024x768_dark.png",
+    "m59_my-journey_tablet_1024x768_dark.png",
+    "m59_level-readiness_tablet_1024x768_dark.png",
+    "m59_my-progress_tablet_1024x768_dark.png",
+    "m59_achievements_tablet_1024x768_dark.png",
+    "m59_settings_tablet_1024x768_dark.png",
+    "m59_instrument-selection_desktop_1440x900_bright.png",
+    "m59_my-journey_desktop_1440x900_bright.png",
+    "m59_level-readiness_desktop_1440x900_bright.png",
+    "m59_my-progress_desktop_1440x900_bright.png",
+    "m59_achievements_desktop_1440x900_bright.png"
+  ],
+  "overflowChecks": [
+    {
+      "screen": "welcome",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "instrument-selection",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-journey",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "level-readiness",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-progress",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "achievements",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "settings",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "coach-preferences",
+      "viewport": "390x844",
+      "theme": "dark",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "welcome",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "instrument-selection",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-journey",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "level-readiness",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-progress",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "achievements",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "settings",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "coach-preferences",
+      "viewport": "390x844",
+      "theme": "light",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "welcome",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "instrument-selection",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-journey",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "level-readiness",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-progress",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "achievements",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 384,
+      "clientWidth": 384,
+      "overflowPx": 0
+    },
+    {
+      "screen": "settings",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "coach-preferences",
+      "viewport": "390x844",
+      "theme": "bright",
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "overflowPx": 0
+    },
+    {
+      "screen": "welcome",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "instrument-selection",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-journey",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "level-readiness",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-progress",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "achievements",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1012,
+      "clientWidth": 1012,
+      "overflowPx": 0
+    },
+    {
+      "screen": "settings",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "scrollWidth": 1018,
+      "clientWidth": 1018,
+      "overflowPx": 0
+    },
+    {
+      "screen": "instrument-selection",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-journey",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "screen": "level-readiness",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "screen": "my-progress",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0
+    },
+    {
+      "screen": "achievements",
+      "viewport": "1440x900",
+      "theme": "bright",
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "overflowPx": 0
+    }
+  ],
+  "systemThemeChecks": {
+    "osDark": {
+      "pref": "system",
+      "resolved": "dark"
+    },
+    "osLight": {
+      "pref": "system",
+      "resolved": "bright"
+    }
+  },
+  "dynamicValueSnapshots": {
+    "my-journey": {
+      "screenId": "my-journey",
+      "readinessDom": null,
+      "readinessEngine": 0,
+      "journeyGradeDom": "1",
+      "journeyGradeEngine": 1,
+      "achievementsDom": null,
+      "progressChartState": null,
+      "lessonsMetricDom": null
+    },
+    "level-readiness": {
+      "screenId": "level-readiness",
+      "readinessDom": "0",
+      "readinessEngine": 0,
+      "journeyGradeDom": null,
+      "journeyGradeEngine": 1,
+      "achievementsDom": null,
+      "progressChartState": null,
+      "lessonsMetricDom": null
+    },
+    "my-progress": {
+      "screenId": "my-progress",
+      "readinessDom": null,
+      "readinessEngine": 0,
+      "journeyGradeDom": null,
+      "journeyGradeEngine": 1,
+      "achievementsDom": null,
+      "progressChartState": "insufficient",
+      "lessonsMetricDom": "0 / 48\n                Lessons"
+    },
+    "achievements": {
+      "screenId": "achievements",
+      "readinessDom": null,
+      "readinessEngine": 0,
+      "journeyGradeDom": null,
+      "journeyGradeEngine": 1,
+      "achievementsDom": "0",
+      "progressChartState": null,
+      "lessonsMetricDom": null
+    }
+  },
+  "isolationCheck": {
+    "guestInstAfterAcctA": "ukulele",
+    "guestModAfterAcctA": "text_only",
+    "acctAInst": "guitar",
+    "acctAMod": "voice_only",
+    "acctBModDefault": "voice_text",
+    "acctBConfirmed": false
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}

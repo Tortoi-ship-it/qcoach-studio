@@ -70,19 +70,19 @@
     gray: 'dark'
   });
 
-  // Stage Visual Reconstruction V1: User-facing labels mapped onto preserved persisted keys:
-  // dark -> Dark, light -> Medium (warm cocoa), bright -> Light (warm ivory), system -> System (Dark/Light only).
+  // M5.9 R1.1 Theme Contract: Four themes only — System, Light, Dark, Bright (no Medium theme).
+  // Visual references labelled Medium map to Light (data-theme="light").
   const PREFERENCE_LABELS = Object.freeze({
     system: 'System',
-    light: 'Medium',
+    light: 'Light',
     dark: 'Dark',
-    bright: 'Light'
+    bright: 'Bright'
   });
 
   const THEME_LABELS = Object.freeze({
-    light: 'Medium',
+    light: 'Light',
     dark: 'Dark',
-    bright: 'Light'
+    bright: 'Bright'
   });
 
   function isPlainObject(val) {
@@ -115,26 +115,26 @@
 
   function detectSystemTheme(opts) {
     const options = opts || {};
-    // System resolves strictly to Dark ('dark') or Light ('bright'), never Medium ('light').
+    // M5.9 R1.1: System follows OS — OS dark => Dark ('dark'), OS light => Light ('light').
     if (typeof options.systemPrefersDark === 'boolean') {
-      return options.systemPrefersDark ? 'dark' : 'bright';
+      return options.systemPrefersDark ? 'dark' : 'light';
     }
     const mm = options.matchMedia || (typeof root.matchMedia === 'function' ? root.matchMedia.bind(root) : null);
     if (typeof mm === 'function') {
       try {
         const darkQuery = mm('(prefers-color-scheme: dark)');
         if (darkQuery && typeof darkQuery.matches === 'boolean') {
-          return darkQuery.matches ? 'dark' : 'bright';
+          return darkQuery.matches ? 'dark' : 'light';
         }
       } catch (e) {}
       try {
         const lightQuery = mm('(prefers-color-scheme: light)');
         if (lightQuery && typeof lightQuery.matches === 'boolean') {
-          return lightQuery.matches ? 'bright' : 'dark';
+          return lightQuery.matches ? 'light' : 'dark';
         }
       } catch (e) {}
     }
-    return 'bright';
+    return 'light';
   }
 
   function resolveTheme(preference, opts) {
