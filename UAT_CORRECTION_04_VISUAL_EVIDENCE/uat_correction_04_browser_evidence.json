@@ -1,0 +1,69 @@
+{
+  "runAt": "2026-12-04T12:02:38.171493+00:00",
+  "workstreamA_artwork": {
+    "total": 218,
+    "dedicated": 218,
+    "uniqueIds": 218
+  },
+  "workstreamC_coach": {
+    "hasLearnMod": false,
+    "hasStageMod": false,
+    "hasSettingsMod": true,
+    "hasStageListen": false,
+    "hasStageHelp": true,
+    "firstRun": {
+      "modality": "voice_text",
+      "spoke": true,
+      "duplicateSuppressed": false,
+      "fallbackToText": false
+    },
+    "dupRun": {
+      "modality": "voice_text",
+      "spoke": false,
+      "duplicateSuppressed": true,
+      "fallbackToText": false
+    }
+  },
+  "workstreamD_liveHighlight": {
+    "chordsTrace": [
+      {
+        "sub": 0,
+        "playingChord": "C",
+        "activeStepIdx": 0,
+        "activeStepLabel": "D",
+        "ariaCurrent": "step"
+      },
+      {
+        "sub": 1,
+        "playingChord": "C",
+        "activeStepIdx": 1,
+        "activeStepLabel": "D",
+        "ariaCurrent": "step"
+      },
+      {
+        "sub": 2,
+        "playingChord": "C",
+        "activeStepIdx": 2,
+        "activeStepLabel": "U",
+        "ariaCurrent": "step"
+      },
+      {
+        "sub": 3,
+        "playingChord": "C",
+        "activeStepIdx": 3,
+        "activeStepLabel": "U",
+        "ariaCurrent": "step"
+      }
+    ],
+    "melodyStep": {
+      "activeStepIdx": 1,
+      "activeString": "E"
+    },
+    "afterStop": {
+      "staleSteps": 0,
+      "staleBars": 0
+    }
+  },
+  "externalImageRequests": [],
+  "consoleErrors": []
+}

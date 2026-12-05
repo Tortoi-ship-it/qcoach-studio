@@ -517,7 +517,7 @@ test('REC-01/REC-02/REC-03/REC-04/REC-05/REC-06/REC-07: One recommendation engin
 test('PWA-01/PWA-02: Release version 7.2.4-m2.3, milestone M2.3, SW cache and precache assets aligned', () => {
   assert.strictEqual(config.APP_META.version, '7.5.5-m5');
   assert.strictEqual(config.APP_META.milestone, 'M5');
-  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-6-r1'"));
+  assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-8-r1'"));
   assert(!swSource.includes('qcoach-studio-v7-2-3-m2'), 'Old v7-2-3-m2 cache name must not remain in sw.js');
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
   for (const s of localScripts) {

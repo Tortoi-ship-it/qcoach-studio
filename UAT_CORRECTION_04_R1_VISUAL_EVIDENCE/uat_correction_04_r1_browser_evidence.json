@@ -1,0 +1,63 @@
+{
+  "runAt": "2026-12-04T12:02:33.532039+00:00",
+  "songsLifecycle": {
+    "initialCards": 218,
+    "initialCat": "all",
+    "loadingVisible": true,
+    "cardsAfterHydration": 218,
+    "marathiCount": 25,
+    "catAfterReturn": "marathi",
+    "countAfterReturn": 25,
+    "countAfterSeeAll": 218
+  },
+  "coachModalities": {
+    "voice_text": {
+      "first": {
+        "modality": "voice_text",
+        "spoke": true,
+        "duplicateSuppressed": false,
+        "fallbackToText": false
+      },
+      "reopen": {
+        "modality": "voice_text",
+        "spoke": false,
+        "duplicateSuppressed": true,
+        "fallbackToText": false
+      }
+    },
+    "voice_only": {
+      "first": {
+        "modality": "voice_only",
+        "spoke": true,
+        "duplicateSuppressed": false,
+        "fallbackToText": false
+      },
+      "reopen": {
+        "modality": "voice_only",
+        "spoke": false,
+        "duplicateSuppressed": true,
+        "fallbackToText": false
+      }
+    },
+    "text_only": {
+      "first": {
+        "modality": "text_only",
+        "spoke": false,
+        "duplicateSuppressed": false,
+        "fallbackToText": false
+      },
+      "reopen": {
+        "modality": "text_only",
+        "spoke": false,
+        "duplicateSuppressed": false,
+        "fallbackToText": false
+      }
+    }
+  },
+  "stageHighlights": {
+    "duringCountIn": 0,
+    "activePlayStep": "2",
+    "afterPause": 0
+  },
+  "consoleErrors": []
+}

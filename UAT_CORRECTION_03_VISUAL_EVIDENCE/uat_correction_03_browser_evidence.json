@@ -1,0 +1,295 @@
+{
+  "runAt": "2026-12-04T12:02:44.421234+00:00",
+  "captureContext": "offline_cdp_harness_zero_external_network",
+  "stageMelody": {
+    "ukulele": {
+      "instrument": "ukulele",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 4,
+      "patternEyebrow": "Plucking Pattern",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    },
+    "guitar": {
+      "instrument": "guitar",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 4,
+      "patternEyebrow": "Plucking Pattern",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    },
+    "bass": {
+      "instrument": "bass",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 4,
+      "patternEyebrow": "Plucking Pattern",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    },
+    "piano": {
+      "instrument": "piano",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 4,
+      "patternEyebrow": "Note Articulation",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    },
+    "harmonium": {
+      "instrument": "harmonium",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 4,
+      "patternEyebrow": "Note Articulation",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    },
+    "harmonica": {
+      "instrument": "harmonica",
+      "stageMode": "melody",
+      "cardCount": 4,
+      "svgCount": 0,
+      "patternEyebrow": "Note Articulation",
+      "patternSteps": [],
+      "hasNumericSteps": false,
+      "overflow": false
+    }
+  },
+  "stageSegmentTransitions": [
+    {
+      "target": "chords",
+      "stageMode": "chords",
+      "pressed": [
+        "chords"
+      ],
+      "barsDrawerVisible": false,
+      "overflow": false
+    },
+    {
+      "target": "bars",
+      "stageMode": "bars",
+      "pressed": [
+        "bars"
+      ],
+      "barsDrawerVisible": true,
+      "overflow": false
+    },
+    {
+      "target": "melody",
+      "stageMode": "melody",
+      "pressed": [
+        "melody"
+      ],
+      "barsDrawerVisible": false,
+      "overflow": false
+    },
+    {
+      "target": "bars",
+      "stageMode": "bars",
+      "pressed": [
+        "bars"
+      ],
+      "barsDrawerVisible": true,
+      "overflow": false
+    },
+    {
+      "target": "chords",
+      "stageMode": "chords",
+      "pressed": [
+        "chords"
+      ],
+      "barsDrawerVisible": false,
+      "overflow": false
+    }
+  ],
+  "responsiveThemes": {
+    "360x800_bright": {
+      "viewport": [
+        360,
+        800
+      ],
+      "theme": "bright",
+      "overflow": false
+    },
+    "390x844_light": {
+      "viewport": [
+        390,
+        844
+      ],
+      "theme": "light",
+      "overflow": false
+    },
+    "1440x900_bright": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "theme": "bright",
+      "overflow": false
+    }
+  },
+  "tuner": {
+    "multiString": {
+      "rowsAfterTwo": [
+        {
+          "note": "G4",
+          "inTune": true
+        },
+        {
+          "note": "C4",
+          "inTune": true
+        },
+        {
+          "note": "E4",
+          "inTune": false
+        },
+        {
+          "note": "A4",
+          "inTune": true
+        }
+      ],
+      "rowsAllFour": [
+        {
+          "note": "G4",
+          "inTune": true
+        },
+        {
+          "note": "C4",
+          "inTune": true
+        },
+        {
+          "note": "E4",
+          "inTune": true
+        },
+        {
+          "note": "A4",
+          "inTune": true
+        }
+      ],
+      "liveHz": "Target: 440.00 Hz \u00b7 Live: 440.00 Hz (+0.00 Hz)"
+    },
+    "gMode": {
+      "lowBtns": [
+        {
+          "mode": "high",
+          "pressed": "false"
+        },
+        {
+          "mode": "low",
+          "pressed": "true"
+        }
+      ],
+      "lowBadge": "G-C-E-A",
+      "lowRows": [
+        {
+          "note": "G4",
+          "inTune": false
+        },
+        {
+          "note": "C4",
+          "inTune": false
+        },
+        {
+          "note": "E4",
+          "inTune": false
+        },
+        {
+          "note": "A4",
+          "inTune": false
+        }
+      ],
+      "highBtns": [
+        {
+          "mode": "high",
+          "pressed": "true"
+        },
+        {
+          "mode": "low",
+          "pressed": "false"
+        }
+      ],
+      "highBadge": "G-C-E-A",
+      "sharedDefaultG": {
+        "name": "G4",
+        "hz": 392
+      }
+    },
+    "guitarBass": {
+      "guitarCount": 6,
+      "guitarTuned": [
+        "E2"
+      ],
+      "bassAfterSwitch": [],
+      "bassCount": 4,
+      "bassTuned": [
+        "E1"
+      ],
+      "afterLeave": []
+    }
+  },
+  "songsArtwork": {
+    "langImgs": [
+      {
+        "id": "cat_hindi",
+        "alt": "Hindi devotional and acoustic music artwork",
+        "complete": true,
+        "naturalWidth": 512
+      },
+      {
+        "id": "cat_marathi",
+        "alt": "Marathi Sargam and devotional music artwork",
+        "complete": true,
+        "naturalWidth": 512
+      },
+      {
+        "id": "cat_english",
+        "alt": "English acoustic songbook and staff notation artwork",
+        "complete": true,
+        "naturalWidth": 512
+      },
+      {
+        "id": "cat_others",
+        "alt": "Cross-cultural world music artwork",
+        "complete": true,
+        "naturalWidth": 512
+      }
+    ],
+    "totalSongCards": 218,
+    "brokenSongs": 0,
+    "emptyAltSongs": 0,
+    "named": [
+      {
+        "songId": "xmas-o-holy-night",
+        "artworkId": "song_o_holy_night",
+        "fallback": "false",
+        "naturalWidth": 512
+      },
+      {
+        "songId": "xmas-first-noel",
+        "artworkId": "song_the_first_noel",
+        "fallback": "false",
+        "naturalWidth": 512
+      },
+      {
+        "songId": "xmas-angels-from-realms",
+        "artworkId": "song_angels_from_the_realms_of_glory",
+        "fallback": "false",
+        "naturalWidth": 512
+      }
+    ],
+    "overflow": false
+  },
+  "externalRequests": [
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+  ],
+  "consoleErrors": [],
+  "externalImageRequests": []
+}

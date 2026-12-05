@@ -278,7 +278,7 @@ test('AC-027/AC-029: Six instruments preserved and M5.5.4 service worker cache k
     Array.from(configMod.APP_META.supportedInstruments),
     ['ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium']
   );
-  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-6-r1');
-  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-6-r1';"));
+  assert.strictEqual(configMod.APP_META.serviceWorkerCacheName, 'qcoach-studio-v7-5-5-m5-8-r1');
+  assert(swSource.includes("const CACHE_NAME = 'qcoach-studio-v7-5-5-m5-8-r1';"));
   assert(swSource.includes("'./src/core/coach-speech.js'"));
 });
