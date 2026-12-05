@@ -191,6 +191,31 @@
       }
     }
 
+    function askQuestion(ctx) {
+      const qaMod = resolveCoachDep('qaEngine', './qa-engine.js');
+      if (!qaMod || typeof qaMod.answer !== 'function') {
+        return Object.freeze({ ok: false, reason: 'qa_engine_unavailable' });
+      }
+      const res = qaMod.answer(ctx || {});
+      emit('qa_answered', res);
+      return res;
+    }
+
+    function createGuidedSession(sessionOpts) {
+      const gpMod = resolveCoachDep('guidedPractice', './guided-practice.js');
+      if (!gpMod || typeof gpMod.createGuidedPracticeSession !== 'function') {
+        return null;
+      }
+      return gpMod.createGuidedPracticeSession(Object.assign({ speechEngine: speech }, sessionOpts || {}));
+    }
+
+    function getSixInstrumentCapabilities() {
+      const qaMod = resolveCoachDep('qaEngine', './qa-engine.js');
+      return qaMod && typeof qaMod.getSixInstrumentCapabilities === 'function'
+        ? qaMod.getSixInstrumentCapabilities()
+        : null;
+    }
+
     return Object.freeze({
       prepareIntroduction,
       handleActivityCompleted,
@@ -198,6 +223,9 @@
       requestHelp,
       onPlaybackStateChange,
       resolveLiveCatalogue,
+      askQuestion,
+      createGuidedSession,
+      getSixInstrumentCapabilities,
       subscribe
     });
   }

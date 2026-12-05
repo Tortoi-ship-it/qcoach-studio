@@ -49,6 +49,7 @@
     let isPlayingActive = false;
     let isPaused = false;
     let activeSessionToken = null;
+    let lastSpokenDedupeKey = null;
     const listeners = new Set();
 
     function emit(eventType, payload) {
@@ -129,6 +130,7 @@
 
     function stop() {
       isPaused = false;
+      lastSpokenDedupeKey = null;
       const synth = getSynth();
       try {
         if (synth && typeof synth.cancel === 'function') synth.cancel();
@@ -190,6 +192,24 @@
       }
 
       lastSpeakRequest = Object.assign({}, req, { text, cueId, modality });
+
+      // Idempotent duplicate-speech guard (prevents replay on rerender/reopen/navigation)
+      const dedupeKey = (typeof req.dedupeKey === 'string' && req.dedupeKey.trim()) ? req.dedupeKey.trim() : null;
+      if (dedupeKey && dedupeKey === lastSpokenDedupeKey) {
+        const res = Object.freeze({
+          ok: true,
+          cueId,
+          modality,
+          captionText: text,
+          spokenText: null,
+          spoken: false,
+          showText: modality !== 'voice_only',
+          fallbackToText: false,
+          reason: 'duplicate_cue_suppressed'
+        });
+        emit('suppressed', res);
+        return res;
+      }
 
       // Stale session guard
       if (req.sessionToken && activeSessionToken && req.sessionToken !== activeSessionToken) {
@@ -312,6 +332,7 @@
 
         synth.speak(utt);
         lastError = null;
+        if (dedupeKey) lastSpokenDedupeKey = dedupeKey;
         const res = Object.freeze({
           ok: true,
           cueId,
