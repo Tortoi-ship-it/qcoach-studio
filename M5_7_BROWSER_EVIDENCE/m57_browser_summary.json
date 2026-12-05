@@ -1,0 +1,89 @@
+{
+  "runAt": "2026-12-04T15:23:36.474806+00:00",
+  "evidenceType": "real_chromium_cdp_setDocumentContent_storage_reload",
+  "persistenceStorageLayerNote": "Sandboxed Chromium blocks localhost/file navigation, so clean reload seeds localStorage from the exact qcoach_songs_backup_v7 backup written by saveSongsToIndexedDB(); this verifies the localStorage backup persistence layer rather than a live browser IndexedDB transaction.",
+  "speechVerificationNote": "Headless Chromium has no OS TTS audio device; speech synthesis spy is used to verify invocation/suppression while fallback test sets speechSynthesis=null.",
+  "captures": {
+    "r1_stage_bpm_adjusted_and_persisted": {
+      "beforeReload": {
+        "songId": "song-where-can-i-go-001",
+        "supported": true,
+        "origBpm": 74,
+        "targetBpm": 62,
+        "adjustOk": true,
+        "actualBpm": 62,
+        "sliderValue": "62",
+        "instrument": "ukulele",
+        "songBpmAfter": 62,
+        "sliderPresent": true,
+        "bpmReadoutPresent": false,
+        "hasPersistedBackup": true
+      },
+      "afterReload": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "navTabs": [
+          "learn",
+          "stage",
+          "songbook",
+          "tuner"
+        ],
+        "songId": "song-where-can-i-go-001",
+        "persistedBpm": 62,
+        "matchesTarget": true,
+        "sliderValue": "62",
+        "sliderPresent": true,
+        "bpmReadoutPresent": false
+      }
+    },
+    "r1_learn_qa_voice_text": {
+      "modality": "voice_text",
+      "speakCount": 1,
+      "outputVisible": true,
+      "recoverBtnHidden": true,
+      "text": "For Ukulele, you can ask about: your current lesson or song, the current chord/target, tempo and count-ins, Wait for Me and Listen mode, playing a demonstration, Guided Practice cycles, or Ukulele basics."
+    },
+    "r1_learn_qa_voice_only_hidden": {
+      "modality": "voice_only",
+      "speakCount": 1,
+      "transcriptHiddenBySrOnly": true,
+      "recoverBtnVisible": true,
+      "recoverAriaExpanded": "false"
+    },
+    "r1_learn_qa_voice_only_recovered": {
+      "transcriptVisiblyRecovered": true,
+      "recoverAriaExpanded": "true",
+      "recoverLabel": "Hide transcript",
+      "speakCountUnchanged": true
+    },
+    "r1_learn_qa_text_only": {
+      "modality": "text_only",
+      "speakCount": 0,
+      "outputVisible": true,
+      "recoverBtnHidden": true
+    },
+    "r1_learn_qa_voice_only_speech_fallback": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "modality": "voice_only",
+      "fallbackVisibleText": true,
+      "fallbackNoticeVisible": true,
+      "fallbackNoticeText": "Voice unavailable (autoplay_blocked) \u2014 showing text transcript."
+    },
+    "r1_stage_modality_and_cancel": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "hiddenInVoiceOnly": true,
+      "recoveredVisible": true,
+      "guidedStateAfterCancel": "cancelled",
+      "activeTimers": 0
+    }
+  },
+  "consoleErrors": []
+}

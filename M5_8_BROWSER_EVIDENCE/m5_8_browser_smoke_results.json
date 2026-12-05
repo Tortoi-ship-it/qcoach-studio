@@ -1,0 +1,107 @@
+{
+  "verifiedAtUtc": "2026-12-04T17:09:23.440982+00:00",
+  "viewports": {
+    "desktop_1280x800": {
+      "ok": true,
+      "methods": [
+        "evaluateLongitudinalSeries",
+        "getContractMetadata",
+        "getLongitudinalSnapshot",
+        "getMetricTrend"
+      ],
+      "schemaVersion": 1,
+      "algorithmVersion": "m5.8-v1.0.0",
+      "byInst": {
+        "ukulele": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "guitar": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "piano": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "bass": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "harmonica": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "harmonium": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        }
+      },
+      "guestIsolation": "no_data",
+      "acctBIsolation": "no_data",
+      "zeroStorageWrites": true,
+      "taskAIsolated": true,
+      "taskBIsolated": true,
+      "hasExclusionsByReason": true,
+      "navPresentCount": 0
+    },
+    "mobile_390x844": {
+      "ok": true,
+      "methods": [
+        "evaluateLongitudinalSeries",
+        "getContractMetadata",
+        "getLongitudinalSnapshot",
+        "getMetricTrend"
+      ],
+      "schemaVersion": 1,
+      "algorithmVersion": "m5.8-v1.0.0",
+      "byInst": {
+        "ukulele": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "guitar": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "piano": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "bass": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "harmonica": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        },
+        "harmonium": {
+          "status": "ok",
+          "trendClass": "improving",
+          "frozen": true
+        }
+      },
+      "guestIsolation": "no_data",
+      "acctBIsolation": "no_data",
+      "zeroStorageWrites": true,
+      "taskAIsolated": true,
+      "taskBIsolated": true,
+      "hasExclusionsByReason": true,
+      "navPresentCount": 0
+    }
+  },
+  "consoleErrors": [],
+  "exceptions": []
+}
