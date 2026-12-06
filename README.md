@@ -1,5 +1,9 @@
 # QCoach Studio — Six-Instrument Conservatory Coach & Worship Songbook
 
+
+
+> **Current roadmap and governance status (6 December 2026):** The latest technically accepted implementation level is M6.3, including the M6.3.1.1 correction. See [ROADMAP.md](ROADMAP.md) for the owner-directed sequence through M6.8, including separate legal governance (M6.7) and song-catalogue rights clearance (M6.8). UAT remains deferred; this source snapshot is not a deployment authorisation.
+
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
 **Release:** `QCoach v7.5.5` (`v7.5.5-m5` / **M5.5.4** Focused Musician UX & Coach Presence, `7.5.5-m5.5.4`, built on architect-accepted `M5.5.3 R1.2` [lineage: `M5.5.3 R1.1`, `M5.5.2 R1.2`, `M5.5.1 R1.1`]) — Publication Status: **NOT AUTHORISED** (Architect Review Candidate)
 **Candidate Workstream:** `Stage Visual Reconstruction V1` (Correction 01 — controlled, unnumbered workstream on accepted Visual Fidelity V1 Correction 01 / M5.5.4 R1.3 baseline) — **NOT ARCHITECT-ACCEPTED · NOT OWNER-APPROVED · NOT AUTHORISED FOR PUBLICATION**
@@ -13,6 +17,11 @@ QCoach Studio is built on a simple, deeply held conviction: **music and musical 
 Every feature in this app — from chord diagrams and strumming grooves to the Conservatory Coach and Songbook — exists to serve that purpose: helping players of every level grow in musical excellence so their playing can be offered in worship, gratitude, and joy.
 
 ---
+
+## Project Development Plan
+
+The authoritative unified development plan is maintained in [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) (Revision 2.0). The concise milestone sequence is in [ROADMAP.md](ROADMAP.md).
+
 
 ## Key Features
 - **Focused Musician UX & Integrated Voice + Text Coach (`M5.5.4` — Candidate):**

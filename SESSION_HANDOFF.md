@@ -1,25 +1,30 @@
-# QCoach Studio — M5.9 Session Handoff
+# QCoach Studio — Architect Session Handoff
 
-**Date:** 5 December 2026  
-**Milestone:** M5.9 — UI/UX Completion: Eight Secondary Screens  
-**Return Status:** **Submitted for Independent Architect Review. Owner UAT pending; deployment not authorised.**  
-**Governing Source Baseline:** `QCoach_M5_8_Git_Commit_Package_Architect_Accepted.zip` (`b2e2053a9bb6e27196e8879c09a43413c9fb5b5313d9d4af3e8bed88e07105ab`)  
-**Display Version:** `7.5.5`  
-**Service Worker Cache Key:** `qcoach-studio-v7-5-5-m5-9-r1`
+**Date:** 6 December 2026  
+**Accepted source level:** M6.3.1.1  
+**Source archive:** `QCoach_M6_3_1_1_Return_Package_2026-12-06.zip`  
+**Source archive SHA-256:** `c8f23f31efceb14c5bf7281d82b20178a32e7135076eb0d35e55e3a2f6316116`
 
-## 1. Implementation Summary
-- Added `src/core/secondary-screens.js` implementing the bounded secondary-screen controller and data-truthful renderers for Welcome/Onboarding, Instrument Selection, My Journey, Level Readiness, My Progress, Achievements, plus theme-consistent Settings and Coach Preferences recomposition inside `#settingsModalBackdrop`.
-- Wired approved Learn entry points, first-run Welcome entry, and `#qcoachSecondaryScreenStyles` using shared `--qc-*` semantic tokens in `index.html`.
-- Bumped `sw.js` and `src/core/config.js` to `qcoach-studio-v7-5-5-m5-9-r1` and precached `./src/core/secondary-screens.js`.
-- Left all protected engines (`src/coach/*`, M3, M4, M5 engines, `navigation.js`, `onboarding.js`, `dashboard.js`, `coach-speech.js`, `src/stage/*`) and Supabase schemas completely untouched.
+## Current technical status
 
-## 2. Verification Summary
-- `node --test tests/m5_9_secondary_screens.test.js` -> **10/10 passed** (exit `0`)
-- `node --test tests/*.test.js` -> **168/168 passed** (exit `0`)
-- `python3 scripts/check_syntax_and_secrets.py` -> 0 syntax errors, 0 secrets (exit `0`)
-- `python3 scripts/validate_and_build_packs.py --check` -> 0 errors (exit `0`)
-- `python3 scripts/generate_all_song_artwork.py --check` -> 221/221 verified (exit `0`)
-- `python3 scripts/verify_m5_9_secondary_screens_browser.py` -> 38 screenshots + JSON evidence, 0 console errors, 0 exceptions (exit `0`)
+- M6.1.1 correction: technically accepted. M6.1 operational closeout still requires registering and verifying the daily retention scheduler in the intended Supabase environment.
+- M6.2 Practice & Retention Insights: technically accepted.
+- M6.3.1.1 Onboarding event wiring and cross-instrument first-practice history correction: technically accepted. The metric means first qualifying practice activation observed after account-wide cloud-history verification; unsynchronised offline practice on another device cannot be proven absent. Subscription-funnel reporting remains unsupported until approved subscription-intent and paid-activation taxonomy exists.
+- Owner UAT is deferred and is not a prerequisite for continuing bounded development.
+- No GitHub merge, deployment, live Supabase changes, scheduler registration, or paid service activation is authorised by this package.
 
-## 3. Governance
-- No GitHub operations, deployment, publication, or production Supabase changes were performed.
+## Controlling documents
+
+- `DEVELOPMENT_PLAN.md` — Revision 2.0, authoritative unified plan.
+- `ROADMAP.md` — Revision 2.0, concise roadmap.
+- `docs/DEVELOPMENT_PLAN_CHANGELOG_2026-12-06.md` — revision history and scope of the plan update.
+
+## Immediate next work
+
+1. Synchronise the GitHub repository to this accepted source state using a branch and pull request; do not merge without explicit Product Owner approval.
+2. Conduct the M3 Assessment & Song-Bank Audit before changing assessment or song-pool logic.
+3. Follow the ordered governance and analytics workstreams in `DEVELOPMENT_PLAN.md`.
+
+## Product and governance guardrails
+
+Preserve the six-instrument, guest-first, web/PWA-first architecture and existing accepted M3/M4/M5 behaviour. Do not add new event taxonomy, migrations, production data operations, paid services, billing, or external recurring costs without explicit Product Owner approval. Treat public availability as distinct from public-domain or licence clearance. Quarantine rights-uncertain song assets pending evidence and human review.
