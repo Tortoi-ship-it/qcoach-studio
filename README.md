@@ -2,7 +2,7 @@
 
 
 
-> **Current roadmap and governance status (6 December 2026):** The latest technically accepted implementation level is M6.3, including the M6.3.1.1 correction. See [ROADMAP.md](ROADMAP.md) for the owner-directed sequence through M6.8, including separate legal governance (M6.7) and song-catalogue rights clearance (M6.8). UAT remains deferred; this source snapshot is not a deployment authorisation.
+> **Current project status (6 December 2026):** Latest technically accepted implementation level is M6.3.1.1 (including M6.1 and M6.2). The controlling development plan is [DEVELOPMENT_PLAN.md](DEVELOPMENT_PLAN.md) Revision 2.0; [ROADMAP.md](ROADMAP.md) summarises the agreed sequence, including the M3 assessment/song-bank audit, M6.7–M6.9 governance and rights workstreams, M6.4–M6.6 analytics, and M7 readiness. Owner UAT remains deferred. Technical acceptance does not imply GitHub source equivalence, UAT approval, live Supabase activation, merge, deployment, or release.
 
 **Live App:** [https://tortoi-ship-it.github.io/qcoach-studio/](https://tortoi-ship-it.github.io/qcoach-studio/)  
 **Release:** `QCoach v7.5.5` (`v7.5.5-m5` / **M5.5.4** Focused Musician UX & Coach Presence, `7.5.5-m5.5.4`, built on architect-accepted `M5.5.3 R1.2` [lineage: `M5.5.3 R1.1`, `M5.5.2 R1.2`, `M5.5.1 R1.1`]) — Publication Status: **NOT AUTHORISED** (Architect Review Candidate)
@@ -17,6 +17,10 @@ QCoach Studio is built on a simple, deeply held conviction: **music and musical 
 Every feature in this app — from chord diagrams and strumming grooves to the Conservatory Coach and Songbook — exists to serve that purpose: helping players of every level grow in musical excellence so their playing can be offered in worship, gratitude, and joy.
 
 ---
+
+## Current accepted implementation and repository status
+
+The accepted implementation reference is M6.3.1.1. The repository contains M6.1, M6.2 and M6.3 implementation and regression-test paths. The current `main` HEAD recorded during the 6 December 2026 status check is `a608240f591d30ddcdf37d64d76b1cc078debaec`. A complete byte-for-byte comparison of every repository file against the accepted M6.3.1.1 archive has not been independently established; do not infer that from file presence alone.
 
 ## Project Development Plan
 
