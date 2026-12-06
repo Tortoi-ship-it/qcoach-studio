@@ -1,0 +1,6 @@
+Accepted source archive: QCoach_M6_3_1_1_Return_Package_2026-12-06.zip
+SHA-256: c8f23f31efceb14c5bf7281d82b20178a32e7135076eb0d35e55e3a2f6316116
+GitHub repository: Tortoi-ship-it/qcoach-studio
+GitHub main head observed 2026-12-06: fbbf5c22e1f1c49f4a724a7f3c5f219839feae7b
+Target: full repository synchronisation via branch + PR; no direct main write; do not merge without owner approval.
+Development plan: Revision 2.0 (included).
