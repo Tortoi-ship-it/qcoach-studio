@@ -12,7 +12,7 @@
 - M6.3 Onboarding & Funnel Insights: technically accepted with a qualification. `onboarding.first_practice_activated` means the first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline activity on another device cannot be ruled out. Subscription funnel reporting remains unsupported until approved subscription-intent and paid-activation events exist.
 - M6.3.1.1 cross-instrument correction: technically accepted.
 - Owner UAT remains deferred. Technical acceptance is not UAT approval, operational activation, publication, merge, or deployment.
-- GitHub `main` has not yet been synchronised to this accepted M6.3 source baseline. Re-check the branch head before preparing or applying a delta.
+- GitHub `main` was observed at `a608240f591d30ddcdf37d64d76b1cc078debaec` on 6 December 2026. M6.1/M6.2/M6.3 source and tests are present in the tree; byte-for-byte equivalence of the full tree to the accepted M6.3.1.1 archive has not been independently established. Re-check `main` and reconcile before relying on it as a fully verified release snapshot.
 
 ## Formal delivery priority
 
