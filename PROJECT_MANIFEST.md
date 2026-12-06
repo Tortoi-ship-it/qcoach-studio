@@ -17,7 +17,7 @@
   - `python3 scripts/check_syntax_and_secrets.py`: 4 inline script blocks + `sw.js` + 59 `src/` modules (0 errors); 75 client files (0 secrets, exit `0`)
   - `python3 scripts/generate_all_song_artwork.py --check`: 221/221 songs verified, 0 files modified (exit `0`)
   - `python3 scripts/verify_m5_9_secondary_screens_browser.py`: 38 screenshots across all 8 screens, Dark/Light/Bright/System, 390x844 / 1024x768 / 1440x900, 0 console errors, 0 uncaught exceptions (exit `0`)
-- Governance: No GitHub writes, deployment, publication, or production Supabase changes performed.
+- Governance at original source snapshot: no deployment, publication, or production Supabase changes performed. Subsequent repository publication authority is governed by `GITHUB_PUBLICATION_GOVERNANCE.md` and the latest Product Owner instruction.
 
 
 ## M6.3.1.1 — Current accepted source snapshot (6 December 2026)
