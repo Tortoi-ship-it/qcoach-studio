@@ -27,7 +27,7 @@ Milestone labels M6.4–M6.9 are planning identifiers for the workstreams descri
 | M6.2 Practice & Retention Insights | Technically accepted | UAT deferred; no GitHub publication or production deployment implied. |
 | M6.3 Onboarding & Funnel Insights | Technically accepted with qualification | First-practice event means first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline activity on another device cannot be proven absent. Subscription funnel remains unsupported without approved subscription-intent and paid-activation taxonomy. |
 | M6.3.1.1 | Technically accepted | Cross-instrument account-wide history guard implemented; no further code correction required. |
-| GitHub `main` | Not yet synchronised to accepted M6.3 source | Last observed head was `fbbf5c22e1f1c49f4a724a7f3c5f219839feae7b`; re-check before any write. |
+| GitHub `main` | Current head observed 6 Dec 2026: `a608240f591d30ddcdf37d64d76b1cc078debaec` | M6.1/M6.2/M6.3 source and tests are present. Full byte-for-byte comparison to the accepted M6.3.1.1 archive has not been independently established; reconcile before treating the tree as fully verified. |
 | Owner UAT | Deferred | UAT is not a prerequisite for technical review or unrelated development. Do not report it as passed. |
 
 The accepted M6.3.1.1 source archive used as the current implementation reference is `QCoach_M6_3_1_1_Return_Package_2026-12-06.zip`, SHA-256 `c8f23f31efceb14c5bf7281d82b20178a32e7135076eb0d35e55e3a2f6316116`.
@@ -38,7 +38,7 @@ Technical acceptance is not the same as UAT approval, GitHub publication, live S
 
 The Product Owner-approved planning sequence is:
 
-1. **Synchronise GitHub to the accepted M6.3 source baseline**, using a verified delta against the current `main` tree and including this unified development plan.
+1. **Complete GitHub source reconciliation to the accepted M6.3.1.1 source baseline**, using a verified per-file comparison against the current `main` tree and preserving this unified development plan. Presence of M6.1/M6.2/M6.3 paths alone is not proof of byte-for-byte equivalence.
 2. **M3 Assessment and Song-Bank Audit** — establish the actual assessment/test structure, verify the five-item pool requirement, inspect grading/competency coverage, and define the rights-cleared catalogue demand by instrument and level.
 3. **M6.7 Legal, Terms, Disclaimers & Content Governance.**
 4. **M6.8 Existing Song Catalogue Copyright & Rights Clearance.**
