@@ -243,3 +243,8 @@ Proceed to native packaging readiness after relevant product, analytics, legal, 
 This plan is the current controlling development plan. Update it whenever the Product Owner approves a material scope, sequence, policy, or architecture decision. Each revision must include revision date, change summary, decision provenance, and affected workstreams. Developer kits must cite this plan revision and identify any requested deviation explicitly.
 
 No milestone should silently convert a proposed workstream into an approved implementation scope. Discovery/architecture work should precede implementation where requirements, source permissions, data availability, cost, or rights are uncertain.
+
+
+## GitHub publication governance — controlling rule
+
+GitHub publication is governed by `GITHUB_PUBLICATION_GOVERNANCE.md`. The default may be branch-and-PR, but an explicit Product Owner instruction to commit a specified version/package directly to `main` is sufficient authorisation for that commit and its normal automatic GitHub Pages deployment. No redundant confirmation is required. This does not authorise unrelated production operations, force-pushes, history rewriting, or bypassing branch protection.

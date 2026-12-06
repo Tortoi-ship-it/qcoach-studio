@@ -34,3 +34,8 @@ This is a **complete source synchronisation snapshot**, not a minimal changed-fi
 - M6.3 first-practice metric is qualified as first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline practice elsewhere cannot be disproven.
 - Subscription funnel remains unsupported until approved subscription-intent and paid-activation events exist.
 - Copyright/legal roadmap items are plans, not completed legal review or song catalogue clearance.
+
+
+## Product Owner main-branch instruction
+
+The default synchronisation route is a reviewable branch and pull request. However, under `repository/GITHUB_PUBLICATION_GOVERNANCE.md`, an explicit Product Owner instruction to commit this specified package directly to `main` is sufficient authorisation for that commit and its normal automatic GitHub Pages deployment. ChatGPT must not ask for a second confirmation of the same instruction. Branch protection and the safeguards in the governance document remain mandatory.

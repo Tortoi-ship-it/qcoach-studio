@@ -28,3 +28,8 @@
 ## Product and governance guardrails
 
 Preserve the six-instrument, guest-first, web/PWA-first architecture and existing accepted M3/M4/M5 behaviour. Do not add new event taxonomy, migrations, production data operations, paid services, billing, or external recurring costs without explicit Product Owner approval. Treat public availability as distinct from public-domain or licence clearance. Quarantine rights-uncertain song assets pending evidence and human review.
+
+
+## GitHub main-branch publication authority
+
+Follow `GITHUB_PUBLICATION_GOVERNANCE.md`. An explicit Product Owner instruction to commit a specified version/package directly to `main` is itself the required authorisation for that commit and its normal automatic GitHub Pages deployment. Do not ask for a second confirmation of the same instruction. Respect branch protection; do not force-push or bypass repository rules. Separate Supabase changes, scheduler activation, paid services, and other operational actions still require separate authorisation.
