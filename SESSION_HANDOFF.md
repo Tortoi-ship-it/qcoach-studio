@@ -21,9 +21,9 @@
 
 ## Immediate next work
 
-1. Synchronise the GitHub repository to this accepted source state using a branch and pull request; do not merge without explicit Product Owner approval.
-2. Conduct the M3 Assessment & Song-Bank Audit before changing assessment or song-pool logic.
-3. Follow the ordered governance and analytics workstreams in `DEVELOPMENT_PLAN.md`.
+1. M6.4 Experimentation & Cohort Insights is the immediate next development phase, following the Product Owner's direction on 6 December 2026.
+2. Begin with a source-grounded M6.1–M6.3 data-readiness audit and experiment/cohort contract specification. Do not add event taxonomy, fields, schema, migrations, collection, paid services, or production operations without separate approval.
+3. Follow the revised order in `DEVELOPMENT_PLAN.md` and `ROADMAP.md`; M3 Assessment & Song-Bank Audit follows M6.4.
 
 ## Product and governance guardrails
 
