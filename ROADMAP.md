@@ -17,16 +17,16 @@
 ## Formal delivery priority
 
 1. GitHub source synchronisation to accepted M6.3, with a verified changed-file delta and this plan committed in the same repository update.
-2. M3 Assessment and Song-Bank Audit.
-3. M6.7 Legal, Terms, Disclaimers & Content Governance.
-4. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
-5. M6.9 Song Discovery, Rights Verification & Admin Assist.
-6. M6.4 Experimentation & Cohort Insights.
+2. **M6.4 Experimentation & Cohort Insights — immediate next development phase.** Begin with source-grounded data-readiness and experiment/cohort contract specification. No new event, field, taxonomy, schema, migration, collection, paid service, or production operation without separate Product Owner approval.
+3. M3 Assessment and Song-Bank Audit.
+4. M6.7 Legal, Terms, Disclaimers & Content Governance.
+5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
+6. M6.9 Song Discovery, Rights Verification & Admin Assist.
 7. M6.5 Abandonment & Journey Diagnostics.
 8. M6.6 Analytics Consolidation & M6 Readiness.
 9. M7 Android & iOS Readiness.
 
-This is Product Owner-directed delivery priority. The M6.4–M6.6 labels retain their Charter M6 analytics role; M6.7–M6.9 are separately governed workstreams. Dependencies are detailed in `DEVELOPMENT_PLAN.md`.
+This is Product Owner-directed delivery priority, updated on 6 December 2026 to move M6.4 ahead of the M3 audit and M6.7–M6.9. The M6.4–M6.6 labels retain their Charter M6 analytics role; M6.7–M6.9 are separately governed workstreams. Dependencies are detailed in `DEVELOPMENT_PLAN.md`.
 
 ## Workstream summary
 
