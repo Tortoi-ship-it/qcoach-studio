@@ -1442,9 +1442,41 @@
     }
     .qc-learn-hero-layout {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: space-between;
       gap: 1rem;
+    }
+    .qc-learn-hero-identity-col {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      padding-top: 0.05rem;
+    }
+    .qc-learn-hero-standing-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 196px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 0.65rem;
+      background: color-mix(in srgb, var(--qc-color-surface) 78%, transparent);
+      border: 1px solid var(--qc-color-border-strong);
+      color: var(--qc-color-text);
+      font-size: 0.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      text-align: center;
+      box-shadow: var(--qc-shadow-sm);
+    }
+    .qc-learn-hero-standing-tag.hidden {
+      display: none !important;
+    }
+    .qc-learn-ux01-hidden {
+      display: none !important;
     }
     .qc-learn-hero-copy {
       flex: 1 1 0%;
@@ -1502,10 +1534,10 @@
     }
     .qc-learn-hero-art-wrap {
       flex: 0 0 auto;
-      width: clamp(128px, 28vw, 196px);
-      height: clamp(128px, 28vw, 196px);
-      padding: 0.55rem;
-      border-radius: 1.15rem;
+      width: clamp(132px, 24vw, 184px);
+      height: clamp(132px, 24vw, 184px);
+      padding: 0.45rem;
+      border-radius: 1.1rem;
       background: color-mix(in srgb, var(--qc-color-surface-subtle) 64%, transparent);
       border: 1px solid var(--qc-color-border);
       display: flex;
@@ -1534,26 +1566,39 @@
       .qc-learn-hero-copy .qc-coach-anchor-bar,
       .qc-learn-hero-copy .qc-coach-today-prompt,
       .qc-learn-hero-copy #coachWeakSpotTitle {
-        padding-right: 84px;
+        padding-right: 98px;
       }
       .qc-learn-hero-copy #coachWeakSpotDesc {
-        padding-top: 0.2rem;
+        margin-top: 1.45rem;
+        padding-top: 0;
       }
       .qc-coach-today-prompt {
         font-size: 1.05rem;
         line-height: 1.2;
       }
-      .qc-learn-hero-art-wrap {
+      .qc-learn-hero-identity-col {
         position: absolute;
-        top: 0.45rem;
-        right: 0.45rem;
-        width: 74px;
-        height: 74px;
-        padding: 0.2rem;
-        border-radius: 0.85rem;
+        top: 0.35rem;
+        right: 0.4rem;
         z-index: 3;
+        gap: 0.24rem;
+        padding-top: 0;
+        width: 90px;
+      }
+      .qc-learn-hero-art-wrap {
+        width: 66px;
+        height: 66px;
+        padding: 0.18rem;
+        border-radius: 0.8rem;
         background: color-mix(in srgb, var(--qc-color-surface-subtle) 68%, transparent);
         border: 1px solid var(--qc-color-border);
+      }
+      .qc-learn-hero-standing-tag {
+        max-width: 92px;
+        padding: 0.16rem 0.36rem;
+        border-radius: 0.48rem;
+        font-size: 0.6rem;
+        line-height: 1.15;
       }
       .qc-learn-hero-cta-row {
         margin-top: 0.15rem;
@@ -3750,8 +3795,13 @@
                       <button id="btnDrillWeakSpots" type="button" tabindex="-1"></button>
                     </div>
                   </div>
-                  <div class="qc-learn-hero-art-wrap" data-instrument-artwork-surface="true">
-                    <img id="learnHeroInstrumentArt" src="./assets/instruments/ukulele.png" alt="Concert Ukulele" width="180" height="180" />
+                  <div class="qc-learn-hero-identity-col" data-learner-identity-panel="true">
+                    <div class="qc-learn-hero-art-wrap" data-instrument-artwork-surface="true">
+                      <img id="learnHeroInstrumentArt" src="./assets/instruments/ukulele.png" alt="Concert Ukulele" width="180" height="180" />
+                    </div>
+                    <div id="learnHeroStandingTag" class="qc-learn-hero-standing-tag" aria-label="Current learner standing" data-standing-source="authoritative-grade">
+                      <span id="learnHeroStandingLabel">Grade 1 · Novice</span>
+                    </div>
                   </div>
                 </div>
 
@@ -3762,8 +3812,8 @@
                 </div>
               </section>
 
-              <!-- Artist Progress Card (Truthful progress derived from QCoach.dashboard progressSnapshot) -->
-              <section id="learnArtistProgressCard" aria-label="Your Progress" class="qc-artist-card space-y-2">
+              <!-- UX-01: Duplicated standalone Your Progress card removed from Learn presentation (underlying My Progress screen & progressSnapshot preserved) -->
+              <section id="learnArtistProgressCard" aria-label="Your Progress" aria-hidden="true" hidden class="qc-artist-card space-y-2 qc-learn-ux01-hidden">
                 <div class="flex items-center justify-between gap-2">
                   <span class="qc-artist-eyebrow">Your Progress</span>
                   <div class="flex items-center gap-2">
@@ -3812,11 +3862,6 @@
                   <span class="qc-shortcut-tile-title">Achievements</span>
                   <span class="qc-shortcut-tile-sub">&amp; Milestones</span>
                 </button>
-                <button type="button" class="qc-shortcut-tile" data-learn-shortcut="next-level">
-                  <span class="qc-shortcut-tile-icon" aria-hidden="true">↗</span>
-                  <span class="qc-shortcut-tile-title">Next Level</span>
-                  <span class="qc-shortcut-tile-sub">Readiness</span>
-                </button>
               </div>
 
               <!-- Readiness Indicator (Truthful grade readiness derived from existing learn stats) -->
@@ -3863,16 +3908,16 @@
           </section>
         </section>
 
-        <!-- PRIORITY 3: SMALL NUMBER OF LEARNING PATHWAYS (GUIDED PATH VS. SKILL GYM) -->
-        <nav id="learnPathwayBar" aria-label="Learning Pathways" class="flex flex-wrap items-center justify-between gap-2">
+        <!-- UX-01: Lower Lessons/Practice selector removed from Learn presentation (dedicated Guided Path & Skill Gym screens retained via Learn tiles) -->
+        <nav id="learnPathwayBar" aria-label="Learning Pathways" aria-hidden="true" hidden class="qc-learn-ux01-hidden flex flex-wrap items-center justify-between gap-2">
           <div class="qc-learn-segment" role="group" aria-label="Choose learning mode">
             <button id="btnLearnModePath" type="button" aria-pressed="true" aria-controls="learnGuidedPathContainer" class="qc-learn-segment-btn qc-learn-segment-btn--active">Lessons</button>
             <button id="btnLearnModeGym" type="button" aria-pressed="false" aria-controls="learnSkillGymContainer" class="qc-learn-segment-btn">Practice</button>
           </div>
         </nav>
 
-        <!-- MAIN RESPONSIVE WORKSPACE: PRIMARY PATHWAY + SUBORDINATE SUPPORTING GUIDANCE -->
-        <div id="learnWorkspaceGrid" class="qc-learn-workspace-grid">
+        <!-- UX-01: Lower inline Current Lessons & duplicate Your Progress disclosure removed from Learn presentation (state hooks & dedicated screens preserved) -->
+        <div id="learnWorkspaceGrid" aria-hidden="true" hidden class="qc-learn-workspace-grid qc-learn-ux01-hidden">
 
           <!-- PRIMARY PATHWAY COLUMN (8 cols on desktop, full width on mobile/tablet) -->
           <div class="space-y-4 min-w-0">
@@ -4826,13 +4871,30 @@
           </div>
           <div id="appearanceThemeRadioGroup" role="radiogroup" aria-labelledby="appearanceSectionHeading" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button type="button" role="radio" aria-checked="true" data-theme-pref="system" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>System</span></button>
-            <button type="button" role="radio" aria-checked="false" data-theme-pref="light" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Light</span></button>
             <button type="button" role="radio" aria-checked="false" data-theme-pref="dark" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Dark</span></button>
-            <button type="button" role="radio" aria-checked="false" data-theme-pref="bright" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Bright</span></button>
+            <button type="button" role="radio" aria-checked="false" data-theme-pref="light" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Medium</span></button>
+            <button type="button" role="radio" aria-checked="false" data-theme-pref="bright" class="theme-pref-btn"><span class="theme-check-mark" aria-hidden="true">✓</span><span>Light</span></button>
           </div>
           <div id="appearanceSyncRow" class="flex items-center justify-between gap-2 pt-1">
             <span id="appearanceSyncStatus" data-sync-state="local" role="status" aria-live="polite" class="text-[11px]">Saved on this device</span>
             <button id="btnRetryThemeSync" type="button" class="hidden">Retry sync</button>
+          </div>
+        </div>
+
+        <!-- PRIVACY & OPTIONAL ANALYTICS (M6.1 — Strict Opt-In, Server-Enforced, Guest Local-Only) -->
+        <div id="settingsAnalyticsSection" data-settings-panel="account" class="settings-tab-panel rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="settingsAnalyticsHeading" class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Optional Practice Analytics</h3>
+            <span id="settingsAnalyticsStatus" class="text-[11px] font-mono font-bold" style="color: var(--qc-color-text-muted);" role="status" aria-live="polite">Off (Local only)</span>
+          </div>
+          <p class="text-[11px] leading-relaxed" style="color: var(--qc-color-text-muted);">
+            Help improve QCoach lessons and Guided Stage Practice Time insights by sharing pseudonymous practice events when signed in. Turning this off never affects learning, practice, achievements, or account sync. Turning it off deletes your stored raw analytics events.
+          </p>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button id="btnToggleAnalyticsConsent" type="button" role="switch" aria-checked="false" class="w-full min-h-[38px] px-3 py-2 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 transition" style="background: var(--qc-color-surface-raised); border-color: var(--qc-color-border-strong); color: var(--qc-color-text);">
+              <span>Share Optional Practice Analytics</span>
+              <span id="settingsAnalyticsToggleBadge" class="px-2 py-0.5 rounded-md text-[10px] font-mono font-black" style="background: var(--qc-color-surface-subtle); color: var(--qc-color-text-muted);">OFF</span>
+            </button>
           </div>
         </div>
 
@@ -5333,6 +5395,7 @@
   <script src="./src/core/date-utils.js"></script>
   <script src="./src/core/contracts.js"></script>
   <script src="./src/core/storage.js"></script>
+  <script src="./src/core/analytics-client.js"></script>
   <script src="./src/core/state.js"></script>
   <script src="./src/core/navigation.js"></script>
   <script src="./src/core/coach-speech.js"></script>
@@ -5351,6 +5414,8 @@
   <script src="./src/coach/longitudinal-engine.js"></script>
   <script src="./src/core/visual-fidelity.js"></script>
   <script src="./src/core/challenges.js"></script>
+  <script src="./src/core/practice-insights.js"></script>
+  <script src="./src/core/funnel-insights.js"></script>
   <script src="./src/core/secondary-screens.js"></script>
   <script src="./src/core/supabase-auth.js"></script>
   <script src="./src/core/practice-session.js"></script>
@@ -18549,10 +18614,21 @@
         syllabus: { guidedUnits: (typeof QCOACH_GUIDED_UNITS !== 'undefined' ? QCOACH_GUIDED_UNITS : []), drillLibrary: (typeof QCOACH_DRILL_LIBRARY !== 'undefined' ? QCOACH_DRILL_LIBRARY : {}) },
         getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
       });
+      const m631HasPriorCloudPractice = Boolean(
+        qcoachCloudHasScorecards ||
+        (qcoachLastHydratedCloudLearningState && (
+          (qcoachLastHydratedCloudLearningState.drillScores && Object.keys(qcoachLastHydratedCloudLearningState.drillScores).length > 0) ||
+          (qcoachLastHydratedCloudLearningState.proficiency && (
+            Number(qcoachLastHydratedCloudLearningState.proficiency.cleanRuns || 0) > 0 ||
+            Number(qcoachLastHydratedCloudLearningState.proficiency.effortPoints || 0) > 0
+          ))
+        ))
+      );
       await QCoach.achievementStore.pullAccountAchievementLedger({
         user: qcoachCloudUser,
         supabaseClient: qcoachSupabaseClient,
         navigator,
+        hasPriorCloudPracticeHistory: m631HasPriorCloudPractice,
         getActiveUserId: () => (qcoachCloudUser && qcoachCloudUser.id) || null
       });
       if (qcoachCloudUser && qcoachCloudUser.id === uid) renderM5MotivationCard();
@@ -24602,7 +24678,9 @@
       if (!snapshot) return;
       const readout = document.getElementById('activeThemeReadout');
       if (readout) {
-        readout.textContent = snapshot.readout || snapshot.preference;
+        const themeLabelMap = { dark: 'Dark', light: 'Medium', bright: 'Light' };
+        const resolvedLbl = themeLabelMap[snapshot.resolvedTheme] || snapshot.resolvedTheme || 'Medium';
+        readout.textContent = snapshot.preference === 'system' ? `System — ${resolvedLbl}` : (themeLabelMap[snapshot.preference] || resolvedLbl);
       }
 
       const buttons = Array.from(document.querySelectorAll('.theme-pref-btn'));
@@ -24909,6 +24987,31 @@
             const rankBadge = document.getElementById('learnRankBadge');
             const rankLabel = (rankBadge && rankBadge.textContent && rankBadge.textContent.trim()) ? rankBadge.textContent.trim() : `${levelText} · Level 1`;
             if (lvlEl) lvlEl.textContent = rankLabel;
+          }
+          // UX-02: Populate compact learner-standing tag from authoritative existing standing (never invented)
+          const standingTagEl = document.getElementById('learnHeroStandingTag');
+          const standingLblEl = document.getElementById('learnHeroStandingLabel');
+          if (standingTagEl && standingLblEl) {
+            let standingText = '';
+            try {
+              const stats = (typeof getLearnStats === 'function') ? getLearnStats() : null;
+              if (stats && stats.tier && stats.tier.label) {
+                const vg = Number(stats.verifiedGrade) || 1;
+                const band = (stats.gradeAttainments && stats.gradeAttainments[vg]) ? String(stats.gradeAttainments[vg]).trim() : '';
+                standingText = band ? `${stats.tier.label} · ${band}` : String(stats.tier.label).trim();
+              }
+            } catch (_) {}
+            if (!standingText) {
+              const rb = document.getElementById('learnRankBadge');
+              standingText = (rb && rb.textContent && rb.textContent.trim()) ? rb.textContent.trim() : '';
+            }
+            if (standingText) {
+              standingLblEl.textContent = standingText;
+              standingTagEl.classList.remove('hidden');
+            } else {
+              standingLblEl.textContent = '';
+              standingTagEl.classList.add('hidden');
+            }
           }
           // Truthful Next Level Readiness from existing rank progress bar width / learn stats
           const rankBar = document.getElementById('learnRankProgressBar');
@@ -26306,6 +26409,121 @@
         syncVisualFidelityTuner();
         renderVisualFidelitySongbook();
       }, 120);
+    })();
+
+
+    // === M6.1 PRIVACY-FIRST ANALYTICS & GUIDED STAGE PRACTICE TIME BRIDGE ===
+    (function initM61AnalyticsBridge() {
+      function getAnalytics() {
+        return (window.QCoach && window.QCoach.analytics) ? window.QCoach.analytics : null;
+      }
+
+      function renderSettingsAnalyticsUi() {
+        const an = getAnalytics();
+        const statusEl = document.getElementById('settingsAnalyticsStatus');
+        const toggleBtn = document.getElementById('btnToggleAnalyticsConsent');
+        const badgeEl = document.getElementById('settingsAnalyticsToggleBadge');
+        if (!an || !statusEl || !toggleBtn || !badgeEl) return;
+
+        const user = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser) ? qcoachCloudUser : null;
+        if (!user || !user.id) {
+          toggleBtn.setAttribute('aria-checked', 'false');
+          toggleBtn.disabled = true;
+          badgeEl.textContent = 'OFF';
+          statusEl.textContent = 'Guest mode (100% local only)';
+          return;
+        }
+
+        const snap = an.getConsentSnapshot();
+        const isMinor = snap.ageBandFlag === 'minor_restricted';
+        const isOn = snap.loaded && snap.analyticsConsent === true && !isMinor;
+        toggleBtn.disabled = isMinor;
+        toggleBtn.setAttribute('aria-checked', isOn ? 'true' : 'false');
+        badgeEl.textContent = isOn ? 'ON' : 'OFF';
+        if (isMinor) {
+          statusEl.textContent = 'Disabled (restricted account)';
+        } else if (!snap.loaded) {
+          statusEl.textContent = 'Off (checking server…)';
+        } else {
+          statusEl.textContent = isOn ? 'On (server confirmed)' : 'Off (server confirmed)';
+        }
+      }
+
+      async function syncM61ConsentWithServer() {
+        const an = getAnalytics();
+        if (!an) return;
+        const user = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser) ? qcoachCloudUser : null;
+        if (!user || !user.id) {
+          an.onAuthScopeChanged(null);
+          renderSettingsAnalyticsUi();
+          return;
+        }
+        try {
+          const sb = (typeof ensureSupabaseClient === 'function') ? await ensureSupabaseClient() : null;
+          if (sb) {
+            await an.refreshConsentFromServer(sb, user);
+            await an.flushOutbox({ supabaseClient: sb, user });
+          }
+        } catch (_) {}
+        renderSettingsAnalyticsUi();
+      }
+
+      const toggleBtn = document.getElementById('btnToggleAnalyticsConsent');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', async () => {
+          const an = getAnalytics();
+          const user = (typeof qcoachCloudUser !== 'undefined' && qcoachCloudUser) ? qcoachCloudUser : null;
+          if (!an || !user || !user.id) { renderSettingsAnalyticsUi(); return; }
+          const currentlyOn = toggleBtn.getAttribute('aria-checked') === 'true';
+          const nextVal = !currentlyOn;
+          toggleBtn.disabled = true;
+          try {
+            const sb = (typeof ensureSupabaseClient === 'function') ? await ensureSupabaseClient() : null;
+            const res = await an.setConsent(nextVal, { supabaseClient: sb, user });
+            if (typeof showToast === 'function') {
+              if (res && res.ok) {
+                showToast(nextVal ? 'Optional practice analytics enabled.' : 'Optional practice analytics turned off and raw events deleted.', 'info');
+              } else if (res && res.serverErasurePending) {
+                showToast('Local analytics queue cleared. Server deletion is pending until you are back online — retry in Settings.', 'warn');
+              }
+            }
+          } catch (_) {}
+          toggleBtn.disabled = false;
+          renderSettingsAnalyticsUi();
+        });
+      }
+
+      // Guided Stage Practice Time stopwatch hooks (strictly visible + playing only)
+      document.addEventListener('visibilitychange', () => {
+        const an = getAnalytics();
+        if (an && an.stopwatch) an.stopwatch.onVisibilityChange(document.visibilityState !== 'hidden');
+      });
+      window.addEventListener('pagehide', () => {
+        const an = getAnalytics();
+        if (an && an.stopwatch) an.stopwatch.onRouteOrContextChange('auto_paused_blur');
+      });
+      window.addEventListener('qcoach:instrument-changed', () => {
+        const an = getAnalytics();
+        if (an && an.stopwatch) an.stopwatch.onRouteOrContextChange('context_changed');
+      });
+      window.addEventListener('online', () => {
+        syncM61ConsentWithServer();
+      });
+      if (window.QCoach && window.QCoach.stateStore && typeof window.QCoach.stateStore.on === 'function') {
+        window.QCoach.stateStore.on('navigation:tabChanged', (ev) => {
+          const an = getAnalytics();
+          if (an && an.stopwatch && ev && ev.tab !== 'stage') {
+            an.stopwatch.onRouteOrContextChange('auto_paused_nav');
+          }
+        });
+      }
+
+      window.QCoachM61AnalyticsRuntime = Object.freeze({
+        renderSettingsUi: renderSettingsAnalyticsUi,
+        syncConsent: syncM61ConsentWithServer
+      });
+
+      setTimeout(syncM61ConsentWithServer, 250);
     })();
 
     // === M3.1 LIVE ASSESSMENT & COMPETENCY RUNTIME BRIDGE ===
