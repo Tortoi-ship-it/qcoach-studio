@@ -36,14 +36,14 @@ Technical acceptance is not the same as UAT approval, GitHub publication, live S
 
 ## 3. Formal delivery order
 
-The Product Owner-approved planning sequence is:
+The Product Owner-approved planning sequence, updated by the Product Owner on 6 December 2026 to prioritise M6.4 immediately after repository synchronisation, is:
 
 1. **Synchronise GitHub to the accepted M6.3 source baseline**, using a verified delta against the current `main` tree and including this unified development plan.
-2. **M3 Assessment and Song-Bank Audit** — establish the actual assessment/test structure, verify the five-item pool requirement, inspect grading/competency coverage, and define the rights-cleared catalogue demand by instrument and level.
-3. **M6.7 Legal, Terms, Disclaimers & Content Governance.**
-4. **M6.8 Existing Song Catalogue Copyright & Rights Clearance.**
-5. **M6.9 Song Discovery, Rights Verification & Admin Assist.**
-6. **M6.4 Experimentation & Cohort Insights.**
+2. **M6.4 Experimentation & Cohort Insights** — immediate next development phase, beginning with source-grounded data-readiness and experiment/cohort contract specification. No new event, field, taxonomy, schema, migration, collection, paid service, or production operation without separate Product Owner approval.
+3. **M3 Assessment and Song-Bank Audit** — establish the actual assessment/test structure, verify the five-item pool requirement, inspect grading/competency coverage, and define the rights-cleared catalogue demand by instrument and level.
+4. **M6.7 Legal, Terms, Disclaimers & Content Governance.**
+5. **M6.8 Existing Song Catalogue Copyright & Rights Clearance.**
+6. **M6.9 Song Discovery, Rights Verification & Admin Assist.**
 7. **M6.5 Abandonment & Journey Diagnostics.**
 8. **M6.6 Analytics Consolidation & M6 Readiness.**
 9. **M7 Android & iOS Readiness.**
@@ -200,9 +200,13 @@ Expose existing accepted analytics in read-only, role-appropriate admin views. I
 
 **Purpose:** Establish privacy-safe, evidence-based support for controlled experiments and cohort analysis.
 
-**Planned work:** architecture/data-readiness assessment; define experiment eligibility, cohort membership, exposure assignment, participation and outcome semantics; define account/instrument isolation, duplicate-exposure prevention, minimum evidence/sample thresholds and interpretation; read-only auditable reporting; reuse approved taxonomy and consent controls. Any new event, field, taxonomy, schema, or collection requires a separate Product Owner decision.
+**Immediate phase boundary:** M6.4 is now the next development phase after repository synchronisation. The first bounded deliverable is a source-grounded data-readiness audit and an experiment/cohort contract specification. This phase must distinguish verified existing capabilities from proposed future capabilities.
 
-**Exit evidence:** approved experiment specification, privacy/cost review, testable exposure/cohort contracts, and independent QA.
+**Planned work:** inspect M6.1–M6.3 event/data paths, consent controls, retention/deletion, account and instrument isolation; define experiment eligibility, assignment unit, deterministic allocation, exposure versus assignment, participation and outcome semantics; define cohort entry/exit, fixed versus rolling membership, observation windows and refresh; define duplicate-exposure prevention, contamination, minimum evidence/sample thresholds, uncertainty and interpretation; specify read-only auditable reporting. Reuse approved taxonomy and consent controls.
+
+**Approval boundary:** Any new event, field, taxonomy, schema, migration, collection code, consent change, paid service, or production operation requires a separate Product Owner decision and relevant privacy/security review. M6.4's initial specification work must not silently implement any of these changes.
+
+**Exit evidence:** source-referenced data-readiness audit, experiment and cohort specifications, evidence/interpretation rules, privacy/cost review, explicit decision register, proposed test plan, and independent QA.
 
 ## 9. M6.5 — Abandonment & Journey Diagnostics
 
