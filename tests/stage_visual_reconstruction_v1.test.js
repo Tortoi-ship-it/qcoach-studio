@@ -54,11 +54,11 @@ test('SVR-01: Appearance labels map System/Light/Dark/Bright cleanly (no Medium)
   const radioBlockMatch = html.match(/<div id="appearanceThemeRadioGroup"[\s\S]*?<\/div>/);
   assert(radioBlockMatch, 'Missing #appearanceThemeRadioGroup');
   const radioBlock = radioBlockMatch[0];
+  // PO-approved M6.1 user-facing labels: System, Dark, Medium (light token), Light (bright token)
   assert(radioBlock.includes('data-theme-pref="system"') && radioBlock.includes('<span>System</span>'));
-  assert(radioBlock.includes('data-theme-pref="light"') && radioBlock.includes('<span>Light</span>'));
   assert(radioBlock.includes('data-theme-pref="dark"') && radioBlock.includes('<span>Dark</span>'));
-  assert(radioBlock.includes('data-theme-pref="bright"') && radioBlock.includes('<span>Bright</span>'));
-  assert(!radioBlock.includes('<span>Medium</span>'));
+  assert(radioBlock.includes('data-theme-pref="light"') && radioBlock.includes('<span>Medium</span>'));
+  assert(radioBlock.includes('data-theme-pref="bright"') && radioBlock.includes('<span>Light</span>'));
 });
 
 test('SVR-02: Stage DOM follows artist screen anatomy with single canonical title/bar and consolidated lyrics+contour card', () => {

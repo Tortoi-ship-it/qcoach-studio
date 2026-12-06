@@ -125,9 +125,10 @@ test('VF-010/VF-011/VF-012/VF-013: All six local instrument SVGs exist, are prec
   assert(html.includes('id="learnHeroInstrumentArt"'), 'Learn hero instrument illustration image present');
   assert(html.includes('id="learnArtistProgressCard"'), 'Learn artist progress card present');
   assert(html.includes('id="learnShortcutGrid"'), 'Learn 6-tile shortcut grid present');
-  for (const sc of ['guided-path', 'skill-gym', 'quick-test', 'my-journey', 'achievements', 'next-level']) {
+  for (const sc of ['guided-path', 'skill-gym', 'challenges', 'quick-test', 'my-journey', 'achievements']) {
     assert(html.includes(`data-learn-shortcut="${sc}"`), `Missing Learn shortcut tile: ${sc}`);
   }
+  assert(!html.includes('data-learn-shortcut="next-level"'), 'UX-01: Duplicate compact Next Level tile must be removed from Learn shortcut grid');
   assert(html.includes('id="learnReadinessBarCard"'), 'Learn readiness bar card present');
 });
 

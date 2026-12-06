@@ -111,11 +111,10 @@ test('M5.9-R1.1-04: Theme system supports exactly System, Light, Dark, Bright (n
   // Inline zero-flash bootstrap script matches
   assert(html.includes("resolved = prefersDark ? 'dark' : 'light';"), 'Bootstrap must resolve OS light -> light');
   const radioBlock = html.match(/<div id="appearanceThemeRadioGroup"[\s\S]*?<\/div>/)[0];
-  assert.strictEqual(radioBlock.includes('Medium'), false, 'Theme radio group must not contain Medium');
   assert(radioBlock.includes('<span>System</span>'));
-  assert(radioBlock.includes('<span>Light</span>'));
   assert(radioBlock.includes('<span>Dark</span>'));
-  assert(radioBlock.includes('<span>Bright</span>'));
+  assert(radioBlock.includes('<span>Medium</span>'));
+  assert(radioBlock.includes('<span>Light</span>'));
 });
 
 test('M5.9-R1.1-05: My Journey requires canonical Grade 1-8 curriculum without silent fallback and renders truthful unavailable state when missing', () => {

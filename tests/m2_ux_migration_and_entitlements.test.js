@@ -579,7 +579,7 @@ test('M2-INFRA: Version 7.2.4-m2.3 (M2.3), sw.js precaches all 27 modules, and S
   assert(swSource.includes("CACHE_NAME = 'qcoach-studio-v7-5-5-m5-9-r1-4-2-2'"), 'sw.js CACHE_NAME must be bumped to v7-3-2-m3-2-1');
 
   const localScripts = Array.from(html.matchAll(/<script\s+src="(\.\/src\/[^"]+)"/gi)).map((m) => m[1]);
-  assert.strictEqual(localScripts.length, 61, `Expected 61 local modules in index.html, found ${localScripts.length}`);
+  assert.strictEqual(localScripts.length, 64, `Expected 64 local modules in index.html, found ${localScripts.length}`);
   for (const s of localScripts) {
     assert(swSource.includes(`'${s}'`), `sw.js CORE_ASSETS missing ${s}`);
   }
