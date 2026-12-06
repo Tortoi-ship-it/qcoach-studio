@@ -24,6 +24,14 @@
 
   const QCoach = (root.QCoach = root.QCoach || {});
 
+  function getPracticeInsightsModule() {
+    if (QCoach && QCoach.practiceInsights) return QCoach.practiceInsights;
+    if (typeof require === 'function') {
+      try { return require('./practice-insights.js'); } catch (_) {}
+    }
+    return null;
+  }
+
   const SECONDARY_SCREEN_IDS = Object.freeze([
     'welcome',
     'instrument-selection',
@@ -774,9 +782,25 @@
     const m5Snapshot = c.achievementSnapshot || {};
     const consistency = m5Snapshot.consistency || {};
     const learnStats = c.learnStats || {};
-    const streakDays = Number.isFinite(Number(consistency.currentStreakDays))
-      ? Math.max(0, Number(consistency.currentStreakDays))
-      : Math.max(0, Number(learnStats.streak) || 0);
+    const piMod = getPracticeInsightsModule();
+    const canonicalInsights = (piMod && typeof piMod.computePracticeRetentionInsights === 'function')
+      ? piMod.computePracticeRetentionInsights({
+          instrumentId,
+          user: c.user || null,
+          qualifyingEvents: Array.isArray(c.qualifyingEvents) ? c.qualifyingEvents : [],
+          achievementConsistency: consistency,
+          fallbackStreakDays: learnStats.streak,
+          longitudinalSnapshot: c.longitudinalSnapshot || null,
+          now: c.now,
+          todayKey: c.todayKey
+        })
+      : null;
+    const pSum = canonicalInsights ? canonicalInsights.practiceSummary : null;
+    const streakDays = pSum
+      ? pSum.currentStreakDays
+      : (Number.isFinite(Number(consistency.currentStreakDays))
+        ? Math.max(0, Number(consistency.currentStreakDays))
+        : Math.max(0, Number(learnStats.streak) || 0));
 
     const assessments = Array.isArray(c.assessmentAttempts) ? c.assessmentAttempts : [];
     const testsTakenCount = assessments.length;
@@ -846,13 +870,18 @@
       },
       practice: {
         currentStreakDays: streakDays,
-        bestStreakDays: consistency.bestStreakDays != null ? Number(consistency.bestStreakDays) : null,
-        qualifyingDaysLast7: Number(consistency.qualifyingDaysLast7) || 0,
-        qualifyingDaysLast30: Number(consistency.qualifyingDaysLast30) || 0,
-        totalQualifyingDays: Number(consistency.totalQualifyingDays) || 0,
+        bestStreakDays: pSum ? pSum.bestStreakDays : (consistency.bestStreakDays != null ? Number(consistency.bestStreakDays) : null),
+        qualifyingDaysLast7: pSum ? pSum.qualifyingDaysLast7 : (Number(consistency.qualifyingDaysLast7) || 0),
+        qualifyingDaysLast30: pSum ? pSum.qualifyingDaysLast30 : (Number(consistency.qualifyingDaysLast30) || 0),
+        totalQualifyingDays: pSum ? pSum.totalQualifyingDays : (Number(consistency.totalQualifyingDays) || 0),
+        completedActivitiesLast7: pSum ? pSum.completedActivitiesLast7 : 0,
+        completedActivitiesLast30: pSum ? pSum.completedActivitiesLast30 : 0,
+        totalCompletedActivities: pSum ? pSum.totalCompletedActivities : 0,
+        lastPracticedDate: pSum ? pSum.lastPracticedDate : null,
         effortPoints: Number(learnStats.effortPoints) || 0,
         dailyRuns: Math.min(3, Number(learnStats.dailyRuns) || 0)
       },
+      insights: canonicalInsights,
       tests: validDatedAttempts.slice().reverse().slice(0, 12)
     };
   }
@@ -1731,6 +1760,17 @@
                 <div class="qc-progress-fill" style="width: ${vm.metrics.overallPct}%;"></div>
               </div>
             </div>
+            ${vm.insights ? `
+              <div class="qc-sec-card space-y-1.5" data-progress-section="overview-practice-retention">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Practice &amp; Retention</span>
+                  <span class="text-xs font-mono font-bold" style="color: var(--qc-color-accent-text);" data-insights-days-7-30="${vm.practice.qualifyingDaysLast7}/${vm.practice.qualifyingDaysLast30}">${vm.practice.qualifyingDaysLast7}d / 7d · ${vm.practice.qualifyingDaysLast30}d / 30d</span>
+                </div>
+                <div class="text-xs font-bold" style="color: var(--qc-color-text);" data-insights-habit="${escapeHtml(vm.insights.retentionInsights.weeklyHabitCode)}">${escapeHtml(vm.insights.retentionInsights.weeklyHabitLabel)}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);" data-insights-recurrence="true">${escapeHtml(vm.insights.retentionInsights.recurrenceLabel)}</div>
+                <div class="text-[11px]" style="color: var(--qc-color-text-muted);" data-insights-cadence-status="${escapeHtml(vm.insights.trendState.cadenceTrendStatus)}">${escapeHtml(vm.insights.trendState.cadenceTrendLabel)}</div>
+              </div>
+            ` : ''}
           </div>
           <div class="qc-sec-card space-y-2">
             <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Score Trend</div>
@@ -1756,14 +1796,73 @@
         </div>
       `;
     } else if (tab === 'practice') {
+      const ins = vm.insights;
+      const histDays = (ins && ins.practiceHistory && Array.isArray(ins.practiceHistory.last14Days)) ? ins.practiceHistory.last14Days : [];
+      const recentItems = (ins && ins.practiceHistory && Array.isArray(ins.practiceHistory.recentItems)) ? ins.practiceHistory.recentItems : [];
+      const historyStripHtml = (ins && ins.practiceHistory && ins.practiceHistory.hasHistory)
+        ? `<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.375rem;" role="list" aria-label="Last 14 days practice history" data-practice-history-state="populated">
+            ${histDays.map((d) => `
+              <div role="listitem" title="${escapeHtml(d.localDate)}: ${d.eventCount} qualifying ${d.eventCount === 1 ? 'activity' : 'activities'}"
+                   class="rounded-md border px-1 py-1.5 text-center font-mono text-[10px]"
+                   style="background: ${d.hasPractice ? 'var(--qc-color-accent-soft)' : 'var(--qc-color-surface-subtle)'}; border-color: ${d.hasPractice ? 'var(--qc-color-accent)' : 'var(--qc-color-border)'}; color: ${d.hasPractice ? 'var(--qc-color-text)' : 'var(--qc-color-text-muted)'};">
+                <div class="font-bold">${d.hasPractice ? d.eventCount : '·'}</div>
+                <div class="text-[9px] opacity-80">${escapeHtml(d.shortLabel.slice(3))}</div>
+              </div>
+            `).join('')}
+          </div>`
+        : `<p class="text-xs" style="color: var(--qc-color-text-muted);" data-practice-history-state="empty">No qualifying practice history recorded yet on ${escapeHtml(vm.instrumentLabel)}. Complete a lesson, song, or assessment in Stage to start building your practice record.</p>`;
+
+      const recentListHtml = recentItems.length > 0
+        ? `<ul class="space-y-1.5" data-practice-recent-list="populated">${recentItems.map((item) => `
+            <li class="flex items-center justify-between gap-2 text-xs py-1 border-b last:border-b-0" style="border-color: var(--qc-color-border);">
+              <div class="min-w-0">
+                <span class="font-bold" style="color: var(--qc-color-text);">${escapeHtml(item.label)}</span>
+                <span class="ml-1.5 text-[11px] font-mono" style="color: var(--qc-color-text-muted);">${escapeHtml(item.localDate)}</span>
+              </div>
+              <span class="text-xs font-mono font-bold shrink-0" style="color: var(--qc-color-accent-text);">${item.score !== null ? `${item.score}%` : 'Done'}</span>
+            </li>
+          `).join('')}</ul>`
+        : `<p class="text-[11px]" style="color: var(--qc-color-text-muted);" data-practice-recent-list="empty">Completed lessons, songs, and assessments on ${escapeHtml(vm.instrumentLabel)} will appear here chronologically.</p>`;
+
       panelHtml = `
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.currentStreakDays}d</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Current Streak</div></div>
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.bestStreakDays !== null ? `${vm.practice.bestStreakDays}d` : '—'}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Best Streak</div></div>
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.qualifyingDaysLast7} / ${vm.practice.qualifyingDaysLast30}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Last 7 / 30 Days</div></div>
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.totalQualifyingDays}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Total Qualifying Days</div></div>
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.effortPoints}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Effort Points</div></div>
-          <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.dailyRuns} / 3</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Daily Ring</div></div>
+        <div class="space-y-3" data-progress-section="practice-retention-insights">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono" data-practice-metric="streak">${vm.practice.currentStreakDays}d</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Current Streak</div></div>
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono" data-practice-metric="best-streak">${vm.practice.bestStreakDays !== null ? `${vm.practice.bestStreakDays}d` : '—'}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Best Streak</div></div>
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono" data-insights-days-7-30="${vm.practice.qualifyingDaysLast7}/${vm.practice.qualifyingDaysLast30}">${vm.practice.qualifyingDaysLast7} / ${vm.practice.qualifyingDaysLast30}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Last 7 / 30 Days</div></div>
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.totalQualifyingDays}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Total Qualifying Days</div></div>
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.effortPoints}</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Effort Points</div></div>
+            <div class="qc-sec-metric-card"><div class="text-base font-black font-mono">${vm.practice.dailyRuns} / 3</div><div class="text-[11px]" style="color: var(--qc-color-text-muted);">Daily Ring</div></div>
+          </div>
+          ${ins ? `
+            <div class="qc-sec-card space-y-2" data-practice-card="retention-cadence">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Consistency &amp; Recurrence</span>
+                <span class="text-[11px] font-mono font-bold" style="color: var(--qc-color-accent-text);" data-insights-habit="${escapeHtml(ins.retentionInsights.weeklyHabitCode)}">${escapeHtml(ins.retentionInsights.weeklyHabitLabel)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="rounded-lg border p-2.5 space-y-0.5" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);">
+                  <div class="text-[10px] font-mono uppercase" style="color: var(--qc-color-text-muted);">4-Week Recurrence</div>
+                  <div class="font-bold" style="color: var(--qc-color-text);" data-insights-recurrence="true">${escapeHtml(ins.retentionInsights.recurrenceLabel)}</div>
+                </div>
+                <div class="rounded-lg border p-2.5 space-y-0.5" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border);">
+                  <div class="text-[10px] font-mono uppercase" style="color: var(--qc-color-text-muted);">Weekly Cadence Trend</div>
+                  <div class="font-bold" style="color: var(--qc-color-text);" data-insights-cadence-status="${escapeHtml(ins.trendState.cadenceTrendStatus)}">${escapeHtml(ins.trendState.cadenceTrendLabel)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="qc-sec-card space-y-2" data-practice-card="14-day-history">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Last 14 Days (${escapeHtml(vm.instrumentLabel)})</span>
+                <span class="text-[11px] font-mono" style="color: var(--qc-color-text-muted);">${vm.practice.completedActivitiesLast30} completed in 30d</span>
+              </div>
+              ${historyStripHtml}
+            </div>
+            <div class="qc-sec-card space-y-2" data-practice-card="recent-history">
+              <div class="text-xs font-mono font-bold uppercase" style="color: var(--qc-color-text-muted);">Recent Qualifying Practice</div>
+              ${recentListHtml}
+            </div>
+          ` : ''}
         </div>
       `;
     } else {
@@ -1948,16 +2047,33 @@
         : {});
 
     let achievementSnapshot = o.achievementSnapshot;
-    if (!achievementSnapshot && QCoach.achievementEngine && typeof QCoach.achievementEngine.getDashboardSnapshot === 'function') {
+    if (!achievementSnapshot && QCoach.achievementStore && typeof QCoach.achievementStore.buildAchievementSnapshot === 'function') {
+      try {
+        achievementSnapshot = QCoach.achievementStore.buildAchievementSnapshot({ user, instrumentId: activeInst, storage: o.storage });
+      } catch (_) {}
+    } else if (!achievementSnapshot && QCoach.achievementEngine && typeof QCoach.achievementEngine.getDashboardSnapshot === 'function') {
       try {
         achievementSnapshot = QCoach.achievementEngine.getDashboardSnapshot({ user, instrumentId: activeInst, storage: o.storage });
       } catch (_) {}
     }
 
-    let assessmentAttempts = o.assessmentAttempts;
-    if (!assessmentAttempts && QCoach.assessmentStore && typeof QCoach.assessmentStore.readStore === 'function') {
+    let qualifyingEvents = o.qualifyingEvents;
+    if (!qualifyingEvents && QCoach.achievementStore && typeof QCoach.achievementStore.loadAccountQualifyingEvents === 'function') {
       try {
-        const aStore = QCoach.assessmentStore.readStore({ user, instrumentId: activeInst, storage: o.storage });
+        qualifyingEvents = QCoach.achievementStore.loadAccountQualifyingEvents({ user, storage: o.storage });
+      } catch (_) {
+        qualifyingEvents = [];
+      }
+    }
+
+    let assessmentAttempts = o.assessmentAttempts;
+    if (!assessmentAttempts && QCoach.assessmentStore) {
+      try {
+        const aStore = typeof QCoach.assessmentStore.loadInstrumentAssessmentState === 'function'
+          ? QCoach.assessmentStore.loadInstrumentAssessmentState({ user, instrumentId: activeInst, storage: o.storage })
+          : (typeof QCoach.assessmentStore.readStore === 'function'
+            ? QCoach.assessmentStore.readStore({ user, instrumentId: activeInst, storage: o.storage })
+            : null);
         assessmentAttempts = (aStore && Array.isArray(aStore.attempts)) ? aStore.attempts : [];
       } catch (_) {
         assessmentAttempts = [];
@@ -1989,6 +2105,7 @@
       progressSnapshot: (unifiedVm && unifiedVm.progressSnapshot) || { completedGuidedDrills: 0, totalGuidedDrills: 0 },
       nextAction: (unifiedVm && unifiedVm.nextAction) || null,
       achievementSnapshot,
+      qualifyingEvents: Array.isArray(qualifyingEvents) ? qualifyingEvents : [],
       assessmentAttempts: assessmentAttempts || [],
       longitudinalSnapshot,
       filterId: controllerState.activeAchievementFilter
@@ -2040,6 +2157,10 @@
       const startBtn = host.querySelector('#btnQcWelcomeGetStarted');
       if (startBtn) {
         startBtn.addEventListener('click', () => {
+          const user = typeof root.qcoachCloudUser !== 'undefined' ? root.qcoachCloudUser : null;
+          if (QCoach.onboarding && typeof QCoach.onboarding.markOnboardingJourneyStarted === 'function') {
+            QCoach.onboarding.markOnboardingJourneyStarted({ user, appSurface: 'secondary' });
+          }
           controllerState.selectedInstrumentDraft = collectLiveContext(ctxOverrides).instrumentId || 'ukulele';
           controllerState.activeScreenId = 'instrument-selection';
           renderActiveScreenIntoHost(doc, 'instrument-selection', ctxOverrides);
@@ -2638,6 +2759,7 @@
     buildChallengesViewModel,
     buildLevelReadinessViewModel,
     buildMyProgressViewModel,
+    renderMyProgressHtml,
     buildAchievementsViewModel,
     buildCoachPreferencesViewModel,
     openSecondaryScreen,

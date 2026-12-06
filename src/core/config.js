@@ -86,7 +86,8 @@
     // Visual Fidelity V1 client-local Songbook Favourites & Recent keys
     songbookFavouritesGuest: 'qcoach_vf_songbook_guest_favourites_v1',
     songbookRecentGuest: 'qcoach_vf_songbook_guest_recent_v1',
-    songbookAccountPrefix: 'qcoach_vf_songbook_acct_'
+    songbookAccountPrefix: 'qcoach_vf_songbook_acct_',
+    m6OutboxPrefix: 'qcoach_m6_acct_'
   });
 
   const SUPABASE_PUBLIC_DEFAULTS = Object.freeze({
@@ -104,7 +105,10 @@
   const PITCH_CLASSES = Object.freeze(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B']);
   const ENHARMONIC_MAP = Object.freeze({ Db: 'C#', Eb: 'D#', Gb: 'F#', Ab: 'G#', 'A#': 'Bb' });
 
+  const ANALYTICS_ENABLED = true;
+
   const configModule = Object.freeze({
+    ANALYTICS_ENABLED,
     APP_META,
     STORAGE_KEYS,
     SUPABASE_PUBLIC_DEFAULTS,

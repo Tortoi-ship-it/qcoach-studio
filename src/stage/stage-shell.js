@@ -119,6 +119,23 @@
 
     function emitStateChange(eventType) {
       const snap = getState();
+      try {
+        const an = QCoach && QCoach.analytics;
+        if (an && an.stopwatch) {
+          if (eventType === 'played' || eventType === 'resumed') {
+            const desc = snap.activeDescriptor || {};
+            an.stopwatch.start({
+              instrumentId: desc.instrumentId || null,
+              entityId: desc.sourceRef || desc.id || null,
+              activityType: desc.activityType || 'drill'
+            });
+          } else if (eventType === 'completion_ready' || eventType === 'completed') {
+            an.stopwatch.complete();
+          } else if (eventType === 'interrupted' || eventType === 'returned_to_learn' || eventType === 'error') {
+            an.stopwatch.onRouteOrContextChange(eventType);
+          }
+        }
+      } catch (_) {}
       listeners.forEach((fn) => {
         try { fn(snap, eventType); } catch (e) {}
       });

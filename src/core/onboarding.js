@@ -37,6 +37,87 @@
   let hydrationEpoch = 0;
   let activeHydrationScopeId = 'guest';
 
+  // M6.3 in-memory lifecycle emission guard (scoped to active journey instance; zero new persistent storage keys)
+  let activeJourneyByScope = Object.create(null);
+
+  function getAnalyticsModule(override) {
+    if (override) return override;
+    if (QCoach && QCoach.analytics) return QCoach.analytics;
+    if (typeof require === 'function') {
+      try { return require('./analytics-client.js'); } catch (e) {}
+    }
+    return null;
+  }
+
+  function getOrCreateJourneyGuard(scopeId) {
+    if (!activeJourneyByScope[scopeId]) {
+      activeJourneyByScope[scopeId] = {
+        startedEmitted: false,
+        instrumentConfirmedEmitted: false,
+        completedEmitted: false
+      };
+    }
+    return activeJourneyByScope[scopeId];
+  }
+
+  function emitOnboardingAnalyticsEvent(eventName, payload, opts) {
+    const o = opts || {};
+    const user = o.user !== undefined
+      ? o.user
+      : (typeof root.qcoachCloudUser !== 'undefined' ? root.qcoachCloudUser : null);
+    if (!user || !user.id) {
+      return { queued: false, scope: 'local_only', reason: 'GUEST_LOCAL_ONLY' };
+    }
+    const an = getAnalyticsModule(o.analytics);
+    if (!an || typeof an.recordEvent !== 'function') {
+      return { queued: false, reason: 'ANALYTICS_UNAVAILABLE' };
+    }
+    try {
+      return an.recordEvent(Object.assign({
+        eventName,
+        appSurface: o.appSurface || 'secondary',
+        instrumentId: null,
+        metadata: {}
+      }, payload || {}), {
+        user,
+        storage: o.storage
+      });
+    } catch (_) {
+      return { queued: false, reason: 'ERROR_ISOLATED' };
+    }
+  }
+
+  /**
+   * Authoritative lifecycle hook called ONLY when a user actively starts a genuine
+   * onboarding journey (e.g. clicking Get Started on Welcome). Never call on render,
+   * reload, hydration, or resume of an already-completed onboarding state.
+   */
+  function markOnboardingJourneyStarted(opts) {
+    const o = opts || {};
+    const scopeId = resolveScopeId(o);
+    if (scopeId === 'guest') {
+      return { emitted: false, reason: 'GUEST_LOCAL_ONLY' };
+    }
+    const existing = readOnboardingState(o);
+    if (existing.completed === true) {
+      return { emitted: false, reason: 'ALREADY_COMPLETED' };
+    }
+    const guard = getOrCreateJourneyGuard(scopeId);
+    if (guard.startedEmitted) {
+      return { emitted: false, reason: 'DUPLICATE_JOURNEY_START' };
+    }
+    const res = emitOnboardingAnalyticsEvent('onboarding.started', {
+      appSurface: o.appSurface || 'secondary',
+      instrumentId: null,
+      metadata: {}
+    }, o);
+    if (res && res.queued === true) {
+      guard.startedEmitted = true;
+      return { emitted: true, recordResult: res };
+    }
+    return { emitted: false, reason: (res && res.reason) || 'NOT_QUEUED', recordResult: res };
+  }
+
   function getConfig() {
     if (QCoach.config) return QCoach.config;
     if (typeof require === 'function') return require('./config.js');
@@ -624,6 +705,7 @@
     volatilePrefMetaByScope = Object.create(null);
     hydrationEpoch = 0;
     activeHydrationScopeId = 'guest';
+    activeJourneyByScope = Object.create(null);
   }
 
   function hasNonEmptyObjectKey(store, key) {
@@ -887,6 +969,9 @@
       }
     }
 
+    const priorState = readOnboardingState(p);
+    const wasAlreadyCompleted = priorState.completed === true;
+
     const goal = VALID_GOALS.includes(p.optionalGoal) ? p.optionalGoal : null;
     const exp = VALID_SELF_REPORTED_EXPERIENCE.includes(p.optionalExperience) ? p.optionalExperience : null;
 
@@ -902,6 +987,31 @@
       source: 'onboarding',
       timestamp: written.state.updatedAt
     }));
+
+    const scopeId = resolveScopeId(p);
+    if (scopeId !== 'guest' && !wasAlreadyCompleted && written.state.completed === true && prefWritten.ok === true) {
+      const guard = getOrCreateJourneyGuard(scopeId);
+      if (!guard.instrumentConfirmedEmitted) {
+        const instRes = emitOnboardingAnalyticsEvent('onboarding.instrument_confirmed', {
+          appSurface: p.appSurface || 'secondary',
+          instrumentId: requestedInst,
+          metadata: {}
+        }, p);
+        if (instRes && instRes.queued === true) {
+          guard.instrumentConfirmedEmitted = true;
+        }
+      }
+      if (!guard.completedEmitted) {
+        const compRes = emitOnboardingAnalyticsEvent('onboarding.completed', {
+          appSurface: p.appSurface || 'secondary',
+          instrumentId: requestedInst,
+          metadata: {}
+        }, p);
+        if (compRes && compRes.queued === true) {
+          guard.completedEmitted = true;
+        }
+      }
+    }
 
     const recommendedTab = goal === 'songs' ? 'songbook' : 'learn';
     return {
@@ -929,6 +1039,8 @@
 
   function reopenOnboarding(opts) {
     const options = opts || {};
+    const scopeId = resolveScopeId(options);
+    delete activeJourneyByScope[scopeId];
     const existing = readOnboardingState(options);
     clearExplicitInstrumentPreference(options);
     const written = writeOnboardingState(Object.assign({}, existing, {
@@ -962,6 +1074,7 @@
     buildProfileLearningStatePatch,
     listSixInstrumentOptions,
     shouldShowOnboarding,
+    markOnboardingJourneyStarted,
     completeOnboarding,
     dismissOnboarding,
     reopenOnboarding,

@@ -44,6 +44,33 @@
     return null;
   }
 
+  // M6.3 / M6.3.1 in-memory session guards (zero new persistent localStorage keys)
+  const firstPracticeActivatedScopes = new Set();
+  // Authoritative per-account ledger hydration state:
+  // status: 'unknown' | 'pending' | 'hydrated' | 'failed' | 'partial'
+  let ledgerHydrationStateByScope = Object.create(null);
+
+  function getAccountLedgerHydrationState(scopeId) {
+    const sid = scopeId ? String(scopeId) : 'guest';
+    if (sid === 'guest') {
+      return Object.freeze({ status: 'guest_local', hasPriorHistory: null, serverLedgerRowCount: null });
+    }
+    const entry = ledgerHydrationStateByScope[sid];
+    if (!entry) {
+      return Object.freeze({ status: 'unknown', hasPriorHistory: null, serverLedgerRowCount: null });
+    }
+    return Object.freeze(Object.assign({}, entry));
+  }
+
+  function getAnalyticsModule(override) {
+    if (override) return override;
+    if (QCoach && QCoach.analytics) return QCoach.analytics;
+    if (typeof require === 'function') {
+      try { return require('./analytics-client.js'); } catch (e) {}
+    }
+    return null;
+  }
+
   function getStore(storageOverride) {
     if (storageOverride !== undefined) return storageOverride;
     try {
@@ -305,8 +332,49 @@
       return { ok: true, idempotentDuplicate: true, clientEventId, event: finalEvent };
     }
 
+    const isFirstAccountQualifyingEvent = acctEvents.length === 0;
     acctEvents.push(finalEvent);
     saveAccountQualifyingEvents(acctEvents, { scopeId, storage: opts && opts.storage });
+
+    // M6.3.1 Fail-Closed Guard: Emit onboarding.first_practice_activated ONLY when
+    // the signed-in account's server ledger is explicitly hydrated & complete AND proves
+    // zero prior qualifying practice history (never infer first-ever activation from an
+    // empty, pending, failed, partial, or unknown local store; never emit for guest/guest_import).
+    const hydrationState = scopeId !== 'guest' ? ledgerHydrationStateByScope[scopeId] : null;
+    const isLedgerExplicitlyHydratedEmpty = Boolean(
+      hydrationState &&
+      hydrationState.status === 'hydrated' &&
+      hydrationState.accountWideSixInstrumentChecked === true &&
+      hydrationState.hasPriorHistory === false &&
+      hydrationState.serverLedgerRowCount === 0 &&
+      loadServerLedgerCache({ scopeId, storage: opts && opts.storage }).length === 0
+    );
+
+    if (
+      scopeId !== 'guest' &&
+      isFirstAccountQualifyingEvent &&
+      isLedgerExplicitlyHydratedEmpty &&
+      finalEvent.provenance !== 'guest_import' &&
+      !firstPracticeActivatedScopes.has(scopeId)
+    ) {
+      const an = getAnalyticsModule(opts && opts.analytics);
+      if (an && typeof an.recordEvent === 'function') {
+        try {
+          const actRes = an.recordEvent({
+            eventName: 'onboarding.first_practice_activated',
+            appSurface: (opts && opts.appSurface) || 'stage',
+            instrumentId: finalEvent.instrumentId || null,
+            metadata: {}
+          }, {
+            user: { id: scopeId },
+            storage: opts && opts.storage
+          });
+          if (actRes && actRes.queued === true) {
+            firstPracticeActivatedScopes.add(scopeId);
+          }
+        } catch (_) {}
+      }
+    }
 
     const instState = loadInstrumentState({ scopeId, instrumentId: inst, storage: opts && opts.storage });
     if (finalEvent.eventType === 'song_complete') {
@@ -1196,31 +1264,127 @@
     }
   }
 
+  async function probeTableCrossInstrumentHistory(sb, tableName, uid, instruments, extraEq) {
+    try {
+      let q = sb.from(tableName);
+      if (!q || typeof q.select !== 'function') return { ok: false, code: 'UNSUPPORTED_QUERY' };
+      q = q.select('instrument');
+      if (!q || typeof q.eq !== 'function') return { ok: false, code: 'UNSUPPORTED_QUERY' };
+      q = q.eq('user_id', uid);
+      if (extraEq && extraEq.col) {
+        if (!q || typeof q.eq !== 'function') return { ok: false, code: 'UNSUPPORTED_QUERY' };
+        q = q.eq(extraEq.col, extraEq.val);
+      }
+      if (!q || typeof q.in !== 'function') return { ok: false, code: 'UNSUPPORTED_QUERY' };
+      q = q.in('instrument', instruments);
+      if (!q || typeof q.limit !== 'function') return { ok: false, code: 'UNSUPPORTED_QUERY' };
+      const res = await q.limit(1);
+      if (!res || res.error || !Array.isArray(res.data)) {
+        return { ok: false, code: 'QUERY_ERROR', error: (res && res.error && res.error.message) || 'Invalid query response' };
+      }
+      if (res.partial === true || res.truncated === true) {
+        return { ok: false, code: 'PARTIAL_OR_TRUNCATED' };
+      }
+      return { ok: true, hasRows: res.data.length > 0, matchedInstruments: res.data.map((r) => r && r.instrument).filter(Boolean) };
+    } catch (err) {
+      return { ok: false, code: 'NETWORK_ERROR', error: (err && err.message) ? String(err.message) : 'Query exception' };
+    }
+  }
+
   async function pullAccountAchievementLedger(params) {
     const p = params || {};
     const user = p.user;
     const sb = p.supabaseClient;
     const store = getStore(p.storage);
     const nav = p.navigator || (typeof navigator !== 'undefined' ? navigator : { onLine: true });
+    const cat = getCatalogue();
+    const supportedInstruments = (cat && Array.isArray(cat.SUPPORTED_INSTRUMENTS) && cat.SUPPORTED_INSTRUMENTS.length === 6)
+      ? cat.SUPPORTED_INSTRUMENTS.slice()
+      : ['ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'];
 
     if (!user || !user.id) return { ok: false, code: 'UNAUTHENTICATED', rows: [] };
-    if (nav && nav.onLine === false) return { ok: false, code: 'OFFLINE', rows: loadServerLedgerCache({ scopeId: String(user.id), storage: store }) };
-    if (!sb || typeof sb.from !== 'function') return { ok: false, code: 'NO_CLIENT', rows: [] };
-
     const uid = String(user.id);
+
+    if (nav && nav.onLine === false) {
+      ledgerHydrationStateByScope[uid] = { status: 'failed', accountWideSixInstrumentChecked: false, hasPriorHistory: null, serverLedgerRowCount: null };
+      return { ok: false, code: 'OFFLINE', rows: loadServerLedgerCache({ scopeId: uid, storage: store }) };
+    }
+    if (!sb || typeof sb.from !== 'function') {
+      ledgerHydrationStateByScope[uid] = { status: 'failed', accountWideSixInstrumentChecked: false, hasPriorHistory: null, serverLedgerRowCount: null };
+      return { ok: false, code: 'NO_CLIENT', rows: [] };
+    }
+
+    ledgerHydrationStateByScope[uid] = { status: 'pending', accountWideSixInstrumentChecked: false, hasPriorHistory: null, serverLedgerRowCount: null };
+
     try {
       const res = await sb.from('achievement_ledger').select('*').eq('user_id', uid).eq('status', 'active');
       if (!res || res.error) {
+        ledgerHydrationStateByScope[uid] = { status: 'failed', accountWideSixInstrumentChecked: false, hasPriorHistory: null, serverLedgerRowCount: null };
         const msg = (res && res.error && res.error.message) ? String(res.error.message) : 'Failed to read achievement_ledger';
         return { ok: false, code: 'SUPABASE_ERROR', error: msg, rows: [] };
       }
       if (typeof p.getActiveUserId === 'function' && String(p.getActiveUserId() || '') !== uid) {
+        delete ledgerHydrationStateByScope[uid];
         return { ok: false, code: 'ACCOUNT_SWITCHED', rows: [] };
       }
       const rows = Array.isArray(res.data) ? res.data : [];
+      if (p.partial === true || res.partial === true || res.truncated === true) {
+        ledgerHydrationStateByScope[uid] = {
+          status: 'partial',
+          accountWideSixInstrumentChecked: false,
+          hasPriorHistory: rows.length > 0 ? true : null,
+          serverLedgerRowCount: rows.length
+        };
+        saveServerLedgerCache(rows, { scopeId: uid, storage: store });
+        return { ok: false, code: 'PARTIAL_LEDGER', rows };
+      }
       saveServerLedgerCache(rows, { scopeId: uid, storage: store });
-      return { ok: true, code: 'OK', rows };
+
+      // M6.3.1.1: Account-wide six-instrument cloud practice-history completeness probes
+      // using existing authenticated RLS SELECT grants (no schema/RLS/RPC changes).
+      const [drillProbe, songProbe, inboxProbe] = await Promise.all([
+        probeTableCrossInstrumentHistory(sb, 'drill_scorecards', uid, supportedInstruments, null),
+        probeTableCrossInstrumentHistory(sb, 'song_progress', uid, supportedInstruments, null),
+        probeTableCrossInstrumentHistory(sb, 'achievement_event_inbox', uid, supportedInstruments, { col: 'validation_status', val: 'accepted' })
+      ]);
+
+      if (typeof p.getActiveUserId === 'function' && String(p.getActiveUserId() || '') !== uid) {
+        delete ledgerHydrationStateByScope[uid];
+        return { ok: false, code: 'ACCOUNT_SWITCHED', rows: [] };
+      }
+
+      const allProbesSucceeded = Boolean(drillProbe.ok && songProbe.ok && inboxProbe.ok);
+      const anyPriorHistory = Boolean(
+        rows.length > 0 ||
+        (drillProbe.ok && drillProbe.hasRows) ||
+        (songProbe.ok && songProbe.hasRows) ||
+        (inboxProbe.ok && inboxProbe.hasRows) ||
+        p.hasPriorCloudPracticeHistory
+      );
+
+      if (!allProbesSucceeded) {
+        // Fail closed for first-practice activation when any cross-instrument source could not be verified,
+        // while preserving M5 achievement_ledger pull result for existing ledger consumers.
+        ledgerHydrationStateByScope[uid] = {
+          status: 'partial',
+          accountWideSixInstrumentChecked: false,
+          checkedInstruments: supportedInstruments,
+          hasPriorHistory: anyPriorHistory ? true : null,
+          serverLedgerRowCount: rows.length
+        };
+        return { ok: true, code: 'OK', rows, accountWideHistoryComplete: false };
+      }
+
+      ledgerHydrationStateByScope[uid] = {
+        status: 'hydrated',
+        accountWideSixInstrumentChecked: true,
+        checkedInstruments: supportedInstruments,
+        hasPriorHistory: anyPriorHistory,
+        serverLedgerRowCount: rows.length
+      };
+      return { ok: true, code: 'OK', rows, accountWideHistoryComplete: true };
     } catch (err) {
+      ledgerHydrationStateByScope[uid] = { status: 'failed', accountWideSixInstrumentChecked: false, hasPriorHistory: null, serverLedgerRowCount: null };
       return { ok: false, code: 'NETWORK_ERROR', error: (err && err.message) ? String(err.message) : 'Network failure', rows: [] };
     }
   }
@@ -1239,6 +1403,11 @@
     saveServerLedgerCache,
     loadSyncDiagnostics,
     recordQualifyingEvent,
+    getAccountLedgerHydrationState,
+    resetFirstPracticeEmissionGuardForTests: () => {
+      firstPracticeActivatedScopes.clear();
+      ledgerHydrationStateByScope = Object.create(null);
+    },
     buildAchievementSnapshot,
     getImportableGuestSummary,
     importGuestAchievementsToAccount,
