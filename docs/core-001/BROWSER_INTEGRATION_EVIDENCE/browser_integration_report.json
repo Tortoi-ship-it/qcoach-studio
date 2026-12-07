@@ -1,0 +1,83 @@
+{
+  "browser": "Chrome/156.0.8078.73",
+  "origin": "http://qcoach.local/index.html",
+  "scenarios": [
+    {
+      "id": "B-01",
+      "name": "First-time Coach Welcome rendered on Learn tab",
+      "result": {
+        "panelVisible": true,
+        "scenario": "first_time",
+        "headline": "Welcome to QCoach for Ukulele.",
+        "nextActionLabel": "Start exploring",
+        "nextActionVisible": true,
+        "placementBtnVisible": true
+      },
+      "screenshot": "01_first_time_coach_welcome.png",
+      "bytes": 179252
+    },
+    {
+      "id": "B-02",
+      "name": "Next-action routing & optional placement modal",
+      "result": {
+        "learnModeAfterNext": "path",
+        "placementModalOpened": true,
+        "autoStartPlacement": false
+      },
+      "screenshot": "02_optional_placement_modal.png",
+      "bytes": 128418
+    },
+    {
+      "id": "B-03",
+      "name": "Returning learner via seeded persisted-state fixture",
+      "result": {
+        "scenario": "returning_evidence_backed",
+        "headline": "Welcome back to Ukulele.",
+        "body": "Last time you were working on C to G Chord Switch. Today is a great chance to keep building your steady strumming.",
+        "nextActionLabel": "Continue next step"
+      },
+      "screenshot": "03_returning_learner_welcome.png",
+      "bytes": 168104
+    },
+    {
+      "id": "B-04",
+      "name": "Speech service replay, active-audio suppression & instrument switch",
+      "result": {
+        "spokenCountAfterReplay": 1,
+        "spokenTextMatchesVisible": true,
+        "speechStateAfterReplay": "spoken",
+        "speechStateDuringPlay": "deferred_audio_active",
+        "spokenCountDuringPlay": 1,
+        "cancelledOnInstrumentSwitch": true,
+        "pianoScenario": "first_time",
+        "pianoHeadline": "Welcome to QCoach for Piano.",
+        "pianoBodyLeaksUkulele": false
+      },
+      "screenshot": "04_instrument_switch_piano.png",
+      "bytes": 206833
+    },
+    {
+      "id": "B-05",
+      "name": "Settings Account Deletion with verified re-auth & dormant server executor",
+      "result": {
+        "panelVisible": true,
+        "step1Visible": true,
+        "step2Visible": true,
+        "reauthState": "verified",
+        "bannerText": "Account deletion is not yet available for execution because the server deletion service is not configured. Your account has not been deleted.",
+        "claimedSuccess": false
+      },
+      "screenshot": "05_settings_account_deletion_dormant.png",
+      "bytes": 206832
+    }
+  ],
+  "consoleErrors": [],
+  "boot": {
+    "href": "http://qcoach.local/index.html",
+    "readyState": "complete",
+    "hasWelcomeUi": true,
+    "hasDeletionUi": true,
+    "hasReauthTracker": true,
+    "hasSpeechEngine": true
+  }
+}

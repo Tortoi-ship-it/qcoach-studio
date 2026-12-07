@@ -317,6 +317,107 @@
     return Object.freeze(out);
   }
 
+
+  const CONF_RANK = Object.freeze({ unassessable: 0, low: 1, medium: 2, high: 3 });
+
+  function mapConfidenceToCoachCertainty(confidenceBand) {
+    const c = normalizeConfidence(confidenceBand);
+    if (c === 'high') return 'strong';
+    if (c === 'medium') return 'moderate';
+    if (c === 'low') return 'cautious';
+    return 'withheld';
+  }
+
+  function getAssessmentContracts() {
+    if (QCoach.assessmentContracts) return QCoach.assessmentContracts;
+    if (typeof require === 'function') {
+      try { return require('../core/assessment-contracts.js'); } catch (_) {}
+    }
+    return null;
+  }
+
+  /**
+   * QCOACH-CORE-001: Single canonical read-only Coach Context Adapter.
+   * Exposes only validated persisted evidence + orthogonal unit/drill context.
+   * Never infers proficiency from navigation/access states (current, accessible_unverified,
+   * default_onboarding, legacy_access, placement_access, child_drill_exception, partially_accessible).
+   */
+  function buildCoachContext(params) {
+    const p = params || {};
+    const contracts = getAssessmentContracts();
+    const attempt = (p.attempt && typeof p.attempt === 'object') ? p.attempt : null;
+    const unitState = (p.unitState && typeof p.unitState === 'object') ? p.unitState : null;
+    const drillState = (p.drillState && typeof p.drillState === 'object') ? p.drillState : null;
+    const placement = (p.placement && typeof p.placement === 'object') ? p.placement : null;
+
+    const confidenceBand = attempt ? normalizeConfidence(attempt.confidence) : 'unassessable';
+    const evidenceVersionStatus = (attempt && contracts && typeof contracts.classifyEvidenceVersion === 'function')
+      ? contracts.classifyEvidenceVersion(attempt, { instrumentId: p.instrumentId, retiredRubricVersions: p.retiredRubricVersions })
+      : 'legacy_unversioned';
+
+    const unitAccessEligible = unitState ? Boolean(unitState.unitAccessEligible) : false;
+    const unitPartialAccess = unitState ? Boolean(unitState.unitPartialAccess) : false;
+    const unitAccessSource = unitState && typeof unitState.unitAccessSource === 'string' ? unitState.unitAccessSource : 'none';
+    const unitProgressionStatus = unitState && typeof unitState.unitProgressionStatus === 'string' ? unitState.unitProgressionStatus : 'locked';
+
+    const drillAccessEligible = drillState ? Boolean(drillState.drillAccessEligible) : false;
+    const drillAccessSource = drillState && typeof drillState.drillAccessSource === 'string' ? drillState.drillAccessSource : 'locked';
+    const bonusPrereqScope = (drillState && drillState.bonusPrereqScope) || null;
+
+    // Non-inference guard: evaluative proficiency claims require current_versioned + rank >= medium
+    const isCurrentVersioned = evidenceVersionStatus === 'current_versioned';
+    const meetsConf = CONF_RANK[confidenceBand] >= CONF_RANK.medium;
+    const coachCertainty = isCurrentVersioned
+      ? mapConfidenceToCoachCertainty(confidenceBand)
+      : 'withheld';
+
+    const canClaimVerifiedProficiency = Boolean(
+      isCurrentVersioned &&
+      meetsConf &&
+      attempt &&
+      attempt.evidenceClass === 'audio_independent' &&
+      attempt.qualifiesAsIndependentDemo === true
+    );
+    const canClaimUnitVerified = Boolean(unitProgressionStatus === 'verified');
+
+    const placementContext = (placement && placement.placementStatus && placement.placementStatus !== 'not_started')
+      ? Object.freeze({
+          startingGrade: Number(placement.startingGrade) || 1,
+          startingLevel: String(placement.startingLevel || 'Novice'),
+          placementStatus: String(placement.placementStatus),
+          isIndependentMastery: false
+        })
+      : null;
+
+    const rawGaps = Array.isArray(p.openCompetencyGaps) ? p.openCompetencyGaps.slice(0, 3) : [];
+    const limitations = Array.isArray(p.limitations) ? p.limitations.slice() : [];
+    if (!isCurrentVersioned) {
+      limitations.push(`evidence_version_status:${evidenceVersionStatus}`);
+    }
+
+    return Object.freeze({
+      schemaVersion: SCHEMA_VERSION,
+      instrumentId: p.instrumentId || (attempt && attempt.instrumentId) || 'unknown',
+      activityId: p.activityId || (attempt && attempt.taskId) || '',
+      confidenceBand,
+      coachCertainty,
+      evidenceVersionStatus,
+      unitAccessEligible,
+      unitPartialAccess,
+      unitAccessSource,
+      unitProgressionStatus,
+      drillAccessEligible,
+      drillAccessSource,
+      bonusPrereqScope,
+      placementContext,
+      openCompetencyGaps: Object.freeze(rawGaps),
+      longitudinalTrend: p.longitudinalTrend || null,
+      canClaimVerifiedProficiency,
+      canClaimUnitVerified,
+      limitations: Object.freeze(Array.from(new Set(limitations)))
+    });
+  }
+
   const evidenceAdapter = Object.freeze({
     SCHEMA_VERSION,
     DEFAULT_MAX_AGE_MS,
@@ -327,7 +428,11 @@
     mapProvenanceStatus,
     buildEvidenceEnvelope,
     normalizeFromRecord,
-    normalizeEvidenceList
+    normalizeEvidenceList,
+    CONF_RANK,
+    normalizeConfidence,
+    mapConfidenceToCoachCertainty,
+    buildCoachContext
   });
 
   QCoach.coach.evidenceAdapter = evidenceAdapter;

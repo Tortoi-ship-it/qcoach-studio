@@ -881,10 +881,106 @@
     return keys.filter((k) => typeof k === 'string' && (k.startsWith(uPfx) || k.startsWith(aPfx)));
   }
 
+
+  // QCOACH-CORE-001 (Phase 1): Gated guest-to-account assessment_v1 & transfer_v1 allowlist.
+  // Strictly disabled by default until approved policy config + explicit user transfer consent exist.
+  const ASSESSMENT_TRANSFER_ALLOWLIST = Object.freeze({
+    perInstrumentSuffixes: Object.freeze(['assessment_v1']),
+    accountKeys: Object.freeze(['qcoach_acct_guest_transfer_v1'])
+  });
+
+  function getPolicyConsent() {
+    if (QCoach.policyConsent) return QCoach.policyConsent;
+    if (typeof require === 'function') {
+      try { return require('./policy-consent.js'); } catch (_) {}
+    }
+    return null;
+  }
+
+  function getAssessmentStore() {
+    if (QCoach.assessmentStore) return QCoach.assessmentStore;
+    if (typeof require === 'function') {
+      try { return require('./assessment-store.js'); } catch (_) {}
+    }
+    return null;
+  }
+
+  function getAccountDeletion() {
+    if (QCoach.accountDeletion) return QCoach.accountDeletion;
+    if (typeof require === 'function') {
+      try { return require('./account-deletion.js'); } catch (_) {}
+    }
+    return null;
+  }
+
+  function migrateGuestAssessmentDataIfPermitted(userId, opts) {
+    const o = opts || {};
+    const uid = typeof userId === 'string' && userId.trim() ? userId.trim() : null;
+    if (!uid || uid === 'guest') {
+      return { transferred: false, reason: 'authenticated_user_required', instrumentsMerged: [] };
+    }
+    const delMod = getAccountDeletion();
+    if (delMod && typeof delMod.isAccountDeletedInSession === 'function' && delMod.isAccountDeletedInSession(uid)) {
+      return { transferred: false, reason: 'target_account_deleted', instrumentsMerged: [] };
+    }
+    const pc = o.policyConsent || getPolicyConsent();
+    if (!pc || typeof pc.isAssessmentTransferPermitted !== 'function') {
+      return { transferred: false, reason: 'policy_consent_module_unavailable', instrumentsMerged: [] };
+    }
+    const gate = pc.isAssessmentTransferPermitted(uid, o);
+    if (!gate.permitted) {
+      return { transferred: false, reason: gate.reason, instrumentsMerged: [] };
+    }
+    const store = getStore(o.storage);
+    const aStore = o.assessmentStore || getAssessmentStore();
+    if (!aStore) {
+      return { transferred: false, reason: 'assessment_store_unavailable', instrumentsMerged: [] };
+    }
+
+    const instrumentsMerged = [];
+    for (let i = 0; i < ALL_INSTRUMENTS.length; i++) {
+      const inst = ALL_INSTRUMENTS[i];
+      const guestState = aStore.loadInstrumentAssessmentState({ storage: store, scopeId: 'guest', instrumentId: inst });
+      const hasGuestData = Boolean(
+        guestState.placement ||
+        (guestState.attempts && guestState.attempts.length > 0) ||
+        Object.keys(guestState.masteryByBundle || {}).length > 0
+      );
+      if (!hasGuestData) continue;
+      const destState = aStore.loadInstrumentAssessmentState({ storage: store, scopeId: uid, instrumentId: inst });
+      const merged = aStore.mergeAssessmentStates(destState, guestState);
+      if (guestState.placement && merged.placement && guestState.placement.updatedAt === merged.placement.updatedAt) {
+        merged.placement.placementStatus = guestState.placement.placementStatus;
+      }
+      aStore.saveInstrumentAssessmentState(merged, { storage: store, scopeId: uid, instrumentId: inst });
+      instrumentsMerged.push(inst);
+    }
+
+    const guestTk = aStore.loadTransferableKnowledge({ storage: store, scopeId: 'guest' });
+    if (guestTk && Array.isArray(guestTk.establishedConcepts) && guestTk.establishedConcepts.length > 0) {
+      const destTk = aStore.loadTransferableKnowledge({ storage: store, scopeId: uid });
+      aStore.saveTransferableKnowledge({
+        schemaVersion: 1,
+        sourceInstruments: Array.from(new Set([].concat(destTk.sourceInstruments || [], guestTk.sourceInstruments || []))),
+        establishedConcepts: Array.from(new Set([].concat(destTk.establishedConcepts || [], guestTk.establishedConcepts || []))),
+        updatedAt: (o.nowIso) || new Date().toISOString()
+      }, { storage: store, scopeId: uid });
+    }
+
+    return {
+      transferred: true,
+      reason: 'transferred_with_explicit_consent',
+      instrumentsMerged,
+      policyVersion: gate.consent.policyVersion
+    };
+  }
+
   const progressMigrationModule = Object.freeze({
     MIGRATION_SCHEMA_VERSION,
     ALL_INSTRUMENTS,
     TRANSFERABLE_ALLOWLIST,
+    ASSESSMENT_TRANSFER_ALLOWLIST,
+    migrateGuestAssessmentDataIfPermitted,
     deterministicHash,
     captureGuestSnapshot,
     getSavedGuestSnapshot,

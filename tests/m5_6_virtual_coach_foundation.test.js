@@ -437,7 +437,7 @@ test('M5.6-SixInstruments: Representative intro, evidence debrief, insufficient-
 test('M5.6-A19/Wiring: Coach modules make zero network calls and are wired into index.html and sw.js', () => {
   const coachDir = path.join(ROOT, 'src/coach');
   const files = fs.readdirSync(coachDir).filter((f) => f.endsWith('.js'));
-  assert.strictEqual(files.length, 13);
+  assert.strictEqual(files.length, 14);
   for (const f of files) {
     const content = fs.readFileSync(path.join(coachDir, f), 'utf8');
     assert(!/\bfetch\s*\(|\bXMLHttpRequest\b|supabase\.co/i.test(content), `${f} must not make network/cloud calls`);

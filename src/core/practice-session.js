@@ -118,7 +118,8 @@
       : 65;
 
     const m = meta || {};
-    const passedNow = Boolean(m.passed !== undefined ? m.passed : pct >= passThreshold);
+    const isAssisted = Boolean(m.assisted === true || m.waitMode === true || m.autoSlowdown === true || m.slowedPlayback === true);
+    const passedNow = isAssisted ? false : Boolean(m.passed !== undefined ? m.passed : pct >= passThreshold);
 
     const updated = {
       drill_id: drillId,

@@ -294,6 +294,16 @@
     if (!matchedRubric) {
       return { ok: false, reason: 'missing_or_invalid_rubric_id' };
     }
+    // QCOACH-CORE-001 (CORE-P0-02): Reject unknown/retired rubricVersion fail-closed;
+    // when strictRubricVersion is requested, missing rubricVersion also fails closed.
+    const explicitRver = (typeof raw.rubricVersion === 'string') ? raw.rubricVersion.trim() : '';
+    const activeRver = matchedRubric.rubricVersion || 'v1';
+    if (explicitRver && explicitRver !== activeRver) {
+      return { ok: false, reason: 'unknown_or_retired_rubric_version' };
+    }
+    if (raw.requireExplicitRubricVersion === true && !explicitRver) {
+      return { ok: false, reason: 'missing_rubric_version' };
+    }
 
     const hasDifficultyTierProp = Object.prototype.hasOwnProperty.call(raw, 'difficultyTier') && raw.difficultyTier !== undefined;
     const hasDifficultyProp = Object.prototype.hasOwnProperty.call(raw, 'difficulty') && raw.difficulty !== undefined;

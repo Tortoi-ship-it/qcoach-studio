@@ -142,7 +142,9 @@
       }
     }
 
-    const confidence = res.confidence || contracts.CONFIDENCE_STATES.UNASSESSABLE;
+    const confidence = (contracts && typeof contracts.normalizeConfidence === 'function')
+      ? contracts.normalizeConfidence(res.confidence)
+      : (res.confidence || contracts.CONFIDENCE_STATES.UNASSESSABLE);
     const rawEvidenceClass = res.evidenceClass || contracts.EVIDENCE_CLASSES.AUDIO_GUIDED;
 
     let effectiveMode = tracker.requestedMode;
@@ -171,9 +173,13 @@
       ? options.independentPassScore
       : (rubric && rubric.qualifiesForMastery && typeof rubric.passScore === 'number' ? rubric.passScore : null);
 
-    const confRank = { unassessable: 0, low: 1, medium: 2, high: 3 };
     const minConfReq = (rubric && rubric.minConfidence) ? rubric.minConfidence : 'medium';
-    const meetsConfidence = (confRank[confidence] || 0) >= (confRank[minConfReq] || 2);
+    const meetsConfidence = (contracts && typeof contracts.meetsConfidenceThreshold === 'function')
+      ? contracts.meetsConfidenceThreshold(confidence, minConfReq)
+      : false;
+    const rubricVersion = (rubric && typeof rubric.rubricVersion === 'string' && rubric.rubricVersion.trim())
+      ? rubric.rubricVersion.trim()
+      : null;
 
     const score = res.score !== undefined ? res.score : null;
     let nonQualifyingReason = null;
@@ -181,7 +187,9 @@
       nonQualifyingReason = 'uncalibrated_task_rubric';
     }
 
+    const hasVerifiableRubric = Boolean(rubric && rubric.rubricId && rubricVersion);
     const qualifiesAsIndependentDemo = (
+      hasVerifiableRubric &&
       explicitPassScore !== null &&
       res.passed !== false &&
       evidenceClass === contracts.EVIDENCE_CLASSES.AUDIO_INDEPENDENT &&
@@ -202,6 +210,7 @@
       competencyBundleId: tracker.competencyBundleId,
       dimensions: Array.from(new Set(tracker.dimensions || [])),
       rubricId: rubric ? rubric.rubricId : null,
+      rubricVersion,
       rubricPassScore: explicitPassScore,
       rubricRationale: rubric ? rubric.rationale : null,
       nonQualifyingReason,

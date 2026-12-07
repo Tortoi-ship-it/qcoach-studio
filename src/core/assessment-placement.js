@@ -418,6 +418,45 @@
     };
   }
 
+  function deriveAggregatePlacementConfidence(usableAudioList) {
+    const contracts = getContracts();
+    const list = Array.isArray(usableAudioList) ? usableAudioList : [];
+    if (list.length === 0) return contracts.CONFIDENCE_STATES.LOW;
+    if (list.length === 1) return contracts.CONFIDENCE_STATES.MEDIUM;
+    const highCount = list.filter((r) =>
+      contracts.CONF_RANK[contracts.normalizeConfidence(r && r.confidence)] === contracts.CONF_RANK.high
+    ).length;
+    return (highCount >= Math.ceil(list.length * 0.5) && highCount >= 1)
+      ? contracts.CONFIDENCE_STATES.HIGH
+      : contracts.CONFIDENCE_STATES.MEDIUM;
+  }
+
+  function evaluatePlacementRecalibrationTrigger(existingPlacement, attempts) {
+    const contracts = getContracts();
+    if (!existingPlacement || typeof existingPlacement !== 'object') {
+      return { shouldRecalibrate: false, reason: null, failingDistinctSessions: 0 };
+    }
+    const targetGrade = Number(existingPlacement.startingGrade) || 1;
+    const list = Array.isArray(attempts) ? attempts : [];
+    const failingSessions = new Set();
+    for (let i = 0; i < list.length; i++) {
+      const a = list[i];
+      if (!a || typeof a !== 'object') continue;
+      if (contracts.classifyEvidenceVersion(a) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
+      if (a.evidenceClass !== contracts.EVIDENCE_CLASSES.AUDIO_INDEPENDENT) continue;
+      if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
+      const attemptUnit = Number(a.unitNum || a.targetGrade || 0);
+      if (attemptUnit > 0 && attemptUnit !== targetGrade) continue;
+      if (typeof a.score === 'number' && typeof a.rubricPassScore === 'number' && a.score < a.rubricPassScore) {
+        if (a.sessionId) failingSessions.add(String(a.sessionId));
+      }
+    }
+    if (failingSessions.size >= 2) {
+      return { shouldRecalibrate: true, reason: 'repeated_observed_mismatch_at_placed_unit', failingDistinctSessions: failingSessions.size };
+    }
+    return { shouldRecalibrate: false, reason: null, failingDistinctSessions: failingSessions.size };
+  }
+
   function finalizePlacement(params) {
     const p = params || {};
     const contracts = getContracts();
@@ -425,8 +464,10 @@
     const derived = derivePlacementLevel(p);
     const responses = Array.isArray(p.responses) ? p.responses : [];
     const usableAudio = responses.filter((r) =>
+      !r.skipped &&
+      !r.micUnavailable &&
       (r.evidenceClass === 'audio_independent' || r.evidenceClass === 'audio_guided') &&
-      (r.confidence === 'high' || r.confidence === 'medium')
+      contracts.meetsConfidenceThreshold(r.confidence, contracts.CONFIDENCE_STATES.MEDIUM)
     );
 
     const provenanceClass = p.provenanceClass || (
@@ -435,17 +476,29 @@
         : contracts.EVIDENCE_CLASSES.SELF_CHECK
     );
 
-    // WP1: Self-check placement MUST remain provisional with low confidence (never 'supported' or 'high')
-    const placementConfidence = p.placementConfidence || (
-      usableAudio.length >= 2 ? contracts.CONFIDENCE_STATES.HIGH
-        : (usableAudio.length === 1 ? contracts.CONFIDENCE_STATES.MEDIUM : contracts.CONFIDENCE_STATES.LOW)
+    // QCOACH-CORE-001 (CORE-P0-03): Conjunction — >=2 usable audio probes AND aggregate high confidence
+    // (highProbeCount >= ceil(N * 0.5) && highProbeCount >= 1). Two medium-only probes remain 'provisional'.
+    const derivedAggregateConfidence = deriveAggregatePlacementConfidence(usableAudio);
+    // A-07: Count distinct qualifying probes (distinct taskId or attemptId) and enforce
+    // aggregate high confidence via CONF_RANK. No caller-supplied override may bypass this conjunction.
+    const distinctKeys = new Set();
+    usableAudio.forEach((r, i) => distinctKeys.add(String(r.attemptId || r.taskId || `p_${i}`)));
+    const hasDistinctProbes = distinctKeys.size >= 2;
+    const placementConfidence = derivedAggregateConfidence;
+    const meetsSupportedConjunction = (
+      hasDistinctProbes &&
+      contracts.CONF_RANK[placementConfidence] === contracts.CONF_RANK.high
     );
 
-    const placementStatus = p.placementStatus || (
-      usableAudio.length >= 2 && placementConfidence === contracts.CONFIDENCE_STATES.HIGH
-        ? contracts.PLACEMENT_STATUSES.SUPPORTED
-        : contracts.PLACEMENT_STATUSES.PROVISIONAL
-    );
+    const requestedStatus = p.placementStatus || null;
+    let placementStatus = meetsSupportedConjunction
+      ? contracts.PLACEMENT_STATUSES.SUPPORTED
+      : contracts.PLACEMENT_STATUSES.PROVISIONAL;
+    if (requestedStatus === contracts.PLACEMENT_STATUSES.PROVISIONAL ||
+        requestedStatus === contracts.PLACEMENT_STATUSES.NEEDS_RECALIBRATION ||
+        requestedStatus === contracts.PLACEMENT_STATUSES.NOT_STARTED) {
+      placementStatus = requestedStatus;
+    }
 
     const totalElapsedSec = responses.reduce((acc, r) => acc + (Number(r.elapsedSec) || 0), 0);
 
@@ -501,8 +554,57 @@
       route: contracts.PLACEMENT_ROUTES.RECALIBRATION,
       startingGrade: targetLevel.grade,
       startingLevel: targetLevel.label,
-      placementStatus: u.placementStatus || (u.fromLearningEvidence ? contracts.PLACEMENT_STATUSES.SUPPORTED : contracts.PLACEMENT_STATUSES.PROVISIONAL),
-      placementConfidence: u.placementConfidence || (u.fromLearningEvidence ? contracts.CONFIDENCE_STATES.HIGH : contracts.CONFIDENCE_STATES.LOW),
+      placementStatus: (() => {
+        // A-07: NO bypass permitted via fromLearningEvidence, placementStatus, or placementConfidence.
+        // Requires >=2 distinct usable audio attempts/probes with verifiable current_versioned rubric
+        // AND aggregate high confidence via CONF_RANK.
+        const rawList = Array.isArray(u.supportingAttempts)
+          ? u.supportingAttempts
+          : (Array.isArray(u.responses) ? u.responses : []);
+        const distinctIds = new Set();
+        const qualifying = [];
+        for (let i = 0; i < rawList.length; i++) {
+          const a = rawList[i];
+          if (!a || typeof a !== 'object' || a.skipped || a.micUnavailable) continue;
+          if (a.evidenceClass !== 'audio_independent' && a.evidenceClass !== 'audio_guided') continue;
+          if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
+          if (contracts.classifyEvidenceVersion(a) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
+          const dk = String(a.attemptId || a.taskId || `ev_${i}`);
+          if (!distinctIds.has(dk)) {
+            distinctIds.add(dk);
+            qualifying.push(a);
+          }
+        }
+        const aggConf = deriveAggregatePlacementConfidence(qualifying);
+        const canBeSupported = qualifying.length >= 2 && contracts.CONF_RANK[aggConf] === contracts.CONF_RANK.high;
+        if (u.placementStatus === contracts.PLACEMENT_STATUSES.NEEDS_RECALIBRATION) {
+          return contracts.PLACEMENT_STATUSES.NEEDS_RECALIBRATION;
+        }
+        if (u.placementStatus === contracts.PLACEMENT_STATUSES.PROVISIONAL) {
+          return contracts.PLACEMENT_STATUSES.PROVISIONAL;
+        }
+        return canBeSupported ? contracts.PLACEMENT_STATUSES.SUPPORTED : contracts.PLACEMENT_STATUSES.PROVISIONAL;
+      })(),
+      placementConfidence: (() => {
+        const rawList = Array.isArray(u.supportingAttempts)
+          ? u.supportingAttempts
+          : (Array.isArray(u.responses) ? u.responses : []);
+        const distinctIds = new Set();
+        const qualifying = [];
+        for (let i = 0; i < rawList.length; i++) {
+          const a = rawList[i];
+          if (!a || typeof a !== 'object' || a.skipped || a.micUnavailable) continue;
+          if (a.evidenceClass !== 'audio_independent' && a.evidenceClass !== 'audio_guided') continue;
+          if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
+          if (contracts.classifyEvidenceVersion(a) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
+          const dk = String(a.attemptId || a.taskId || `ev_${i}`);
+          if (!distinctIds.has(dk)) {
+            distinctIds.add(dk);
+            qualifying.push(a);
+          }
+        }
+        return deriveAggregatePlacementConfidence(qualifying);
+      })(),
       provenanceClass: u.fromLearningEvidence ? contracts.EVIDENCE_CLASSES.AUDIO_GUIDED : contracts.EVIDENCE_CLASSES.SELF_CHECK,
       isIndependentMastery: false,
       evidenceSummary: {
@@ -535,6 +637,8 @@
     startPlacementSession,
     submitPlacementResponse,
     derivePlacementLevel,
+    deriveAggregatePlacementConfidence,
+    evaluatePlacementRecalibrationTrigger,
     finalizePlacement,
     recalibratePlacement
   });

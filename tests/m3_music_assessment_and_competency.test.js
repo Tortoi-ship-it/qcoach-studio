@@ -231,6 +231,10 @@ test('PL-06: Provisional placement can be refined/recalibrated without losing hi
   const recal = placement.recalibratePlacement(loaded0, {
     targetLabel: 'Rhythm Player',
     fromLearningEvidence: true,
+    supportingAttempts: [
+      { attemptId: 'pl06_a1', instrumentId: 'ukulele', rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', evidenceClass: 'audio_independent', confidence: 'high', score: 86 },
+      { attemptId: 'pl06_a2', instrumentId: 'ukulele', rubricId: 'uke_single_note_v1', rubricVersion: 'v1', evidenceClass: 'audio_independent', confidence: 'high', score: 84 }
+    ],
     nowIso: '2026-12-02T10:00:00Z'
   });
   store.savePlacement(recal.placement, recal.placementHistory, { storage: mem, instrumentId: 'ukulele' });

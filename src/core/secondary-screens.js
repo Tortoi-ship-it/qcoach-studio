@@ -2741,6 +2741,68 @@
     } catch (_) {}
   }
 
+
+  /**
+   * QCOACH-CORE-001 (Phase 1): Concise, plain-language learner-facing unit label mapper.
+   * Exposes ZERO internal provenance enums, confidence ranks, or technical jargon.
+   */
+  function formatUnitProgressionCopy(unitState) {
+    const u = unitState || {};
+    if (u.unitProgressionStatus === 'verified') {
+      return { badge: 'Skill demonstrated', detail: 'Completed through independent checks.' };
+    }
+    if (u.unitProgressionStatus === 'partially_accessible') {
+      const k = Number(u.accessibleDrillCount) || 0;
+      const n = Number(u.totalDrillCount) || 0;
+      return {
+        badge: 'Partially available',
+        detail: `${k} of ${n} activities available to practise.`
+      };
+    }
+    if (u.unitProgressionStatus === 'current') {
+      if (u.unitAccessSource === 'placement_access') {
+        return { badge: 'Suggested starting point', detail: 'Available to practise based on your starting-point check.' };
+      }
+      if (u.unitAccessSource === 'legacy_access') {
+        return { badge: 'Available from earlier practice', detail: 'Continue practising or complete an independent check.' };
+      }
+      return { badge: 'Current unit', detail: 'Available to practise.' };
+    }
+    if (u.unitProgressionStatus === 'accessible_unverified') {
+      if (u.unitAccessSource === 'placement_access') {
+        return { badge: 'Available to practise', detail: 'Unlocked from your suggested starting point.' };
+      }
+      return { badge: 'Available to practise', detail: 'Open for review or practice.' };
+    }
+    return { badge: 'Locked', detail: 'Complete earlier steps to unlock.' };
+  }
+
+  /**
+   * QCOACH-CORE-001 (Account Deletion Addendum): Settings / Account Delete Account View Model.
+   */
+  function buildAccountDeletionSettingsViewModel(ctx) {
+    const c = ctx || {};
+    const isSignedIn = Boolean(c.user && c.user.id && String(c.user.id) !== 'guest');
+    const delMod = QCoach.accountDeletion || (typeof require === 'function' ? (() => { try { return require('./account-deletion.js'); } catch (_) { return null; } })() : null);
+    const consequences = delMod ? delMod.CONSEQUENCE_SUMMARY_ITEMS : [];
+    const currentStep = c.deletionState || 'idle';
+    return Object.freeze({
+      sectionId: 'settings-account-deletion',
+      visible: isSignedIn,
+      actionLabel: 'Delete account',
+      cancelLabel: 'Cancel / Keep my account',
+      step1ContinueLabel: 'Continue to delete account',
+      step2FinalLabel: 'Permanently delete my account',
+      destructivePreselected: false,
+      requiresTwoConfirmations: true,
+      requiresRecentReauth: true,
+      currentStep,
+      ariaRole: 'region',
+      ariaLabel: 'Account deletion settings',
+      consequences
+    });
+  }
+
   const secondaryScreensModule = Object.freeze({
     SECONDARY_SCREEN_IDS,
     SUPPORTED_INSTRUMENTS,
@@ -2766,7 +2828,9 @@
     closeSecondaryScreen,
     consumeLastSkillGymReturn,
     consumeLastGuidedPathReturn,
-    syncCoachPreferencesUi
+    syncCoachPreferencesUi,
+    formatUnitProgressionCopy,
+    buildAccountDeletionSettingsViewModel
   });
 
   QCoach.secondaryScreens = secondaryScreensModule;

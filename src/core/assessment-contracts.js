@@ -48,6 +48,71 @@
     UNASSESSABLE: 'unassessable'
   });
 
+  // QCOACH-CORE-001 (CORE-P0-01): Canonical ordinal confidence rank map & fail-closed helpers
+  const CONF_RANK = Object.freeze({
+    unassessable: 0,
+    low: 1,
+    medium: 2,
+    high: 3
+  });
+
+  function normalizeConfidence(raw) {
+    if (typeof raw !== 'string') return CONFIDENCE_STATES.UNASSESSABLE;
+    const norm = raw.trim().toLowerCase();
+    return Object.prototype.hasOwnProperty.call(CONF_RANK, norm) ? norm : CONFIDENCE_STATES.UNASSESSABLE;
+  }
+
+  function meetsConfidenceThreshold(rawConfidence, requiredConfidence) {
+    const actual = normalizeConfidence(rawConfidence);
+    const required = normalizeConfidence(requiredConfidence);
+    if (required === CONFIDENCE_STATES.UNASSESSABLE) return false;
+    return CONF_RANK[actual] >= CONF_RANK[required];
+  }
+
+  // QCOACH-CORE-001 (CORE-P0-02): Canonical rubric version authority & read-time classification
+  const ACTIVE_RUBRIC_VERSION = 'v1';
+  const RETIRED_RUBRIC_VERSIONS = Object.freeze({});
+
+  const EVIDENCE_VERSION_STATUSES = Object.freeze({
+    CURRENT_VERSIONED: 'current_versioned',
+    RETIRED_VERSIONED: 'retired_versioned',
+    LEGACY_UNVERSIONED: 'legacy_unversioned',
+    UNKNOWN_RUBRIC_VERSION: 'unknown_rubric_version'
+  });
+
+  // QCOACH-CORE-001 (CORE-P0-04B..04D): Canonical orthogonal access/progression enums
+  const UNIT_ACCESS_SOURCES = Object.freeze({
+    VERIFIED_PROGRESSION: 'verified_progression',
+    LEGACY_ACCESS: 'legacy_access',
+    PLACEMENT_ACCESS: 'placement_access',
+    DEFAULT_ONBOARDING: 'default_onboarding',
+    CHILD_DRILL_EXCEPTION: 'child_drill_exception',
+    NONE: 'none'
+  });
+
+  const UNIT_PROGRESSION_STATUSES = Object.freeze({
+    VERIFIED: 'verified',
+    CURRENT: 'current',
+    ACCESSIBLE_UNVERIFIED: 'accessible_unverified',
+    PARTIALLY_ACCESSIBLE: 'partially_accessible',
+    LOCKED: 'locked'
+  });
+
+  const DRILL_ACCESS_SOURCES = Object.freeze({
+    UNIT_FLOOR: 'unit_floor',
+    LEGACY_DRILL_CONTINUITY: 'legacy_drill_continuity',
+    LINEAR_PREREQ: 'linear_prereq',
+    BONUS_PREREQ: 'bonus_prereq',
+    LOCKED: 'locked'
+  });
+
+  const COACH_CERTAINTY_LEVELS = Object.freeze({
+    STRONG: 'strong',
+    MODERATE: 'moderate',
+    CAUTIOUS: 'cautious',
+    WITHHELD: 'withheld'
+  });
+
   const EVIDENCE_CLASSES = Object.freeze({
     AUDIO_INDEPENDENT: 'audio_independent',
     AUDIO_GUIDED: 'audio_guided',
@@ -259,6 +324,7 @@
     ukulele: Object.freeze({
       chord_progression: Object.freeze({
         rubricId: 'uke_chord_progression_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'ukulele',
         taskType: 'chord_and_rhythm',
         passScore: 72,
@@ -272,6 +338,7 @@
       }),
       single_note_melody: Object.freeze({
         rubricId: 'uke_single_note_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'ukulele',
         taskType: 'melody_sequence',
         passScore: 78,
@@ -287,6 +354,7 @@
     guitar: Object.freeze({
       chord_progression: Object.freeze({
         rubricId: 'gtr_chord_voicing_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'guitar',
         taskType: 'chord_and_rhythm',
         passScore: 72,
@@ -300,6 +368,7 @@
       }),
       single_note_melody: Object.freeze({
         rubricId: 'gtr_single_note_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'guitar',
         taskType: 'melody_sequence',
         passScore: 78,
@@ -315,6 +384,7 @@
     piano: Object.freeze({
       chord_progression: Object.freeze({
         rubricId: 'pno_triads_harmony_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'piano',
         taskType: 'chord_and_rhythm',
         passScore: 78,
@@ -328,6 +398,7 @@
       }),
       single_note_melody: Object.freeze({
         rubricId: 'pno_melody_onset_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'piano',
         taskType: 'melody_sequence',
         passScore: 80,
@@ -343,6 +414,7 @@
     bass: Object.freeze({
       root_pocket: Object.freeze({
         rubricId: 'bss_low_root_pocket_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'bass',
         taskType: 'monophonic_note',
         passScore: 74,
@@ -356,6 +428,7 @@
       }),
       pattern_groove: Object.freeze({
         rubricId: 'bss_root_fifth_octave_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'bass',
         taskType: 'melody_sequence',
         passScore: 76,
@@ -371,6 +444,7 @@
     harmonica: Object.freeze({
       single_note_purity: Object.freeze({
         rubricId: 'hca_single_note_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'harmonica',
         taskType: 'monophonic_note',
         passScore: 74,
@@ -384,6 +458,7 @@
       }),
       melody_sustain: Object.freeze({
         rubricId: 'hca_melody_sustain_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'harmonica',
         taskType: 'melody_sequence',
         passScore: 72,
@@ -399,6 +474,7 @@
     harmonium: Object.freeze({
       reed_chords: Object.freeze({
         rubricId: 'hrm_reed_chords_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'harmonium',
         taskType: 'chord_and_rhythm',
         passScore: 74,
@@ -412,6 +488,7 @@
       }),
       sargam_melody: Object.freeze({
         rubricId: 'hrm_sargam_melody_v1',
+        rubricVersion: ACTIVE_RUBRIC_VERSION,
         instrumentId: 'harmonium',
         taskType: 'melody_sequence',
         passScore: 76,
@@ -956,6 +1033,64 @@
     };
   }
 
+  function findCanonicalRubricById(rubricId, instrumentId) {
+    if (typeof rubricId !== 'string' || !rubricId.trim()) return null;
+    const targetId = rubricId.trim();
+    const instList = instrumentId && TASK_ASSESSMENT_RUBRICS[String(instrumentId).trim().toLowerCase()]
+      ? [String(instrumentId).trim().toLowerCase()]
+      : SUPPORTED_INSTRUMENTS;
+    for (let i = 0; i < instList.length; i++) {
+      const byInst = TASK_ASSESSMENT_RUBRICS[instList[i]];
+      if (!byInst) continue;
+      const keys = Object.keys(byInst);
+      for (let j = 0; j < keys.length; j++) {
+        if (byInst[keys[j]] && byInst[keys[j]].rubricId === targetId) {
+          return byInst[keys[j]];
+        }
+      }
+    }
+    return null;
+  }
+
+  /**
+   * QCOACH-CORE-001 (CORE-P0-02): Pure read-time evidence version classifier.
+   * Never mutates or backfills stored records. Requires BOTH canonical rubricId
+   * AND explicit active rubricVersion ('v1') AND valid confidence enum for current_versioned.
+   */
+  function classifyEvidenceVersion(record, opts) {
+    if (!record || typeof record !== 'object') {
+      return EVIDENCE_VERSION_STATUSES.LEGACY_UNVERSIONED;
+    }
+    const o = opts || {};
+    const instId = o.instrumentId || record.instrumentId || null;
+    const rawRubricId = typeof record.rubricId === 'string' ? record.rubricId.trim() : '';
+    const canonicalRubric = rawRubricId ? findCanonicalRubricById(rawRubricId, instId) : null;
+    if (!canonicalRubric) {
+      return EVIDENCE_VERSION_STATUSES.LEGACY_UNVERSIONED;
+    }
+    const rawVersion = typeof record.rubricVersion === 'string' ? record.rubricVersion.trim() : '';
+    if (!rawVersion) {
+      return EVIDENCE_VERSION_STATUSES.LEGACY_UNVERSIONED;
+    }
+    const activeVersion = canonicalRubric.rubricVersion || ACTIVE_RUBRIC_VERSION;
+    const retiredMap = (o.retiredRubricVersions && typeof o.retiredRubricVersions === 'object')
+      ? o.retiredRubricVersions
+      : RETIRED_RUBRIC_VERSIONS;
+    const retiredList = Array.isArray(retiredMap[canonicalRubric.rubricId]) ? retiredMap[canonicalRubric.rubricId] : [];
+    if (rawVersion === activeVersion) {
+      // Valid confidence enum required for current_versioned
+      const rawConf = typeof record.confidence === 'string' ? record.confidence.trim().toLowerCase() : '';
+      if (!Object.prototype.hasOwnProperty.call(CONF_RANK, rawConf)) {
+        return EVIDENCE_VERSION_STATUSES.LEGACY_UNVERSIONED;
+      }
+      return EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED;
+    }
+    if (retiredList.includes(rawVersion)) {
+      return EVIDENCE_VERSION_STATUSES.RETIRED_VERSIONED;
+    }
+    return EVIDENCE_VERSION_STATUSES.UNKNOWN_RUBRIC_VERSION;
+  }
+
   function validateAttemptEvidence(record) {
     const errors = [];
     if (!record || typeof record !== 'object') {
@@ -1006,6 +1141,18 @@
     QCOACH_LEVELS,
     QCOACH_LEVEL_LABELS,
     CONFIDENCE_STATES,
+    CONF_RANK,
+    normalizeConfidence,
+    meetsConfidenceThreshold,
+    ACTIVE_RUBRIC_VERSION,
+    RETIRED_RUBRIC_VERSIONS,
+    EVIDENCE_VERSION_STATUSES,
+    UNIT_ACCESS_SOURCES,
+    UNIT_PROGRESSION_STATUSES,
+    DRILL_ACCESS_SOURCES,
+    COACH_CERTAINTY_LEVELS,
+    findCanonicalRubricById,
+    classifyEvidenceVersion,
     EVIDENCE_CLASSES,
     COMPETENCY_STATES,
     PLACEMENT_STATUSES,

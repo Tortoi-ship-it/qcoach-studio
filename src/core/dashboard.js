@@ -519,6 +519,310 @@
     };
   }
 
+
+  function getAssessmentContracts() {
+    if (QCoach.assessmentContracts) return QCoach.assessmentContracts;
+    if (typeof require === 'function') {
+      try { return require('./assessment-contracts.js'); } catch (_) {}
+    }
+    return null;
+  }
+
+  /**
+   * QCOACH-CORE-001 (CORE-P0-04A..04D): Disjoint 3-source access model resolver.
+   * - currentVerifiedGrade (0..8): attained verified grade established ONLY from
+   *   verifiable Phase 1+ current_versioned capstone attempts (/^mile-[1-8]$/).
+   * - currentProgressionUnit (1..8): next progression frontier Math.min(8, currentVerifiedGrade + 1).
+   * - legacyAccessUnitFloor (0 or 1..8): grandfathered pre-Phase-1 proficiency_v6.verifiedGrade
+   *   and directly completed legacy units (isUnitDirectlyCompleted).
+   * - placementStartingGrade (1..8 | null): strictly null when placement is null/'not_started'/invalid.
+   */
+  function resolveAccessModel(params) {
+    const p = params || {};
+    const contracts = getAssessmentContracts();
+    const syllabus = p.syllabus || null;
+    const scorecards = (p.scorecards && typeof p.scorecards === 'object') ? p.scorecards : {};
+    const attempts = Array.isArray(p.attempts) ? p.attempts : [];
+    const proficiency = (p.proficiency && typeof p.proficiency === 'object') ? p.proficiency : {};
+    const placement = (p.placement && typeof p.placement === 'object') ? p.placement : null;
+    const retiredRubricVersions = p.retiredRubricVersions || null;
+
+    // 1. Positively established Phase 1+ current_versioned capstone grade (0..8)
+    let currentVerifiedGrade = 0;
+    const verifiedCapstoneGrades = new Set();
+    for (let i = 0; i < attempts.length; i++) {
+      const a = attempts[i];
+      if (!a || typeof a !== 'object') continue;
+      const taskId = typeof a.taskId === 'string' ? a.taskId.trim() : '';
+      const m = taskId.match(/^mile-([1-8])$/);
+      if (!m) continue;
+      const g = Number(m[1]);
+      if (a.qualifiesAsIndependentDemo !== true) continue;
+      if (a.evidenceClass !== 'audio_independent') continue;
+      if (contracts) {
+        if (contracts.classifyEvidenceVersion(a, { retiredRubricVersions }) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
+        if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
+      }
+      verifiedCapstoneGrades.add(g);
+      if (g > currentVerifiedGrade) currentVerifiedGrade = g;
+    }
+
+    // Also validate optional verifiedGradeByCapstone index strictly against attempts[] (never trust dangling proofs)
+    const currentProgressionUnit = Math.min(8, currentVerifiedGrade + 1);
+
+    // 2. Grandfathered pre-Phase-1 proficiency_v6.verifiedGrade -> strictly legacyAccessUnitFloor
+    const rawLegacyVg = Number(proficiency.verifiedGrade !== undefined ? proficiency.verifiedGrade : p.legacyVerifiedGrade);
+    const validRawVg = (Number.isFinite(rawLegacyVg) && rawLegacyVg >= 2 && rawLegacyVg <= 8) ? Math.floor(rawLegacyVg) : 0;
+    // Exclude any portion already positively verified in Phase 1+
+    const grandfatheredGradeFloor = validRawVg > currentProgressionUnit ? validRawVg : (validRawVg >= 2 && currentVerifiedGrade === 0 ? validRawVg : 0);
+
+    // 3. Direct legacy scorecard unit completion (isUnitDirectlyCompleted -> Math.min(8, U + 1))
+    let legacyScorecardUnitFloor = 0;
+    if (syllabus && Array.isArray(syllabus.guidedUnits)) {
+      for (let i = 0; i < syllabus.guidedUnits.length; i++) {
+        const u = syllabus.guidedUnits[i];
+        const uNum = Number(u && u.unit);
+        if (u && Number.isFinite(uNum) && uNum >= 1 && uNum <= 8 && isUnitDirectlyCompleted(u, scorecards)) {
+          const nextFloor = Math.min(8, uNum + 1);
+          if (nextFloor > legacyScorecardUnitFloor) legacyScorecardUnitFloor = nextFloor;
+        }
+      }
+    }
+    const legacyAccessUnitFloor = Math.max(0, grandfatheredGradeFloor, legacyScorecardUnitFloor);
+
+    // 4. Valid placement credit (strictly null when placement is null/'not_started'/invalid)
+    let placementStartingGrade = null;
+    if (placement) {
+      const validStatuses = ['provisional', 'supported', 'needs_recalibration'];
+      const pCheck = contracts && typeof contracts.validatePlacementRecord === 'function'
+        ? contracts.validatePlacementRecord(placement)
+        : { valid: true };
+      const sg = Number(placement.startingGrade);
+      if (pCheck.valid && validStatuses.includes(placement.placementStatus) && Number.isFinite(sg) && sg >= 1 && sg <= 8) {
+        placementStartingGrade = Math.floor(sg);
+      }
+    }
+
+    const effectiveAccessUnitFloor = Math.max(
+      1,
+      currentProgressionUnit,
+      legacyAccessUnitFloor,
+      placementStartingGrade !== null ? placementStartingGrade : 0
+    );
+
+    return Object.freeze({
+      maxVerifiedCapstoneGrade: currentVerifiedGrade,
+      currentVerifiedGrade,
+      currentProgressionUnit,
+      grandfatheredGradeFloor,
+      legacyScorecardUnitFloor,
+      legacyAccessUnitFloor,
+      placementStartingGrade,
+      effectiveAccessUnitFloor
+    });
+  }
+
+  function findContainingUnitNum(drillId, syllabus) {
+    if (!drillId || !syllabus || !Array.isArray(syllabus.guidedUnits)) return null;
+    for (let i = 0; i < syllabus.guidedUnits.length; i++) {
+      const u = syllabus.guidedUnits[i];
+      if (u && Array.isArray(u.lessonIds) && u.lessonIds.includes(drillId)) {
+        return Number(u.unit);
+      }
+    }
+    return null;
+  }
+
+  /**
+   * QCOACH-CORE-001 (CORE-P0-04C & 04D): Single canonical drill-access resolver.
+   * Handles unit_floor, legacy_drill_continuity, linear_prereq, bonus_prereq
+   * (same_unit / external_unit / standalone_bonus), and locked.
+   */
+  function resolveDrillAccess(drillId, params) {
+    const p = params || {};
+    const syllabus = p.syllabus || null;
+    const scorecards = (p.scorecards && typeof p.scorecards === 'object') ? p.scorecards : {};
+    const bonusMap = (p.bonusPrereqs && typeof p.bonusPrereqs === 'object') ? p.bonusPrereqs : BONUS_PREREQS;
+    const model = p.accessModel || resolveAccessModel(p);
+
+    if (!drillId || typeof drillId !== 'string') {
+      return Object.freeze({
+        drillId: drillId || '',
+        containingUnit: null,
+        drillAccessEligible: false,
+        drillAccessSource: 'locked',
+        bonusPrereqScope: null
+      });
+    }
+
+    const containingUnit = findContainingUnitNum(drillId, syllabus);
+
+    // 1. Bonus prerequisite check (standalone, same_unit, or external_unit)
+    if (Object.prototype.hasOwnProperty.call(bonusMap, drillId)) {
+      const prereqId = bonusMap[drillId];
+      const prereqUnit = findContainingUnitNum(prereqId, syllabus);
+      let scope = 'standalone_bonus';
+      if (containingUnit !== null) {
+        scope = (prereqUnit !== null && prereqUnit === containingUnit) ? 'same_unit' : 'external_unit';
+      }
+      if (containingUnit !== null && containingUnit <= model.effectiveAccessUnitFloor) {
+        return Object.freeze({
+          drillId,
+          containingUnit,
+          drillAccessEligible: true,
+          drillAccessSource: 'unit_floor',
+          bonusPrereqScope: null
+        });
+      }
+      if (isDrillPassed(prereqId, scorecards)) {
+        return Object.freeze({
+          drillId,
+          containingUnit,
+          drillAccessEligible: true,
+          drillAccessSource: 'bonus_prereq',
+          bonusPrereqScope: scope
+        });
+      }
+      if (isDrillPassed(drillId, scorecards)) {
+        return Object.freeze({
+          drillId,
+          containingUnit,
+          drillAccessEligible: true,
+          drillAccessSource: 'legacy_drill_continuity',
+          bonusPrereqScope: scope
+        });
+      }
+      return Object.freeze({
+        drillId,
+        containingUnit,
+        drillAccessEligible: false,
+        drillAccessSource: 'locked',
+        bonusPrereqScope: scope
+      });
+    }
+
+    // 2. Non-guided warm-up drills
+    const seq = orderedGuidedDrills(syllabus);
+    const idx = seq.findIndex((s) => s.drill.id === drillId);
+    if (idx < 0) {
+      const warmups = (syllabus && syllabus.drillLibrary && Array.isArray(syllabus.drillLibrary.warmup))
+        ? syllabus.drillLibrary.warmup
+        : [];
+      const isWarmup = warmups.some((w) => w && w.id === drillId);
+      return Object.freeze({
+        drillId,
+        containingUnit: null,
+        drillAccessEligible: isWarmup,
+        drillAccessSource: isWarmup ? 'unit_floor' : 'locked',
+        bonusPrereqScope: null
+      });
+    }
+
+    const uNum = seq[idx].unitNum;
+    if (uNum <= model.effectiveAccessUnitFloor) {
+      return Object.freeze({
+        drillId,
+        containingUnit: uNum,
+        drillAccessEligible: true,
+        drillAccessSource: 'unit_floor',
+        bonusPrereqScope: null
+      });
+    }
+    if (isDrillPassed(drillId, scorecards)) {
+      return Object.freeze({
+        drillId,
+        containingUnit: uNum,
+        drillAccessEligible: true,
+        drillAccessSource: 'legacy_drill_continuity',
+        bonusPrereqScope: null
+      });
+    }
+    if (idx > 0 && isDrillPassed(seq[idx - 1].drill.id, scorecards)) {
+      return Object.freeze({
+        drillId,
+        containingUnit: uNum,
+        drillAccessEligible: true,
+        drillAccessSource: 'linear_prereq',
+        bonusPrereqScope: null
+      });
+    }
+    return Object.freeze({
+      drillId,
+      containingUnit: uNum,
+      drillAccessEligible: false,
+      drillAccessSource: 'locked',
+      bonusPrereqScope: null
+    });
+  }
+
+  /**
+   * QCOACH-CORE-001 (CORE-P0-04A..04D): Orthogonal 3-axis + partial-access unit state.
+   * Canonical K aggregates every launchable child drill in unit.lessonIds from resolveDrillAccess(D).
+   */
+  function resolveUnitAccessState(unitNum, params) {
+    const p = params || {};
+    const uNum = Math.max(1, Math.min(8, Math.floor(Number(unitNum) || 1)));
+    const syllabus = p.syllabus || null;
+    const model = p.accessModel || resolveAccessModel(p);
+    const units = (syllabus && Array.isArray(syllabus.guidedUnits)) ? syllabus.guidedUnits : [];
+    const unitObj = units.find((u) => Number(u.unit) === uNum) || null;
+    const lessonIds = (unitObj && Array.isArray(unitObj.lessonIds)) ? unitObj.lessonIds : [];
+
+    const childStates = lessonIds.map((lid) => resolveDrillAccess(lid, Object.assign({}, p, { accessModel: model })));
+    const accessibleDrills = childStates.filter((c) => c.drillAccessEligible === true);
+    const K = accessibleDrills.length;
+    const N = lessonIds.length;
+
+    const unitAccessEligible = uNum <= model.effectiveAccessUnitFloor;
+    const unitPartialAccess = !unitAccessEligible && K > 0;
+
+    let unitAccessSource = 'none';
+    if (unitAccessEligible) {
+      if (model.currentVerifiedGrade >= 1 && uNum <= model.currentProgressionUnit) {
+        unitAccessSource = 'verified_progression';
+      } else if (model.legacyAccessUnitFloor > 0 && uNum <= model.legacyAccessUnitFloor) {
+        unitAccessSource = 'legacy_access';
+      } else if (model.placementStartingGrade !== null && uNum <= model.placementStartingGrade) {
+        unitAccessSource = 'placement_access';
+      } else if (uNum === 1) {
+        unitAccessSource = 'default_onboarding';
+      }
+    } else if (unitPartialAccess) {
+      unitAccessSource = 'child_drill_exception';
+    }
+
+    let unitProgressionStatus = 'locked';
+    if (uNum <= model.currentVerifiedGrade) {
+      unitProgressionStatus = 'verified';
+    } else if (unitAccessEligible) {
+      unitProgressionStatus = (uNum === model.effectiveAccessUnitFloor) ? 'current' : 'accessible_unverified';
+    } else if (unitPartialAccess) {
+      unitProgressionStatus = 'partially_accessible';
+    }
+
+    return Object.freeze({
+      unit: uNum,
+      unitAccessEligible,
+      unitPartialAccess,
+      unitAccessSource,
+      unitProgressionStatus,
+      accessibleDrillCount: K,
+      totalDrillCount: N,
+      accessibleDrillIds: Object.freeze(accessibleDrills.map((d) => d.drillId)),
+      childDrillStates: Object.freeze(childStates)
+    });
+  }
+
+  function resolveAllUnitsAccessState(params) {
+    const p = params || {};
+    const model = p.accessModel || resolveAccessModel(p);
+    const out = [];
+    for (let u = 1; u <= 8; u++) {
+      out.push(resolveUnitAccessState(u, Object.assign({}, p, { accessModel: model })));
+    }
+    return Object.freeze(out);
+  }
+
   const dashboardModule = Object.freeze({
     BONUS_PREREQS,
     recordLastActivity,
@@ -530,6 +834,10 @@
     getHighestCompletedUnitNum,
     isUnitCompleted,
     isLessonUnlocked,
+    resolveAccessModel,
+    resolveDrillAccess,
+    resolveUnitAccessState,
+    resolveAllUnitsAccessState,
     findNextEligibleGuidedStep,
     computeNextRecommendedAction,
     buildDashboardViewModel

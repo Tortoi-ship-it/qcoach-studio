@@ -3891,6 +3891,30 @@
             </button>
           </div>
 
+          <!-- QCOACH-CORE-001 Workstream B: Calm Contextual Coach Welcome (Subordinate to primary action) -->
+          <section id="learnCoachWelcomePanel" role="region" aria-label="Coach Welcome" class="hidden qc-learn-subordinate-banner space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div id="learnCoachWelcomeHeadline" class="text-xs font-black" style="color: var(--qc-color-text);">Welcome to QCoach</div>
+                <p id="learnCoachWelcomeBody" class="text-xs leading-relaxed" style="color: var(--qc-color-text-muted);"></p>
+                <details id="learnCoachWelcomeDetailsWrap" class="hidden text-xs" style="color: var(--qc-color-text-muted);">
+                  <summary class="cursor-pointer font-semibold" style="color: var(--qc-color-accent-text);">More from your Coach</summary>
+                  <p id="learnCoachWelcomeDetails" class="mt-1 leading-relaxed"></p>
+                </details>
+                <p id="learnCoachWelcomePlacementInvite" class="hidden text-[11px] leading-snug pt-0.5" style="color: var(--qc-color-info-text);"></p>
+                <div id="learnCoachWelcomeActions" class="flex flex-wrap items-center gap-2 pt-1">
+                  <button id="btnCoachWelcomeNextAction" type="button" class="hidden min-h-[34px] px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 font-bold text-xs transition focus:outline-none focus:ring-2 focus:ring-cyan-400"></button>
+                  <button id="btnCoachWelcomePlacementAction" type="button" aria-label="Open optional placement check" class="hidden min-h-[34px] px-3 py-1.5 rounded-lg border border-amber-400/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-bold text-xs transition focus:outline-none focus:ring-2 focus:ring-amber-400">Try optional placement check</button>
+                </div>
+                <div id="learnCoachWelcomeStatus" role="status" aria-live="polite" class="sr-only"></div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="btnCoachWelcomeReplay" type="button" aria-label="Replay Coach welcome" class="min-h-[32px] px-2 py-1 rounded-lg border text-[11px] font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border); color: var(--qc-color-text);">Replay</button>
+                <button id="btnCoachWelcomeDismiss" type="button" aria-label="Dismiss Coach welcome" class="min-h-[32px] min-w-[32px] px-2 py-1 rounded-lg border text-[11px] font-bold" style="background: var(--qc-color-surface-subtle); border-color: var(--qc-color-border); color: var(--qc-color-text-muted);">✕</button>
+              </div>
+            </div>
+          </section>
+
           <!-- M3.1 Post-Attempt Honest Evidence Feedback Panel (Contextual: hidden until real attempt evidence exists) -->
           <section id="m3PostAttemptFeedbackPanel" aria-label="Latest Assessment Feedback" class="hidden qc-learn-subordinate-banner space-y-1.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -5230,6 +5254,33 @@
               Sign Out / Switch
             </button>
           </div>
+          <!-- QCOACH-CORE-001 Account Deletion (Signed-in account owners only; two-step confirmation; server executor dormant) -->
+          <div id="settingsAccountDeletionPanel" role="region" aria-label="Account deletion settings" class="hidden pt-2 mt-2 border-t border-[#2C2C2E] space-y-2">
+            <button id="btnSettingsDeleteAccount" type="button" class="w-full py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 font-bold text-xs transition">
+              Delete account
+            </button>
+            <div id="settingsDeleteStep1" class="hidden rounded-xl border border-rose-500/40 bg-rose-950/20 p-3 space-y-2 text-xs">
+              <div class="font-bold text-rose-300">Before you delete your account</div>
+              <ul id="settingsDeleteConsequencesList" class="list-disc pl-4 space-y-1 text-[11px] text-qmuted"></ul>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="btnSettingsDeleteCancel1" type="button" class="flex-1 py-2 rounded-lg border border-zinc-600 text-qtext font-bold text-xs">Cancel / Keep my account</button>
+                <button id="btnSettingsDeleteContinue" type="button" class="flex-1 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">Continue to delete account</button>
+              </div>
+            </div>
+            <div id="settingsDeleteStep2" class="hidden rounded-xl border border-rose-500/60 bg-rose-950/35 p-3 space-y-2 text-xs">
+              <div class="font-bold text-rose-200">Final confirmation — permanent deletion</div>
+              <p class="text-[11px] text-qmuted">This permanently closes your QCoach account and deletes your saved learning history where permitted. A new account later will start from scratch. Recent provider re-authentication is required.</p>
+              <div id="settingsDeleteReauthBox" class="rounded-lg border border-amber-500/30 bg-amber-950/20 p-2 space-y-1.5">
+                <p id="settingsDeleteReauthStatus" class="text-[11px] text-amber-200" aria-live="polite">Recent provider re-authentication required (within 5 minutes) before final deletion.</p>
+                <button id="btnSettingsDeleteReauth" type="button" aria-label="Verify recent sign-in with your authentication provider" class="w-full py-1.5 rounded-lg border border-amber-400/50 bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 font-bold text-xs transition focus:outline-none focus:ring-2 focus:ring-amber-400">Re-authenticate with provider</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="btnSettingsDeleteCancel2" type="button" class="flex-1 py-2 rounded-lg border border-zinc-600 text-qtext font-bold text-xs">Cancel / Keep my account</button>
+                <button id="btnSettingsDeleteConfirmFinal" type="button" class="flex-1 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs">Permanently delete my account</button>
+              </div>
+            </div>
+            <div id="settingsDeleteStatusBanner" role="status" aria-live="polite" class="hidden rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-2 text-[11px] text-qtext"></div>
+          </div>
         </div>
 
         <!-- ADMIN-ONLY: Meter, Strum Override & Bar Chord Editor -->
@@ -5408,6 +5459,7 @@
   <script src="./src/coach/speech-engine.js"></script>
   <script src="./src/coach/teacher-orchestrator.js"></script>
   <script src="./src/coach/coach-integration.js"></script>
+  <script src="./src/coach/coach-welcome.js"></script>
   <script src="./src/coach/qa-engine.js"></script>
   <script src="./src/coach/guided-practice.js"></script>
   <script src="./src/coach/interactive-coach-ui.js"></script>
@@ -5423,6 +5475,8 @@
   <script src="./src/core/ui-components.js"></script>
   <script src="./src/core/onboarding.js"></script>
   <script src="./src/core/dashboard.js"></script>
+  <script src="./src/core/policy-consent.js"></script>
+  <script src="./src/core/account-deletion.js"></script>
   <script src="./src/core/progress-migration.js"></script>
   <script src="./src/core/plan-catalogue.js"></script>
   <script src="./src/core/entitlements.js"></script>
@@ -13030,6 +13084,9 @@
       if (window.QCoach && window.QCoach.coach && window.QCoach.coach.integration && window.QCoach.coach.integration.defaultIntegration) {
         try { window.QCoach.coach.integration.defaultIntegration.onPlaybackStateChange(true); } catch (_) {}
       }
+      if (window.__qcoachWelcomeUi && typeof window.__qcoachWelcomeUi.cancelSpeech === 'function') {
+        try { window.__qcoachWelcomeUi.cancelSpeech('playback_started'); } catch (_) {}
+      }
       if (state.isPlaying || state.isCountingDown) return;
       state.isPaused = false;
       state.pausedReason = null;
@@ -16401,17 +16458,10 @@
       return { passedAllSubjects: failed.length === 0, failedSubjects: failed, spec };
     }
 
-    function creditPriorGradesClearedByExam(targetGrade) {
-      for (let g = 1; g < targetGrade; g++) {
-        const uObj = QCOACH_GUIDED_UNITS.find(u => u.unit === g);
-        if (uObj) {
-          uObj.lessonIds.forEach(lid => {
-            const it = findDrillById(lid);
-            const passReq = getPassThresholdForItem(it);
-            if (it && getBestScoreForItem(it) < passReq) saveDrillScore(lid, passReq);
-          });
-        }
-      }
+    // QCOACH-CORE-001 (Phase 1): Retired synthetic prior-grade crediting (PO Decision 2 / CORE-R03).
+    // Placement and legacy access are preserved without fabricating drill_scorecards or drill_scores_v4.
+    function creditPriorGradesClearedByExam() {
+      return 0;
     }
 
     function recordProficiencySession({ chordPct, rhythmPct, fluencyPct, finalPct, drillMeta, isGuidedPath }) {
@@ -16463,22 +16513,22 @@
         }
         // If verifying an indicative placement grade OR advancing from current verifiedGrade:
         const nextVerified = Math.min(8, evalGrade + 1);
-        if (prof.indicativeGrade && evalGrade >= prof.indicativeGrade) {
-          prof.verifiedGrade = Math.max(prof.verifiedGrade, evalGrade);
-          prof.indicativeGrade = 0;
-          creditPriorGradesClearedByExam(prof.verifiedGrade);
-          promotedToGrade = prof.verifiedGrade;
-        } else if (evalGrade >= prof.verifiedGrade && evalGrade < 8) {
-          prof.verifiedGrade = nextVerified;
-          promotedToGrade = nextVerified;
+        const assistedRun = Boolean(state && (state.waitModeEnabled || state.autoSlowdownActive));
+        if (!assistedRun) {
+          if (prof.indicativeGrade && evalGrade >= prof.indicativeGrade) {
+            prof.verifiedGrade = Math.max(prof.verifiedGrade, evalGrade);
+            prof.indicativeGrade = 0;
+            promotedToGrade = prof.verifiedGrade;
+          } else if (evalGrade >= prof.verifiedGrade && evalGrade < 8) {
+            prof.verifiedGrade = nextVerified;
+            promotedToGrade = nextVerified;
+          }
         }
       } else if (isCapstoneExam && !passedAllSubjects && prof.indicativeGrade && evalGrade === prof.indicativeGrade) {
-        // Failed Verification Exam for Indicative Grade -> drop smoothly 1 grade below!
-        const fallbackGrade = Math.max(1, evalGrade - 1);
-        prof.verifiedGrade = Math.max(prof.verifiedGrade, fallbackGrade);
+        // QCOACH-CORE-001 (Phase 1): Failed indicative verification exam clears indicative target
+        // without promoting verifiedGrade or writing synthetic prior-grade scorecards.
         prof.indicativeGrade = 0;
-        creditPriorGradesClearedByExam(prof.verifiedGrade);
-        demotedFromIndicative = fallbackGrade;
+        demotedFromIndicative = Math.max(1, evalGrade - 1);
       }
 
       saveProficiencyProfile(prof);
@@ -19587,6 +19637,7 @@
     }
     let qcoachSupabaseClient = null;
     let qcoachCloudUser = null;
+    let qcoachCloudSession = null;
     let qcoachLastHydratedCloudLearningState = null;
     let qcoachCloudHasScorecards = false;
 
@@ -19630,9 +19681,25 @@
       qcoachSupabaseClient = window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
       qcoachSupabaseClient.auth.onAuthStateChange(async (event, session) => {
         const u = (session && session.user) || null;
+        qcoachCloudSession = session || null;
         if (u) {
           const wasGuest = !qcoachCloudUser;
           const isNew = !qcoachCloudUser || qcoachCloudUser.id !== u.id;
+          if (isNew) {
+            if (window.__qcoachReauthTracker) window.__qcoachReauthTracker.invalidate('account_switched');
+            if (window.__qcoachAccountDeletionUi) window.__qcoachAccountDeletionUi.resetToIdle();
+            if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.cancelSpeech('account_switched');
+          }
+          if (event === 'SIGNED_IN' && window.__qcoachReauthTracker && u.last_sign_in_at) {
+            window.__qcoachReauthTracker.recordProviderReauth({
+              user: u,
+              session,
+              verifiedAtMs: Date.parse(u.last_sign_in_at),
+              provider: (u.app_metadata && u.app_metadata.provider) || 'supabase',
+              method: 'supabase_signed_in_event',
+              providerVerified: true
+            });
+          }
           if (wasGuest && QCoach.progressMigration) {
             // Capture complete 6-instrument guest snapshot BEFORE changing active identity scope
             QCoach.progressMigration.captureGuestSnapshot();
@@ -19682,9 +19749,18 @@
             }
           }
           updateCloudAuthUi();
+          if (window.__qcoachAccountDeletionUi) window.__qcoachAccountDeletionUi.syncVisibility();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
+          if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.refresh();
         } else if (event === 'SIGNED_OUT' || !u) {
           qcoachCloudUser = null;
+          qcoachCloudSession = null;
+          if (window.__qcoachReauthTracker) window.__qcoachReauthTracker.invalidate('signed_out');
+          if (window.__qcoachAccountDeletionUi) {
+            window.__qcoachAccountDeletionUi.resetToIdle();
+            window.__qcoachAccountDeletionUi.syncVisibility();
+          }
+          if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.cancelSpeech('signed_out');
           qcoachLastHydratedCloudLearningState = null;
           qcoachCloudHasScorecards = false;
           if (QCoach.onboarding && typeof QCoach.onboarding.invalidateAccountHydration === 'function') {
@@ -19706,7 +19782,9 @@
             QCoach.appearance.handleAuthIdentityChange(null, { supabaseClient: qcoachSupabaseClient, navigator }).catch(() => {});
           }
           updateCloudAuthUi();
+          if (window.__qcoachAccountDeletionUi) window.__qcoachAccountDeletionUi.syncVisibility();
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
+          if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.refresh();
         }
       });
       return qcoachSupabaseClient;
@@ -21877,6 +21955,9 @@
     }
 
     function switchTab(tabName) {
+      if (tabName && tabName !== 'learn' && window.__qcoachWelcomeUi && typeof window.__qcoachWelcomeUi.cancelSpeech === 'function') {
+        try { window.__qcoachWelcomeUi.cancelSpeech('tab_navigation:' + tabName); } catch (_) {}
+      }
       if (tabName && tabName !== 'stage') {
         if (typeof pauseStageOnExit === 'function') pauseStageOnExit('primary_tab:' + tabName);
         if (typeof window.qcoachM3HandleInterruption === 'function') { window.qcoachM3HandleInterruption('tab_navigation'); }
@@ -21886,6 +21967,9 @@
         state,
         onLearnTab: () => {
           if (typeof renderLearnPathView === 'function') renderLearnPathView();
+          if (window.__qcoachWelcomeUi && typeof window.__qcoachWelcomeUi.refresh === 'function') {
+            try { window.__qcoachWelcomeUi.refresh(); } catch (_) {}
+          }
         },
         onAudioHandoff: (resolvedTab) => {
           if (resolvedTab === 'tuner' && state.globalMicWanted && !state.tunerActive) {
@@ -22881,6 +22965,13 @@
           if (sb) await sb.auth.signOut();
         } catch (e) {}
         qcoachCloudUser = null;
+        qcoachCloudSession = null;
+        if (window.__qcoachReauthTracker) window.__qcoachReauthTracker.invalidate('sign_out');
+        if (window.__qcoachAccountDeletionUi) {
+          window.__qcoachAccountDeletionUi.resetToIdle();
+          window.__qcoachAccountDeletionUi.syncVisibility();
+        }
+        if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.cancelSpeech('sign_out');
         setCachedCloudUser(null);
         resetVerifiedAdminState();
         if (QCoach.cloudSync) {
@@ -27332,6 +27423,186 @@
 
       refreshSafeHeaderName();
       syncCoachModalityControls();
+      // QCOACH-CORE-001 Final Integration Remediation: Provider-backed Re-Auth + Full Coach Welcome Integration
+      try {
+        if (typeof QCoach !== 'undefined' && QCoach.accountDeletion && typeof QCoach.accountDeletion.mountAccountDeletionSettingsUi === 'function') {
+          const reauthTracker = typeof QCoach.accountDeletion.createProviderReauthTracker === 'function'
+            ? QCoach.accountDeletion.createProviderReauthTracker()
+            : null;
+          window.__qcoachReauthTracker = reauthTracker;
+
+          async function requestProviderReauthForDeletion(activeUser) {
+            if (!activeUser || !activeUser.id || String(activeUser.id) === 'guest') {
+              return { ok: false, code: 'AUTH_REQUIRED', message: 'Please sign in before re-authenticating.' };
+            }
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+              return { ok: false, code: 'REAUTH_OFFLINE', message: 'You appear to be offline. Reconnect and re-authenticate with your provider before deleting your account.' };
+            }
+            const sb = (typeof qcoachSupabaseClient !== 'undefined' && qcoachSupabaseClient)
+              ? qcoachSupabaseClient
+              : (typeof ensureSupabaseClient === 'function' ? await ensureSupabaseClient().catch(() => null) : null);
+            if (!sb || !sb.auth) {
+              return { ok: false, code: 'REAUTH_PROVIDER_UNAVAILABLE', message: 'Authentication provider is unavailable in this environment. Your account has not been deleted.' };
+            }
+            try {
+              const sessRes = typeof sb.auth.getSession === 'function' ? await sb.auth.getSession() : null;
+              const liveSession = sessRes && sessRes.data ? sessRes.data.session : null;
+              const userRes = typeof sb.auth.getUser === 'function' ? await sb.auth.getUser() : null;
+              const liveUser = (userRes && userRes.data && userRes.data.user) || (liveSession && liveSession.user) || null;
+              if (!liveUser || String(liveUser.id) !== String(activeUser.id)) {
+                if (reauthTracker) reauthTracker.invalidate('session_mismatch');
+                return { ok: false, code: 'CROSS_ACCOUNT_MISMATCH', message: 'Your active provider session does not match this account. Please sign in again.' };
+              }
+              const lastSignInMs = liveUser.last_sign_in_at ? Date.parse(liveUser.last_sign_in_at) : NaN;
+              const maxAge = QCoach.accountDeletion.DEFAULT_MAX_REAUTH_AGE_MS || (5 * 60 * 1000);
+              if (Number.isFinite(lastSignInMs) && (Date.now() - lastSignInMs) >= 0 && (Date.now() - lastSignInMs) <= maxAge) {
+                qcoachCloudSession = liveSession || qcoachCloudSession;
+                return {
+                  ok: true,
+                  verifiedAtMs: lastSignInMs,
+                  session: liveSession || qcoachCloudSession,
+                  provider: (liveUser.app_metadata && liveUser.app_metadata.provider) || 'supabase',
+                  method: 'supabase_live_session_verified'
+                };
+              }
+              if (typeof sb.auth.reauthenticate === 'function') {
+                const reauthRes = await sb.auth.reauthenticate();
+                if (reauthRes && !reauthRes.error) {
+                  return {
+                    ok: false,
+                    code: 'REAUTH_CHALLENGE_SENT',
+                    message: 'A re-authentication verification has been sent by your auth provider. Complete it and sign back in to continue.'
+                  };
+                }
+              }
+              const authModal = document.getElementById('cloudAuthModalBackdrop');
+              if (authModal) authModal.classList.remove('hidden');
+              return {
+                ok: false,
+                code: 'REAUTH_SIGNIN_REQUIRED',
+                message: 'Your last sign-in is older than 5 minutes. Please sign in again using the sign-in dialog to verify your identity.'
+              };
+            } catch (_) {
+              return {
+                ok: false,
+                code: 'REAUTH_PROVIDER_ERROR',
+                message: 'Could not reach the authentication provider to verify recent sign-in. Your account has not been deleted.'
+              };
+            }
+          }
+
+          window.__qcoachAccountDeletionUi = QCoach.accountDeletion.mountAccountDeletionSettingsUi(document, {
+            getUser: () => (typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null),
+            getSession: () => (typeof qcoachCloudSession !== 'undefined' ? qcoachCloudSession : null),
+            reauthTracker,
+            requestReauth: requestProviderReauthForDeletion,
+            serverDeleteExecutor: null // Dormant by design until approved server RPC is deployed
+          });
+        }
+
+        if (typeof QCoach !== 'undefined' && QCoach.coach && QCoach.coach.welcome && typeof QCoach.coach.welcome.mountLearnCoachWelcomeUi === 'function') {
+          const getWelcomeAppContext = () => QCoach.coach.welcome.buildWelcomeContextFromAppState({
+            user: (typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null),
+            instrumentId: (typeof getActiveInstrument === 'function' ? getActiveInstrument() : 'ukulele'),
+            storage: (typeof localStorage !== 'undefined' ? localStorage : null),
+            navigator: (typeof navigator !== 'undefined' ? navigator : { onLine: true }),
+            dashboard: QCoach.dashboard || null,
+            assessmentStore: QCoach.assessmentStore || null,
+            evidenceAdapter: (QCoach.coach && QCoach.coach.evidenceAdapter) || null,
+            onboarding: QCoach.onboarding || null,
+            cloudSync: QCoach.cloudSync || null,
+            coachProfile: (QCoach.coach && QCoach.coach.profile) || null,
+            coachSpeech: QCoach.coachSpeech || null,
+            latestPersonalisedPlan: (typeof state !== 'undefined' && state) ? state.latestPersonalisedPlan : null,
+            unifiedLearnViewModel: (typeof getUnifiedLearnViewModel === 'function' ? getUnifiedLearnViewModel() : null),
+            appState: (typeof state !== 'undefined' ? state : null),
+            guidedSessionActive: Boolean(
+              window.QCoachM57LiveBridge &&
+              typeof window.QCoachM57LiveBridge.getState === 'function' &&
+              window.QCoachM57LiveBridge.getState() &&
+              window.QCoachM57LiveBridge.getState().active
+            )
+          });
+
+          const getSpeechService = () => (
+            (QCoach.coach && QCoach.coach.speechEngine && QCoach.coach.speechEngine.defaultSpeechEngine) ||
+            null
+          );
+
+          window.__qcoachWelcomeUi = QCoach.coach.welcome.mountLearnCoachWelcomeUi(document, {
+            getContext: getWelcomeAppContext,
+            onSpeak: (spokenText, payload, meta) => {
+              const engine = getSpeechService();
+              if (!engine || typeof engine.speak !== 'function') {
+                return { ok: false, spoken: false, fallbackToText: true, reason: 'speech_service_unavailable' };
+              }
+              const dedupeKey = (meta && meta.isReplay)
+                ? null
+                : `coach_welcome:${payload.scopeId}:${payload.instrumentId}:${payload.dateKey}`;
+              return engine.speak({
+                text: spokenText,
+                cueId: `coach_welcome_${payload.scenario}`,
+                user: (typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null),
+                storage: (typeof localStorage !== 'undefined' ? localStorage : null),
+                modality: payload.modality,
+                userInitiated: Boolean(meta && (meta.isReplay || meta.userInitiated)),
+                dedupeKey
+              });
+            },
+            onCancelSpeech: () => {
+              const engine = getSpeechService();
+              if (engine && typeof engine.stop === 'function') engine.stop();
+              if (QCoach.coachSpeech && QCoach.coachSpeech.speechEngine && typeof QCoach.coachSpeech.speechEngine.stop === 'function') {
+                QCoach.coachSpeech.speechEngine.stop();
+              }
+            },
+            onNextAction: (action) => {
+              if (!action || typeof action !== 'object') return { ok: false, message: 'No action available.' };
+              if (action.type === 'open_persisted_plan') {
+                const planBtn = action.blockKey
+                  ? document.querySelector(`#weeklyPlanBlocks [data-plan-block="${action.blockKey}"]`)
+                  : document.querySelector('#weeklyPlanBlocks button');
+                if (planBtn && typeof planBtn.click === 'function') {
+                  planBtn.click();
+                  return { ok: true, destination: 'persisted_plan' };
+                }
+              }
+              if (action.type === 'canonical_next_action') {
+                const primaryCta = document.getElementById('btnLearnPrimaryCta');
+                if (primaryCta && typeof primaryCta.click === 'function') {
+                  primaryCta.click();
+                  return { ok: true, destination: 'canonical_next_action' };
+                }
+              }
+              if (typeof state !== 'undefined' && state) state.activeLearnMode = action.learnMode || 'path';
+              if (typeof switchTab === 'function') switchTab(action.targetTab || 'learn');
+              if (typeof renderLearnPathView === 'function') renderLearnPathView();
+              const grid = document.getElementById('learnCurriculumGrid');
+              if (grid && typeof grid.scrollIntoView === 'function') {
+                try { grid.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+              }
+              return { ok: true, destination: 'guided_path' };
+            },
+            onOpenPlacement: () => {
+              if (typeof openPlacementCheckModal === 'function') {
+                openPlacementCheckModal();
+                return { ok: true, autoStarted: false };
+              }
+              return { ok: false, message: 'Placement check is currently unavailable.' };
+            }
+          });
+
+          window.addEventListener('qcoach:instrument-changed', () => {
+            if (window.__qcoachWelcomeUi) {
+              window.__qcoachWelcomeUi.cancelSpeech('instrument_changed');
+              window.__qcoachWelcomeUi.refresh();
+            }
+          });
+          window.addEventListener('pagehide', () => {
+            if (window.__qcoachWelcomeUi) window.__qcoachWelcomeUi.cancelSpeech('pagehide');
+          });
+        }
+      } catch (_) {}
     })();
   
   </script>

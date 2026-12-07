@@ -361,7 +361,7 @@
 
   function getRubricKey(attempt) {
     const rid = (typeof attempt.rubricId === 'string' && attempt.rubricId.trim()) ? attempt.rubricId.trim() : 'uncalibrated';
-    const rver = (typeof attempt.rubricVersion === 'string' && attempt.rubricVersion.trim()) ? attempt.rubricVersion.trim() : 'v1';
+    const rver = (typeof attempt.rubricVersion === 'string' && attempt.rubricVersion.trim()) ? attempt.rubricVersion.trim() : 'unversioned';
     return `${rid}@${rver}`;
   }
 
@@ -530,7 +530,7 @@
           instrumentId,
           taskId,
           rubricId: a.rubricId || 'unknown',
-          rubricVersion: a.rubricVersion || 'v1',
+          rubricVersion: (typeof a.rubricVersion === 'string' && a.rubricVersion.trim()) ? a.rubricVersion.trim() : null,
           dimension: dim,
           metric: 'score_pct',
           value: a.score,
@@ -567,7 +567,7 @@
             instrumentId,
             taskId,
             rubricId: a.rubricId || 'unknown',
-            rubricVersion: a.rubricVersion || 'v1',
+            rubricVersion: (typeof a.rubricVersion === 'string' && a.rubricVersion.trim()) ? a.rubricVersion.trim() : null,
             dimension: 'tempo',
             metric: 'clean_bpm',
             value: Math.round(cleanBpm),
