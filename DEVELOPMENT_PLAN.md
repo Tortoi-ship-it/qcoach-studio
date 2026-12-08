@@ -1,230 +1,1249 @@
 # QCoach Studio — Unified Development Plan
 
-**Document ID:** QCS-PLAN-001  
-**Revision:** 2.1  
+**Document ID:** QCS-PLAN-002  
+**Revision:** 3.0  
 **Plan date:** 8 December 2026  
-**Plan authority:** Product Owner directions recorded through 8 December 2026  
-**Current technically accepted implementation baseline:** M6.4 R4 (qualified)  
-**Verified repository:** `Tortoi-ship-it/qcoach-studio`, branch `main`  
-**Verification point:** `b1b047902806b4cd70213153f4f87dc4daaffd4d`  
-**Status:** Authoritative planning baseline; planned work is not implementation acceptance.
+**Status:** Proposed controlling development plan — supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 upon Product Owner publication to the repository  
+**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 2.1  
+**Repository:** `Tortoi-ship-it/qcoach-studio`  
+**Source repository baseline reviewed:** `main` at `b1b047902806b4cd70213153f4f87dc4daaffd4d`  
+**Current technically accepted implementation baseline:** M6.4 R4, qualified  
+**Product Owner:** QCoach Studio owner  
+**Plan authority:** Product Owner decisions and directions recorded through 8 December 2026  
+**Controlling-document rule:** Once uploaded and designated by the Product Owner, this document is the controlling detailed development plan. `ROADMAP.md` remains a concise index and must point to this file. Historical milestone records remain historical evidence and are not rewritten by this plan.
 
 ---
 
-## 1. Purpose and authority
+## 0. Supersession notice and interpretation
 
-This is the consolidated development plan for QCoach Studio. It records accepted implementation status, remaining Charter M6 analytics work, separate legal and music-rights workstreams, M3 assessment/song-bank audit, and M7 platform-readiness work.
+> **SUPERSEDES:** This Revision 3.0 supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 as the forward-looking development plan from the date the Product Owner publishes and designates it as controlling in GitHub. Revision 2.1 remains historical evidence and must not be deleted.
 
-`ROADMAP.md` is the concise repository-facing summary; this document is the controlling detail. If a future developer kit conflicts with this plan, stop and raise the conflict for Product Owner resolution rather than silently changing scope.
+This plan expands the previous development plan to include the complete product-readiness path: analytics, assessment/song-bank audit, legal and content governance, rights clearance, catalogue discovery/admin tooling, reusable PWA and Android beta-testing operations, commercialisation, launch operations, and final native distribution.
 
-M6.4–M6.6 are the remaining Charter M6 analytics workstreams. M6.7–M6.9 are separately governed legal, rights and catalogue-administration workstreams requested by the Product Owner; their labels do not imply that they were in the original Charter M6 scope.
+The plan deliberately distinguishes:
+- **Implemented / technically accepted:** evidence exists in the repository and/or an accepted milestone return.
+- **Technically accepted with qualifications:** implementation review passed within stated limits, but operational, legal, security, privacy, UAT or deployment gates remain.
+- **Planned:** not yet implemented or not yet accepted.
+- **Proposed policy or product decision:** requires explicit Product Owner approval.
+- **Operationally authorised:** a separate approval state; technical acceptance does not authorise production operations.
 
-## 2. Current accepted implementation position
+A future architect must not infer that a workstream is complete because it is described here. Verify current GitHub `main`, milestone packages, implementation reports, tests and decision records before starting each workstream.
 
-| Area | Current position | Qualification / outstanding item |
+### 0.1 Required first actions for the incoming architect
+
+1. Read this complete plan, `ROADMAP.md`, `README.md`, `PROJECT_MANIFEST.md`, `GITHUB_PUBLICATION_GOVERNANCE.md`, and relevant milestone implementation/acceptance reports.
+2. Verify current `main` HEAD and identify any changes after the source baseline recorded above.
+3. Reconcile actual completion status for M3 Assessment/Song-Bank Audit and M6.5–M6.9; do not assume the sequence has stood still.
+4. Produce a source-grounded status report: implemented, technically accepted, accepted with qualifications, pending review, not started, blocked, and operationally unauthorised.
+5. Identify conflicts between repository documentation and implementation. Raise them; do not silently choose one.
+6. Preserve all approved architecture and product decisions unless the Product Owner explicitly changes them.
+7. For each milestone, prepare a self-contained developer handoff with exact baseline, context, scope, exclusions, design rationale, requirements, acceptance criteria, tests, deliverables and rollback/limitations.
+8. Obtain Product Owner approval before new scope, paid services, external APIs, production operations, data collection changes or release activation.
+
+---
+
+## 1. Product purpose, positioning and non-negotiable foundation
+
+QCoach is a music-specific learning and coaching product. It is intended to help learners make demonstrable musical progress through a clear guided path, practical exercises, songs, instrument-aware feedback and a useful virtual coach.
+
+### 1.1 Product positioning
+
+Position QCoach as a general music-learning platform with a strong worship-music specialisation. It is **not** a worship-only product. Repository and website copy must not imply that learners must be worship musicians or that other musical goals are unsupported.
+
+### 1.2 Six equally first-class instruments
+
+1. Ukulele
+2. Guitar
+3. Piano
+4. Bass
+5. Harmonica
+6. Harmonium
+
+No instrument may be treated as a placeholder or materially deprioritised without Product Owner approval.
+
+### 1.3 Learner experience
+
+- Learn is the primary/default learning workspace.
+- Songs, Stage and Tuner remain distinct destinations.
+- Bottom navigation: Learn, Songs, Stage, Tuner.
+- Stage owns performance controls; do not move play/tempo/strumming controls onto Learn.
+- Tuner is available only for supported string instruments: Ukulele, Guitar and Bass.
+- Guest-first experience: do not force account creation before a meaningful first learning outcome where technically and legally appropriate.
+- Guest data remains local and is not silently synchronised to an account.
+- Signed-in data is account-scoped; learner profiles and instruments must not leak progress, achievements or conversations across accounts/profiles.
+- Mobile-first, musician-centric, calm and polished. Avoid developer/admin-dashboard visual language in learner experiences.
+- One primary Coach persona with instrument-specific specialist competence. Text and voice are user-controlled.
+- The Coach must not invent musical correctness or override deterministic assessment/mastery rules.
+
+### 1.4 Architecture direction
+
+- Web/PWA first.
+- Shared product logic, identity, learning state, content model, subscription domain and entitlement resolver.
+- Capacitor/native packaging is the intended route for native distribution, subject to a technical readiness assessment.
+- Android is the first native distribution target; iOS follows.
+- Avoid duplicate product implementations for web, Android and iOS.
+- Preserve model-independent Coach architecture. An LLM is not a launch dependency and may not override deterministic mastery, assessment or safety boundaries.
+- Offline/on-device inference and TTS may be explored later; no paid model or voice provider without approval.
+
+---
+
+## 2. Current repository and implementation position
+
+### 2.1 Source snapshot reviewed
+
+The repository files reviewed for this plan were:
+- `DEVELOPMENT_PLAN.md` Revision 2.1
+- `ROADMAP.md` Revision 2.1
+- `PROJECT_MANIFEST.md`
+- `README.md`
+
+The source baseline recorded in those documents was `b1b047902806b4cd70213153f4f87dc4daaffd4d`. Re-check `main` before applying this plan.
+
+### 2.2 M0–M5.9
+
+M0–M5.9 are recorded as accepted historical implementation baseline. This does not imply every item has completed Owner UAT. Preserve milestone-specific acceptance records and qualifications.
+
+M5.9 UI/UX Completion covered eight secondary screens: Welcome/Onboarding, Instrument Selection, My Journey, Level Readiness, My Progress, Achievements, Settings and Coach Preferences. Preserve the accepted screen and design-system decisions.
+
+### 2.3 M6.1–M6.4
+
+| Workstream | Recorded position | Qualification / outstanding work |
 |---|---|---|
-| M0–M5.9 | Accepted historical implementation baseline | Owner UAT remains deferred where not explicitly recorded complete. |
-| M6.1 Analytics Foundation | Technically accepted | Daily retention-purge scheduler is defined in migration code but not registered/verified in live Supabase. Operational closeout is separate. |
-| M6.2 Practice & Retention Insights | Technically accepted | Owner UAT deferred. |
-| M6.3 Onboarding & Funnel Insights | Technically accepted with qualification | First-practice event means first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline activity on another device cannot be proven absent. Subscription funnel remains unsupported without approved subscription-intent and paid-activation taxonomy. |
-| M6.3.1.1 | Technically accepted | Cross-instrument account-wide history guard implemented; unsynchronised offline practice on another device remains undiscoverable. |
-| M6.4 R4 | Technically accepted with qualifications | Trusted disclosure boundary closed in code/evidence. Owner UAT and external approvals remain open; live Supabase and production activation are not authorised. |
-| GitHub `main` | R4 source upload and documentation present at verified commit | Verified head at plan preparation: `b1b047902806b4cd70213153f4f87dc4daaffd4d`. Re-check before any write. |
-| Owner UAT | Deferred | Not a prerequisite for technical review or unrelated development; never report as passed. |
+| M6.1 Analytics Foundation | Technically accepted | Daily retention-purge scheduler is defined in migration code but registration and live operational verification in intended Supabase remain outstanding. |
+| M6.2 Practice & Retention Insights | Technically accepted | Owner UAT deferred unless later evidence records completion. |
+| M6.3 Onboarding & Funnel Insights | Technically accepted with qualification | `onboarding.first_practice_activated` means first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline practice on another device cannot be ruled out. Subscription funnel remains unsupported. |
+| M6.3.1.1 | Technically accepted | Cross-instrument account-wide history guard implemented; offline unsynchronised history limitation remains. |
+| M6.4 R4 Experimentation & Cohort Insights | Technically accepted with qualifications | Owner UAT and Counsel/Privacy/Security/IAM/Operations approvals remain open; live Supabase and production activation are not authorised. |
 
-### M6.4 R4 technical position
+M6.4 R4 technical boundary includes server-side canonical reporting scope, persistent disclosure ledger, restricted service-role-only SQL gateway and browser-local preview explicitly non-authoritative. `k=10` suppression is a disclosure control, not anonymisation or differential privacy. Never expose service-role credentials to browser code.
 
-R4 is the accepted M6.4 technical return. It removes caller-controlled SQL governance scope, uses a server-side canonical reporting domain and persistent disclosure ledger, removes public JS authoritative-ledger construction/reset, and makes browser-local report construction explicitly non-authoritative. The service-role-only SQL gateway must only be called through a trusted server-side component. Never expose a service-role key in browser code.
+Developer-reported R4 evidence includes 266/266 Node tests, PostgreSQL/pgTAP and concurrency evidence, static syntax/secret checks and five Chromium scenarios. These were developer-reported results and reviewed as evidence; do not describe them as independently rerun by the architect unless that actually occurs.
 
-The developer reports 266/266 Node tests, PostgreSQL/pgTAP and concurrency evidence, and five Chromium scenarios. The prior architect reviewed the ZIP, source manifest and evidence but did not independently rerun every environment-specific suite. Preserve this distinction in future reports.
+### 2.4 M6.4 open gates
 
-Open gates: Owner UAT; Counsel, Privacy, Security/IAM and Operations approvals; trusted server-side reporting consumer/deployment review. No live Supabase migration/RPC grant, `pg_cron` registration, production activation, Admin UI, billing experiment, paid service or deployment is authorised.
+- Owner UAT.
+- Counsel/Privacy decision on retention TTL and DSAR treatment for account-linked audit records.
+- Privacy/Ops retention and reset governance for the disclosure ledger.
+- Security/Ops production IAM privilege separation.
+- Trusted server-side reporting consumer/deployment review.
+- Live Supabase migration/RPC execution, grants, `pg_cron` registration and production activation remain unauthorised unless separately approved.
 
-Technical acceptance is not UAT approval, GitHub publication, live Supabase operational activation, production deployment, or release approval.
+M6.4 explicitly does not deliver billing, checkout, subscription commerce, paid entitlements, payment collection or commercial conversion analytics.
 
-## 3. Formal delivery order
+### 2.5 Existing commercial implementation gap
 
-The current next analytics workstream is **M6.5 Abandonment & Journey Diagnostics**, followed by M6.6 Analytics Consolidation & M6 Readiness. The broader owner-directed workstream sequence is:
+The reviewed source position recorded:
+- `src/core/plan-catalogue.js`: Free active; Pro hidden/disabled placeholder; no approved live pricing or paid checkout.
+- `src/core/billing-boundary.js`: disabled mock adapter; no live charges or verified provider webhooks.
+- `src/core/entitlements.js` and Supabase edge function: server-authoritative entitlement reading and fail-closed capability checks exist, but no provider-backed purchase, renewal, refund or chargeback lifecycle.
+- M6.3 funnel taxonomy does not support subscription intent/paid activation.
+- M6.4 scope excludes monetisation experiments.
 
-1. M6.5 Abandonment & Journey Diagnostics.
-2. M6.6 Analytics Consolidation & M6 Readiness.
-3. M3 Assessment and Song-Bank Audit — verify its actual status and dependencies before scheduling further work.
-4. M6.7 Legal, Terms, Disclaimers & Content Governance.
-5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
-6. M6.9 Song Discovery, Rights Verification & Admin Assist.
-7. M7 Android & iOS Readiness.
+The commercial gap is the full chain: **offer → checkout → verified payment → subscription ledger → entitlement → renewal/cancellation/refund/dispute → customer support → financial reconciliation → commercial measurement.**
 
-M6.1 scheduler operational closeout remains a separately authorised operational task and does not block unrelated development. No live Supabase action is authorised by this plan. The incoming architect must inspect GitHub for any intervening work and must not assume that a milestone is complete merely because it appears in this plan.
+---
 
-## 4. M3 Assessment and Song-Bank Audit — prerequisite work package
+## 3. Delivery sequence and programme structure
 
-### 4.1 Source-grounded M3 contracts
+The following is the forward-looking sequence. If repository evidence shows that a workstream has already been completed, the architect must validate and close it with evidence rather than repeat it. Do not silently reorder or omit work.
 
-The accepted source contains a six-instrument assessment blueprint with instrument-specific signal methods, competency dimensions, confidence states and explicit physical-technique non-claims. The M3 mastery report specifies:
+### Phase A — Analytics and evidence foundations
+
+1. **M6.5 — Abandonment & Journey Diagnostics** (next analytics workstream).
+2. **M6.6 — Analytics Consolidation & M6 Readiness.**
+
+### Phase B — Assessment and content readiness
+
+3. **M3 — Assessment and Song-Bank Audit** (reconcile actual completion and dependencies first).
+4. **M6.7 — Legal, Terms, Disclaimers & Content Governance.**
+5. **M6.8 — Existing Song Catalogue Copyright & Rights Clearance.**
+6. **M6.9 — Song Discovery, Rights Verification & Admin Assist.**
+
+### Phase C — Reusable testing and beta operations
+
+7. **T0 — Reusable PWA/Android Testing Infrastructure and Beta Operations.** This is an enabling workstream. It must be implemented before the first broad external beta and must be reused for every future milestone beta. It may be designed in parallel with M6.5/M6.6, but must not disrupt their approved scope.
+
+### Phase D — Commercialisation and controlled launch
+
+8. **M7.0 — Commercial Strategy, Commerce and Controlled Launch**, delivered through the sub-workstreams in Section 11.
+9. **M7.1 — Growth, Retention and Commercial Optimisation**, after evidence from the first paid cohort.
+
+### Phase E — Native distribution (final programme stage)
+
+10. **M8.0 — Android Native Packaging, Play Console Testing and Release.**
+11. **M8.1 — iOS Native Packaging, App Store Testing and Release.**
+
+**Final development-plan stage:** native app distribution through Google Play and Apple App Store. Native distribution is deliberately last because the PWA, learning engine, content/rights, privacy, support, commerce and reusable testing process must be sufficiently mature first. Android should be completed before iOS.
+
+The Product Owner may authorise limited technical spikes or internal device testing earlier, but public store release remains subject to the M8 gates.
+
+---
+
+## 4. M6.5 — Abandonment & Journey Diagnostics
+
+### 4.1 Purpose
+
+Understand where learners pause, resume, complete or potentially abandon important learning journeys. This helps QCoach improve activation and retention, but the system must not label ordinary inactivity as abandonment without sufficient evidence.
+
+### 4.2 Discovery and data-readiness audit
+
+Before coding:
+- Inventory current event producers, consumers, schemas, event names and timestamps.
+- Map consent and analytics opt-in requirements to each event.
+- Verify retention, deletion, account isolation, guest-local boundaries and cross-device behaviour.
+- Identify late-arriving, duplicated, offline and unsynchronised events.
+- Distinguish available facts from proposed new data collection.
+- Identify data quality, sampling and confidence limitations.
+- Document the minimum data necessary for each proposed diagnostic.
+
+### 4.3 Journey model
+
+Define and document:
+- Journey eligible/available.
+- Journey viewed/entered.
+- Journey started.
+- Step reached/in progress.
+- Paused.
+- Resumed.
+- Completed.
+- Expired, if a defensible product rule exists.
+- Potentially abandoned, only where an approved evidence threshold is met.
+
+Inactivity alone is not proof of abandonment. Use explicit labels such as `inactive`, `no_recent_event` or `potentially_abandoned` where certainty is limited. Define observation windows, evidence thresholds, minimum event counts, late-event handling, deduplication and confidence. Do not imply that unsynchronised offline activity on another device is known.
+
+### 4.4 Privacy and controls
+
+- Respect analytics consent and withdrawal.
+- Do not collect free text, audio, precise location or unnecessary device data for journey diagnostics.
+- Do not bypass guest/local boundaries.
+- No new event, field, taxonomy, schema, migration, collection code or consent change without Product Owner approval and appropriate privacy/security review.
+- No new paid service or third-party analytics provider without explicit approval.
+
+### 4.5 Deliverables and acceptance
+
+- Source-referenced data-readiness report.
+- Approved journey definitions and state-transition table.
+- Event/data dictionary with source, purpose, consent, retention and quality status.
+- Confidence and inference limitations.
+- Privacy/cost review and decision register.
+- Implementation only after approval of required instrumentation.
+- Unit/integration tests for deduplication, offline/late events, account isolation, consent withdrawal and state classification.
+- Independent architect QA and traceable acceptance report.
+
+---
+
+## 5. M6.6 — Analytics Consolidation & M6 Readiness
+
+### 5.1 Purpose
+
+Consolidate M6 outputs and establish whether Charter M6 outcomes are supported by reliable, governed evidence.
+
+### 5.2 Scope
+
+- Reconcile Practice/Retention, Onboarding/Funnel, Experiments/Cohorts and Journey Diagnostics.
+- Establish metric definitions, owners, source events, aggregation windows and limitations.
+- Validate lineage, consent, retention, deletion, account isolation, quality, access controls and operating cost.
+- Identify duplicate, conflicting, unsupported or low-confidence metrics.
+- Clearly label metrics unavailable or not supported.
+- Do not invent subscription conversion, abandonment or causal claims where event taxonomy/evidence does not support them.
+- Produce an M6 closure recommendation and separate operational closeout list.
+
+### 5.3 Deliverables / exit criteria
+
+- Canonical M6 metric catalogue.
+- Dashboard/report reconciliation and lineage.
+- Privacy/security/cost review.
+- Known limitations and unsupported metrics.
+- Test evidence and independent QA.
+- M6 readiness/closure report for Product Owner decision.
+- Open operational gates remain explicitly open until verified.
+
+---
+
+## 6. M3 — Assessment and Song-Bank Audit
+
+### 6.1 Purpose
+
+Verify that QCoach assessments genuinely measure instrument-specific learning outcomes, that the test bank has sufficient breadth, and that learners cannot pass by memorising a tiny repeated pool.
+
+### 6.2 Existing mastery contract to preserve
+
+The accepted source audit recorded:
 - Two qualifying independent demonstrations in separate sessions.
 - Each qualifying demonstration requires `audio_independent`, high or medium confidence, score at least 75 by default, no downgrade reasons and no interruption.
 - Same-session repeats do not count as a separate demonstration.
 - A delayed independent retention check is due no earlier than seven UTC days after the second qualifying demonstration.
 - Mastery and retention states are append-only and do not block the guided path.
 
-The existing source audit did not establish that a five-song pool per milestone/test is implemented. Nor should eight QCoach level labels automatically be assumed to equal eight test-out milestones. Verify against syllabi, test-out definitions, code, packs and tests.
+Do not change scoring, mastery or retention contracts without explicit Product Owner approval and assessment rationale.
 
-### 4.2 Product Owner requirement to validate and formalise
+### 6.3 Five-item pool requirement — audit, then formalise
 
-The intended assessment design is a minimum pool of **five eligible musical items per applicable instrument × milestone/test combination**, with randomised selection so learners cannot pass by repeatedly practising only one memorised song.
+The Product Owner's intended design is a minimum pool of **five eligible musical items per applicable instrument × milestone/test combination**, with randomised selection. This is a requirement to validate and formalise, not a claim that the current implementation already has such pools.
 
 The audit must determine:
-- What constitutes a milestone/test in each of the six instrument syllabi.
-- Whether each test requires a song or whether a musical exercise, etude, scale, rhythm pattern, sight-reading task or technical study is more valid.
-- Whether five is a minimum pool size or target; distinguish compositions from instrument-specific arrangements.
-- How equivalent difficulty and competency coverage are maintained.
-- How repeat attempts avoid predictable selection while remaining fair and auditable.
-- Whether current scoring signals validly assess the competency without claiming unobservable physical technique.
+- What constitutes a milestone/test in each of the six syllabi.
+- Whether the assessment should use a song, exercise, etude, scale, rhythm pattern, sight-reading task or technical study.
+- Whether five is an appropriate minimum pool size for every test type.
+- Difficulty equivalence and competency coverage.
+- Composition versus instrument-specific arrangement distinctions.
+- Anti-repeat rules, attempt history and fairness.
+- Whether the scoring signal validly assesses the intended competency without claiming to observe physical technique that the system cannot detect.
 
-Until the audit is complete, treat five eligible items as intended design, not verified implementation.
+### 6.4 Deliverables
 
-### 4.3 Audit deliverables
-
-- Six-instrument × milestone/test coverage matrix.
-- Existing song/asset inventory mapped to instrument, level, competency and assessment eligibility.
-- Current grading/competency mapping and gaps.
+- Six-instrument × level/milestone/test coverage matrix.
+- Inventory of existing songs, exercises and assessment assets.
+- Competency mapping and grading review.
 - Verification of randomisation, anti-repetition, attempt history and fairness.
-- Recommendation on song versus exercise for each test.
-- Rights-cleared catalogue demand forecast and priority list.
-- Decision register for proposed changes to scoring, thresholds or mastery logic.
+- Recommendation for song versus exercise per assessment.
+- Rights-cleared content demand forecast.
+- Prioritised gap register and decision record.
+- Regression plan preserving existing mastery semantics.
 
-**Non-regression:** preserve accepted M3 scoring and mastery/retention contracts unless the Product Owner explicitly approves a change supported by assessment rationale and independent QA.
+---
 
-## 5. M6.7 — Legal, Terms, Disclaimers & Content Governance
+## 7. M6.7 — Legal, Terms, Disclaimers & Content Governance
 
-**Purpose:** Establish QCoach's legal and user-facing governance framework before wider public distribution.
+### 7.1 Purpose
 
-**Scope:** Product positioning, educational/coach outputs, music-learning functionality, user content, third-party embeds, analytics/account processing, applicable jurisdictions, Terms of Use, Privacy Notice, age/minor provisions where applicable, disclaimers, acceptable-use rules, content notices, limitation-of-liability wording, audio-assessment limitations, content complaints, rights complaints, takedowns, escalation, correction, retention and third-party platform terms.
+Establish a counsel-reviewed legal and user-facing governance framework before public distribution and paid service.
 
-**Constraints:** disclaimers do not cure infringement or replace rights clearance, privacy compliance, secure design or accurate product claims. AI-generated drafting is not a legal opinion. Do not promise zero legal liability.
+### 7.2 Required scope
 
-**Exit evidence:** counsel-reviewed policy set, approved in-product placement, governance owner, takedown/escalation workflow, jurisdictional assumptions and documented approval.
+- Product positioning and claims.
+- Terms of Use / Terms of Service.
+- Privacy Notice and data processing disclosures.
+- Age eligibility and age-declaration flow.
+- Account creation, authentication, guest data and account deletion.
+- Analytics/experimentation consent, withdrawal, retention and DSAR handling.
+- Coach/AI educational boundaries and limitations.
+- Audio assessment accuracy and physical-technique non-claims.
+- User-generated content and uploaded media.
+- Third-party media embeds, APIs and platform terms.
+- Music/content notices, rights complaints and takedown.
+- Acceptable use, prohibited conduct and account enforcement.
+- Subscription, recurring payment, renewal, cancellation, refund and receipt disclosures.
+- Customer support, escalation and complaint handling.
+- Jurisdictional assumptions and consumer obligations.
+- Limitation-of-liability and disclaimer wording reviewed by counsel.
 
-## 6. M6.8 — Existing Song Catalogue Copyright & Rights Clearance
+### 7.3 Age eligibility
 
-**Purpose:** Audit every song and separable song-related asset currently included in QCoach and establish a conservative, fail-closed rights process.
+The approved initial public-launch direction is **18+**. Continue with Google is preferred; email sign-in is fallback. Google account/email possession does not prove age. Every authentication route must include an explicit 18+ declaration, enforced server-side, with policy version/time recorded. Minimise DOB collection. Define ineligible-account handling. Obtain legal review of India DPDP obligations and any other applicable jurisdictions before public launch.
 
-**Initial inventory reference:** a previous source audit counted 216 song entries across six catalogue files. This is a starting point, not a rights-cleared count; regenerate from the exact accepted source snapshot.
+### 7.4 Deliverables / exit
 
-**Rights policy default:** accept verified public-domain material, CC0 material, or original material for which QCoach has documented ownership/assignment. Other licence categories require explicit Product Owner approval and legal review. Public availability, searchability, free download or a platform link does not establish permission.
+- Counsel-reviewed policy documents.
+- In-product policy acceptance and age declaration implementation specification.
+- Consent, withdrawal, retention, DSAR and deletion requirements.
+- Content complaint/takedown and escalation workflow.
+- Subscription disclosures reviewed before paid launch.
+- Legal sign-off record and jurisdictional assumptions.
+- Independent QA of implementation and policy placement.
 
-Audit each component independently: composition/title/metadata; lyrics/translations; chord charts, tablature, sheet music, arrangements and transcriptions; MIDI, backing tracks, recordings, performances, samples and audio; artwork; and external video/audio links and embeds.
+Disclaimers do not cure infringement, privacy non-compliance or insecure design. AI drafting is not legal advice. Do not promise zero legal liability.
 
-**Required workflow:**
-1. Inventory each song and separable asset with stable catalogue and asset IDs.
-2. Record creator, rights holder, source/provenance, acquisition date, jurisdiction, rights basis, licence/version, permitted use, attribution, restrictions, evidence, reviewer and review date.
-3. Verify composition and each arrangement/recording/translation/artwork independently.
-4. Quarantine missing, ambiguous, conflicting, expired or unverifiable evidence. Quarantined items must not be shipped, rendered, downloaded, cached or distributed as QCoach content.
-5. Require human review; refer ambiguous/high-risk cases to counsel.
-6. Use automated metadata/source checks as screening, never as conclusive legal certification.
-7. Enforce fail-closed rights status in import, pack generation, validation, runtime catalogue loading and release checks.
-8. Establish re-review, source-change monitoring, complaint/takedown and audit-log procedures.
+---
 
-**Exit evidence:** reconciled inventory, per-asset rights register, approved/quarantined/removed counts, evidence, legal review of ambiguous cases, fail-closed tests and operating procedure.
+## 8. M6.8 — Existing Song Catalogue Copyright & Rights Clearance
 
-## 7. M6.9 — Song Discovery, Rights Verification & Admin Assist
+### 8.1 Purpose
 
-**Purpose:** Provide a controlled administrator workspace to discover, evaluate and onboard additional suitable songs/exercises, with rights evidence and assessment mapping.
+Audit every existing song and separable song-related asset. Establish a conservative, fail-closed rights process so unverified content cannot ship.
 
-### 7.1 Admin experience
+### 8.2 Rights policy default
 
-Place the module within a permission-controlled Admin area under Settings, not learner navigation. Include Song Catalogue/assets, Song Discovery candidate queue, Rights Register/evidence review, Assessment Bank/coverage, approval/quarantine/rejection/takedown states, and read-only aggregate admin analytics. Admin routes/actions require server-side authorisation; hiding browser controls is not access control.
+Accept only:
+- Verified public-domain material, with jurisdiction and term analysis documented.
+- CC0 material, with source and scope recorded.
+- Original material for which QCoach has documentary ownership/assignment.
 
-### 7.2 Discovery inputs and ranking
+Other licence categories require explicit Product Owner approval and legal review. Public availability, searchability, free download, attribution alone or a platform link does not establish permission.
 
-Support instrument, level/difficulty, milestone/test, competency/technique, style/language/region and optional duration/tempo. Candidate ranking may consider suitability, competency alignment, difficulty, arrangement availability, metadata quality, source reliability and defensible popularity evidence. Raw search ranking must not be described as popularity; ranking never overrides rights eligibility.
+### 8.3 Component-level rights
 
-### 7.3 Source discovery and rights verification
+Track independently:
+- Composition and metadata.
+- Lyrics and translations.
+- Chord charts, tablature, notation, sheet music and transcriptions.
+- Arrangements and adaptations.
+- MIDI files.
+- Backing tracks, recordings, performances, samples and audio.
+- Artwork, photographs and other images.
+- Video links, embeds and platform-provided media.
+- Any user-submitted or third-party content.
 
-Use public-domain registries, trusted cultural/library catalogues, open-score repositories and source APIs only where terms/access permit intended use. “Open source” is not synonymous with public domain. Document source owner, terms, licence semantics, attribution, API/access restrictions, rate limits, retention and permitted ingestion/display.
+### 8.4 Rights register fields
 
-Candidate states:
-- `discovered` — search result only; not eligible for use.
-- `metadata_checked` — identity/provenance fields checked.
-- `rights_evidence_pending` — missing/incomplete rights evidence.
-- `human_review_required` — conflicting/ambiguous/jurisdiction-sensitive evidence.
-- `rights_approved` — approved under policy by authorised reviewer.
-- `rejected` — rights or suitability failure.
-- `quarantined` — previously available item blocked pending review.
-- `catalogue_published` — approved item passed content and assessment checks.
+Each song/asset requires stable IDs and:
+- Title/description and component type.
+- Creator and rights holder.
+- Source/provenance and acquisition date.
+- Jurisdiction/territory.
+- Rights basis and licence/version.
+- Permitted use, distribution, modification, adaptation and commercial-use scope.
+- Attribution requirements and restrictions.
+- Documentary evidence location and integrity reference.
+- Reviewer, review date and approval authority.
+- Expiry/review trigger and change history.
+- Runtime/build status and quarantine reason where applicable.
 
-Only `rights_approved` candidates with complete asset-level records and assessment suitability may be published. No paid/recurring search provider or API without explicit Product Owner approval.
+### 8.5 Workflow and enforcement
 
-### 7.4 Human approval and audit trail
+1. Regenerate the inventory from the exact accepted source snapshot; the prior 216-song count is only a starting reference.
+2. Reconcile every catalogue entry and every separable asset.
+3. Verify composition and arrangement/recording/translation/artwork separately.
+4. Quarantine missing, ambiguous, conflicting, expired or unverifiable evidence.
+5. Quarantined items must not be shipped, rendered, downloaded, cached or distributed as QCoach content.
+6. Require human review; refer ambiguous/high-risk cases to counsel.
+7. Automated source checks are screening tools, not legal certification.
+8. Enforce fail-closed status in import, pack generation, validation, runtime catalogue loading and release checks.
+9. Establish re-review, source-change monitoring, complaint/takedown and audit-log procedures.
 
-The engine suggests; an authorised human approves. Preserve source snapshots/URLs, licence evidence, checks, confidence rationale, reviewer identity/role, timestamps, changes and decision history. Provide emergency disable/takedown and ensure caches/pack builds respect blocked state.
+### 8.6 Rights status vocabulary
 
-### 7.5 Song pool and assessment integration
+- `PUBLIC_DOMAIN_VERIFIED`
+- `LICENSED_VERIFIED` (only where the specific licence is approved for the exact intended use)
+- `DIRECT_PERMISSION_VERIFIED`
+- `QCOACH_OWNED_VERIFIED`
+- `RESTRICTED`
+- `UNVERIFIED`
+- `QUARANTINED`
+- `REJECTED`
 
-Use the M3 audit's approved instrument × milestone/test matrix as demand specification. Five eligible items per applicable pool applies only after the M3 audit confirms test taxonomy. Do not publish incomplete pools as assessment-ready. Random selection must be unbiased among equivalent eligible items, auditable, resistant to predictable repeats and preserve competency/difficulty coverage. Cross-instrument reuse requires independently cleared arrangements and valid assessment mapping.
+No documented clearance means blocked. Status must be component-specific, not merely song-level.
 
-### 7.6 Admin analytics integration
+### 8.7 Exit evidence
 
-Expose accepted analytics in read-only, role-appropriate views, clearly labelled by maturity/limitations. Integrate M6.4/M6.5 metrics only after their respective acceptance. Do not invent unsupported subscription conversion or abandonment metrics, expose raw personal data or bypass consent.
+- Reconciled inventory and asset-level rights register.
+- Counts by approved, restricted, quarantined, rejected and unverified status.
+- Documentary evidence and legal review of ambiguous cases.
+- Fail-closed tests across ingestion/build/runtime.
+- Takedown and re-review operating procedure.
+- Independent QA and Product Owner acceptance.
 
-**Exit evidence:** source registry/terms matrix, discovery prototype, rights-evidence pipeline, human approval, fail-closed publication gate, catalogue/assessment integration, admin permissions, audit logs, cost/privacy review and independent QA.
+---
 
-## 8. M6.4 — Experimentation & Cohort Insights (technically accepted R4)
+## 9. M6.9 — Song Discovery, Rights Verification & Admin Assist
 
-**Purpose:** Privacy-safe, evidence-based controlled experiments and cohort analysis.
+### 9.1 Purpose
 
-**Accepted technical boundary:** server-side canonical governance scope; persistent disclosure ledger; service-role-only authoritative SQL reporting gateway; JS authoritative reporting entry point routed to that gateway; browser/local preview explicitly non-authoritative; primary and complementary `k=10` suppression. Caller-controlled governance scope and caller-created authoritative ledgers are disallowed.
+Provide a permission-controlled administrator workspace to discover, evaluate and onboard suitable songs/exercises with source provenance, rights evidence and assessment mapping.
 
-**R4 evidence reported by developer:** 266/266 Node tests; static syntax/secret check; local PostgreSQL 15.20 suite with 24/24 pgTAP plus race/adversarial/rollback tests; Chromium 5/5. Previous architect reviewed report, manifest and evidence but did not independently rerun every suite.
+### 9.2 Admin experience
 
-**Open gates and constraints:** Owner UAT deferred; Counsel, Privacy, Security/IAM and Operations approvals outstanding; no live Supabase migration/RPC grant, `pg_cron`, production reporting consumer, Admin UI, billing experiment, paid service or production activation authorised. Service-role key must never enter browser code. Any authoritative consumer must call via a trusted server-side component.
+Place within a permission-controlled Admin area under Settings, not learner navigation. Proposed sections:
+- Song Catalogue and asset inventory.
+- Song Discovery candidate queue.
+- Source registry and terms/access matrix.
+- Rights Register and evidence review.
+- Assessment Bank and pool coverage.
+- Approval, quarantine, rejection and takedown queues.
+- Read-only aggregate admin analytics.
 
-## 9. M6.5 — Abandonment & Journey Diagnostics (next workstream)
+Every admin route/action must be server-authorised. Hiding a control in the browser is not access control.
 
-**Purpose:** Understand where users pause or leave key learning journeys without misclassifying ordinary inactivity as abandonment.
+### 9.3 Discovery criteria
 
-**First step:** source-grounded data-readiness audit of existing event producers, consent/opt-in state, retention/deletion, account and instrument isolation, event quality, timestamp semantics, and existing journey-relevant data. Separate verified facts from gaps and proposed instrumentation.
+Support filters for:
+- Instrument.
+- Level/difficulty.
+- Milestone/test.
+- Competency/technique.
+- Style, language and region.
+- Optional tempo/duration where relevant.
 
-**Definitions to establish:** journey entry/start, progress, pause, resume, completion, expiry and potentially abandoned. Inactivity alone is not proof of abandonment. Define evidence thresholds, observation windows, minimum evidence, late-arriving/offline events, cross-device limitations, deduplication and confidence. Do not label a learner as abandoned where evidence only supports “inactive” or “no recent event”.
+Ranking may consider suitability, competency alignment, difficulty equivalence, arrangement availability, metadata quality, source reliability and defensible popularity evidence. Search rank must not be described as popularity. Popularity never overrides rights eligibility.
 
-**Privacy and minimisation:** use only approved, consented, minimised data and safe segmentation. Do not collect free-text, personal, audio or unnecessary device/location data. Do not bypass analytics consent. Preserve guest-local boundaries and account isolation. Document unsupported inferences and data gaps.
+### 9.4 Source and provider governance
 
-**Approval boundary:** no new event, field, taxonomy, schema, migration, collection code, consent change, paid service, third-party provider or production operation without separate Product Owner decision and relevant privacy/security review.
+Potential sources include public-domain registries, trusted cultural/library catalogues, open-score repositories and source APIs only where terms and access permit intended use. “Open source” is not synonymous with public domain.
 
-**Exit evidence:** approved journey definitions, source-referenced data-readiness audit, data-quality limitations, privacy/cost review, decision register, regression coverage and independent QA. Do not begin implementation until data availability and any new instrumentation approvals are explicit.
+Document source owner, terms, licence semantics, attribution, API/access restrictions, rate limits, retention, permitted ingestion/display, provenance and review date. No paid/recurring search provider or API without explicit Product Owner approval.
 
-## 10. M6.6 — Analytics Consolidation & M6 Readiness
+### 9.5 Candidate lifecycle
 
-**Purpose:** Consolidate M6 outputs and establish whether Charter M6 outcomes are supported by available evidence.
+- `discovered`
+- `metadata_checked`
+- `rights_evidence_pending`
+- `human_review_required`
+- `rights_approved`
+- `rejected`
+- `quarantined`
+- `catalogue_published`
 
-Reconcile metrics/dashboards across Practice/Retention, Onboarding, Experiments and Journey Diagnostics. Validate lineage, consent, retention, deletion, account isolation, quality and cost. Label unavailable/low-confidence/unsupported metrics. Produce M6 closure report, operational dependencies, limitations and M7 recommendations.
+Only candidates with complete asset-level rights approval and assessment suitability may be published. Search/AI systems suggest; authorised humans approve.
 
-**Exit evidence:** consolidated metric catalogue, QA and privacy/cost evidence, documented limitations and Product Owner review.
+### 9.6 Song pool and assessment integration
 
-## 11. M7 — Android & iOS Readiness
+Use the M3 audit's approved instrument × milestone/test matrix as the demand specification. Five eligible items per applicable pool applies only after the M3 audit confirms the test taxonomy. Do not label incomplete pools assessment-ready. Random selection must be unbiased among equivalent eligible items, auditable, resistant to predictable repeats and preserve competency/difficulty coverage. Cross-instrument reuse requires independently cleared arrangements and valid assessment mapping.
 
-Proceed to native packaging readiness after relevant product, analytics, legal and rights-governance prerequisites have been reviewed. Preserve web/PWA-first architecture and later Capacitor packaging direction. No paid services/recurring costs without explicit approval.
+### 9.7 Admin analytics
 
-## 12. Cross-cutting engineering and governance rules
+Use accepted analytics only after the relevant milestone is accepted. Label metric maturity and limitations. Do not invent unsupported subscription conversion or abandonment metrics, expose raw personal data or bypass consent.
 
-- Preserve six first-class instruments: Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium.
-- Preserve guest-first/local-only boundaries, account/instrument isolation, strict opt-in analytics and existing consent/retention/withdrawal controls.
-- Preserve M3 assessment, M4 adaptive-practice, M5 achievements, M5.8 trend-intelligence and M6 analytics ownership boundaries. Do not duplicate engines or redefine canonical calculations.
-- Preserve learner UX: Learn primary; Songs, Stage and Tuner distinct; Admin separate and permission-controlled.
-- No paid provider, external API, paid AI, analytics vendor or recurring cost without explicit Product Owner approval.
-- No live Supabase migration, production data operation, cron registration, billing activation, account-deletion executor activation or deployment without explicit authorisation.
-- Developer returns include complete source ZIP, exact baseline, changed-file manifest, SHA-256 manifest, raw test logs, acceptance traceability, limitations and reproducible commands.
-- Architect independently reviews each return. Developer assertions alone are not acceptance evidence.
-- UAT may remain deferred and is not a blocker to technical review/unrelated development. Never represent deferred UAT as passed.
-- Technical acceptance, operational activation, GitHub publication, merge, deployment and UAT are separate states.
-- Product Owner is final decision-maker for scope, policy, release, deployment, data operations and costs.
+### 9.8 Exit evidence
 
-## 13. Change control and plan maintenance
+- Source registry and terms matrix.
+- Discovery prototype and candidate workflow.
+- Rights evidence pipeline.
+- Human approval and audit trail.
+- Fail-closed publication gate.
+- Catalogue/assessment integration.
+- Admin permission tests.
+- Emergency disable/takedown behaviour.
+- Privacy, security and cost review.
+- Independent QA and Product Owner acceptance.
 
-Update this plan whenever the Product Owner approves a material scope, sequence, policy or architecture decision. Each revision must include revision date, change summary, decision provenance and affected workstreams. Developer kits cite the plan revision and identify deviations.
+---
 
-No milestone may silently convert proposed work into approved implementation. Discovery/architecture precedes implementation where requirements, source permissions, data availability, cost or rights are uncertain.
+## 10. T0 — Reusable PWA/Android Testing Infrastructure and Beta Operations
 
-## GitHub publication governance — controlling rule
+### 10.1 Purpose
 
-GitHub publication is governed by `GITHUB_PUBLICATION_GOVERNANCE.md`. An explicit Product Owner instruction to commit a specified version/package directly to `main` is sufficient authorisation for that commit and its normal automatic GitHub Pages deployment. No redundant confirmation is required. This does not authorise unrelated production operations, force-pushes, history rewriting or bypassing branch protection.
+Create one repeatable testing operating system for QCoach. Every meaningful milestone beta should use the same release identification, tester roster, feedback intake, triage, issue tracking, regression and closure process. This is not a one-off tester exercise.
+
+The PWA is the **primary functional beta channel**. Android testing is a smaller, separate device/distribution validation track. Later iOS testing reuses the same framework with platform-specific checks.
+
+### 10.2 Channel strategy
+
+**PWA beta**
+- Host a versioned PWA beta using GitHub Pages if the repository/build and privacy model support it.
+- Identify each build by version, build ID and source commit SHA.
+- Publish release notes, known limitations and a tester guide.
+- Use a dedicated beta URL/build/deployment path where practical.
+- A public GitHub Pages URL is not private access control. If access restriction is required, implement a suitable application-level tester gate or use an appropriate private preview environment.
+- Do not expose secrets, service-role keys, private API credentials or tester information in the client bundle or repository.
+- Keep production and beta data/environment boundaries explicit.
+
+**Android**
+- Use Google Play internal testing for early installation/device checks.
+- Use Google Play closed testing for the formal eligibility test where the account rule applies.
+- Do not confuse a PWA link, APK sideload or internal test with the qualifying closed test.
+- Test installation, upgrade, permissions, audio, lifecycle, background/resume, device compatibility and store distribution.
+
+**iOS**
+- Defer public iOS distribution until M8.1.
+- Use Apple-supported pre-release distribution/testing mechanisms and platform-specific review requirements at that stage.
+- Reuse the same tester IDs, feedback forms, release register and triage process.
+
+### 10.3 Feedback architecture
+
+Required workflow:
+
+`PWA / Android beta build`
+→ `Tally structured feedback forms`
+→ `private raw response store`
+→ `tester identity separation`
+→ `triage and deduplication`
+→ `sanitised GitHub issues / milestone records`
+→ `developer fix and tests`
+→ `independent QA`
+→ `new beta build and tester closure`.
+
+Tally may feed a private Google Sheet or controlled database. API/webhook automation can be added after the manual process is proven. Start with a reliable low-cost workflow; do not build a custom feedback platform unless evidence justifies it.
+
+**Privacy boundary:** raw submissions, names, emails, phone numbers, contact mapping, personal screenshots, device identifiers and sensitive narratives must not be placed in a public GitHub repository. Keep contact identity mapping separately from pseudonymous tester IDs. GitHub receives only reviewed, sanitised, actionable engineering records. Use a private repository or private operational store for sensitive material.
+
+### 10.4 Tester identity and cohort management
+
+- Assign a unique pseudonymous tester ID.
+- Keep tester contact details in a restricted private roster.
+- Record cohort, instrument, skill level, platform/device class, consent, invite/accept dates, build tested and participation status.
+- Do not include tester personal details in source code, commits, public issues or public release notes.
+- Define retention/deletion periods and consent wording before collection.
+- Do not ask testers for passwords, payment details or unnecessary personal information.
+
+### 10.5 Standard Tally form inventory
+
+Create reusable forms:
+1. Tester application and screening.
+2. First-use / moderated usability observation.
+3. Bug report.
+4. Post-lesson learning pulse.
+5. Day-7 check-in.
+6. Day-21/28 exit and learning outcome.
+7. Android closed-test pulse.
+8. Withdrawal/exit reason.
+9. Optional pricing/package research form after commercial review.
+
+Each form must capture tester ID, cohort and build ID where relevant. Ask about actual behaviour and observed outcomes, not only intentions or generic satisfaction. Avoid leading questions. Attachments and screen recordings require explicit consent and redaction instructions.
+
+### 10.6 GitHub engineering integration
+
+Create reusable issue templates and labels for:
+- Bug / regression.
+- Usability / UX.
+- Musical accuracy / pedagogy.
+- Content / rights.
+- Accessibility.
+- Device/browser compatibility.
+- Privacy/security incident (sensitive incidents must use private handling, not public issues).
+- Feature request / research observation.
+
+A developer-ready issue must include:
+- Pseudonymous tester ID if needed.
+- Build/version and commit SHA.
+- Platform, browser/device class and OS version.
+- Reproduction steps.
+- Expected versus actual result.
+- Frequency and severity.
+- Sanitised evidence.
+- Related milestone/workstream.
+- Acceptance criteria and regression tests.
+- Owner and status.
+
+Use GitHub Projects/Issues as the engineering system of record, not as the raw personal-data store. Automation may create issues only after sanitisation and review. No direct raw Tally-to-public-GitHub mirroring.
+
+### 10.7 Cohort strategy
+
+Proposed programme:
+- Wave 0 expert reviewers: 5–8 educators/advanced players to assess musical accuracy and pedagogy.
+- Wave 1 moderated usability: 15–20 beginners/returning learners across instruments and device types.
+- Wave 2 learner beta: 40–60 participants over approximately 3–4 weeks.
+- Wave 3 extended beta: 100–150 only if evidence shows a need and support capacity permits.
+- Android closed test: recruit 15–18 to maintain a buffer above the qualifying minimum of 12.
+
+These are QCoach planning recommendations, not Google requirements except the stated minimum for qualifying new personal developer accounts.
+
+### 10.8 Google Play closed-test requirement
+
+For personal Play developer accounts created after 13 November 2023, Google currently requires a closed test with at least **12 testers opted in continuously for at least 14 days** before the developer can apply for production access. Confirm the account type/date and current Play Console instructions before scheduling.
+
+Operational meaning:
+- The app does not need to be publicly released.
+- It must be distributed through a Google Play closed-testing track.
+- Testers must join/opt in using their Google account and remain opted in continuously.
+- The 14-day period is measured from each tester's opt-in.
+- An invitation alone, a PWA session or an APK sideload does not count.
+- Recruit 15–18 eligible Android testers to provide a buffer.
+- Track opt-in dates and withdrawals privately.
+- Testers should genuinely use the app and provide feedback; do not run a nominal opt-in-only exercise.
+- Prepare the production-access application and evidence: recruitment method, tester engagement, feedback, issues found, fixes made and readiness.
+- Meeting the numeric test threshold does not guarantee production access; Google reviews the application.
+
+### 10.9 Android closed-test procedure
+
+1. Confirm developer account type and creation date.
+2. Complete Play Console app setup and required declarations.
+3. Prepare stable signed Android App Bundle, version code, release notes and known issues.
+4. Create the closed testing track and configure tester access.
+5. Recruit 15–18 testers and verify they can use Google Play on Android.
+6. Send the official opt-in link and instructions.
+7. Record each tester's successful opt-in date.
+8. Maintain at least 12 continuously opted-in testers for the qualifying 14-day period.
+9. Collect genuine usage feedback and issue reports; record app versions and fixes.
+10. Submit production-access application and respond accurately to Google's questions.
+11. If rejected or asked for more testing, address the feedback and repeat the required process.
+
+### 10.10 Release QA infrastructure
+
+Every beta release must have:
+- Build/version/commit identity.
+- Release notes and known issues.
+- PWA deployment verification and rollback procedure.
+- Guest and signed-in journey smoke tests.
+- Six-instrument coverage.
+- Tuner availability only for supported instruments.
+- Audio permission and interruption/resume tests.
+- Progress persistence and account/profile isolation tests.
+- Consent/withdrawal/privacy checks.
+- Secret scan and server-side access-control checks.
+- Browser/device matrix.
+- Android install/upgrade/uninstall and compatibility checks when relevant.
+- Payment lifecycle checks when commerce is enabled.
+- Support route and incident owner.
+- Independent QA report and Product Owner release decision.
+
+### 10.11 T0 deliverables and acceptance
+
+- PWA beta deployment runbook.
+- Build/version/release register.
+- Tester roster template and privacy boundary.
+- Tally forms and private response store.
+- Sanitisation and triage SOP.
+- GitHub issue templates, labels and project workflow.
+- Reusable test scripts and device/browser matrix.
+- Android Play closed-test runbook and evidence checklist.
+- Tester communication templates.
+- Cohort KPI dashboard.
+- Retention/deletion policy for tester research data.
+- Demonstration of one end-to-end test cycle from PWA release to sanitised GitHub issue to verified fix.
+- Independent QA and Product Owner acceptance.
+
+---
+
+## 11. M7.0 — Commercial Strategy, Commerce and Controlled Launch
+
+### 11.1 Purpose
+
+Build a reliable, compliant and supportable paid offering. The objective is not simply to collect payments; it is to connect a clearly defined customer offer to verified payment, entitlement, lifecycle, support, reconciliation and sustainable unit economics.
+
+### 11.2 Website / PWA / store channel model
+
+**Website:** public product and commerce hub:
+- Product overview and six instrument landing pages.
+- Demo clips, pricing, FAQs, trust/legal pages.
+- Tester application/waitlist and support/contact.
+- Account portal, subscription status, payment history/receipts, manage/cancel and refund request.
+- Web checkout.
+
+**PWA/browser app:** core learning experience and web commerce route, subject to applicable law and payment-provider rules.
+
+**Android Play app:** assume Google Play Billing requirements for digital subscriptions/features unless a current eligible programme and its obligations are explicitly evaluated and approved. Do not add website checkout links or alternative billing flows to the Play-distributed app without current policy/legal review and programme compliance.
+
+**iOS App Store:** implement later under M8.1. Do not assume that web checkout links or external purchase flows are permitted; verify current Apple rules and regional entitlements at implementation time.
+
+**Shared backend:** one identity/account record, subscription ledger, provider transaction mapping, entitlement resolver and support record. Web, Google Play and Apple transactions must be reconciled into the same account entitlement model without treating a client claim as proof of purchase.
+
+### 11.3 Initial offer strategy
+
+Recommendation for validation:
+- Launch with **Free + Individual Plus**.
+- Free must remain genuinely useful, including meaningful basic Coach support.
+- Plus should add curriculum depth, continuity, personalised recommendations and richer progress insights.
+- Avoid arbitrary quotas or making basic teaching unusable on Free.
+- Defer Family, gifts and referral complexity until Individual Plus demand and operations are proven.
+
+Pricing hypotheses only; not approved:
+- Individual: ₹149/month and ₹999/year.
+- Family concept: ₹299/month and ₹1,999/year, deferred.
+- Gift concepts: 3 months ₹299, 6 months ₹549, 12 months ₹999, deferred.
+- Referral concept: 30 days Plus per qualifying new annual subscriber, deferred.
+
+Validate pricing through actual package/price choice and paid conversion, not stated willingness alone. Include tax, gateway/store fees, refunds, churn, AI/infra, support and CAC in the model.
+
+### 11.4 Provider selection
+
+Shortlist for evaluation: Razorpay and Cashfree. Obtain current written merchant quotes and compare:
+- Recurring payments and mandate support.
+- Cards, UPI Autopay and supported payment methods.
+- Subscription creation/management.
+- Signed webhooks and event coverage.
+- Refunds, chargebacks and dispute support.
+- Idempotency and reconciliation.
+- Settlement timing, fees and reserves.
+- GST/tax and invoice support.
+- Merchant onboarding/KYC and operational requirements.
+- Sandbox quality, API documentation and support SLA.
+
+No provider selection, paid plan or recurring cost without Product Owner approval. Do not rely on stale published fee estimates.
+
+### 11.5 Required commerce architecture
+
+- Server-controlled, versioned plan/product catalogue.
+- Explicit currency, billing interval, tax presentation and effective dates.
+- Server-created checkout session/order.
+- Signed webhook verification.
+- Idempotency, replay protection, retry and out-of-order event handling.
+- Append-only payment/transaction ledger.
+- Provider-neutral subscription domain.
+- Server-authoritative entitlement grant/revoke.
+- Customer portal and subscription management.
+- Renewal, failed-payment, grace/past_due and recovery behaviour.
+- Cancel-at-period-end and immediate cancellation semantics.
+- Refund, partial refund, chargeback/dispute and reversal behaviour.
+- Complimentary grants with reason, approver, expiry and audit trail.
+- Receipt/invoice records and finance reconciliation.
+- Customer support and incident procedures.
+- Commercial analytics with consent and data minimisation.
+- Monitoring, alerting, backup and rollback.
+
+Never grant paid entitlement from a browser redirect, local storage, client callback or unverified provider payload. Only verified server-side payment state may drive paid entitlements.
+
+### 11.6 Subscription lifecycle states
+
+Define and test explicit states, including as appropriate:
+- `pending`
+- `active`
+- `grace`
+- `past_due`
+- `cancel_at_period_end`
+- `cancelled`
+- `expired`
+- `refunded`
+- `partially_refunded`
+- `disputed`
+- `chargeback`
+- `complimentary`
+- `suspended`
+
+Document allowed transitions, event source, entitlement result, customer communication, audit data and recovery action. Product Owner and counsel must approve customer-facing policy for grace periods, cancellations, refunds and disputes.
+
+### 11.7 Commercial analytics
+
+Create a versioned taxonomy for:
+- Offer/pricing page viewed.
+- Plan selected.
+- Checkout started.
+- Checkout abandoned (only with defensible definition).
+- Payment initiated.
+- Payment verified.
+- Paid entitlement activated.
+- Renewal succeeded/failed.
+- Cancellation requested/effective.
+- Refund requested/processed.
+- Chargeback/dispute.
+- Complimentary grant/revocation.
+
+Payment ledger is the financial system of record; analytics is not. Avoid collecting sensitive payment data in analytics. Respect consent and retention rules. Do not retroactively claim M6.3/M6.4 already provides subscription funnel reporting.
+
+### 11.8 Commercial gap register — required closure scope
+
+The following register contains **40 distinct commercial/operating gaps**. Each must be tracked to closure or an explicitly approved deferral. A developer may split a gap into implementation tickets, but must not omit it.
+
+| ID | Gap to close | Required outcome / evidence |
+|---|---|---|
+| C01 | Customer segment definition | Validated primary learner segments by instrument, skill, goal and context. |
+| C02 | Product positioning and claims | General music-learning positioning with worship specialisation; claims substantiated. |
+| C03 | Free/Plus packaging | Approved feature/entitlement matrix and clear customer value. |
+| C04 | Free-tier usefulness | Meaningful learning and Coach value without arbitrary crippled quotas. |
+| C05 | Plus value proposition | Clear premium depth, continuity and insight benefits. |
+| C06 | Family plan decision | Explicit launch/defer decision; profile isolation design if later approved. |
+| C07 | Gift plan decision | Explicit launch/defer decision and redemption rules if later approved. |
+| C08 | Referral programme decision | Explicit launch/defer decision; fraud/refund reversal rules if later approved. |
+| C09 | Pricing validation | Evidence-based monthly/annual prices; no unvalidated price treated as approved. |
+| C10 | Tax and GST treatment | CA-reviewed tax, invoicing and disclosure requirements. |
+| C11 | Versioned plan catalogue | Server-controlled product IDs, prices, currencies, intervals and effective dates. |
+| C12 | Provider selection | Written comparison and approved gateway decision. |
+| C13 | Merchant onboarding/KYC | Provider account and operational readiness. |
+| C14 | Checkout session creation | Secure server-created order/session and client handoff. |
+| C15 | Payment verification | Signature verification and server-authoritative confirmation. |
+| C16 | Webhook idempotency | Duplicate/replay protection and deterministic processing. |
+| C17 | Webhook ordering/retry | Out-of-order, delayed, failed and retried event handling. |
+| C18 | Transaction ledger | Append-only, auditable payment/refund/settlement record. |
+| C19 | Subscription domain model | Provider-neutral subscription state and event mapping. |
+| C20 | Entitlement activation | Verified paid state grants correct server-side capabilities. |
+| C21 | Entitlement revocation/expiry | Expiry, cancellation, refund and dispute update access correctly. |
+| C22 | Renewal processing | Recurring renewal and renewal failure recovery. |
+| C23 | Grace/past-due policy | Approved state transitions, user notice and access rules. |
+| C24 | Cancellation | Clear self-service cancellation and effective-date semantics. |
+| C25 | Refunds | Request, approval, provider execution, ledger and entitlement consequences. |
+| C26 | Chargebacks/disputes | Evidence, response, accounting and access workflow. |
+| C27 | Complimentary grants | Reason-coded, time-limited, approved and auditable grants. |
+| C28 | Customer portal | Plan status, receipts, manage/cancel and support access. |
+| C29 | Receipts/invoices | Correct customer documentation and tax fields. |
+| C30 | Financial reconciliation | Provider transactions, settlements, fees, refunds and ledger reconciled. |
+| C31 | Commercial event taxonomy | Versioned offer-to-renewal/cancellation measurement. |
+| C32 | Consent and privacy | Analytics consent, retention, DSAR and data minimisation applied. |
+| C33 | Customer support | Help content, contact, triage, response ownership and escalation. |
+| C34 | Subscription communications | Transactional notices for purchase, renewal, failure, cancellation and refund. |
+| C35 | Security and fraud controls | Server-side controls, webhook security, abuse and account protection. |
+| C36 | Operational monitoring | Payment/webhook failures, entitlement drift and settlement alerts. |
+| C37 | Backup and recovery | Ledger backup, restore, reconciliation and incident runbooks. |
+| C38 | Unit economics | Net revenue, tax, fees, refunds, churn, AI/infra, support and CAC model. |
+| C39 | Launch/legal disclosures | Counsel-reviewed terms, recurring payment, renewal, cancellation and refund disclosures. |
+| C40 | Controlled rollout and rollback | Paid beta, staged launch, stop conditions, incident owner and rollback evidence. |
+
+### 11.9 M7.0 sub-workstreams
+
+**M7.0.1 — Commercial Strategy and Packaging**
+- Customer/segment hypotheses.
+- Free/Plus feature and entitlement matrix.
+- Price research and price-card tests.
+- Approved plan catalogue requirements.
+- Terms and consumer disclosure requirements.
+- Deliverables: Product Owner-approved package/pricing decision and traceable requirements.
+
+**M7.0.2 — Commerce Architecture and Provider Selection**
+- Provider scorecard and written quotes.
+- Payment/store policy review.
+- Provider-neutral domain and data model.
+- Threat model, webhook/event model and failure modes.
+- Deliverables: architecture decision record, provider approval, security/privacy review.
+
+**M7.0.3 — Website Checkout and Payment Ledger**
+- Server-created checkout.
+- Signed webhooks and idempotency.
+- Append-only ledger and transaction reconciliation foundations.
+- Sandbox success/failure/duplicate/delayed/out-of-order tests.
+- Deliverables: working sandbox flow and reproducible test evidence.
+
+**M7.0.4 — Subscription Lifecycle and Entitlements**
+- Verified activation and renewal.
+- Grace/past_due, cancellation, expiry.
+- Refund, partial refund, dispute/chargeback.
+- Complimentary grants and audit.
+- Deliverables: state-transition matrix, integration tests and account entitlement isolation evidence.
+
+**M7.0.5 — Commercial Analytics, Finance and Unit Economics**
+- Commercial event taxonomy and dashboards.
+- Provider/ledger reconciliation.
+- GST, gateway/store fees, refunds, churn, AI/infra, support and CAC.
+- Scenario/sensitivity and break-even model.
+- CA review.
+- Deliverables: reconciled finance model and decision dashboard.
+
+**M7.0.6 — Customer Portal and Support**
+- Manage subscription, receipts, cancellation and refund request.
+- Help centre, contact and support workflow.
+- Customer communications and escalation.
+- Deliverables: tested portal and support SOP.
+
+**M7.0.7 — Controlled Paid Beta and Public Launch**
+- Small paid cohort and monitored rollout.
+- Success/failure/renewal/cancel/refund/dispute test evidence.
+- Rights, privacy, legal, security, support, monitoring and rollback gates.
+- Deliverables: signed launch-readiness report and Product Owner release decision.
+
+### 11.10 M7.0 launch gates
+
+Do not launch paid service until:
+- Product/Owner UAT accepted.
+- Package/pricing and plan catalogue approved.
+- Rights and content gates met.
+- Counsel-reviewed terms, privacy, age and payment disclosures complete.
+- Payment success/failure/duplicate/delayed/out-of-order/refund/cancel/renewal/chargeback tests pass.
+- Server-authoritative entitlements verified.
+- Finance reconciliation and tax treatment reviewed.
+- Cancellation/refund/support workflows work.
+- Monitoring, backups, incident response and rollback ready.
+- Unit economics and spend approved.
+- No critical security/privacy defects remain.
+
+---
+
+## 12. M7.1 — Growth, Retention and Commercial Optimisation
+
+### 12.1 Purpose
+
+Improve learner activation, practice retention, paid conversion and renewal only after the product demonstrates learner value and operational stability.
+
+### 12.2 Growth approach
+
+Prioritise:
+- Music teachers and educators.
+- Instrument creators and trusted musicians.
+- Music schools and college clubs.
+- Ukulele/guitar/piano/harmonica communities.
+- Worship music communities alongside broader music communities.
+- Useful instrument-specific learning content and demonstrations.
+- Six instrument landing pages and useful SEO pages; tuner SEO only for supported string instruments.
+
+Do not mass-produce thin AI SEO pages. Use permissioned learner stories and demonstrations.
+
+### 12.3 Retention journey
+
+A proposed early learner journey:
+- Day 0: achieve a playable musical outcome.
+- Day 1: repeat the action.
+- Day 3: build a specific skill.
+- Day 5: apply it in a song or musical context.
+- Day 7: show progress and a clear next action.
+
+Notifications must be opt-in, useful, capped and respectful of quiet hours. No shaming.
+
+### 12.4 Metrics
+
+- Qualified visitor and tester sources.
+- Time to first value.
+- First lesson completion and first practice activation.
+- Practice days/week and repeat sessions.
+- D1/D7/D30 retention and weekly active learners.
+- Demonstrated skill progress and confidence.
+- Coach, tuner, Stage and song use.
+- Offer view, checkout start, verified paid activation.
+- Paid retention, renewal, cancellation and refund.
+- Net revenue, contribution margin and CAC.
+- Support load and issue resolution.
+- Rights/privacy/payment incidents.
+
+Do not scale paid advertising until activation, retention and contribution economics are credible.
+
+---
+
+## 13. Founder operating model and cost controls
+
+### 13.1 Operating constraints
+
+Planning assumptions:
+- Founder capacity approximately 20 hours/week, with uneven availability.
+- Pre-traction spend ceiling approximately ₹50,000.
+- AI should perform most research, drafting, analysis, developer-prompt preparation, content repurposing and support triage.
+- Human specialists remain necessary for legal, tax/accounting, security and specialist music-pedagogy review.
+- Avoid expensive recurring services until evidence supports them.
+
+### 13.2 Suggested weekly allocation
+
+| Activity | Weekly guide |
+|---|---:|
+| Product, milestone review and QA | 5 hours |
+| Tester sessions and feedback | 4 hours |
+| Marketing/content/community | 3 hours |
+| Commercial/provider/finance | 3 hours |
+| Support and operations | 2 hours |
+| Legal/rights/privacy | 2 hours |
+| Dashboard and decisions | 1 hour |
+
+This is a flexible guide, not a rigid timesheet.
+
+### 13.3 Weekly review
+
+Ask:
+1. What did learners actually do?
+2. What did they learn or demonstrate?
+3. Where did they stop or get confused?
+4. What was fixed and what evidence confirms the fix?
+5. What are the current rights, privacy, security and payment risks?
+6. What did the product cost this week?
+7. What is the next highest-risk assumption?
+8. What decision is required from the Product Owner?
+
+### 13.4 Cost approval
+
+No paid API, provider, AI service, analytics vendor, recurring subscription, legal engagement or production infrastructure upgrade without explicit Product Owner approval. Obtain current quotes; do not rely on old benchmark prices.
+
+---
+
+## 14. M8.0 — Android Native Packaging, Google Play Testing and Release
+
+**This is the first native store-distribution milestone and the final programme stage begins here.**
+
+### 14.1 Purpose
+
+Package the proven web/PWA product for Android with minimal duplication, validate real device behaviour, satisfy applicable Play Console testing requirements and execute a controlled Play release.
+
+### 14.2 Architecture
+
+- Evaluate Capacitor integration against the current PWA architecture.
+- Preserve shared application logic and backend.
+- Keep secrets and privileged keys server-side.
+- Define native bridge boundaries for audio, storage, notifications, deep links and lifecycle.
+- Avoid creating a separate Android-only learning engine.
+- Define versioning, signing, build reproducibility and release provenance.
+- Ensure the Android package points to the correct production environment only when explicitly authorised.
+
+### 14.3 Technical scope
+
+- Android project/bootstrap and Capacitor configuration.
+- App identity, package ID, icons, splash, orientation and theme behaviour.
+- Audio input/output, microphone permissions and interruption/resume.
+- Tuner microphone behaviour on supported string instruments.
+- Local storage, offline behaviour and sync boundaries.
+- Authentication and deep links.
+- Push notification permission and opt-in policy, if approved.
+- Back navigation and Android lifecycle.
+- Network loss/recovery and error handling.
+- Performance, memory, crash and ANR monitoring.
+- Accessibility and responsive layouts.
+- Store listing assets, screenshots, descriptions, privacy/data safety declarations and content rating.
+- App signing, AAB generation, version codes and release automation.
+- Play Billing only where paid digital features are offered through the Play-distributed app, under current policy and approved architecture.
+
+### 14.4 Test stages
+
+1. Developer device smoke tests.
+2. Internal Play testing with a small trusted group.
+3. Device/OS/audio compatibility matrix.
+4. Closed testing track.
+5. Qualifying 12 testers continuously opted in for 14 days, if the new personal-account rule applies.
+6. Production-access application and Google review.
+7. Staged production rollout and monitoring.
+
+### 14.5 Acceptance criteria
+
+- Shared product logic; no divergent Android-only learning rules.
+- Install, update, uninstall/reinstall and account recovery verified.
+- Audio, microphone, permissions and lifecycle verified on representative devices.
+- Guest and signed-in persistence boundaries verified.
+- No critical crash/ANR or security/privacy defect.
+- Play policy, content rating, data safety, privacy and store listing complete.
+- Closed-test evidence and production-access decision recorded.
+- Payment/store billing and entitlement reconciliation tested if paid features are included.
+- Rollback/incident plan and Product Owner release approval.
+
+---
+
+## 15. M8.1 — iOS Native Packaging, App Store Testing and Release
+
+**This follows Android distribution and is the final platform expansion milestone.**
+
+### 15.1 Purpose
+
+Bring the proven QCoach product to iOS without fragmenting product logic, learning state, account identity or commercial entitlement.
+
+### 15.2 Technical scope
+
+- Evaluate and implement Capacitor iOS wrapper or approved native integration.
+- Apple bundle identity, signing, certificates, provisioning and reproducible build process.
+- iPhone/iPad responsive behaviour and supported orientations.
+- Audio input/output, microphone permission, interruptions and background/foreground lifecycle.
+- Tuner support for supported string instruments.
+- Authentication, deep links, local storage and sync boundaries.
+- Push notifications only with user permission and approved notification policy.
+- App Store privacy disclosures, age rating, content declarations, screenshots, metadata and review notes.
+- App Store Connect and TestFlight testing workflow.
+- Apple In-App Purchase/subscription compliance where required; do not assume web checkout or external purchase links are permitted.
+- Shared subscription ledger and entitlement resolver across web, Android and iOS.
+
+### 15.3 Acceptance criteria
+
+- Shared product logic and account/entitlement model.
+- Representative iPhone/iPad testing.
+- Audio, permissions, lifecycle and persistence verified.
+- App Store policy and privacy declarations complete.
+- TestFlight feedback captured through T0 infrastructure.
+- In-app purchase lifecycle and reconciliation verified if paid features are offered.
+- No critical crash, security, privacy or rights issue.
+- App Review submission and approval recorded.
+- Staged release and rollback/incident plan approved.
+
+---
+
+## 16. Cross-cutting technical, privacy, security and product rules
+
+These rules apply to every milestone.
+
+### 16.1 Data and consent
+
+- Respect analytics consent, withdrawal, retention and deletion.
+- Preserve guest-local and account-scoped boundaries.
+- Do not collect unnecessary personal, audio, location or device data.
+- Never put tester PII or sensitive operational evidence in public GitHub.
+- Document data purpose, source, retention, access and deletion for every new field/event.
+
+### 16.2 Security
+
+- No service-role key or privileged secret in browser code, client bundles, public repository or tester materials.
+- Server-authorise every privileged operation.
+- Validate webhook signatures and idempotency.
+- Apply least privilege and separate production roles.
+- Include secret scanning, dependency review and access-control tests.
+- Sensitive incidents must be handled privately.
+
+### 16.3 Content and rights
+
+- Rights clearance is component-level.
+- No documented clearance means blocked.
+- AI discovery or public availability does not establish rights.
+- Human approval and evidence are required for publication.
+- Takedown and emergency disable must work.
+
+### 16.4 Quality and acceptance
+
+- Builder and independent reviewer roles must be separate where practical.
+- Developer assertions alone are not acceptance evidence.
+- Automated tests, manual QA and Owner UAT are distinct.
+- Every change requires regression coverage and evidence.
+- Do not claim tests passed unless logs/results are available.
+- Record known limitations and residual risks.
+
+### 16.5 Product Owner authority
+
+The Product Owner is final decision-maker for scope, policy, launch, release, deployment, production data operations and costs. The architect may recommend and challenge but may not silently approve scope or operational risk.
+
+---
+
+## 17. Standard milestone delivery and acceptance protocol
+
+Every milestone handoff from developer must be self-contained and include:
+
+1. Exact source baseline ZIP or commit SHA and its checksum.
+2. This plan revision and relevant decision records.
+3. Purpose and user/business rationale.
+4. Scope and explicit exclusions.
+5. Source-grounded architecture and file/module impact.
+6. Data model/API/event changes, including migration status.
+7. Security, privacy, rights and cost impact.
+8. Detailed functional requirements and user journeys.
+9. Acceptance criteria mapped to each requirement.
+10. Automated tests, manual test scripts and raw logs.
+11. Browser/device/platform matrix where applicable.
+12. Changed-file manifest and SHA-256 manifest.
+13. Build/deployment instructions and environment assumptions.
+14. Known limitations, risks and unresolved decisions.
+15. Rollback/recovery instructions.
+16. Complete ZIP package and implementation report.
+
+Architect review must:
+- Verify baseline and changed files.
+- Inspect implementation against requirements.
+- Check security/privacy/rights/cost boundaries.
+- Run or independently verify tests where environment permits.
+- Distinguish developer-reported evidence from independently reproduced results.
+- Return specific defects and required corrections.
+- Recommend technical acceptance, conditional acceptance or rejection.
+
+Product Owner review must separately record:
+- Scope approval.
+- UAT status.
+- Operational approval where relevant.
+- Publication/commit instruction.
+- Deployment/release instruction.
+- Cost approval.
+
+Technical acceptance, UAT, GitHub publication, merge, Supabase activation, production deployment, store submission and public release are separate states.
+
+---
+
+## 18. Explicit exclusions and approval gates
+
+Unless separately approved, this plan does **not** authorise:
+- Live Supabase migrations, grants, RPC changes or production data operations.
+- `pg_cron` registration or scheduler activation.
+- Production reporting consumers or Admin UI activation for M6.4.
+- Account-deletion executor activation.
+- New data collection, analytics events, fields or consent changes.
+- Paid API, search provider, AI model, voice service or recurring subscription.
+- Payment gateway production activation or live charges.
+- Public launch, store release or production deployment.
+- Changes to accepted assessment/mastery logic.
+- Use of unverified music/content assets.
+- Force-push, history rewriting or bypassing repository protection.
+
+Explicit Product Owner approval is required for each applicable action. A development plan is not itself production authorisation.
+
+---
+
+## 19. Documentation and repository maintenance
+
+When this plan is published:
+- `ROADMAP.md` must be updated to Revision 3.0 and link to this controlling plan.
+- `README.md` must point to the controlling plan and reflect current status without overstating product positioning or acceptance.
+- `PROJECT_MANIFEST.md` must be reconciled with the actual current source snapshot and plan authority.
+- Historical plans must remain available or be clearly archived; do not delete decision history.
+- Each new plan revision must record date, author/authority, superseded revision, change summary and decision provenance.
+- Keep business-sensitive financial assumptions and tester personal data out of the public repository. Public technical plan may contain non-sensitive operating requirements; private commercial records remain in the appropriate private store.
+
+---
+
+## 20. Change log
+
+### Revision 3.0 — 8 December 2026
+
+Supersedes Revision 2.1 as the proposed forward-looking plan. Major additions:
+- Expanded product and architecture foundation.
+- Preserved M6.5/M6.6, M3, M6.7/M6.8/M6.9 workstreams and their technical constraints.
+- Added reusable T0 PWA/Android/iOS beta-testing infrastructure and privacy-safe Tally-to-GitHub feedback process.
+- Added Google Play closed-test operational procedure and 12/14-day eligibility gate.
+- Added 40-item commercial gap register and detailed M7.0 commercialisation workstreams.
+- Added M7.1 growth/retention operations.
+- Expanded M8 into Android-first Google Play and subsequent iOS/App Store delivery, making native distribution the final programme stage.
+- Added detailed milestone handoff, acceptance, privacy, security, rights, cost and release governance.
+- Clarified that all proposed scope remains subject to Product Owner approval and that technical acceptance is distinct from operational/release authorisation.
+
+---
+
+## 21. Authoritative references
+
+Repository documents to consult:
+- `ROADMAP.md`
+- `README.md`
+- `PROJECT_MANIFEST.md`
+- `GITHUB_PUBLICATION_GOVERNANCE.md`
+- `docs/m6.4/IMPLEMENTATION_REPORT.md`
+- M3 assessment/mastery specifications and six-instrument syllabi.
+- M6.1–M6.4 implementation, privacy, retention, test and acceptance records.
+- M5.9 secondary-screen design and acceptance records.
+
+External policy references must be rechecked at the time of implementation because store rules, fees and legal requirements change:
+- Google Play Console Help — testing requirements for new personal developer accounts: https://support.google.com/googleplay/android-developer/answer/14151465
+- Google Play Console Help — internal, closed and open testing: https://support.google.com/googleplay/android-developer/answer/9845334
+- Google Play payments policy: https://support.google.com/googleplay/android-developer/answer/9858738
+- Apple App Store Review Guidelines: https://developer.apple.com/app-store/review/guidelines/
+- Tally Google Sheets integration: https://tally.so/help/google-sheets-integration
+- Tally API: https://tally.so/help/api
+- GitHub Pages documentation: https://docs.github.com/en/pages
+
+**End of controlling plan proposal.**
