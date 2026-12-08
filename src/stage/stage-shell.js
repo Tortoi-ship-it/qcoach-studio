@@ -121,9 +121,9 @@
       const snap = getState();
       try {
         const an = QCoach && QCoach.analytics;
+        const desc = snap.descriptor || snap.activeDescriptor || {};
         if (an && an.stopwatch) {
           if (eventType === 'played' || eventType === 'resumed') {
-            const desc = snap.activeDescriptor || {};
             an.stopwatch.start({
               instrumentId: desc.instrumentId || null,
               entityId: desc.sourceRef || desc.id || null,
@@ -133,6 +133,33 @@
             an.stopwatch.complete();
           } else if (eventType === 'interrupted' || eventType === 'returned_to_learn' || eventType === 'error') {
             an.stopwatch.onRouteOrContextChange(eventType);
+          }
+        }
+        if (an && typeof an.recordEvent === 'function' && snap.sessionToken) {
+          if (eventType === 'played') {
+            an.recordEvent({
+              clientEventId: 'm64_start_' + String(snap.sessionToken).slice(0, 96),
+              eventName: 'practice.session_started',
+              appSurface: 'stage',
+              instrumentId: desc.instrumentId || null,
+              entityId: desc.sourceRef || desc.id || null,
+              metadata: {
+                activity_type: String(desc.activityType || 'drill'),
+                family: String(desc.family || 'unknown')
+              }
+            });
+          } else if ((eventType === 'interrupted' || eventType === 'returned_to_learn') && !snap.completionCommitted) {
+            an.recordEvent({
+              clientEventId: 'm64_exit_' + String(snap.sessionToken).slice(0, 96),
+              eventName: 'practice.attempt_exited_early',
+              appSurface: 'stage',
+              instrumentId: desc.instrumentId || null,
+              entityId: desc.sourceRef || desc.id || null,
+              metadata: {
+                exit_reason: String(eventType),
+                activity_type: String(desc.activityType || 'drill')
+              }
+            });
           }
         }
       } catch (_) {}

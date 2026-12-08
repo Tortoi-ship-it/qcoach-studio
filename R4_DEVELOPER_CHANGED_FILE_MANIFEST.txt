@@ -1,0 +1,35 @@
+# QCoach M6.4-R4 Trusted Disclosure Boundary Closure — Changed File Manifest
+# Baseline main HEAD: 045fe8533b9174953ac1f846bf8b883870218d90
+# Resulting verified git tree hash: ed696c3757ce53b1cb873f95183c244ac33a7f3b
+# Total changed/added repo files (under source/): 30
+
+M index.html
+A src/coach/coach-welcome.js
+M src/coach/evidence-adapter.js
+M src/coach/longitudinal-engine.js
+A src/core/account-deletion.js
+M src/core/achievement-engine.js
+M src/core/analytics-client.js
+M src/core/assessment-contracts.js
+M src/core/assessment-engine.js
+M src/core/assessment-placement.js
+M src/core/challenges.js
+M src/core/dashboard.js
+A src/core/experimentation-cohort-insights.js
+A src/core/policy-consent.js
+M src/core/practice-session.js
+M src/core/progress-migration.js
+M src/core/secondary-screens.js
+M src/stage/stage-shell.js
+A supabase/migrations/20261207120000_m6_4_experimentation_cohort_insights.sql
+A supabase/migrations/20261207120000_m6_4_operational_rollback.sql
+A supabase/tests/m6_4_experimentation_security.pgtap.sql
+A supabase/tests/run_m6_4_concurrency_test.py
+M sw.js
+M tests/m2_ux_migration_and_entitlements.test.js
+M tests/m3_music_assessment_and_competency.test.js
+M tests/m5_6_virtual_coach_foundation.test.js
+A tests/m6_4_experimentation_cohort_insights.test.js
+A tests/qcoach_core_001_closure_and_welcome.test.js
+A tests/qcoach_core_001_final_remediation.test.js
+A tests/qcoach_core_001_phase1_and_deletion.test.js

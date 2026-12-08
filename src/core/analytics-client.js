@@ -48,7 +48,8 @@
     'onboarding.completed',
     'onboarding.first_practice_activated',
     'practice.attempt_exited_early',
-    'audio.mic_friction_observed'
+    'audio.mic_friction_observed',
+    'experiment.exposed'
   ]);
 
   const FORBIDDEN_METADATA_KEYS = Object.freeze([
@@ -161,6 +162,7 @@
       analyticsConsent: false,
       experimentConsent: false,
       ageBandFlag: 'unknown',
+      eligibilityEpoch: 1,
       consentVersion: CONSENT_VERSION,
       updatedAt: null
     };
@@ -200,6 +202,14 @@
       if (consentState.userId !== String(userId)) return false;
       if (consentState.analyticsConsent !== true) return false;
       if (consentState.ageBandFlag === 'minor_restricted') return false;
+      return true;
+    }
+
+    function isExperimentPermittedFor(userId) {
+      if (!isCollectionPermittedFor(userId)) return false;
+      if (consentState.experimentConsent !== true) return false;
+      // AGE-01: 'unknown' and 'minor_restricted' both fail closed pending Counsel decision
+      if (consentState.ageBandFlag !== 'adult') return false;
       return true;
     }
 
@@ -273,6 +283,7 @@
         analyticsConsent: false,
         experimentConsent: false,
         ageBandFlag: 'unknown',
+        eligibilityEpoch: 1,
         consentVersion: CONSENT_VERSION,
         updatedAt: null
       };
@@ -300,8 +311,9 @@
             loaded: true,
             exists: Boolean(data.exists),
             analyticsConsent: data.analytics_consent === true && data.age_band_flag !== 'minor_restricted',
-            experimentConsent: data.experiment_consent === true && data.age_band_flag !== 'minor_restricted',
+            experimentConsent: data.analytics_consent === true && data.experiment_consent === true && data.age_band_flag === 'adult',
             ageBandFlag: typeof data.age_band_flag === 'string' ? data.age_band_flag : 'unknown',
+            eligibilityEpoch: Number(data.eligibility_epoch) || 1,
             consentVersion: typeof data.consent_version === 'string' ? data.consent_version : CONSENT_VERSION,
             updatedAt: data.updated_at || null
           };
@@ -399,6 +411,69 @@
       }
     }
 
+    async function setExperimentConsent(experimentConsent, opts) {
+      const o = opts || {};
+      const user = o.user || (currentUserId ? { id: currentUserId } : null);
+      const uid = (user && user.id) ? String(user.id) : null;
+      const sb = o.supabaseClient || d.supabaseClient || null;
+      const desired = experimentConsent === true;
+
+      if (!uid) {
+        return { ok: false, code: 'GUEST_LOCAL_ONLY', snapshot: getConsentSnapshot() };
+      }
+      currentUserId = uid;
+
+      // DEC-02: Cannot enable experiment opt-in unless analytics consent is active
+      if (desired && (!consentState.loaded || consentState.analyticsConsent !== true)) {
+        return { ok: false, code: 'ANALYTICS_CONSENT_REQUIRED', snapshot: getConsentSnapshot() };
+      }
+      // AGE-01: 'unknown' and 'minor_restricted' fail closed
+      if (desired && consentState.ageBandFlag !== 'adult') {
+        return { ok: false, code: 'AGE_BAND_INELIGIBLE', snapshot: getConsentSnapshot() };
+      }
+      if (!desired) {
+        consentState.experimentConsent = false;
+        // F-04: Purge any queued experiment.exposed events from local outbox immediately on opt-out
+        const existingQueue = readOutbox(uid, o.storage);
+        const filteredQueue = existingQueue.filter((ev) => ev && ev.event_name !== 'experiment.exposed');
+        if (filteredQueue.length !== existingQueue.length) {
+          writeOutbox(uid, filteredQueue, o.storage);
+        }
+      }
+
+      if (!sb || typeof sb.rpc !== 'function') {
+        return { ok: false, code: 'NO_SUPABASE_CLIENT', snapshot: getConsentSnapshot() };
+      }
+
+      try {
+        const res = await sb.rpc('set_analytics_consent', {
+          p_analytics_consent: consentState.analyticsConsent === true,
+          p_experiment_consent: desired,
+          p_consent_version: CONSENT_VERSION
+        });
+        if (res && res.error) {
+          return { ok: false, code: 'RPC_ERROR', error: res.error.message || 'RPC error', snapshot: getConsentSnapshot() };
+        }
+        const payload = (res && res.data) || {};
+        consentState = {
+          userId: uid,
+          loaded: true,
+          exists: true,
+          analyticsConsent: payload.analytics_consent === true,
+          experimentConsent: payload.analytics_consent === true && payload.experiment_consent === true && (payload.age_band_flag || consentState.ageBandFlag) === 'adult',
+          ageBandFlag: payload.age_band_flag || consentState.ageBandFlag,
+          eligibilityEpoch: Number(payload.eligibility_epoch) || consentState.eligibilityEpoch || 1,
+          consentVersion: payload.consent_version || CONSENT_VERSION,
+          updatedAt: payload.updated_at || new Date(nowFn()).toISOString()
+        };
+        return { ok: true, snapshot: getConsentSnapshot() };
+      } catch (err) {
+        const diag = getDiagnostics();
+        if (diag) diag.warn('analytics', 'setExperimentConsent failed', err);
+        return { ok: false, code: 'NETWORK_ERROR', error: String(err && err.message || err), snapshot: getConsentSnapshot() };
+      }
+    }
+
     function recordEvent(input, opts) {
       try {
         const o = opts || {};
@@ -420,6 +495,16 @@
         const eventName = String(ev.eventName || ev.event_name || '').trim();
         if (!ALLOWED_EVENT_NAMES.includes(eventName)) {
           return { queued: false, reason: 'DISALLOWED_EVENT_NAME' };
+        }
+        if (eventName === 'experiment.exposed') {
+          if (!isExperimentPermittedFor(uid)) {
+            return { queued: false, scope: 'account', reason: 'EXPERIMENT_CONSENT_OR_AGE_NOT_PERMITTED' };
+          }
+          const md = ev.metadata && typeof ev.metadata === 'object' ? ev.metadata : {};
+          if (!md.experiment_key || !md.variant_key || !['onboarding_flow', 'learn_surface', 'stage_hud', 'coach_prompts'].includes(md.layer) ||
+              md.rendered_visible !== true || md.exposure_rule !== 'variant_rendered_visible') {
+            return { queued: false, scope: 'account', reason: 'INVALID_EXPERIMENT_EXPOSURE_METADATA' };
+          }
         }
 
         const surface = String(ev.appSurface || ev.app_surface || 'stage').trim();
@@ -694,9 +779,11 @@
       isCollectionPermittedFor,
       readOutbox,
       clearOutbox,
+      isExperimentPermittedFor,
       onAuthScopeChanged,
       refreshConsentFromServer,
       setConsent,
+      setExperimentConsent,
       recordEvent,
       flushOutbox,
       createStagePracticeStopwatch,
@@ -726,11 +813,13 @@
     isEnabled: defaultClient.isEnabled,
     getConsentSnapshot: defaultClient.getConsentSnapshot,
     isCollectionPermittedFor: defaultClient.isCollectionPermittedFor,
+    isExperimentPermittedFor: defaultClient.isExperimentPermittedFor,
     readOutbox: defaultClient.readOutbox,
     clearOutbox: defaultClient.clearOutbox,
     onAuthScopeChanged: defaultClient.onAuthScopeChanged,
     refreshConsentFromServer: defaultClient.refreshConsentFromServer,
     setConsent: defaultClient.setConsent,
+    setExperimentConsent: defaultClient.setExperimentConsent,
     recordEvent: defaultClient.recordEvent,
     flushOutbox: defaultClient.flushOutbox,
     createStagePracticeStopwatch: defaultClient.createStagePracticeStopwatch,

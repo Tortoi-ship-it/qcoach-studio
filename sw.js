@@ -474,6 +474,7 @@ const CORE_ASSETS = [
   './src/core/contracts.js',
   './src/core/storage.js',
   './src/core/analytics-client.js',
+  './src/core/experimentation-cohort-insights.js',
   './src/core/state.js',
   './src/core/navigation.js',
   './src/core/coach-speech.js',

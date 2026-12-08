@@ -585,6 +585,22 @@
       // Only persist completed runs as session results; incomplete attempts cannot overwrite or masquerade as completed scores
       if (!isIncomplete) {
         completedResults.set(`${activeAttempt.instrumentId}:${activeAttempt.challengeId}`, result);
+        try {
+          if (QCoach && QCoach.analytics && typeof QCoach.analytics.recordEvent === 'function') {
+            QCoach.analytics.recordEvent({
+              clientEventId: `m64_chal_${String(activeAttempt.attemptId).slice(0, 96)}`,
+              eventName: 'practice.challenge_completed',
+              appSurface: 'learn',
+              instrumentId: activeAttempt.instrumentId || null,
+              entityId: activeAttempt.challengeId || null,
+              activePlayMs: Math.max(0, Math.round(clampedElapsedMs || 0)),
+              metadata: {
+                measurement_type: String(activeAttempt.measurementType || 'observed'),
+                completed: true
+              }
+            });
+          }
+        } catch (_) {}
       }
       activeAttempt = null;
       return { ok: true, state: finalState, result };
