@@ -1,64 +1,70 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Roadmap revision:** 2.1 — 8 December 2026  
-**Controlling plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md)  
-**Verified repository:** `Tortoi-ship-it/qcoach-studio`, branch `main`  
-**Verification point:** `b1b047902806b4cd70213153f4f87dc4daaffd4d`  
-**Current accepted implementation level:** M6.4 R4 — technically accepted with qualifications  
-**Publication status:** Documentation status only; no additional production operation or deployment is authorised by this document.
+**Revision:** 3.0  
+**Date:** 8 December 2026  
+**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.0  
+**Repository:** `Tortoi-ship-it/qcoach-studio`  
+**Verified GitHub `main` HEAD at handover preparation:** `e65565f44efd0e314d873eeb1ca83bfc3993eea5`  
+**Current implementation position:** M6.4 R4, technically accepted with qualifications  
+**Next active workstream:** M6.5 — Abandonment & Journey Diagnostics
+
+> **Authority:** This roadmap is a concise milestone index. `DEVELOPMENT_PLAN.md` Revision 3.0 is the controlling detailed plan after Product Owner publication/designation. If this roadmap and the detailed plan differ, follow Revision 3.0 and raise the discrepancy for correction. Do not infer completion from planned milestone descriptions.
 
 ## Current position
 
-- M6.1 Analytics Foundation: technically accepted. Daily retention-purge scheduler registration and live operational verification remain outstanding in intended Supabase; this is a separately authorised operational closeout.
-- M6.2 Practice & Retention Insights: technically accepted.
-- M6.3 Onboarding & Funnel Insights: technically accepted with qualification. `onboarding.first_practice_activated` means first qualifying activation observed after account-wide cloud-history verification; unsynchronised offline activity on another device cannot be ruled out. Subscription funnel reporting remains unsupported until approved subscription-intent and paid-activation events exist.
-- M6.3.1.1 cross-instrument correction: technically accepted.
-- M6.4 Experimentation & Cohort Insights R4: technically accepted. R4 closes the trusted disclosure-boundary findings through server-derived canonical governance scope, persistent disclosure ledger, restricted SQL reporting gateway, and non-authoritative local preview. See `docs/m6.4/`.
-- M6.4 qualifications: Owner UAT is deferred; Counsel, Privacy, Security/IAM and Operations approvals remain outstanding; no live Supabase migration/RPC grant, cron registration, production reporting consumer, Admin UI, billing experiment, paid service or production activation is authorised. Service-role credentials must remain server-side.
-- Developer-reported R4 verification: Node 266/266, PostgreSQL/pgTAP and concurrency evidence, Chromium 5/5. These are reported evidence; the previous architect did not independently rerun every suite.
-- GitHub `main` documentation and R4 source upload were verified at the commit above. Re-check `main` before applying another overlay.
-- Owner UAT remains deferred. Technical acceptance is not UAT approval, operational activation, publication approval, or production deployment.
-
-## Immediate next workstream
-
-**M6.5 — Abandonment & Journey Diagnostics.** Begin with a source-grounded data-readiness audit and approved journey definitions. Distinguish started, paused, resumed, completed and potentially abandoned. Ordinary inactivity is not proof of abandonment. Do not implement new events, fields, taxonomy, schema, collection, consent changes or paid services without explicit Product Owner approval and relevant review.
-
-## Formal delivery priority
-
-1. M6.5 Abandonment & Journey Diagnostics — next analytics workstream.
-2. M6.6 Analytics Consolidation & M6 Readiness.
-3. M3 Assessment and Song-Bank Audit — preserve the audit deliverables and dependency gates in DEVELOPMENT_PLAN.md; reconcile actual current completion status before scheduling implementation.
-4. M6.7 Legal, Terms, Disclaimers & Content Governance.
-5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
-6. M6.9 Song Discovery, Rights Verification & Admin Assist.
-7. M7 Android & iOS Readiness.
-
-This sequence carries forward the previously approved Product Owner priority structure while reflecting that M6.4 is now technically accepted and M6.5 is the next analytics workstream. The incoming architect must verify any intervening M3 audit or M6.7–M6.9 progress from GitHub and project records rather than infer completion from this summary.
-
-## Workstream summary
-
-| ID | Workstream | Primary outcome |
+| Workstream | Current status | Qualification / next action |
 |---|---|---|
-| M6.5 | Abandonment & Journey Diagnostics | Evidence-based journey diagnostics distinguishing inactivity from abandonment |
-| M6.6 | Analytics Consolidation | Reconciled M6 metrics, governance, limitations and closure recommendation |
-| M3 audit | Assessment & Song-Bank Audit | Verify assessment/test structure, grading, competency mapping, randomisation and six-instrument catalogue demand |
-| M6.7 | Legal & Content Governance | Counsel-reviewed terms, privacy notices, disclaimers, content governance and takedown process |
-| M6.8 | Copyright & Rights Clearance | Item/asset-level audit of existing catalogue and fail-closed rights gate |
-| M6.9 | Song Discovery & Admin Assist | Admin-only discovery, source cross-reference, rights evidence, human approval and assessment-bank coverage |
-| M7 | Android & iOS Readiness | Native packaging readiness while preserving web/PWA-first architecture |
+| M0–M5.9 | Accepted historical implementation baseline | Preserve milestone-specific acceptance records and Owner UAT qualifications. |
+| M6.1 Analytics Foundation | Technically accepted | Daily retention scheduler registration and live operational verification remain outstanding. |
+| M6.2 Practice & Retention Insights | Technically accepted | Owner UAT status remains as separately recorded; do not infer completion. |
+| M6.3 Onboarding & Funnel Insights | Technically accepted with qualification | First-practice metric is first qualifying cloud-observed activation; unsynchronised offline activity on another device cannot be ruled out. Subscription funnel is unsupported. |
+| M6.3.1.1 Cross-instrument correction | Technically accepted | Same offline-history limitation remains. |
+| M6.4 R4 Experimentation & Cohort Insights | Technically accepted with qualifications | Owner UAT and external Counsel/Privacy/Security/IAM/Ops gates remain open. No live Supabase execution or production activation is authorised. |
+| M6.5 | **Next** | Start with M6.5-A Data Readiness & Journey Architecture before implementation. |
+| M6.6 | Planned | Analytics Consolidation & M6 Readiness. |
+| M3 audit | Planned / status to be reconciled | Assessment and Song-Bank Audit; verify existing work before scheduling. |
+| M6.7 | Planned | Legal, Terms, Disclaimers & Content Governance. |
+| M6.8 | Planned | Existing Song Catalogue Copyright & Rights Clearance. |
+| M6.9 | Planned | Song Discovery, Rights Verification & Admin Assist. |
+| T0 | Planned enabling workstream | Reusable PWA/Android testing infrastructure and beta operations before broad external beta. |
+| M7.0 | Planned | Commercialisation, commerce implementation and controlled launch. |
+| M7.1 | Planned | Growth, retention and commercial optimisation after paid-cohort evidence. |
+| M8.0 | Planned final stage | Android native packaging, Google Play testing and release. |
+| M8.1 | Planned final stage | iOS native packaging, TestFlight, App Store review and release. |
 
-## M6.4 operational and review gates
+## Forward delivery sequence
 
-No live Supabase migration/RPC grant, `pg_cron` registration, production reporting consumer, Admin UI, billing experiment, production activation or paid service is authorised. The service-role-only reporting gateway must be called only from a trusted server-side component. Owner UAT and Counsel/Privacy/Security/IAM/Operations approvals remain outstanding.
+1. M6.5 — Abandonment & Journey Diagnostics.
+2. M6.6 — Analytics Consolidation & M6 Readiness.
+3. M3 — Assessment and Song-Bank Audit (reconcile actual status and dependencies first).
+4. M6.7 — Legal, Terms, Disclaimers & Content Governance.
+5. M6.8 — Existing Song Catalogue Copyright & Rights Clearance.
+6. M6.9 — Song Discovery, Rights Verification & Admin Assist.
+7. T0 — Reusable PWA/Android Testing Infrastructure and Beta Operations. Design may run in parallel where it does not disrupt approved milestone scope; complete before broad beta.
+8. M7.0 — Commercial Strategy, Commerce and Controlled Launch.
+9. M7.1 — Growth, Retention and Commercial Optimisation.
+10. M8.0 — Android Native Packaging, Play Console Testing and Release.
+11. M8.1 — iOS Native Packaging, App Store Testing and Release.
 
-## Important song and assessment requirements
+Native store distribution is the final programme stage. Android precedes iOS. Internal technical spikes may be separately authorised earlier; this does not authorise public store release.
 
-- Audit all songs and separable assets independently: compositions, lyrics/translations, chord charts, tabs, notation, arrangements, MIDI, recordings, backing tracks, images, artwork and linked media.
-- Public availability is not permission. Default acceptance is verified public domain, CC0, or documented QCoach-owned original material. Any broader licence policy requires explicit approval and legal review.
-- Ambiguous or incomplete rights evidence means quarantine. Automated checks screen and cross-reference but do not conclusively certify legal status.
-- Intended assessment design is at least five eligible musical items per applicable instrument × milestone/test pool, with randomised selection. The M3 audit must confirm test taxonomy and whether songs or exercises are appropriate. This is not a verified implementation fact until audited.
-- Six instruments remain equal priority: Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium.
+## Immediate M6.5 entry criteria
 
-## Governance
+- Verify current `main` and exact working-tree baseline.
+- Read the M6.5 Architect Transition Handoff ZIP supplied by the Product Owner.
+- Produce M6.5-A Data Readiness & Journey Architecture before coding.
+- Inventory event producers/consumers, event definitions, available journey evidence, identity/profile boundaries, consent and retention constraints, data quality, and reporting consumers.
+- Define lifecycle states and distinguish started, paused, resumed, completed and potentially abandoned. Inactivity alone is not proof of abandonment.
+- Propose thresholds, observation windows, confidence/evidence requirements and exclusions; obtain Product Owner approval before adding event taxonomy, schema, collection, consent changes or paid services.
 
-No new paid provider/API or recurring cost without explicit approval. No live Supabase changes, production data operations, cron registration, billing activation, account-deletion executor activation, or production deployment without explicit authorisation. UAT remains deferred and does not block technical review or unrelated development. See `DEVELOPMENT_PLAN.md`.
+## Programme-wide guardrails
+
+- Six equally first-class instruments: Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium.
+- General music-learning positioning with strong worship-music specialisation; not worship-only.
+- Guest-first, web/PWA-first, musician-centric UX; Learn is the primary workspace.
+- Preserve accepted mastery/assessment semantics and account/profile isolation.
+- Technical acceptance, Owner UAT, external approvals, GitHub publication, backend activation and production deployment are distinct states.
+- No live Supabase operations, new paid providers, recurring costs, billing activation or production release without the relevant explicit Product Owner authorisation and required external approvals.
+- Rights uncertainty means quarantine; public availability is not permission.
+
+See [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md) for scope, dependencies, deliverables, test requirements, acceptance criteria and commercial gap register.
