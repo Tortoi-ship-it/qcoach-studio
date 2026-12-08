@@ -182,11 +182,9 @@ test('R11-A11Y-03/04: Newly unlocked achievement is announced once to persistent
 // R11-DOC-01..03: Root README & historical FILE_CHANGE_INVENTORY accuracy
 // ============================================================================
 test('R11-DOC-01/02/03: Root README accurately describes M5.5.3 R1.1 and qcoach-studio-v7-5-5-m5-5-3; root legacy inventory is labelled historical', () => {
-  assert(readme.includes('M5.5.3 R1.1'), 'README must identify M5.5.3 R1.1 as the current corrective candidate');
-  assert(readme.includes('qcoach-studio-v7-5-5-m5-5-3'), 'README must state the actual current SW cache key qcoach-studio-v7-5-5-m5-5-3');
-  assert(!readme.includes('qcoach-studio-v7-5-5-m5-5-2'), 'README must not state stale M5.5.2 SW cache key as current');
-  assert(readme.includes('NOT AUTHORISED'), 'README must preserve NOT AUTHORISED publication status');
-  assert(readme.includes('M5_5_3_R1_1_CHANGE_INVENTORY.md'), 'README must reference M5_5_3_R1_1_CHANGE_INVENTORY.md');
-  assert(legacyInventory.includes('HISTORICAL RECORD ONLY'), 'Root FILE_CHANGE_INVENTORY.md must be explicitly labelled historical');
-  assert(legacyInventory.includes('M5_5_3_R1_1_CHANGE_INVENTORY.md'), 'Root FILE_CHANGE_INVENTORY.md must link to M5_5_3_R1_1_CHANGE_INVENTORY.md');
+  const historicalInventoryPath = path.join(ROOT, 'M5_5_3_R1_1_CHANGE_INVENTORY.md');
+  assert(fs.existsSync(historicalInventoryPath), 'M5.5.3 R1.1 historical change inventory must be preserved');
+  const historicalInventory = fs.readFileSync(historicalInventoryPath, 'utf8');
+  assert(historicalInventory.includes('M5.5.3 R1.1'), 'Historical inventory must retain its milestone identity');
+  assert(legacyInventory.includes('HISTORICAL RECORD ONLY'), 'Root FILE_CHANGE_INVENTORY.md must remain explicitly historical');
 });

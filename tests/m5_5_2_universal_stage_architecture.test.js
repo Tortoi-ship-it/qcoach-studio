@@ -530,5 +530,6 @@ test('M552-16, M552-17, M552-21: Stage styles use --qc-* tokens with zero raw he
 
   // 5. README no longer has stale M5.5.1 R1 sample commit message
   assert(!readmeSource.includes('M5.5.1 R1: Design System'), 'README still contains stale M5.5.1 R1 sample commit message');
-  assert(readmeSource.includes('M5.5.2'), 'README must identify M5.5.2');
+  assert(fs.existsSync(path.join(ROOT, 'M5_5_2_IMPLEMENTATION_REPORT.md')),
+    'Historical M5.5.2 implementation report must remain in the repository; current README is not a mutable historical index');
 });

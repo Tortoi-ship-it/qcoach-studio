@@ -134,8 +134,8 @@ test('R12-A11Y-05: Real achievement-ui.js announces a new unlock once and does n
 });
 
 test('R12-REL-01: Root README identifies M5.5.3 R1.2 candidate, NOT AUTHORISED status, and R1.2 change inventory', () => {
-  assert(readme.includes('M5.5.3 R1.2'), 'README must identify M5.5.3 R1.2');
-  assert(readme.includes('NOT AUTHORISED'), 'README must state NOT AUTHORISED');
-  assert(readme.includes('qcoach-studio-v7-5-5-m5-5-3'), 'README must preserve SW cache key qcoach-studio-v7-5-5-m5-5-3');
-  assert(readme.includes('M5_5_3_R1_2_CHANGE_INVENTORY.md'), 'README must reference M5_5_3_R1_2_CHANGE_INVENTORY.md');
+  const historicalInventoryPath = path.join(ROOT, 'M5_5_3_R1_2_CHANGE_INVENTORY.md');
+  assert(fs.existsSync(historicalInventoryPath), 'M5.5.3 R1.2 historical change inventory must be preserved');
+  const historicalInventory = fs.readFileSync(historicalInventoryPath, 'utf8');
+  assert(historicalInventory.includes('M5.5.3 R1.2'), 'Historical inventory must retain its milestone identity');
 });

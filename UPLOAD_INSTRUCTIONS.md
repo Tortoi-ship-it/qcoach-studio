@@ -1,17 +1,11 @@
-# Upload instructions — QCoach documentation refresh (8 Dec 2026)
+# M6.6 GitHub upload instructions
 
-This package contains four complete replacement files. Upload them to the same paths in `Tortoi-ship-it/qcoach-studio` on `main`, overwriting the existing files.
+1. Confirm GitHub `main` still points to `a9fdd2960f69346187395291f961fddf75348783`. If it has advanced, stop and reconcile rather than overwrite.
+2. Upload every file listed in `UPLOAD_FILE_INVENTORY.txt` to the exact same path in the repository, overwriting existing files where present and adding the `M6_6_EVIDENCE/` files.
+3. Do not delete unrelated repository files.
+4. Commit with message: `Publish M6.6 analytics consolidation and readiness evidence`.
+5. After commit, record the actual commit SHA and verify that README, PROJECT_MANIFEST, ROADMAP, SESSION_HANDOFF and OPEN_GATES_AND_DECISIONS are visible on `main`.
+6. Run `node --test tests/*.test.js` in Codespaces against the committed tree. Expected result from the pack assembly run: 266 tests, 266 pass. If the result differs, do not report successful regression.
+7. PostgreSQL/pgTAP and Chromium suites, specialist approvals, Owner UAT and production gates remain separate.
 
-1. `README.md` → repository root `README.md`
-2. `ROADMAP.md` → repository root `ROADMAP.md`
-3. `DEVELOPMENT_PLAN.md` → repository root `DEVELOPMENT_PLAN.md`
-4. `docs/m6.4/IMPLEMENTATION_REPORT.md` → same path under `docs/m6.4/`
-
-Important:
-- These are full-file replacements, not append fragments.
-- Preserve all other repository files and folders; this package contains no deletions.
-- Upload all four in one GitHub commit if possible.
-- Suggested commit message: `Refresh QCoach roadmap and M6.4 acceptance documentation`.
-- After upload, send the resulting commit URL or SHA for verification.
-- The files update documentation only. They do not authorise Supabase operations, cron registration, production reporting, billing, or deployment.
-- The GitHub head recorded in these files is the verified head at preparation time. If `main` has advanced before upload, reconcile rather than overwrite newer unrelated work.
+The pack does not contain the full repository. It contains only intended changed/additional files plus the two regenerated complete-tree checksum manifests and upload instructions. Preserve all other files.

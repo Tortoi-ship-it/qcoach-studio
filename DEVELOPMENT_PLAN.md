@@ -1247,3 +1247,16 @@ External policy references must be rechecked at the time of implementation becau
 - GitHub Pages documentation: https://docs.github.com/en/pages
 
 **End of controlling plan proposal.**
+
+
+---
+
+## M6.6 publication status addendum — 8 December 2026
+
+M6.6 Analytics Consolidation & M6 Readiness is the latest milestone publication represented by the repository update prepared against baseline `a9fdd2960f69346187395291f961fddf75348783`. Its evidence bundle is stored in `M6_6_EVIDENCE/`.
+
+This addendum updates the status of the plan; it does not rewrite historical milestone evidence or close outstanding gates. **M6 programme status remains NOT_READY.** Retention TTLs remain open for Counsel/Privacy and Security/Ops approval. AC-08 Option 3 is approved as a design direction only; no schema migration or production implementation is authorised. See `OPEN_GATES_AND_DECISIONS.md` and `PROJECT_MANIFEST.md` for the full decision and gate record.
+
+The post-M6.6 sequence is: reconcile M3 Assessment & Song-Bank Audit; M6.7 Legal, Terms, Disclaimers & Content Governance; M6.8 Existing Song Catalogue Copyright & Rights Clearance; M6.9 Song Discovery, Rights Verification & Admin Assist; T0 reusable PWA/Android testing infrastructure and beta operations; M7.0 commercial strategy/commerce/controlled launch; M7.1 growth/retention/commercial optimisation; M8.0 Android native packaging/release; M8.1 iOS native packaging/release.
+
+The actual GitHub publication commit SHA must be recorded after the upload/commit. This document does not claim that a future commit has already occurred.

@@ -1,97 +1,59 @@
 # QCoach Studio — Architect Session Handoff
 
-**Handoff revision:** 3.0  
+**Handoff revision:** 4.0  
 **Date:** 8 December 2026  
-**Immediate workstream:** M6.5 — Abandonment & Journey Diagnostics  
-**Controlling development plan:** `DEVELOPMENT_PLAN.md` Revision 3.0  
+**Latest milestone published:** M6.6 — Analytics Consolidation & M6 Readiness  
+**Programme readiness:** **NOT_READY**  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Verified HEAD at handoff preparation:** `e65565f44efd0e314d873eeb1ca83bfc3993eea5`
+**Baseline used to prepare this publication pack:** `a9fdd2960f69346187395291f961fddf75348783`  
+**Actual publication commit:** Record after upload/commit; do not assume a SHA.
 
-## 1. Purpose of this handoff
+## 1. Incoming architect: source of truth
 
-This handoff transfers QCoach architecture and delivery continuity to the incoming M6.5 architect. The Product Owner has already supplied the `QCoach_M6_5_Architect_Transition_Handoff_2026-12-08.zip`. This document supplements that ZIP with the current GitHub reference and the Revision 3.0 development-plan publication state.
+Start by fetching `main` and recording its actual HEAD. If it differs from the baseline above, stop and reconcile intervening changes before applying this pack or starting new work.
 
-The incoming architect must work from the exact current GitHub source tree, not from an older ZIP snapshot or assumptions inferred from prior conversations.
+Read in this order:
+1. `DEVELOPMENT_PLAN.md` Revision 3.0.
+2. `README.md`.
+3. `ROADMAP.md`.
+4. `PROJECT_MANIFEST.md`.
+5. `OPEN_GATES_AND_DECISIONS.md`.
+6. This handoff.
+7. `GITHUB_PUBLICATION_GOVERNANCE.md`.
+8. `M6_6_EVIDENCE/` reports and the accepted M6.5/M6.4 milestone records.
 
-## 2. Required reading order
+## 2. Current position
 
-1. `DEVELOPMENT_PLAN.md` Revision 3.0 — read completely; controls future development scope and sequence once designated by the Product Owner.
-2. `ROADMAP.md` Revision 3.0 — concise milestone sequence/status.
-3. `PROJECT_MANIFEST.md` Revision 3.0 — current repository and implementation baseline.
-4. This `SESSION_HANDOFF.md` — immediate continuity and next actions.
-5. `GITHUB_PUBLICATION_GOVERNANCE.md` — main-branch publication authority and safeguards.
-6. M6.5 Architect Transition Handoff ZIP — seven governing documents, source map and M6.5-specific context.
-7. M6.4 R4 implementation, acceptance, privacy/retention and rollback reports listed in the manifest.
+M6.6 Analytics Consolidation & M6 Readiness is the latest milestone represented by this publication. Its evidence bundle contains the 40-metric catalogue, lineage/dashboard reconciliation, outcome-to-evidence matrix, privacy/security/cost/operations review, gate register, AC-08 decision paper and test/evidence matrix.
 
-## 3. Verified GitHub baseline
+M6 programme status remains **NOT_READY**. Technical milestone publication is not production readiness or release approval.
 
-- Repository: `https://github.com/Tortoi-ship-it/qcoach-studio`
-- Branch: `main`
-- Latest commit found: `e65565f44efd0e314d873eeb1ca83bfc3993eea5`
-- Commit message: `Add files via upload`
-- Commit time: 8 December 2026 03:17:02 UTC
-- Published `DEVELOPMENT_PLAN.md` Revision 3.0 blob SHA: `42f29d262bca2420a8b99f46f8bf2acca49c59a9`
+## 3. Product Owner decisions to preserve
 
-Before development, fetch `main` again and record the new HEAD. If it has advanced, reconcile the changes and update this handoff/manifest; do not overwrite intervening work.
+- DEC-M65-AC08 Option 3 approved in principle: dedicated server-owned onboarding status plus constrained `SECURITY DEFINER` RPC writer, subject to detailed security/privacy design.
+- Legacy accounts: no automatic backfill; fail closed until re-completion.
+- Re-onboarding: preserve completion history and reset current completion.
+- Required steps: explicit instrument confirmation, 18+ declaration and applicable policy acceptance.
+- Server determines active onboarding/policy versions. Self-declaration is not age verification; RPC invocation alone is not proof of UI walkthrough or legal consent.
+- DEC-M66-01: M6 NOT_READY.
+- DEC-M66-02: narrow account-deletion wording/inventory correction approved subject to Privacy review.
+- DEC-M66-03: repair three stale historical README-dependent tests and regenerate both checksum manifests; preserve test intent.
+- DEC-M66-04: retention TTLs remain open for Counsel/Privacy and Security/Ops; no defaults approved.
 
-## 4. Immediate M6.5 instruction
+No schema migration or production onboarding implementation is authorised by AC-08 design approval.
 
-**First deliverable: M6.5-A — Data Readiness & Journey Architecture. Do not begin implementation before this deliverable is reviewed and approved.**
+## 4. Immediate next work
 
-The architect must:
+1. Verify the user-uploaded M6.6 publication pack is committed to `main`; record actual SHA and check all inventory paths.
+2. Re-run full Node regression and relevant scripts against the committed tree. M6.6 return evidence reported 263/266 full Node tests before the three documentation-dependent test corrections and 38/38 M6 tests; do not present those as post-correction results.
+3. Independently arrange PostgreSQL/pgTAP and Chromium verification; they were not rerun in the M6.6 return review.
+4. Obtain Product Owner UAT dispositions and close specialist gates in `OPEN_GATES_AND_DECISIONS.md`.
+5. Reconcile M3 Assessment & Song-Bank Audit status/dependencies.
+6. Proceed to M6.7 Legal, Terms, Disclaimers & Content Governance, then M6.8 rights clearance, M6.9 song discovery/rights verification, T0 beta operations, M7 and M8 in roadmap order.
 
-- Inventory current event producers, consumers, schemas, data stores, identity/profile scope and existing analytics contracts.
-- Trace what journey evidence is actually available and identify missing, delayed, duplicated, unsynchronised or ambiguous evidence.
-- Define journey lifecycle states, including started, paused, resumed, completed and potentially abandoned.
-- Explicitly distinguish ordinary inactivity from abandonment. Inactivity alone is not proof that a learner abandoned a journey.
-- Propose evidence thresholds, observation windows, confidence classes, exclusions and edge-case handling.
-- Review consent, purpose limitation, data minimisation, retention, deletion/DSAR and account/profile boundaries.
-- Assess event volume, query costs, storage and reporting implications.
-- Map existing events to proposed diagnostics and identify any proposed new event/field/schema requirements separately.
-- Provide architecture/data-flow diagrams, metric definitions, data-quality risks, privacy/security review needs, implementation options and test/acceptance strategy.
-- Identify which decisions are technical recommendations versus Product Owner or Counsel/Privacy decisions.
+## 5. Non-negotiable operational boundaries
 
-No new event taxonomy, schema, migration, data collection, consent change, production query, paid service or external recurring cost is authorised merely by this handoff. Seek the relevant explicit approval first.
+No production Supabase migration/grant, `pg_cron` registration, reporting activation, account-deletion executor activation, payment/billing activation, paid service, personal-data collection/consent/retention change, app-store submission or public release without separate explicit Product Owner authorisation and required specialist approvals.
 
-## 5. M6.4 status inherited by M6.5
-
-M6.4 R4 is technically accepted with qualifications. Do not reopen closed R4 findings without new evidence, but preserve the following unresolved gates:
-
-- Owner UAT remains deferred.
-- Counsel/Privacy must decide retention TTL and DSAR treatment for account-linked `analytics_governance_audit_log.actor_user_id` records.
-- Privacy/Ops must define retention and authorised reset governance for `analytics_disclosure_ledger`.
-- Security/Ops must approve production IAM privilege separation and least-privilege reporting roles.
-- Trusted server-side reporting consumer/deployment review remains open.
-- Live Supabase migrations/RPC grants, `pg_cron` registration and production activation have not been performed/authorised.
-
-M6.5 may proceed with bounded design and implementation work that does not depend on these production operations, subject to its own approved scope and privacy review.
-
-## 6. Product and architecture decisions to preserve
-
-- Six instruments are equal first-class priorities: Ukulele, Guitar, Piano, Bass, Harmonica, Harmonium.
-- Position QCoach as a general music-learning platform with a strong worship-music specialisation, not worship-only.
-- Web/PWA first, guest-first, mobile-first; Android native before iOS in the final distribution stage.
-- Learn is the primary workspace; Songs, Stage and Tuner remain distinct. Tuner supports Ukulele, Guitar and Bass only.
-- Preserve deterministic mastery and assessment semantics. Generated coaching cannot override assessment truth.
-- Keep guest data local; signed-in data account-scoped and profile-isolated.
-- Technical acceptance, Owner UAT, external approvals, GitHub publication, backend activation and production release are distinct states.
-
-## 7. Delivery and governance workflow
-
-For each developer milestone, prepare a self-contained handoff containing: exact baseline ZIP/commit and checksums; context and approved decisions; scope and exclusions; architecture; detailed requirements; acceptance criteria; test commands and expected outcomes; security/privacy constraints; rollback strategy; deliverables and report format.
-
-The developer has no GitHub access. The Product Owner normally transports the returned ZIP and performs upload/commit. ChatGPT may commit directly only when the Product Owner explicitly instructs it to commit a specified version/package to `main`; follow `GITHUB_PUBLICATION_GOVERNANCE.md`. Never claim a commit, deployment or test succeeded without tool evidence.
-
-No live Supabase operation, production data change, paid service, recurring cost, billing activation or app-store submission without separate explicit Product Owner authorisation and required reviews.
-
-## 8. First response expected from incoming architect
-
-Before coding, return:
-
-1. Confirmation of exact current `main` HEAD and local source checksum/working-tree status.
-2. A reconciliation table for `DEVELOPMENT_PLAN.md`, `ROADMAP.md`, `PROJECT_MANIFEST.md`, `SESSION_HANDOFF.md`, README and milestone reports.
-3. A source-grounded M6.5-A work plan with unresolved questions and decisions needed from Product Owner.
-4. Confirmation that no implementation, migration, event collection or production operation has been started prematurely.
-
-Then complete M6.5-A for Product Owner review.
+The developer has no GitHub access. The Product Owner normally uploads/commits returned packs. ChatGPT may publish only after explicit instruction. Never claim a commit, deployment or test succeeded without direct evidence.
