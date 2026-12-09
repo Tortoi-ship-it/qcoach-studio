@@ -1,0 +1,242 @@
+TAP version 13
+# === QCoach Studio M3.1 Runtime Integration & Integrity Tests ===
+#   ✓ INT-01/INT-05: Truthful Learn strip shows "Choose a starting point" before placement; index.html routes Quick Placement through M3 runtime (not legacy modal)
+#   ✓ INT-02/INT-06: Beginner journey -> direct Novice -> saves placement and routes directly to Unit 1 drill
+#   ✓ INT-03/INT-06: Experienced band player -> 2 probes -> Band Player routes directly to Unit 5 drill without lower-level gate
+#   ✓ INT-04/INT-05: Unsure adaptive early stop, skip/mic-denied fallback, and recalibration preserving history
+#   ✓ INT-07/INT-09/INT-10/INT-12/INT-14: Live independent exercise enforces all 7 aids off, permits metronome, feeds live PCM, preserves shared Stage mic, restores Guided settings & outputs honest feedback
+#   ✓ INT-10/INT-11/INT-13: M3-exclusive mic stream IS stopped; mid-attempt aid & interruption downgrade; non-mic fallback is honest and non-punitive
+#   ✓ INT-08/INT-15: All 6 instruments route to distinct calibrated rubrics & adapters; uncalibrated task does NOT silently apply universal 75
+#   ✓ INT-16/INT-17: evidenceCount increments ONCE; duplicate attemptId is a true no-op; conflicting same attemptId is rejected & surfaced
+#   ✓ INT-18/INT-19/INT-20: Out-of-order offline demos sort chronologically for 2nd demo & >=7d retention; repeated merge deduplicates history
+#   ✓ INT-21/INT-22: Cloud hydration validates schema/whitelist/sizes; selective queue ack clears ONLY synced attempt IDs
+# ALL 10/10 M3.1 RUNTIME INTEGRATION & INTEGRITY TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_1_runtime_integration_and_integrity.test.js
+ok 1 - /tmp/qcoach-m33c1-r1/tests/m3_1_runtime_integration_and_integrity.test.js
+  ---
+  duration_ms: 272.40016
+  ...
+# === QCoach Studio M3.2.1.1 Chord Progression Duration & Repetition Integrity Tests ===
+#   ✓ T01 (C03/C04/C06): Expected progression preserves adjacent duplicates and derives bar/timing provenance from real syllabus metadata
+#   ✓ T02 (C05/C20): Target without authoritative meter/tempo/duration metadata invents NO timing target and yields formative/unassessable
+#   ✓ T03 (C03/C11/C12): Expected C,C,F,G vs observed C,F,G CANNOT pass Independent mastery
+#   ✓ T04 (C03/C07/C08/C11): Expected C,C,F,G with distinct re-articulated segments & intra-bar strums PASSES
+#   ✓ T05 (C09/C15/C19): One sustained C segment covering 2 bars OR missing re-articulation evidence yields formative/unassessable (never passes)
+#   ✓ T06 (C14/C19): Correct chord labels with shortened segment duration CANNOT pass duration-dependent mastery
+#   ✓ T07 (C10): Duplicate analyser frames with identical windowId are deduplicated and never double-counted
+#   ✓ T08 (C16/C17): Extra/unmatched events, wrong order, omitted occurrence, ambiguous, silence, clipping all FAIL mastery
+#   ✓ T09 (C04/C13/C24/C25): Real drill-ch-dm (Dm,Dm,Em,Em,Dm,Dm,Em,Em) across Ukulele, Guitar, Piano, Harmonium via full runtime path
+#   ✓ T10 (C21/C22/C23/C24): Non-repeated progressions, one-chord tasks, Bass exclusion, and Harmonica real drills
+#   ✓ T11 (C18/C25/C26/C27): Distinct score/confidence/evidence/mastery, account/instrument/session isolation, no raw audio persistence, non-blocking Guided Path, and index.html wiring
+# ALL 11/11 M3.2.1.1 PROGRESSION DURATION & REPETITION INTEGRITY TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_2_1_1_progression_repetition_duration.test.js
+ok 2 - /tmp/qcoach-m33c1-r1/tests/m3_2_1_1_progression_repetition_duration.test.js
+  ---
+  duration_ms: 376.044089
+  ...
+# === QCoach Studio M3.2.1.2 Live Chord Classification & Progression Integration Tests ===
+#   ✓ M3212-01 (A02/A03/A16): Every chord in Ukulele, Guitar, Piano, and Harmonium syllabi is covered by instrument candidate vocabulary and parses without silent coercion
+#   ✓ M3212-02 (A05/A09–A15): E7, A7, Cmaj7, Fmaj7, G6, Am7, Dm7 are accurately classified from synthetic PCM and distinguished from simpler triads
+#   ✓ M3212-03 (A07/A08/A09): Real drill-ch-g7 (G7,G7,C,C,E7,E7,Am,Am) executes full live PCM->classifier->progression path across Ukulele, Guitar, Piano, Harmonium
+#   ✓ M3212-04 (A04/A06): Target-only candidate list is rejected; unknown/unsupported chord symbols are NOT simplified and yield unassessable/formative
+#   ✓ M3212-05 (A18/A19): Confusable pitch-class-equivalent chords and smeared clusters produce ambiguity/low confidence and cannot award mastery
+#   ✓ M3212-06 (A20/A21): Guitar capo=2 transposition and spread voicings remain accurate with full candidate vocabulary
+#   ✓ M3212-07 (A17/A22/A23/A24): Bass and monophonic Harmonica never enter polyphonic chord path; Harmonica chord path enforces native blow/draw vocabulary
+#   ✓ M3212-08 (A25–A31): Switching drill/instrument/account never reuses candidates; M3.2.1.1 repetition/duration, signal-quality negatives, and zero raw audio hold
+# ALL 8/8 M3.2.1.2 LIVE CHORD CLASSIFICATION & PROGRESSION INTEGRATION TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_2_1_2_chord_classification_integration.test.js
+ok 3 - /tmp/qcoach-m33c1-r1/tests/m3_2_1_2_chord_classification_integration.test.js
+  ---
+  duration_ms: 323.342718
+  ...
+# === QCoach Studio M3.2.1 Corrective Verification Tests (WP A, WP B, WP C) ===
+#   ✓ A02–A14: Every prohibited control ID in inventory exists in actual index.html; click, keyboard, dynamic DOM, and programmatic bypasses taint/block; btnMuteBeat permitted; settings restored
+#   ✓ A15–A20: Scale/melody drills require full ordered sequence & exact octave; tonic-only, repeated-tonic, missing note, wrong order, wrong octave, extra notes, silence, noise, and unverified scale FAIL mastery
+#   ✓ A21–A26: Multi-chord progressions require full ordered changes; first-chord-only, missing chord, wrong order, wrong chord, silence, noise FAIL mastery; Bass excluded from polyphonic chord progression
+# ALL 3/3 M3.2.1 CORRECTIVE VERIFICATION TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_2_1_corrective_verification.test.js
+ok 4 - /tmp/qcoach-m33c1-r1/tests/m3_2_1_corrective_verification.test.js
+  ---
+  duration_ms: 616.928058
+  ...
+# === QCoach Studio M3.2 Evidence Fidelity & Live App Harness Tests ===
+#   ✓ M32-01/M32-03/M32-04: Clicking real index.html placement buttons records self_check provenance, provisional status, low confidence, and isIndependentMastery=false
+#   ✓ M32-02/M32-05: Real UI Beginner direct route opens Unit 1 immediately; Skip/No-Mic routes stay immediate & non-punitive
+#   ✓ M32-06/M32-07/M32-10/M32-11: Multi-window capture evaluates earlier valid frames even if final frame is silence; real onsets + drill beat grid produce timing score; memory stays bounded
+#   ✓ M32-08/M32-09/M32-12: Bass low-freq min-window guard; all-silence returns unassessable; missing onsets never fabricate rhythm score
+#   ✓ M32-13/M32-14/M32-15: Real syllabus drills from all 6 instruments normalize accurately; ambiguous Bass/Harmonica drills do not invent notes
+#   ✓ M32-16..M32-20: Independent Mode enforces REAL index.html state properties, permits metronome, downgrades on real aid click, restores on cancel/nav, and downgrades when unenforceable
+#   ✓ M32-21..M32-25: Same-session reuse, 30-min idle rotation, reload persistence, account/instrument isolation, and end-to-end 2-session mastery
+#   ✓ M32-26: All task-specific rubrics are labelled provisional_heuristic (never empirically calibrated)
+# ALL 8/8 M3.2 EVIDENCE FIDELITY & LIVE APP HARNESS TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_2_fidelity_and_live_harness.test.js
+ok 5 - /tmp/qcoach-m33c1-r1/tests/m3_2_fidelity_and_live_harness.test.js
+  ---
+  duration_ms: 317.180546
+  ...
+# Subtest: A-01: Sight-reading rubric guard handles staff, symbols, boolean true, malformed, and missing safely
+ok 6 - A-01: Sight-reading rubric guard handles staff, symbols, boolean true, malformed, and missing safely
+  ---
+  duration_ms: 2.389588
+  ...
+# Subtest: A-02: Uncleared song milestones fail closed for M3 mastery while original QCoach exercises normalize cleanly
+ok 7 - A-02: Uncleared song milestones fail closed for M3 mastery while original QCoach exercises normalize cleanly
+  ---
+  duration_ms: 2.712472
+  ...
+# Subtest: A-03/A-04/A-05: Repeating drill-ch-c across 2 sessions cannot confirm broad bundle; irrelevant task rejected; distinct relevant tasks confirm mastery with taskId persisted
+ok 8 - A-03/A-04/A-05: Repeating drill-ch-c across 2 sessions cannot confirm broad bundle; irrelevant task rejected; distinct relevant tasks confirm mastery with taskId persisted
+  ---
+  duration_ms: 2.618626
+  ...
+# Subtest: A-06: Legacy demos without taskId remain visible but cannot satisfy strengthened task-diversity check
+ok 9 - A-06: Legacy demos without taskId remain visible but cannot satisfy strengthened task-diversity check
+  ---
+  duration_ms: 0.16611
+  ...
+# Subtest: A-07/A-08: Formal exam draw rotation survives reload, isolates guest/account/instrument, exhausts pool before repeat, handles corrupt storage
+ok 10 - A-07/A-08: Formal exam draw rotation survives reload, isolates guest/account/instrument, exhausts pool before repeat, handles corrupt storage
+  ---
+  duration_ms: 2.89404
+  ...
+# Subtest: A-09: non_audio_task is restricted to allowlist, stored separately, and never counts for audio mastery/retention
+ok 11 - A-09: non_audio_task is restricted to allowlist, stored separately, and never counts for audio mastery/retention
+  ---
+  duration_ms: 1.58716
+  ...
+# Subtest: A-10: competencyProfile strengths/gaps follow rubric-specific passScore (72% uke vs 80% piano) without altering thresholds
+ok 12 - A-10: competencyProfile strengths/gaps follow rubric-specific passScore (72% uke vs 80% piano) without altering thresholds
+  ---
+  duration_ms: 0.364488
+  ...
+# Subtest: A-11: Placement probes remain capped at Grades 1–5 across all six instruments
+ok 13 - A-11: Placement probes remain capped at Grades 1–5 across all six instruments
+  ---
+  duration_ms: 0.356394
+  ...
+# Subtest: A-12: No raw audio retention/upload, client_reported enforced, zero DB migration files added
+ok 14 - A-12: No raw audio retention/upload, client_reported enforced, zero DB migration files added
+  ---
+  duration_ms: 0.439095
+  ...
+# Subtest: B-01/B-02: Bass expectedSequence drills are monophonic, range-valid (36–420 Hz), pass synthetic PCM, reject octave errors, and never enter chord matching
+ok 15 - B-01/B-02: Bass expectedSequence drills are monophonic, range-valid (36–420 Hz), pass synthetic PCM, reject octave errors, and never enter chord matching
+  ---
+  duration_ms: 16.684575
+  ...
+# Subtest: B-03/B-04: Harmonica diatonic sequences are within 240–2200 Hz, pass synthetic PCM, and non-diatonic chord drills (drill-ch-g7) fail closed
+ok 16 - B-03/B-04: Harmonica diatonic sequences are within 240–2200 Hz, pass synthetic PCM, and non-diatonic chord drills (drill-ch-g7) fail closed
+  ---
+  duration_ms: 2.072675
+  ...
+# Subtest: B-05: Four named scale/melody drills normalize and qualify with instrument-authentic targets across all 6 instruments
+ok 17 - B-05: Four named scale/melody drills normalize and qualify with instrument-authentic targets across all 6 instruments
+  ---
+  duration_ms: 4.09332
+  ...
+# Subtest: B-06: Adaptive pool sizing policy defines task-type guidance without universal five-item minimum
+ok 18 - B-06: Adaptive pool sizing policy defines task-type guidance without universal five-item minimum
+  ---
+  duration_ms: 0.211107
+  ...
+# Subtest: B-07/B-08/B-09/B-10: All 216 pack songs use exact 8 canonical levels, valid instrumentApplicability, and zero fabricated rights fields
+ok 19 - B-07/B-08/B-09/B-10: All 216 pack songs use exact 8 canonical levels, valid instrumentApplicability, and zero fabricated rights fields
+  ---
+  duration_ms: 5.975879
+  ...
+# Subtest: B-11: mile-7 and mile-8 pools remain unchanged (deduplication deferred to M6.8)
+ok 20 - B-11: mile-7 and mile-8 pools remain unchanged (deduplication deferred to M6.8)
+  ---
+  duration_ms: 0.318373
+  ...
+# Subtest: C31-01: Equivalent eligible tasks sharing competency intent, difficulty, modality and rubric/target are both admitted
+ok 21 - C31-01: Equivalent eligible tasks sharing competency intent, difficulty, modality and rubric/target are both admitted
+  ---
+  duration_ms: 3.924804
+  ...
+# Subtest: C31-02: Individually eligible tasks with different competency intent are rejected with competency_intent_mismatch
+ok 22 - C31-02: Individually eligible tasks with different competency intent are rejected with competency_intent_mismatch
+  ---
+  duration_ms: 0.644503
+  ...
+# Subtest: C31-03: Same competency intent with incompatible rubric is rejected with rubric_incompatible
+ok 23 - C31-03: Same competency intent with incompatible rubric is rejected with rubric_incompatible
+  ---
+  duration_ms: 0.333747
+  ...
+# Subtest: C31-04: Same competency/rubric with incompatible targetType (1-chord vs multi-chord) or responseType is rejected
+ok 24 - C31-04: Same competency/rubric with incompatible targetType (1-chord vs multi-chord) or responseType is rejected
+  ---
+  duration_ms: 0.658229
+  ...
+# Subtest: C31-05: Difficulty bands that are not comparable under documented mapping are rejected
+ok 25 - C31-05: Difficulty bands that are not comparable under documented mapping are rejected
+  ---
+  duration_ms: 0.248904
+  ...
+# Subtest: C31-06/C31-07/C31-08: Unsupported instrument modality, Bass polyphonic chord, and Harmonica non-diatonic fail closed
+ok 26 - C31-06/C31-07/C31-08: Unsupported instrument modality, Bass polyphonic chord, and Harmonica non-diatonic fail closed
+  ---
+  duration_ms: 0.685046
+  ...
+# Subtest: C31-09/C31-10: Empty equivalence group returns insufficient; 1 valid + incompatible items never inflates pool count
+ok 27 - C31-09/C31-10: Empty equivalence group returns insufficient; 1 valid + incompatible items never inflates pool count
+  ---
+  duration_ms: 0.734586
+  ...
+# Subtest: C31-11/C31-12/C31-13: Identical inputs return deterministic results/reasons; song capstones inactive; free practice unrestricted
+ok 28 - C31-11/C31-12/C31-13: Identical inputs return deterministic results/reasons; song capstones inactive; free practice unrestricted
+  ---
+  duration_ms: 0.410375
+  ...
+# Subtest: C-01: Canonical level taxonomy matches QCOACH_LEVELS / QCOACH_LEVEL_LABELS exactly and excludes legacy Beginner/Strummer
+ok 29 - C-01: Canonical level taxonomy matches QCOACH_LEVELS / QCOACH_LEVEL_LABELS exactly and excludes legacy Beginner/Strummer
+  ---
+  duration_ms: 9.814817
+  ...
+# Subtest: C-04/C-05/C-06/C-07/C-08: DEC-M3-01 adaptive pool policy across (taskType, instrumentId, difficultyBand)
+ok 30 - C-04/C-05/C-06/C-07/C-08: DEC-M3-01 adaptive pool policy across (taskType, instrumentId, difficultyBand)
+  ---
+  duration_ms: 4.187521
+  ...
+# Subtest: C-10/C-11: M3.3A core integrity contracts and M3.3B six-instrument parity/taxonomy coexist in one cumulative tree
+ok 31 - C-10/C-11: M3.3A core integrity contracts and M3.3B six-instrument parity/taxonomy coexist in one cumulative tree
+  ---
+  duration_ms: 1.962889
+  ...
+# === QCoach Studio M3 Music Assessment & Competency Tests ===
+#   ✓ LVL-01: Exact eight QCoach level labels preserved in order across contracts and all 6 syllabi
+#   ✓ LVL-02: No Trinity / ABRSM / RSL certification or equivalence claims in M3 modules
+#   ✓ PL-01/PL-05: Beginner bypasses diagnostic and enters Novice immediately (0 tasks, 0s)
+#   ✓ PL-02/PL-07: Experienced band musician gets accelerated placement to Band Player with no lower-level gate
+#   ✓ PL-03/PL-05: Unsure learner gets short adaptive placement with difficulty adjustment and early stop <= 4 tasks
+#   ✓ PL-04: Placement is non-blocking on skip, mic denied, low confidence, and offline
+#   ✓ PL-06: Provisional placement can be refined/recalibrated without losing history
+#   ✓ CP-01/CP-02: Uneven strengths/gaps are preserved and level is not a naive average
+#   ✓ CP-03: Transferable musical knowledge is hypothesis-only and never assumes instrument physical technique
+#   ✓ AS-01/AS-02/AS-03: Independent mode permits metronome only; prohibited assistance or interruption downgrades attempt
+#   ✓ AS-04/AS-05/AS-06: Silence, clipping, noise, and permission denial yield Low/Unassessable — NEVER musical failure
+#   ✓ INS-01: Ukulele chord (C major) + strum beat alignment synthetic fixture
+#   ✓ INS-02: Guitar chord with capo=2 transposition (G shape -> sounds as A major) synthetic fixture
+#   ✓ INS-03: Piano melody (A4=440Hz) + onset timing synthetic fixture
+#   ✓ INS-04: Bass dedicated low-fundamental pitch (E1=41.20Hz with strong 2nd harmonic) + duration fixture
+#   ✓ INS-05: Harmonica single-note purity (C5=523.25Hz) + detuned note detection fixture
+#   ✓ INS-06/INS-07: Harmonium Sargam/Western melody + explicit physical-technique non-claims on all 6 instruments
+#   ✓ MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions + >=7d UTC retention; skip/fail preserves history and never blocks Guided Path
+#   ✓ DATA-01..DATA-05: Guest local, Account A/B isolation, offline queue persistence, and idempotent sync merge
+#   ✓ DATA-06 & SEC-01/SEC-02: Legacy drill_scorecards_v2 compatibility, server_verified protection, and mic track release
+# ALL 20/20 M3 MUSIC ASSESSMENT & COMPETENCY TESTS PASSED!
+# Subtest: /tmp/qcoach-m33c1-r1/tests/m3_music_assessment_and_competency.test.js
+ok 10 - /tmp/qcoach-m33c1-r1/tests/m3_music_assessment_and_competency.test.js
+  ---
+  duration_ms: 216.939994
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2677.560931

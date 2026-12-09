@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: C31-01: Equivalent eligible tasks sharing competency intent, difficulty, modality and rubric/target are both admitted
+ok 1 - C31-01: Equivalent eligible tasks sharing competency intent, difficulty, modality and rubric/target are both admitted
+  ---
+  duration_ms: 3.67359
+  ...
+# Subtest: C31-02: Individually eligible tasks with different competency intent are rejected with competency_intent_mismatch
+ok 2 - C31-02: Individually eligible tasks with different competency intent are rejected with competency_intent_mismatch
+  ---
+  duration_ms: 0.942472
+  ...
+# Subtest: C31-03: Same competency intent with incompatible rubric is rejected with rubric_incompatible
+ok 3 - C31-03: Same competency intent with incompatible rubric is rejected with rubric_incompatible
+  ---
+  duration_ms: 0.438581
+  ...
+# Subtest: C31-04: Same competency/rubric with incompatible targetType (1-chord vs multi-chord) or responseType is rejected
+ok 4 - C31-04: Same competency/rubric with incompatible targetType (1-chord vs multi-chord) or responseType is rejected
+  ---
+  duration_ms: 0.787072
+  ...
+# Subtest: C31-05: Difficulty bands that are not comparable under documented mapping are rejected
+ok 5 - C31-05: Difficulty bands that are not comparable under documented mapping are rejected
+  ---
+  duration_ms: 0.29776
+  ...
+# Subtest: C31-06/C31-07/C31-08: Unsupported instrument modality, Bass polyphonic chord, and Harmonica non-diatonic fail closed
+ok 6 - C31-06/C31-07/C31-08: Unsupported instrument modality, Bass polyphonic chord, and Harmonica non-diatonic fail closed
+  ---
+  duration_ms: 0.814985
+  ...
+# Subtest: C31-09/C31-10: Empty equivalence group returns insufficient; 1 valid + incompatible items never inflates pool count
+ok 7 - C31-09/C31-10: Empty equivalence group returns insufficient; 1 valid + incompatible items never inflates pool count
+  ---
+  duration_ms: 0.712035
+  ...
+# Subtest: C31-11/C31-12/C31-13: Identical inputs return deterministic results/reasons; song capstones inactive; free practice unrestricted
+ok 8 - C31-11/C31-12/C31-13: Identical inputs return deterministic results/reasons; song capstones inactive; free practice unrestricted
+  ---
+  duration_ms: 0.48096
+  ...
+# Subtest: R1-01/R1-02/R1-03: Requested taskType compatibility enforced per candidate before anchor selection
+ok 9 - R1-01/R1-02/R1-03: Requested taskType compatibility enforced per candidate before anchor selection
+  ---
+  duration_ms: 0.337615
+  ...
+# Subtest: R1-04/R1-05/R1-06: Mixed candidate order invariance (no first-item hijack) and explicit anchor cannot bypass requested taskType
+ok 10 - R1-04/R1-05/R1-06: Mixed candidate order invariance (no first-item hijack) and explicit anchor cannot bypass requested taskType
+  ---
+  duration_ms: 1.871199
+  ...
+# Subtest: R1-07/R1-08/R1-09/R1-10: Missing candidate difficulty fails closed as difficulty_metadata_missing; invalid fails as difficulty_metadata_invalid
+ok 11 - R1-07/R1-08/R1-09/R1-10: Missing candidate difficulty fails closed as difficulty_metadata_missing; invalid fails as difficulty_metadata_invalid
+  ---
+  duration_ms: 0.493973
+  ...
+# Subtest: R1-11/R1-12/R1-13: Deterministic repeat output with unique reasonCodes and preserved invariants
+ok 12 - R1-11/R1-12/R1-13: Deterministic repeat output with unique reasonCodes and preserved invariants
+  ---
+  duration_ms: 0.177444
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 136.343469

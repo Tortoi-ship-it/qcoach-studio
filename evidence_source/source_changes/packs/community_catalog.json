@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "6.1",
+  "packName": "QCoach Live Song Bank (Server Catalog)",
+  "language": "multi",
+  "songs": [
+    {
+      "id": "en-danny-boy",
+      "normKey": "danny boy",
+      "title": "Danny Boy",
+      "artist": "Traditional Irish (Public Domain)",
+      "category": "Ukulele Classics",
+      "language": "en",
+      "script": "latin",
+      "copyrightStatus": "public_domain",
+      "musicalLevel": "Rhythm Player",
+      "musicalMeta": {
+        "key": "C",
+        "meter": "4/4",
+        "bpm": 70,
+        "chords": [
+          "C",
+          "C7",
+          "F",
+          "Fm",
+          "C",
+          "Am",
+          "Dm",
+          "G7"
+        ]
+      },
+      "strums": {
+        "b": "dn4",
+        "i": "bal4",
+        "e": [
+          "arp4",
+          "trv4",
+          "wlk4"
+        ]
+      },
+      "offlineLines": [
+        [
+          "Oh Dan-ny",
+          "boy, the",
+          "pipes, the pipes",
+          "are call-ing"
+        ],
+        [
+          "From glen to",
+          "glen, and",
+          "down the moun-",
+          "tain side"
+        ],
+        [
+          "The sum-mer's",
+          "gone, and",
+          "all the ro-",
+          "ses fall-ing"
+        ],
+        [
+          "'Tis you, 'tis",
+          "you must",
+          "go and I",
+          "must bide"
+        ]
+      ],
+      "youtubeSync": {
+        "videoId": "ebulR9HNvY8",
+        "youtubeUrl": "https://youtu.be/ebulR9HNvY8",
+        "videoTitle": "Danny Boy",
+        "dur": 241,
+        "source": "public_domain_sync",
+        "verified": true,
+        "lines": [
+          [
+            6,
+            "♪ Intro · C → G"
+          ],
+          [
+            26,
+            "♪ Verse 1 · G → Am"
+          ],
+          [
+            46,
+            "♪ Verse 1 · Am → F"
+          ],
+          [
+            66,
+            "♪ Chorus · F → C"
+          ],
+          [
+            86,
+            "♪ Chorus · C → G"
+          ],
+          [
+            106,
+            "♪ Verse 2 · G → Am"
+          ],
+          [
+            126,
+            "♪ Verse 2 · Am → F"
+          ],
+          [
+            146,
+            "♪ Chorus · F → C"
+          ],
+          [
+            166,
+            "♪ Bridge · C → G"
+          ],
+          [
+            186,
+            "♪ Bridge · G → Am"
+          ],
+          [
+            206,
+            "♪ Chorus · Am → F"
+          ],
+          [
+            226,
+            "♪ Outro · F → C"
+          ]
+        ]
+      },
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "not_currently_supported",
+        "harmonium": "adaptable_unarranged"
+      }
+    }
+  ]
+}

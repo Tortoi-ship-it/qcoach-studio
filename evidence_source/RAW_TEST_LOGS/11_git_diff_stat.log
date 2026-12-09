@@ -1,0 +1,21 @@
+ docs/M3_MASTERY_RETENTION_STATE_REPORT.md          |  30 +-
+ index.html                                         |  15 +-
+ packs/catholic_and_hymns.json                      | 552 ++++++++++--
+ packs/christmas_and_worship.json                   | 992 ++++++++++++++++++---
+ packs/community_catalog.json                       |  10 +-
+ packs/hindi_gospel.json                            | 152 +++-
+ packs/marathi_gospel.json                          | 252 +++++-
+ packs/sword_of_the_spirit.json                     | 210 ++++-
+ packs/syllabus.json                                |  46 +-
+ packs/syllabus_bass.json                           | 522 ++++++++++-
+ packs/syllabus_guitar.json                         |  46 +-
+ packs/syllabus_harmonica.json                      | 262 +++++-
+ packs/syllabus_harmonium.json                      |  46 +-
+ packs/syllabus_piano.json                          |  46 +-
+ src/core/assessment-contracts.js                   | 877 +++++++++++++++++-
+ src/core/assessment-engine.js                      | 153 +++-
+ src/core/assessment-store.js                       | 167 +++-
+ ...3_2_1_1_progression_repetition_duration.test.js |   4 +-
+ ..._2_1_2_chord_classification_integration.test.js |   2 +-
+ tests/m4_personalised_practice_core.test.js        |   2 +-
+ 20 files changed, 4047 insertions(+), 339 deletions(-)
