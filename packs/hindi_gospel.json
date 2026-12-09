@@ -146,7 +146,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-tu-hi-mera-yeshu-tu-hai-mahan",
@@ -311,7 +319,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-aa-pavitra-aatma",
@@ -452,7 +468,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-yeshu-naam-mein-hai-changai",
@@ -601,7 +625,15 @@
           ]
         ]
       },
-      "musicalLevel": "Maestro"
+      "musicalLevel": "Maestro",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "not_currently_supported",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-stuti-aradhana-upar-jaati-hai",
@@ -746,7 +778,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-dhanyavaad-ke-saath-stuti-gaoonga",
@@ -855,7 +895,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-krus-par-kurbaan-hai",
@@ -1036,7 +1084,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-tere-paas-aata-hoon",
@@ -1201,7 +1257,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-bhar-de-mujhe-apne-aatma-se",
@@ -1374,7 +1438,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-chattan-yeshu-meri-chattan",
@@ -1519,7 +1591,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-hoshanna-tu-rajaon-ka-raja",
@@ -1664,7 +1744,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-yeshu-masih-tere-jaisa-koi-nahi",
@@ -1805,7 +1893,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-tera-lahu-bada-keemti-hai",
@@ -1918,7 +2014,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-mahima-ho-teri-sada-sarvada",
@@ -2031,7 +2135,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "hindi-dil-se-aradhana-karoon",
@@ -2152,7 +2264,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     }
   ]
 }

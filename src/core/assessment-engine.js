@@ -281,6 +281,28 @@
       }
     });
 
+    // M3.3A (A3 & A6): Task-identity diversity & conservative legacy compatibility
+    const policy = (contracts && typeof contracts.getCompetencyDiversityPolicy === 'function')
+      ? contracts.getCompetencyDiversityPolicy(rec.bundleId, rec.instrumentId)
+      : { isBroadRubricBundle: false, minDistinctTasksForMastery: 1 };
+    const distinctTaskIds = new Set();
+    let legacyNoTaskIdCount = 0;
+    distinctSessions.forEach((d) => {
+      if (d && typeof d.taskId === 'string' && d.taskId.trim()) {
+        distinctTaskIds.add(d.taskId.trim());
+      } else {
+        legacyNoTaskIdCount++;
+      }
+    });
+    const requiredDistinctTasks = policy.minDistinctTasksForMastery || 1;
+    const taskDiversitySatisfied = distinctTaskIds.size >= requiredDistinctTasks;
+    const hasExplicitTaskIds = distinctTaskIds.size > 0;
+    const enforceDiversity = Boolean(
+      (arguments[2] && arguments[2].enforceStrictTaskDiversity === true) ||
+      (policy.isBroadRubricBundle && hasExplicitTaskIds)
+    );
+    const requiresTaskDiversityUpgrade = legacyNoTaskIdCount > 0 && !taskDiversitySatisfied;
+
     if (distinctSessions.length === 0) {
       return {
         state: rec.lastPractisedAt ? contracts.COMPETENCY_STATES.PRACTISED : contracts.COMPETENCY_STATES.NOT_STARTED,
@@ -292,10 +314,15 @@
       };
     }
 
-    if (distinctSessions.length === 1) {
+    if (distinctSessions.length === 1 || (enforceDiversity && !taskDiversitySatisfied)) {
       return {
         state: contracts.COMPETENCY_STATES.INDEPENDENTLY_DEMONSTRATED,
-        distinctSessionDemoCount: 1,
+        distinctSessionDemoCount: distinctSessions.length,
+        distinctTaskCount: distinctTaskIds.size,
+        requiredDistinctTasks,
+        taskDiversitySatisfied,
+        legacyNoTaskIdCount,
+        requiresTaskDiversityUpgrade,
         retentionDue: false,
         retentionEligibleAt: null,
         shouldPromptRetention: false,
@@ -352,6 +379,11 @@
     return {
       state: isDue ? contracts.COMPETENCY_STATES.RETENTION_PENDING : contracts.COMPETENCY_STATES.MASTERY_CONFIRMED,
       distinctSessionDemoCount: distinctSessions.length,
+      distinctTaskCount: distinctTaskIds.size,
+      requiredDistinctTasks,
+      taskDiversitySatisfied,
+      legacyNoTaskIdCount,
+      requiresTaskDiversityUpgrade,
       retentionDue: isDue,
       retentionEligibleAt,
       shouldPromptRetention: isDue,
@@ -365,6 +397,22 @@
     const rec = existingRecord
       ? JSON.parse(JSON.stringify(existingRecord))
       : createEmptyMasteryRecord(attempt.competencyBundleId, attempt.instrumentId);
+
+    // M3.3A (A5 / DEC-M3-05): non_audio_task can NEVER enter audio mastery or audio retention
+    if (attempt && attempt.evidenceClass === contracts.EVIDENCE_CLASSES.NON_AUDIO_TASK) {
+      const ts = attempt.recordedAt || new Date().toISOString();
+      appendUniqueHistoryEvent(rec.history, {
+        event: 'non_audio_task_excluded_from_audio_mastery',
+        attemptId: attempt.attemptId,
+        taskId: attempt.taskId || null,
+        at: ts
+      });
+      const evalNow = evaluateMasteryState(rec, rec.lastPractisedAt || ts, options);
+      rec.state = evalNow.state;
+      rec.retentionEligibleAt = evalNow.retentionEligibleAt;
+      rec.blocksGuidedPath = false;
+      return rec;
+    }
 
     const nowIso = attempt.recordedAt || new Date().toISOString();
     const attemptMs = Date.parse(nowIso);
@@ -396,44 +444,86 @@
             rec.retentionChecks.push({
               attemptId: checkId,
               sessionId: attempt.sessionId,
+              taskId: attempt.taskId || null,
+              itemId: attempt.itemId || attempt.taskId || null,
               outcome: 'passed',
               score: attempt.score,
               confidence: attempt.confidence,
               recordedAt: nowIso
             });
-            appendUniqueHistoryEvent(rec.history, { event: 'retention_passed', attemptId: checkId, at: nowIso });
+            appendUniqueHistoryEvent(rec.history, { event: 'retention_passed', attemptId: checkId, taskId: attempt.taskId || null, at: nowIso });
           } else {
             rec.retentionChecks.push({
               attemptId: checkId,
               sessionId: attempt.sessionId,
+              taskId: attempt.taskId || null,
+              itemId: attempt.itemId || attempt.taskId || null,
               outcome: 'failed',
               score: attempt.score,
               confidence: attempt.confidence,
               recordedAt: nowIso
             });
-            appendUniqueHistoryEvent(rec.history, { event: 'retention_failed_needs_review', attemptId: checkId, at: nowIso, preservedPriorDemos: rec.qualifyingIndependentDemos.length });
+            appendUniqueHistoryEvent(rec.history, { event: 'retention_failed_needs_review', attemptId: checkId, taskId: attempt.taskId || null, at: nowIso, preservedPriorDemos: rec.qualifyingIndependentDemos.length });
           }
         } else {
           appendUniqueHistoryEvent(rec.history, { event: 'non_qualifying_retention_attempt', attemptId: checkId, evidenceClass: attempt.evidenceClass, confidence: attempt.confidence, at: nowIso });
         }
       }
     } else if (attempt.qualifiesAsIndependentDemo) {
+      const relCheck = (contracts && typeof contracts.isTaskRelevantToCompetencyBundle === 'function')
+        ? contracts.isTaskRelevantToCompetencyBundle(rec.bundleId, attempt, rec.instrumentId)
+        : { relevant: true, reason: 'ok' };
+      const divPolicy = (contracts && typeof contracts.getCompetencyDiversityPolicy === 'function')
+        ? contracts.getCompetencyDiversityPolicy(rec.bundleId, rec.instrumentId)
+        : { isBroadRubricBundle: false, minDistinctTasksForMastery: 1 };
+      const attTaskId = (typeof attempt.taskId === 'string' && attempt.taskId.trim()) ? attempt.taskId.trim() : null;
       const sameSession = rec.qualifyingIndependentDemos.some((d) => d.sessionId === attempt.sessionId);
       const duplicateAttempt = rec.qualifyingIndependentDemos.some((d) => d.attemptId === attempt.attemptId);
-      if (!sameSession && !duplicateAttempt) {
-        rec.qualifyingIndependentDemos.push({
+      const sameTaskRepeat = Boolean(
+        attTaskId &&
+        divPolicy.isBroadRubricBundle &&
+        divPolicy.minDistinctTasksForMastery >= 2 &&
+        rec.qualifyingIndependentDemos.some((d) => d.taskId === attTaskId)
+      );
+
+      if (!relCheck.relevant) {
+        appendUniqueHistoryEvent(rec.history, {
+          event: 'irrelevant_task_for_competency',
+          attemptId: attempt.attemptId,
+          taskId: attTaskId,
+          reason: relCheck.reason,
+          at: nowIso
+        });
+      } else if (sameTaskRepeat && !sameSession && !duplicateAttempt) {
+        // M3.3A (A3 / GAP-03): Repeating the exact same taskId cannot satisfy broad bundle diversity
+        appendUniqueHistoryEvent(rec.history, {
+          event: 'same_task_repeat_insufficient_for_bundle_mastery',
+          attemptId: attempt.attemptId,
+          sessionId: attempt.sessionId,
+          taskId: attTaskId,
+          at: nowIso
+        });
+      } else if (!sameSession && !duplicateAttempt) {
+        const demoEntry = {
           attemptId: attempt.attemptId,
           sessionId: attempt.sessionId,
           score: attempt.score,
           confidence: attempt.confidence,
           recordedAt: nowIso
-        });
+        };
+        if (attTaskId) {
+          demoEntry.taskId = attTaskId;
+          demoEntry.itemId = attempt.itemId || attTaskId;
+        }
+        if (attempt.rubricId) demoEntry.rubricId = attempt.rubricId;
+        rec.qualifyingIndependentDemos.push(demoEntry);
         // Keep demos chronologically sorted at all times
         rec.qualifyingIndependentDemos.sort((a, b) => Date.parse(a.recordedAt || 0) - Date.parse(b.recordedAt || 0));
         appendUniqueHistoryEvent(rec.history, {
           event: 'independent_demo_recorded',
           attemptId: attempt.attemptId,
           sessionId: attempt.sessionId,
+          taskId: attTaskId,
           count: rec.qualifyingIndependentDemos.length,
           at: nowIso
         });
@@ -442,6 +532,7 @@
           event: 'same_session_demo_not_counted_separately',
           attemptId: attempt.attemptId,
           sessionId: attempt.sessionId,
+          taskId: attTaskId,
           at: nowIso
         });
       }
@@ -463,6 +554,53 @@
     return rec;
   }
 
+  /**
+   * M3.3A (A5 / DEC-M3-05): Bounded deterministic non-audio notation/theory evidence finalizer.
+   * Strictly separate from audio_independent; NEVER counts toward audio mastery, audio retention,
+   * or instrument playing proficiency.
+   */
+  function finalizeNonAudioTaskEvidence(params) {
+    const contracts = getContracts();
+    const p = params || {};
+    const inst = (p.instrumentId || 'ukulele').toLowerCase();
+    const nowIso = p.nowIso || new Date().toISOString();
+    const rubric = contracts && typeof contracts.resolveNonAudioTaskRubric === 'function'
+      ? contracts.resolveNonAudioTaskRubric(inst, p.taskSpec || p)
+      : null;
+
+    const score = (typeof p.score === 'number' && Number.isFinite(p.score))
+      ? Math.max(0, Math.min(100, Math.round(p.score)))
+      : null;
+    const passed = Boolean(rubric && score !== null && score >= rubric.passScore);
+
+    return {
+      schemaVersion: contracts.ASSESSMENT_SCHEMA_VERSION,
+      engineVersion: contracts.ASSESSMENT_ENGINE_VERSION,
+      attemptId: p.attemptId || `na_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+      sessionId: p.sessionId || 'sess_non_audio',
+      instrumentId: inst,
+      taskId: p.taskId || (p.taskSpec && p.taskSpec.id) || 'non-audio-task',
+      taskCategory: rubric ? rubric.taskCategory : 'unallowlisted_non_audio',
+      evidenceClass: contracts.EVIDENCE_CLASSES.NON_AUDIO_TASK,
+      modality: 'non_audio_notation_theory',
+      rubricId: rubric ? rubric.rubricId : null,
+      rubricVersion: rubric ? rubric.rubricVersion : null,
+      rubricPassScore: rubric ? rubric.passScore : null,
+      score,
+      confidence: rubric ? contracts.CONFIDENCE_STATES.HIGH : contracts.CONFIDENCE_STATES.UNASSESSABLE,
+      outcome: !rubric ? 'rejected_not_allowlisted' : (passed ? 'notation_theory_demonstrated' : 'needs_practice'),
+      passed,
+      qualifiesAsIndependentDemo: false, // HARD INVARIANT: NEVER qualifies for audio mastery
+      countsForAudioMastery: false,
+      countsForAudioRetention: false,
+      provesInstrumentPerformance: false,
+      verification_status: 'client_reported',
+      rawAudioRetained: false,
+      rawAudioUploaded: false,
+      recordedAt: nowIso
+    };
+  }
+
   function isGuidedPathBlockedByMastery() {
     return false;
   }
@@ -477,6 +615,7 @@
     makeEventKey,
     appendUniqueHistoryEvent,
     finalizeAttemptEvidence,
+    finalizeNonAudioTaskEvidence,
     createEmptyMasteryRecord,
     evaluateMasteryState,
     applyAttemptToMastery,

@@ -484,7 +484,7 @@ test('T10 (C21/C22/C23/C24): Non-repeated progressions, one-chord tasks, Bass ex
   const bassSyl = loadSyllabus('syllabus_bass.json');
   const bassDm = findDrill(bassSyl, 'drill-ch-dm');
   const bassSpec = contracts.normalizeDrillToTaskSpec('bass', bassDm);
-  assert.strictEqual(bassSpec.taskType, 'monophonic_note');
+  assert(['monophonic_note', 'melody_sequence'].includes(bassSpec.taskType), 'Bass must stay monophonic');
   assert.strictEqual(bassSpec.expectedProgression, null);
   const bassEval = audio.assessChordProgression('bass', ['C', 'C', 'F', 'G'], [
     { windowId: 'b1', detectedChord: 'C', confidence: 'high', startMs: 0, endMs: 3000 }
@@ -496,7 +496,7 @@ test('T10 (C21/C22/C23/C24): Non-repeated progressions, one-chord tasks, Bass ex
   const harmSyl = loadSyllabus('syllabus_harmonica.json');
   const harmSingle = findDrill(harmSyl, 'drill-ch-dm');
   const harmSingleSpec = contracts.normalizeDrillToTaskSpec('harmonica', harmSingle);
-  assert.strictEqual(harmSingleSpec.taskType, 'monophonic_note');
+  assert(['monophonic_note', 'melody_sequence'].includes(harmSingleSpec.taskType), 'Harmonica single-note drill must stay monophonic');
   const harmChordSpec = contracts.normalizeDrillToTaskSpec('harmonica', {
     id: 'harm-blow-prog', title: 'Blow Chord Progression (+4+5+6)', chords: ['C', 'C', 'G', 'C'], meter: '4/4', bpm: 80, strumCode: 'dn4'
   });

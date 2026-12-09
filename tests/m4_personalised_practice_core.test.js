@@ -441,7 +441,7 @@ test('A10 & A11: Revision scheduling is deterministic, local-date/DST-safe, hand
     recordedAt: '2026-11-20T10:00:00.000Z'
   });
   const demo2 = makeAttempt({
-    attemptId: 'm3_d2', sessionId: 'sess_2', evidenceClass: 'audio_independent',
+    attemptId: 'm3_d2', sessionId: 'sess_2', taskId: 'drill-tr-c-g', evidenceClass: 'audio_independent',
     score: 88, confidence: 'high', qualifiesAsIndependentDemo: true,
     recordedAt: '2026-11-24T10:00:00.000Z'
   });

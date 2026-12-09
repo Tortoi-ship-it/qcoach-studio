@@ -973,7 +973,15 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Sustain each swara cleanly with smooth bellows airflow so the reeds sing like a human voice."
+        "tip": "Sustain each swara cleanly with smooth bellows airflow so the reeds sing like a human voice.",
+        "expectedSequence": [
+          "C4",
+          "D4",
+          "E4",
+          "G4",
+          "A4",
+          "C5"
+        ]
       },
       {
         "id": "drill-sc-arp",
@@ -1039,7 +1047,17 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep your bellows airflow smooth while your right hand weaves gentle melodic fills."
+        "tip": "Keep your bellows airflow smooth while your right hand weaves gentle melodic fills.",
+        "expectedSequence": [
+          "C4",
+          "E4",
+          "F4",
+          "G4",
+          "A4",
+          "G4",
+          "E4",
+          "C4"
+        ]
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1061,7 +1079,17 @@
         "strumCode": "wlk4",
         "bpm": 78,
         "playMode": "scale",
-        "tip": "Lean slightly toward finger 5 so the top melody sings clearly over the inner chord tones."
+        "tip": "Lean slightly toward finger 5 so the top melody sings clearly over the inner chord tones.",
+        "expectedSequence": [
+          "C4",
+          "E4",
+          "G4",
+          "A4",
+          "F4",
+          "G4",
+          "B4",
+          "C5"
+        ]
       },
       {
         "id": "drill-sc-arp6-master",
@@ -1083,7 +1111,17 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Feel two rolling waves per bar (1-2-3, 4-5-6) with a smooth bellows direction change on Beat 1."
+        "tip": "Feel two rolling waves per bar (1-2-3, 4-5-6) with a smooth bellows direction change on Beat 1.",
+        "expectedSequence": [
+          "G4",
+          "B4",
+          "D5",
+          "E5",
+          "G5",
+          "E5",
+          "D5",
+          "G4"
+        ]
       },
       {
         "id": "drill-sc-waltz-riff",

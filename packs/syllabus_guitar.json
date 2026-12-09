@@ -1015,7 +1015,15 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Let each note ring smoothly until the next subdivision dot lights up—keep your fretting hand relaxed."
+        "tip": "Let each note ring smoothly until the next subdivision dot lights up—keep your fretting hand relaxed.",
+        "expectedSequence": [
+          "C3",
+          "D3",
+          "E3",
+          "G3",
+          "A3",
+          "C4"
+        ]
       },
       {
         "id": "drill-sc-arp",
@@ -1081,7 +1089,17 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep the thumb steady on E/A/D bass strings while your index and middle fingers sing the melody."
+        "tip": "Keep the thumb steady on E/A/D bass strings while your index and middle fingers sing the melody.",
+        "expectedSequence": [
+          "C3",
+          "E3",
+          "F3",
+          "G3",
+          "A3",
+          "G3",
+          "E3",
+          "C3"
+        ]
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1103,7 +1121,17 @@
         "strumCode": "wlk4",
         "bpm": 78,
         "playMode": "scale",
-        "tip": "Voice the top high e-string melody slightly louder than the inner harmony strings."
+        "tip": "Voice the top high e-string melody slightly louder than the inner harmony strings.",
+        "expectedSequence": [
+          "C3",
+          "E3",
+          "G3",
+          "A3",
+          "F3",
+          "G3",
+          "B3",
+          "C4"
+        ]
       },
       {
         "id": "drill-sc-arp6-master",
@@ -1125,7 +1153,17 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Assign one finger per string (Thumb=E/A/D, Index=G, Middle=B, Ring=e) for effortless speed."
+        "tip": "Assign one finger per string (Thumb=E/A/D, Index=G, Middle=B, Ring=e) for effortless speed.",
+        "expectedSequence": [
+          "G3",
+          "B3",
+          "D4",
+          "E4",
+          "G4",
+          "E4",
+          "D4",
+          "G3"
+        ]
       },
       {
         "id": "drill-sc-waltz-riff",

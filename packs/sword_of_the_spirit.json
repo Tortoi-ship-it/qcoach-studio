@@ -226,7 +226,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-god-alone",
@@ -346,7 +354,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-your-glorious-grace",
@@ -398,7 +414,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-living-sacrifice",
@@ -450,7 +474,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-we-come-to-you",
@@ -642,7 +674,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-more-of-you",
@@ -851,7 +891,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-there-is-power",
@@ -1058,7 +1106,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-a-new-spirit",
@@ -1243,7 +1299,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-all-blessing-all-glory",
@@ -1448,7 +1512,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-the-lord-is-my-rock",
@@ -1500,7 +1572,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-fill-me",
@@ -1552,7 +1632,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-seated-on-the-throne",
@@ -1603,7 +1691,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-hail-the-conqueror",
@@ -1655,7 +1751,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-i-saw-the-king",
@@ -1848,7 +1952,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-strong-the-chains",
@@ -1900,7 +2012,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-glorious-and-mighty",
@@ -1951,7 +2071,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-all-that-is-good",
@@ -2112,7 +2240,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-song-of-patrick",
@@ -2289,7 +2425,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-arise-o-lord",
@@ -2434,7 +2578,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-i-delight-in-your-will",
@@ -2599,7 +2751,15 @@
           ]
         ]
       },
-      "musicalLevel": "Apprentice"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "sots-my-glorious-victor",
@@ -2700,7 +2860,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     }
   ]
 }

@@ -348,7 +348,7 @@ test('M3212-07 (A17/A22/A23/A24): Bass and monophonic Harmonica never enter poly
   const bassSyl = loadSyllabus('syllabus_bass.json');
   const bassG7 = findDrill(bassSyl, 'drill-ch-g7');
   const bassSpec = contracts.normalizeDrillToTaskSpec('bass', bassG7);
-  assert.strictEqual(bassSpec.taskType, 'monophonic_note');
+  assert(['monophonic_note', 'melody_sequence'].includes(bassSpec.taskType), 'Bass must stay monophonic');
   assert.deepStrictEqual(bassSpec.candidateChords, []);
 
   // Harmonica monophonic drill: empty candidateChords, monophonic_note route

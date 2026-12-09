@@ -243,7 +243,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-we-wish-you",
@@ -399,7 +407,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-o-holy-night",
@@ -546,7 +562,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-first-noel",
@@ -705,7 +729,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-go-tell-it",
@@ -896,7 +928,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-angels-from-realms",
@@ -1047,7 +1087,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-little-drummer-boy",
@@ -1190,7 +1238,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-mary-did-you-know",
@@ -1369,7 +1425,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "not_currently_supported",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-o-little-town",
@@ -1544,7 +1608,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "xmas-come-thou-long-expected",
@@ -1727,7 +1799,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-1",
@@ -1912,7 +1992,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-2",
@@ -2061,7 +2149,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-3",
@@ -2253,7 +2349,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-5",
@@ -2370,7 +2474,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-6",
@@ -2475,7 +2587,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-7",
@@ -2580,7 +2700,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-8",
@@ -2740,7 +2868,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-9",
@@ -2903,7 +3039,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-10",
@@ -3090,7 +3234,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-11",
@@ -3209,7 +3361,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-12",
@@ -3388,7 +3548,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-13",
@@ -3583,7 +3751,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-14",
@@ -3730,7 +3906,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-19",
@@ -3891,7 +4075,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-21",
@@ -4072,7 +4264,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-22",
@@ -4195,7 +4395,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-23",
@@ -4390,7 +4598,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-25",
@@ -4538,7 +4754,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-26",
@@ -4675,7 +4899,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-29",
@@ -4822,7 +5054,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "not_currently_supported",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-31",
@@ -4975,7 +5215,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-32",
@@ -5146,7 +5394,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-33",
@@ -5342,7 +5598,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-34",
@@ -5638,7 +5902,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-35",
@@ -5935,7 +6207,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-36",
@@ -6159,7 +6439,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-37",
@@ -6350,7 +6638,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-38",
@@ -6554,7 +6850,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-39",
@@ -6750,7 +7054,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-40",
@@ -7015,7 +7327,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-41",
@@ -7215,7 +7535,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-42",
@@ -7432,7 +7760,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-43",
@@ -7698,7 +8034,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-44",
@@ -7919,7 +8263,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-45",
@@ -8083,7 +8435,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-46",
@@ -8370,7 +8730,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-47",
@@ -8541,7 +8909,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-48",
@@ -8787,7 +9163,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-49",
@@ -9034,7 +9418,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-50",
@@ -9193,7 +9585,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-51",
@@ -9315,7 +9715,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-52",
@@ -9506,7 +9914,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-53",
@@ -9729,7 +10145,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-54",
@@ -9936,7 +10360,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-55",
@@ -10063,7 +10495,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-56",
@@ -10206,7 +10646,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-57",
@@ -10425,7 +10873,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-58",
@@ -10684,7 +11140,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-59",
@@ -10891,7 +11355,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-60",
@@ -11097,7 +11569,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-63",
@@ -11134,7 +11614,15 @@
         ]
       ],
       "youtubeSync": null,
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-64",
@@ -11329,7 +11817,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-65",
@@ -11511,7 +12007,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-66",
@@ -11677,7 +12181,15 @@
           ]
         ]
       },
-      "musicalLevel": "Maestro"
+      "musicalLevel": "Maestro",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-67",
@@ -11880,7 +12392,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-68",
@@ -12022,7 +12542,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-69",
@@ -12225,7 +12753,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-70",
@@ -12455,7 +12991,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "classic-71",
@@ -12618,7 +13162,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-0",
@@ -12792,7 +13344,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-1",
@@ -13006,7 +13566,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-2",
@@ -13208,7 +13776,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-3",
@@ -13434,7 +14010,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-4",
@@ -13617,7 +14201,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-5",
@@ -13748,7 +14340,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-6",
@@ -13890,7 +14490,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-7",
@@ -14040,7 +14648,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-8",
@@ -14182,7 +14798,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-9",
@@ -14309,7 +14933,15 @@
           ]
         ]
       },
-      "musicalLevel": "Maestro"
+      "musicalLevel": "Maestro",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-10",
@@ -14444,7 +15076,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-11",
@@ -14606,7 +15246,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-12",
@@ -14709,7 +15357,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-13",
@@ -14858,7 +15514,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-14",
@@ -14985,7 +15649,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-15",
@@ -15144,7 +15816,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-16",
@@ -15271,7 +15951,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-17",
@@ -15518,7 +16206,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-18",
@@ -15661,7 +16357,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-19",
@@ -15884,7 +16588,15 @@
           ]
         ]
       },
-      "musicalLevel": "Worship Leader"
+      "musicalLevel": "Worship Leader",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-20",
@@ -16063,7 +16775,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-21",
@@ -16265,7 +16985,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-22",
@@ -16372,7 +17100,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-46",
@@ -16587,7 +17323,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Apprentice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-47",
@@ -16706,7 +17450,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-48",
@@ -16805,7 +17557,15 @@
           ]
         ]
       },
-      "musicalLevel": "Beginner"
+      "musicalLevel": "Novice",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-49",
@@ -16900,7 +17660,15 @@
           ]
         ]
       },
-      "musicalLevel": "Maestro"
+      "musicalLevel": "Maestro",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-50",
@@ -17031,7 +17799,15 @@
           ]
         ]
       },
-      "musicalLevel": "Band Player"
+      "musicalLevel": "Band Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-51",
@@ -17166,7 +17942,15 @@
           ]
         ]
       },
-      "musicalLevel": "Rhythm Player"
+      "musicalLevel": "Rhythm Player",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     },
     {
       "id": "bonus-52",
@@ -17285,7 +18069,15 @@
           ]
         ]
       },
-      "musicalLevel": "Strummer"
+      "musicalLevel": "Groove Specialist",
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "adaptable_unarranged",
+        "harmonium": "adaptable_unarranged"
+      }
     }
   ]
 }

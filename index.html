@@ -17203,6 +17203,19 @@
         .map(t => state.songs.find(sg => normalizeSongTitleKey(sg.title) === normalizeSongTitleKey(t)))
         .filter(Boolean);
       if (!candidates.length) return null;
+      if (QCoach.assessmentStore && typeof QCoach.assessmentStore.selectFormalAssessmentDraw === 'function') {
+        const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+        const draw = QCoach.assessmentStore.selectFormalAssessmentDraw(candidates, {
+          assessmentId: drill.id,
+          instrumentId: inst,
+          user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null,
+          getItemId: (sg) => sg.id
+        });
+        if (draw && draw.chosen) {
+          qcoachLastExamSongByDrill[drill.id] = draw.chosen.id;
+          return draw.chosen;
+        }
+      }
       const lastId = qcoachLastExamSongByDrill[drill.id];
       const fresh = candidates.length > 1 ? candidates.filter(sg => sg.id !== lastId) : candidates;
       const chosen = fresh[Math.floor(Math.random() * fresh.length)] || candidates[0];
@@ -17229,7 +17242,7 @@
       if (u0Now) { delete u0Now.dataset.userToggled; u0Now.removeAttribute('open'); }
       const examDrawnSong = (drill && QCOACH_EXAM_POOLS[drill.id]) ? pickRandomExamSongForDrill(drill) : null;
       const activeMeta = examDrawnSong
-        ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title }
+        ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title, isUnclearedSongMilestone: true }
         : drill;
       state.activeDrillMeta = activeMeta;
       if (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.beginPracticeAttempt === 'function') {

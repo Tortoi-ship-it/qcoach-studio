@@ -120,6 +120,14 @@
             "♪ Outro · F → C"
           ]
         ]
+      },
+      "instrumentApplicability": {
+        "ukulele": "chord_chart_supported",
+        "guitar": "chord_chart_supported",
+        "piano": "adaptable_unarranged",
+        "bass": "adaptable_unarranged",
+        "harmonica": "not_currently_supported",
+        "harmonium": "adaptable_unarranged"
       }
     }
   ]

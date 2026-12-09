@@ -248,7 +248,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 70,
-        "tip": "Gently touch the open string with your left hand right on Beat 4& so notes never bleed into the next chord."
+        "tip": "Gently touch the open string with your left hand right on Beat 4& so notes never bleed into the next chord.",
+        "expectedSequence": [
+          "D2",
+          "D2",
+          "E1",
+          "E1",
+          "D2",
+          "D2",
+          "E1",
+          "E1"
+        ]
       },
       {
         "id": "drill-ch-d-a",
@@ -269,7 +279,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Using A:5 for D and E:5 for A gives you tight fretted control with zero open-string ring."
+        "tip": "Using A:5 for D and E:5 for A gives you tight fretted control with zero open-string ring.",
+        "expectedSequence": [
+          "D2",
+          "D2",
+          "A1",
+          "A1",
+          "D2",
+          "D2",
+          "A1",
+          "A1"
+        ]
       },
       {
         "id": "drill-ch-g7",
@@ -290,7 +310,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 74,
-        "tip": "Land solidly on Beat 1 of each turnaround bar to guide the entire worship band home."
+        "tip": "Land solidly on Beat 1 of each turnaround bar to guide the entire worship band home.",
+        "expectedSequence": [
+          "G1",
+          "G1",
+          "C2",
+          "C2",
+          "E1",
+          "E1",
+          "A1",
+          "A1"
+        ]
       },
       {
         "id": "drill-ch-jazz-worship",
@@ -311,7 +341,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 72,
-        "tip": "Anchor Beat 1 on the root (E/A strings), then color Beats 3 & 4 with the 3rd or 7th on the D/G strings."
+        "tip": "Anchor Beat 1 on the root (E/A strings), then color Beats 3 & 4 with the 3rd or 7th on the D/G strings.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "F1",
+          "G1",
+          "C2",
+          "D2",
+          "G1",
+          "C2"
+        ]
       }
     ],
     "transitions": [
@@ -334,7 +374,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Release Fret 3 cleanly right on Beat 4& so the Open A rings pure on Beat 1 without fret buzz."
+        "tip": "Release Fret 3 cleanly right on Beat 4& so the Open A rings pure on Beat 1 without fret buzz.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "C2",
+          "A1",
+          "C2",
+          "A1",
+          "C2",
+          "A1"
+        ]
       },
       {
         "id": "drill-tr-c-f",
@@ -355,7 +405,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 68,
-        "tip": "Keep your hand close to Frets 1–3 so your index finger drops effortlessly onto E:1."
+        "tip": "Keep your hand close to Frets 1–3 so your index finger drops effortlessly onto E:1.",
+        "expectedSequence": [
+          "C2",
+          "F1",
+          "C2",
+          "F1",
+          "C2",
+          "F1",
+          "C2",
+          "F1"
+        ]
       },
       {
         "id": "drill-tr-c-g",
@@ -376,7 +436,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 70,
-        "tip": "Slide your ring finger from A-3 straight across to E-3—never lift your whole hand away."
+        "tip": "Slide your ring finger from A-3 straight across to E-3—never lift your whole hand away.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "C2",
+          "G1",
+          "C2",
+          "G1",
+          "C2",
+          "G1"
+        ]
       },
       {
         "id": "drill-tr-f-g",
@@ -397,7 +467,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 72,
-        "tip": "Keep your index finger gliding lightly along the E-string between Fret 1 and Fret 3."
+        "tip": "Keep your index finger gliding lightly along the E-string between Fret 1 and Fret 3.",
+        "expectedSequence": [
+          "F1",
+          "G1",
+          "F1",
+          "G1",
+          "F1",
+          "G1",
+          "F1",
+          "G1"
+        ]
       },
       {
         "id": "drill-tr-4chord",
@@ -418,7 +498,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Pivot cleanly from A-string Fret 3 (C) straight across to E-string Fret 3 (G), then relax to Open A and E:1 (F)."
+        "tip": "Pivot cleanly from A-string Fret 3 (C) straight across to E-string Fret 3 (G), then relax to Open A and E:1 (F).",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "C2",
+          "G1",
+          "A1",
+          "F1"
+        ]
       },
       {
         "id": "drill-tr-key-g",
@@ -439,7 +529,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Keep your index finger near Fret 2 as a bridge between G, D, and Em."
+        "tip": "Keep your index finger near Fret 2 as a bridge between G, D, and Em.",
+        "expectedSequence": [
+          "G1",
+          "D2",
+          "E1",
+          "C2",
+          "G1",
+          "D2",
+          "E1",
+          "C2"
+        ]
       },
       {
         "id": "drill-tr-split-bar",
@@ -461,7 +561,17 @@
         "splitBar": true,
         "strumCode": "dn4",
         "bpm": 70,
-        "tip": "Count '1 - 2 &' on the first chord, then land cleanly on Beat 3 for the second chord."
+        "tip": "Count '1 - 2 &' on the first chord, then land cleanly on Beat 3 for the second chord.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "C2",
+          "G1",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-tr-indian-minor",
@@ -482,7 +592,17 @@
         "meter": "4/4",
         "strumCode": "keh4",
         "bpm": 82,
-        "tip": "Keep your pluck wrist loose for the Keherwa off-beat accent on beat 3."
+        "tip": "Keep your pluck wrist loose for the Keherwa off-beat accent on beat 3.",
+        "expectedSequence": [
+          "A1",
+          "G1",
+          "F1",
+          "E1",
+          "A1",
+          "G1",
+          "F1",
+          "E1"
+        ]
       },
       {
         "id": "drill-tr-key-d",
@@ -503,7 +623,17 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 80,
-        "tip": "Roll your index finger slightly onto its bony side edge so Bm rings clearly."
+        "tip": "Roll your index finger slightly onto its bony side edge so Bm rings clearly.",
+        "expectedSequence": [
+          "D2",
+          "A1",
+          "B1",
+          "G1",
+          "D2",
+          "A1",
+          "B1",
+          "G1"
+        ]
       },
       {
         "id": "drill-tr-modulation",
@@ -524,7 +654,17 @@
         "meter": "4/4",
         "strumCode": "ich4",
         "bpm": 88,
-        "tip": "Use the dominant 7th pivot chord (A7 → D, D7 → G) to signal the whole band cleanly."
+        "tip": "Use the dominant 7th pivot chord (A7 → D, D7 → G) to signal the whole band cleanly.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "D2",
+          "A1",
+          "D2",
+          "G1",
+          "C2"
+        ]
       }
     ],
     "strumming": [
@@ -568,7 +708,17 @@
         "meter": "3/4",
         "strumCode": "wlz3",
         "bpm": 74,
-        "tip": "Accent Beat 1 slightly stronger, then keep Beats 2 & 3 light and flowing."
+        "tip": "Accent Beat 1 slightly stronger, then keep Beats 2 & 3 light and flowing.",
+        "expectedSequence": [
+          "C2",
+          "C2",
+          "G1",
+          "G1",
+          "C2",
+          "C2",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-st-island",
@@ -589,7 +739,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 78,
-        "tip": "Keep your alternating index-middle fingers relaxed and steady with the metronome."
+        "tip": "Keep your alternating index-middle fingers relaxed and steady with the metronome.",
+        "expectedSequence": [
+          "C2",
+          "C2",
+          "G1",
+          "G1",
+          "A1",
+          "A1",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-st-keherwa",
@@ -610,7 +770,17 @@
         "meter": "4/4",
         "strumCode": "keh4",
         "bpm": 86,
-        "tip": "Relax your fretting finger lightly on the muted Beat 3 ghost-note for a tight tabla-like lock."
+        "tip": "Relax your fretting finger lightly on the muted Beat 3 ghost-note for a tight tabla-like lock.",
+        "expectedSequence": [
+          "C2",
+          "C2",
+          "F1",
+          "F1",
+          "G1",
+          "G1",
+          "C2",
+          "C2"
+        ]
       },
       {
         "id": "drill-st-dadra",
@@ -631,7 +801,17 @@
         "meter": "6/8",
         "strumCode": "rol6",
         "bpm": 82,
-        "tip": "Feel two big pulses per bar (1-2-3, 4-5-6) rather than six stiff beats."
+        "tip": "Feel two big pulses per bar (1-2-3, 4-5-6) rather than six stiff beats.",
+        "expectedSequence": [
+          "C2",
+          "C2",
+          "F1",
+          "G1",
+          "C2",
+          "C2",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-st-dadra-chuck",
@@ -652,7 +832,17 @@
         "meter": "6/8",
         "strumCode": "dad6",
         "bpm": 84,
-        "tip": "Keep the Beat 5 ghost-note crisp and light so the gentle 6/8 sway never rushes."
+        "tip": "Keep the Beat 5 ghost-note crisp and light so the gentle 6/8 sway never rushes.",
+        "expectedSequence": [
+          "A1",
+          "A1",
+          "F1",
+          "G1",
+          "A1",
+          "A1",
+          "E1",
+          "A1"
+        ]
       },
       {
         "id": "drill-st-chuck",
@@ -673,7 +863,17 @@
         "meter": "4/4",
         "strumCode": "chk4",
         "bpm": 88,
-        "tip": "Relax your left-hand fretting pressure slightly on X so the string gives a tight percussive thump."
+        "tip": "Relax your left-hand fretting pressure slightly on X so the string gives a tight percussive thump.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "C2",
+          "G1",
+          "A1",
+          "F1"
+        ]
       },
       {
         "id": "drill-st-driving",
@@ -694,7 +894,17 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 92,
-        "tip": "Keep alternating index-middle plucking compact and relaxed near the pickup."
+        "tip": "Keep alternating index-middle plucking compact and relaxed near the pickup.",
+        "expectedSequence": [
+          "G1",
+          "D2",
+          "E1",
+          "C2",
+          "G1",
+          "D2",
+          "C2",
+          "G1"
+        ]
       },
       {
         "id": "drill-st-downup",
@@ -715,7 +925,17 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 68,
-        "tip": "Pluck with the fleshy pads of your index and middle fingers—never use fingernails on bass."
+        "tip": "Pluck with the fleshy pads of your index and middle fingers—never use fingernails on bass.",
+        "expectedSequence": [
+          "C2",
+          "C2",
+          "F1",
+          "F1",
+          "C2",
+          "C2",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-st-folk",
@@ -736,7 +956,17 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 78,
-        "tip": "Accent beats 2 and 4 lightly so the groove feels alive and musical."
+        "tip": "Accent beats 2 and 4 lightly so the groove feels alive and musical.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "C2",
+          "G1",
+          "A1",
+          "F1"
+        ]
       },
       {
         "id": "drill-st-ballad-sync",
@@ -757,7 +987,17 @@
         "meter": "4/4",
         "strumCode": "syn4",
         "bpm": 74,
-        "tip": "Let Beat 1 ring full and warm before adding the gentle 8th-note lead-in on Beat 4&."
+        "tip": "Let Beat 1 ring full and warm before adding the gentle 8th-note lead-in on Beat 4&.",
+        "expectedSequence": [
+          "G1",
+          "D2",
+          "E1",
+          "C2",
+          "G1",
+          "D2",
+          "C2",
+          "G1"
+        ]
       },
       {
         "id": "drill-st-driving16",
@@ -778,7 +1018,17 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 96,
-        "tip": "Dampen the string lightly with your fretting hand on Beats 2 & 4 for a punchy pocket."
+        "tip": "Dampen the string lightly with your fretting hand on Beats 2 & 4 for a punchy pocket.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "C2",
+          "G1",
+          "F1",
+          "G1"
+        ]
       },
       {
         "id": "drill-st-waltz-chuck",
@@ -799,7 +1049,17 @@
         "meter": "3/4",
         "strumCode": "wch3",
         "bpm": 78,
-        "tip": "Keep the Beat 3 ghost-note soft and percussive—like a gentle snare brush."
+        "tip": "Keep the Beat 3 ghost-note soft and percussive—like a gentle snare brush.",
+        "expectedSequence": [
+          "G1",
+          "C2",
+          "D2",
+          "G1",
+          "E1",
+          "C2",
+          "D2",
+          "G1"
+        ]
       },
       {
         "id": "drill-st-sync-riff",
@@ -820,7 +1080,17 @@
         "meter": "4/4",
         "strumCode": "srf4",
         "bpm": 104,
-        "tip": "Keep alternating index–middle finger plucking compact and relaxed near the pickup—never swing your elbow."
+        "tip": "Keep alternating index–middle finger plucking compact and relaxed near the pickup—never swing your elbow.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "F1",
+          "G1",
+          "C2",
+          "E1",
+          "F1",
+          "G1"
+        ]
       }
     ],
     "warmup": [
@@ -843,7 +1113,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 62,
-        "tip": "Press just behind each fret wire with a curved thumb centered on the back of the neck for zero buzz."
+        "tip": "Press just behind each fret wire with a curved thumb centered on the back of the neck for zero buzz.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "F1",
+          "G1",
+          "D2",
+          "E1",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-wu-buzz",
@@ -864,7 +1144,17 @@
         "meter": "4/4",
         "strumCode": "arp4",
         "bpm": 60,
-        "tip": "Rest your plucking thumb on the E-string when crossing to A, D, and G so lower strings stay silent."
+        "tip": "Rest your plucking thumb on the E-string when crossing to A, D, and G so lower strings stay silent.",
+        "expectedSequence": [
+          "C2",
+          "F1",
+          "G1",
+          "A1",
+          "D2",
+          "G1",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-wu-bb",
@@ -885,7 +1175,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 64,
-        "tip": "Place your thumb directly behind Fret 1 so your index finger presses cleanly near the fret wire."
+        "tip": "Place your thumb directly behind Fret 1 so your index finger presses cleanly near the fret wire.",
+        "expectedSequence": [
+          "Bb1",
+          "Bb1",
+          "F1",
+          "F1",
+          "Bb1",
+          "Bb1",
+          "C2",
+          "F1"
+        ]
       },
       {
         "id": "drill-wu-bm",
@@ -906,7 +1206,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 68,
-        "tip": "Use index on A:2 and ring/pinky on D:4 for a rock-solid, buzz-free power-fifth box shape."
+        "tip": "Use index on A:2 and ring/pinky on D:4 for a rock-solid, buzz-free power-fifth box shape.",
+        "expectedSequence": [
+          "B1",
+          "B1",
+          "G1",
+          "G1",
+          "D2",
+          "D2",
+          "A1",
+          "B1"
+        ]
       },
       {
         "id": "drill-wu-barre-flow",
@@ -927,7 +1237,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Release thumb squeeze for a split second during every chord switch so your hand stays fresh."
+        "tip": "Release thumb squeeze for a split second during every chord switch so your hand stays fresh.",
+        "expectedSequence": [
+          "F1",
+          "Bb1",
+          "C2",
+          "F1",
+          "D2",
+          "Bb1",
+          "C2",
+          "F1"
+        ]
       }
     ],
     "scales": [
@@ -973,7 +1293,15 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Let each note ring smoothly until the next subdivision dot lights up."
+        "tip": "Let each note ring smoothly until the next subdivision dot lights up.",
+        "expectedSequence": [
+          "C2",
+          "D2",
+          "E2",
+          "G2",
+          "A2",
+          "C3"
+        ]
       },
       {
         "id": "drill-sc-arp",
@@ -995,7 +1323,17 @@
         "strumCode": "arp4",
         "bpm": 70,
         "playMode": "chord",
-        "tip": "Anchor your thumb on the pickup or E-string while alternating index and middle fingers across E–A–D–G."
+        "tip": "Anchor your thumb on the pickup or E-string while alternating index and middle fingers across E–A–D–G.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "F1",
+          "G1",
+          "C2",
+          "A1",
+          "F1",
+          "G1"
+        ]
       },
       {
         "id": "drill-sc-travis",
@@ -1017,7 +1355,17 @@
         "strumCode": "trv4",
         "bpm": 74,
         "playMode": "chord",
-        "tip": "Play Root on Beat 1, 3rd on Beat 2, 5th on Beat 3, and a step-wise approach note on Beat 4 into the next root."
+        "tip": "Play Root on Beat 1, 3rd on Beat 2, 5th on Beat 3, and a step-wise approach note on Beat 4 into the next root.",
+        "expectedSequence": [
+          "G1",
+          "E1",
+          "C2",
+          "D2",
+          "G1",
+          "E1",
+          "C2",
+          "G1"
+        ]
       },
       {
         "id": "drill-sc-melodic-fill",
@@ -1039,7 +1387,17 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep your Beat 1 root note solid on E/A before stepping up to D and G strings for melodic fills."
+        "tip": "Keep your Beat 1 root note solid on E/A before stepping up to D and G strings for melodic fills.",
+        "expectedSequence": [
+          "C2",
+          "E2",
+          "F2",
+          "G2",
+          "A2",
+          "G2",
+          "E2",
+          "C2"
+        ]
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1061,7 +1419,17 @@
         "strumCode": "wlk4",
         "bpm": 78,
         "playMode": "scale",
-        "tip": "Keep your low root ringing briefly before stepping up to the D and G strings for expressive fills."
+        "tip": "Keep your low root ringing briefly before stepping up to the D and G strings for expressive fills.",
+        "expectedSequence": [
+          "C2",
+          "E2",
+          "G2",
+          "A2",
+          "F2",
+          "G2",
+          "B2",
+          "C3"
+        ]
       },
       {
         "id": "drill-sc-arp6-master",
@@ -1083,7 +1451,17 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Use smooth raking across G–D–A–E strings on descending 6/8 arpeggios for effortless flow."
+        "tip": "Use smooth raking across G–D–A–E strings on descending 6/8 arpeggios for effortless flow.",
+        "expectedSequence": [
+          "G1",
+          "B1",
+          "D2",
+          "E2",
+          "G2",
+          "E2",
+          "D2",
+          "G1"
+        ]
       },
       {
         "id": "drill-sc-waltz-riff",
@@ -1104,7 +1482,17 @@
         "meter": "3/4",
         "strumCode": "rif3",
         "bpm": 78,
-        "tip": "Let the melody note on beat 3 ring clearly into the next chord change."
+        "tip": "Let the melody note on beat 3 ring clearly into the next chord change.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "D2",
+          "E1",
+          "G1",
+          "C2"
+        ]
       }
     ],
     "earkeys": [
@@ -1131,7 +1519,21 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 74,
-        "tip": "Listen to how the emotional color stays identical even as the pitch shifts up to fit any singer!"
+        "tip": "Listen to how the emotional color stays identical even as the pitch shifts up to fit any singer!",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "G1",
+          "D2",
+          "E1",
+          "C2",
+          "D2",
+          "A1",
+          "B1",
+          "G1"
+        ]
       },
       {
         "id": "drill-ek-maj-min",
@@ -1152,7 +1554,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 70,
-        "tip": "Notice how each Major chord sounds bright/open while its relative Minor feels reflective."
+        "tip": "Notice how each Major chord sounds bright/open while its relative Minor feels reflective.",
+        "expectedSequence": [
+          "C2",
+          "A1",
+          "F1",
+          "D2",
+          "G1",
+          "E1",
+          "F1",
+          "C2"
+        ]
       },
       {
         "id": "drill-ek-ear-triads",
@@ -1173,7 +1585,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 82,
-        "tip": "Listen for the lift from IV to V and the home resolution back to I."
+        "tip": "Listen for the lift from IV to V and the home resolution back to I.",
+        "expectedSequence": [
+          "C2",
+          "F1",
+          "G1",
+          "A1",
+          "G1",
+          "C2",
+          "D2",
+          "E1"
+        ]
       },
       {
         "id": "drill-ek-nashville",
@@ -1198,7 +1620,21 @@
         "meter": "4/4",
         "strumCode": "ich4",
         "bpm": 90,
-        "tip": "Think in numbers (1–5–6m–4) instead of letter names so you can follow any band leader live."
+        "tip": "Think in numbers (1–5–6m–4) instead of letter names so you can follow any band leader live.",
+        "expectedSequence": [
+          "C2",
+          "G1",
+          "A1",
+          "F1",
+          "G1",
+          "D2",
+          "E1",
+          "C2",
+          "D2",
+          "A1",
+          "B1",
+          "G1"
+        ]
       },
       {
         "id": "drill-sr-treble",

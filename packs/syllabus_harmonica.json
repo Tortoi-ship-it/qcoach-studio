@@ -185,7 +185,13 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 68,
-        "tip": "Keep your tongue low in your mouth like saying \"ah\" so Draw -6 sounds full and resonant."
+        "tip": "Keep your tongue low in your mouth like saying \"ah\" so Draw -6 sounds full and resonant.",
+        "expectedSequence": [
+          "A5",
+          "E5",
+          "C5",
+          "A5"
+        ]
       },
       {
         "id": "drill-ch-f",
@@ -206,7 +212,13 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 66,
-        "tip": "Keep your lips relaxed and moist so the harmonica glides effortlessly between holes."
+        "tip": "Keep your lips relaxed and moist so the harmonica glides effortlessly between holes.",
+        "expectedSequence": [
+          "F5",
+          "E5",
+          "C5",
+          "F5"
+        ]
       },
       {
         "id": "drill-ch-g",
@@ -248,7 +260,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 70,
-        "tip": "Keep airflow even when switching from inhale (Draw) to exhale (Blow)."
+        "tip": "Keep airflow even when switching from inhale (Draw) to exhale (Blow).",
+        "expectedSequence": [
+          "D5",
+          "D5",
+          "E5",
+          "E5",
+          "D5",
+          "D5",
+          "E5",
+          "E5"
+        ]
       },
       {
         "id": "drill-ch-d-a",
@@ -418,7 +440,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 76,
-        "tip": "Balance your Blow (+C) and Draw (-G, -Am, -F) breaths so you never run out of air."
+        "tip": "Balance your Blow (+C) and Draw (-G, -Am, -F) breaths so you never run out of air.",
+        "expectedSequence": [
+          "C5",
+          "G5",
+          "A5",
+          "F5",
+          "C5",
+          "G5",
+          "A5",
+          "F5"
+        ]
       },
       {
         "id": "drill-tr-key-g",
@@ -547,7 +579,13 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 72,
-        "tip": "Keep airflow continuous and interrupt it lightly with your tongue rather than puffing your cheeks."
+        "tip": "Keep airflow continuous and interrupt it lightly with your tongue rather than puffing your cheeks.",
+        "expectedSequence": [
+          "C5",
+          "E5",
+          "G5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-waltz",
@@ -568,7 +606,17 @@
         "meter": "3/4",
         "strumCode": "wlz3",
         "bpm": 74,
-        "tip": "Count \"ONE-two-three\" gently with soft diaphragm accents on Beat 1."
+        "tip": "Count \"ONE-two-three\" gently with soft diaphragm accents on Beat 1.",
+        "expectedSequence": [
+          "C5",
+          "C5",
+          "G5",
+          "G5",
+          "C5",
+          "C5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-island",
@@ -589,7 +637,17 @@
         "meter": "4/4",
         "strumCode": "isl4",
         "bpm": 78,
-        "tip": "Keep your shoulders relaxed and let your diaphragm drive the gentle syncopated bounce."
+        "tip": "Keep your shoulders relaxed and let your diaphragm drive the gentle syncopated bounce.",
+        "expectedSequence": [
+          "C5",
+          "C5",
+          "G5",
+          "G5",
+          "A5",
+          "A5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-keherwa",
@@ -610,7 +668,17 @@
         "meter": "4/4",
         "strumCode": "keh4",
         "bpm": 86,
-        "tip": "Articulate Beat 3 with a light \"t-k\" tap for a lively tabla-inspired rhythmic snap."
+        "tip": "Articulate Beat 3 with a light \"t-k\" tap for a lively tabla-inspired rhythmic snap.",
+        "expectedSequence": [
+          "C5",
+          "C5",
+          "F5",
+          "F5",
+          "G5",
+          "G5",
+          "C5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-dadra",
@@ -631,7 +699,17 @@
         "meter": "6/8",
         "strumCode": "rol6",
         "bpm": 82,
-        "tip": "Feel two rolling breath waves per bar (1-2-3, 4-5-6)."
+        "tip": "Feel two rolling breath waves per bar (1-2-3, 4-5-6).",
+        "expectedSequence": [
+          "C5",
+          "C5",
+          "F5",
+          "G5",
+          "C5",
+          "C5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-dadra-chuck",
@@ -673,7 +751,17 @@
         "meter": "4/4",
         "strumCode": "chk4",
         "bpm": 88,
-        "tip": "Use crisp \"chug-a\" breath articulation on Beats 2 and 4 while staying relaxed."
+        "tip": "Use crisp \"chug-a\" breath articulation on Beats 2 and 4 while staying relaxed.",
+        "expectedSequence": [
+          "C5",
+          "G5",
+          "A5",
+          "F5",
+          "C5",
+          "G5",
+          "A5",
+          "F5"
+        ]
       },
       {
         "id": "drill-st-driving",
@@ -715,7 +803,17 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 68,
-        "tip": "Use soft \"da-ga-da-ga\" syllables for effortless, fluid 8th-note phrasing."
+        "tip": "Use soft \"da-ga-da-ga\" syllables for effortless, fluid 8th-note phrasing.",
+        "expectedSequence": [
+          "C5",
+          "C5",
+          "F5",
+          "F5",
+          "C5",
+          "C5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-st-folk",
@@ -736,7 +834,17 @@
         "meter": "4/4",
         "strumCode": "flk4",
         "bpm": 78,
-        "tip": "Accent Beats 2 and 4 lightly so the groove feels alive and musical."
+        "tip": "Accent Beats 2 and 4 lightly so the groove feels alive and musical.",
+        "expectedSequence": [
+          "C5",
+          "G5",
+          "A5",
+          "F5",
+          "C5",
+          "G5",
+          "A5",
+          "F5"
+        ]
       },
       {
         "id": "drill-st-ballad-sync",
@@ -778,7 +886,17 @@
         "meter": "4/4",
         "strumCode": "drv4",
         "bpm": 96,
-        "tip": "Keep your jaw loose and avoid biting down on the cover plates."
+        "tip": "Keep your jaw loose and avoid biting down on the cover plates.",
+        "expectedSequence": [
+          "C5",
+          "G5",
+          "A5",
+          "F5",
+          "C5",
+          "G5",
+          "F5",
+          "G5"
+        ]
       },
       {
         "id": "drill-st-waltz-chuck",
@@ -820,7 +938,17 @@
         "meter": "4/4",
         "strumCode": "srf4",
         "bpm": 104,
-        "tip": "Stay completely relaxed in your throat and chest—speed comes from gentle airflow."
+        "tip": "Stay completely relaxed in your throat and chest—speed comes from gentle airflow.",
+        "expectedSequence": [
+          "C5",
+          "A5",
+          "F5",
+          "G5",
+          "C5",
+          "E5",
+          "F5",
+          "G5"
+        ]
       }
     ],
     "warmup": [
@@ -843,7 +971,17 @@
         "meter": "4/4",
         "strumCode": "dn4",
         "bpm": 62,
-        "tip": "Keep your lips relaxed and slightly puckered for a clear, warm tone with zero air leakage."
+        "tip": "Keep your lips relaxed and slightly puckered for a clear, warm tone with zero air leakage.",
+        "expectedSequence": [
+          "C5",
+          "A5",
+          "F5",
+          "G5",
+          "D5",
+          "E5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-wu-buzz",
@@ -864,7 +1002,17 @@
         "meter": "4/4",
         "strumCode": "arp4",
         "bpm": 60,
-        "tip": "Tilt the back of the harmonica slightly upward to focus your airstream cleanly into one hole."
+        "tip": "Tilt the back of the harmonica slightly upward to focus your airstream cleanly into one hole.",
+        "expectedSequence": [
+          "C5",
+          "F5",
+          "G5",
+          "A5",
+          "D5",
+          "G5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-wu-bb",
@@ -973,7 +1121,15 @@
         "strumCode": "bal4",
         "bpm": 74,
         "playMode": "scale",
-        "tip": "Let each note connect smoothly with legato breath until the next cue lights up."
+        "tip": "Let each note connect smoothly with legato breath until the next cue lights up.",
+        "expectedSequence": [
+          "C5",
+          "D5",
+          "E5",
+          "G5",
+          "A5",
+          "C6"
+        ]
       },
       {
         "id": "drill-sc-arp",
@@ -995,7 +1151,17 @@
         "strumCode": "arp4",
         "bpm": 70,
         "playMode": "chord",
-        "tip": "Use gentle \"du-du-du\" articulation to separate each arpeggio note cleanly."
+        "tip": "Use gentle \"du-du-du\" articulation to separate each arpeggio note cleanly.",
+        "expectedSequence": [
+          "C5",
+          "A5",
+          "F5",
+          "G5",
+          "C5",
+          "A5",
+          "F5",
+          "G5"
+        ]
       },
       {
         "id": "drill-sc-travis",
@@ -1039,7 +1205,17 @@
         "strumCode": "rif4",
         "bpm": 82,
         "playMode": "scale",
-        "tip": "Keep your tone warm and singing as you transition from chords to single notes."
+        "tip": "Keep your tone warm and singing as you transition from chords to single notes.",
+        "expectedSequence": [
+          "C5",
+          "E5",
+          "F5",
+          "G5",
+          "A5",
+          "G5",
+          "E5",
+          "C5"
+        ]
       },
       {
         "id": "drill-sc-chord-melody",
@@ -1061,7 +1237,17 @@
         "strumCode": "wlk4",
         "bpm": 78,
         "playMode": "scale",
-        "tip": "Highlight the vocal melody note clearly while keeping chord pulses gentle."
+        "tip": "Highlight the vocal melody note clearly while keeping chord pulses gentle.",
+        "expectedSequence": [
+          "C5",
+          "E5",
+          "G5",
+          "A5",
+          "F5",
+          "G5",
+          "B5",
+          "C6"
+        ]
       },
       {
         "id": "drill-sc-arp6-master",
@@ -1083,7 +1269,17 @@
         "strumCode": "arp6",
         "bpm": 86,
         "playMode": "scale",
-        "tip": "Keep your breath smooth and unbroken across each 6-beat measure."
+        "tip": "Keep your breath smooth and unbroken across each 6-beat measure.",
+        "expectedSequence": [
+          "G4",
+          "B4",
+          "D5",
+          "E5",
+          "G5",
+          "E5",
+          "D5",
+          "G4"
+        ]
       },
       {
         "id": "drill-sc-waltz-riff",
@@ -1104,7 +1300,17 @@
         "meter": "3/4",
         "strumCode": "rif3",
         "bpm": 78,
-        "tip": "Let the melody note on Beat 3 ring cleanly into the next bar."
+        "tip": "Let the melody note on Beat 3 ring cleanly into the next bar.",
+        "expectedSequence": [
+          "C5",
+          "G5",
+          "A5",
+          "F5",
+          "D5",
+          "E5",
+          "G5",
+          "C5"
+        ]
       }
     ],
     "earkeys": [
@@ -1152,7 +1358,17 @@
         "meter": "4/4",
         "strumCode": "bal4",
         "bpm": 70,
-        "tip": "Notice how each Major chord sounds bright/open while its relative Minor feels reflective."
+        "tip": "Notice how each Major chord sounds bright/open while its relative Minor feels reflective.",
+        "expectedSequence": [
+          "C5",
+          "A5",
+          "F5",
+          "D5",
+          "G5",
+          "E5",
+          "F5",
+          "C5"
+        ]
       },
       {
         "id": "drill-ek-ear-triads",

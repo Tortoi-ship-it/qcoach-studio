@@ -39,6 +39,7 @@
 
   const ASSESSMENT_KEY_SUFFIX = 'assessment_v1';
   const QUEUE_KEY_SUFFIX = 'assessment_queue_v1';
+  const FORMAL_EXAM_DRAWS_KEY_SUFFIX = 'formal_exam_draws_v1';
   const MAX_STORED_ATTEMPTS = 250;
   const MAX_QUEUE_SIZE = 250;
   const MAX_PLACEMENT_HISTORY = 50;
@@ -92,6 +93,98 @@
     return `qcoach_acct_${scopeId}_transfer_v1`;
   }
 
+  function getFormalExamDrawsStorageKey(opts) {
+    const scopeId = getScopeId(opts);
+    const inst = getInstId(opts);
+    const instSuffix = inst === 'ukulele' ? '' : `${inst}_`;
+    return `qcoach_u_${scopeId}_${instSuffix}${FORMAL_EXAM_DRAWS_KEY_SUFFIX}`;
+  }
+
+  /**
+   * M3.3A (A4 / GAP-08): Persisted, scoped formal assessment draw rotation.
+   * Applies ONLY to formal assessment draws (never Guided Path, Skill Gym, or free practice).
+   * Scoped per (guest/account, instrument, assessmentId); no-repeat-until-exhausted; fail-safe on corrupt storage.
+   */
+  function loadFormalExamDrawState(opts) {
+    const store = getStore(opts && opts.storage);
+    const key = getFormalExamDrawsStorageKey(opts);
+    if (!store || typeof store.getItem !== 'function') return { schemaVersion: 1, byAssessment: {} };
+    try {
+      const raw = store.getItem(key);
+      if (!raw) return { schemaVersion: 1, byAssessment: {} };
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && parsed.byAssessment && typeof parsed.byAssessment === 'object' && !Array.isArray(parsed.byAssessment)) {
+        return { schemaVersion: 1, byAssessment: parsed.byAssessment };
+      }
+    } catch (e) {}
+    return { schemaVersion: 1, byAssessment: {} };
+  }
+
+  function saveFormalExamDrawState(drawState, opts) {
+    const store = getStore(opts && opts.storage);
+    if (!store || typeof store.setItem !== 'function') return false;
+    const key = getFormalExamDrawsStorageKey(opts);
+    try {
+      store.setItem(key, JSON.stringify(drawState));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function selectFormalAssessmentDraw(poolItems, opts) {
+    const list = Array.isArray(poolItems) ? poolItems.filter(Boolean) : [];
+    if (list.length === 0) return { chosen: null, cycleReset: false, remainingInCycle: 0 };
+    const o = opts || {};
+    const assessmentId = String(o.assessmentId || 'formal_default');
+    const getId = typeof o.getItemId === 'function'
+      ? o.getItemId
+      : (item) => (typeof item === 'string' ? item : String(item.id || item.title || item));
+    const rand = typeof o.randomFn === 'function' ? o.randomFn : Math.random;
+
+    const state = loadFormalExamDrawState(o);
+    const prev = state.byAssessment[assessmentId] && typeof state.byAssessment[assessmentId] === 'object'
+      ? state.byAssessment[assessmentId]
+      : { drawnInCycle: [], lastDrawnId: null, totalDraws: 0 };
+
+    const validIds = new Set(list.map(getId));
+    let drawnInCycle = Array.isArray(prev.drawnInCycle)
+      ? prev.drawnInCycle.filter((id) => validIds.has(id))
+      : [];
+    const lastDrawnId = validIds.has(prev.lastDrawnId) ? prev.lastDrawnId : null;
+
+    let eligible = list.filter((item) => !drawnInCycle.includes(getId(item)));
+    let cycleReset = false;
+    if (eligible.length === 0) {
+      // Exhausted full pool -> transparent cycle reset; avoid immediate back-to-back repeat when pool > 1
+      cycleReset = true;
+      drawnInCycle = [];
+      eligible = list.length > 1 && lastDrawnId
+        ? list.filter((item) => getId(item) !== lastDrawnId)
+        : list.slice();
+    }
+
+    const rVal = Math.max(0, Math.min(0.999999, Number(rand()) || 0));
+    const chosen = eligible[Math.floor(rVal * eligible.length)] || list[0];
+    const chosenId = getId(chosen);
+    drawnInCycle.push(chosenId);
+
+    state.byAssessment[assessmentId] = {
+      drawnInCycle: drawnInCycle.slice(-Math.max(list.length, 20)),
+      lastDrawnId: chosenId,
+      totalDraws: (Number(prev.totalDraws) || 0) + 1,
+      updatedAt: o.nowIso || new Date().toISOString()
+    };
+    saveFormalExamDrawState(state, o);
+
+    return {
+      chosen,
+      chosenId,
+      cycleReset,
+      remainingInCycle: Math.max(0, list.length - drawnInCycle.length)
+    };
+  }
+
   function attemptFingerprint(a) {
     if (!a || typeof a !== 'object') return '';
     return JSON.stringify({
@@ -117,6 +210,7 @@
       competencyProfile: contracts ? contracts.createEmptyCompetencyProfile(instrumentId) : null,
       attempts: [],
       masteryByBundle: {},
+      nonAudioOutcomesByTask: {},
       conflicts: [],
       updatedAt: null
     };
@@ -240,6 +334,14 @@
       d.latestConfidence = attempt.confidence;
       d.evidenceClass = attempt.evidenceClass;
       d.updatedAt = attempt.recordedAt;
+      if (attempt.rubricId) d.latestRubricId = attempt.rubricId;
+      if (typeof attempt.rubricPassScore === 'number') d.latestPassScore = attempt.rubricPassScore;
+      // M3.3A (A5): non_audio_task never increments audio independentCount or audio mastery_confirmed
+      if (attempt.evidenceClass === 'non_audio_task') {
+        if (typeof attempt.score === 'number') d.latestNonAudioScore = attempt.score;
+        if (d.state === 'not_started' || d.state === 'provisional_placement') d.state = 'practised';
+        return;
+      }
       if (attempt.confidence !== 'unassessable' && attempt.confidence !== 'low' && typeof attempt.score === 'number') {
         d.latestScore = attempt.score;
         if (attempt.qualifiesAsIndependentDemo) {
@@ -253,12 +355,21 @@
       }
     });
 
+    // M3.3A (A6 / GAP-12): Align strength/gap reporting with task-specific rubric passScore (thresholds unchanged)
     const strengths = [];
     const gaps = [];
     Object.values(prof.dimensions).forEach((d) => {
       if (typeof d.latestScore === 'number' && (d.latestConfidence === 'high' || d.latestConfidence === 'medium')) {
-        if (d.latestScore >= 75) strengths.push(d.id);
-        else if (d.latestScore < 65) gaps.push(d.id);
+        const thresh = (contracts && typeof contracts.resolveDimensionReportingThresholds === 'function')
+          ? contracts.resolveDimensionReportingThresholds(prof.instrumentId, d.id, {
+              latestRubricId: d.latestRubricId,
+              latestPassScore: d.latestPassScore
+            })
+          : { strengthThreshold: 75, gapThreshold: 65 };
+        if (typeof thresh.strengthThreshold === 'number' && typeof thresh.gapThreshold === 'number') {
+          if (d.latestScore >= thresh.strengthThreshold) strengths.push(d.id);
+          else if (d.latestScore < thresh.gapThreshold) gaps.push(d.id);
+        }
       }
     });
     prof.strengths = strengths;
@@ -322,13 +433,46 @@
     state.attempts.sort((a, b) => Date.parse(a.recordedAt || 0) - Date.parse(b.recordedAt || 0));
     state.competencyProfile = updateCompetencyProfileFromAttempt(state.competencyProfile, safeAttempt);
 
-    const bundleId = safeAttempt.competencyBundleId || safeAttempt.taskId;
-    if (engine && bundleId) {
-      state.masteryByBundle[bundleId] = engine.applyAttemptToMastery(
-        state.masteryByBundle[bundleId],
-        safeAttempt,
-        opts
-      );
+    // M3.3A (A5): Separate non_audio_task storage from audio masteryByBundle
+    if (safeAttempt.evidenceClass === 'non_audio_task') {
+      state.nonAudioOutcomesByTask = state.nonAudioOutcomesByTask && typeof state.nonAudioOutcomesByTask === 'object'
+        ? state.nonAudioOutcomesByTask
+        : {};
+      const naKey = safeAttempt.taskId || 'non-audio-task';
+      const prevNa = state.nonAudioOutcomesByTask[naKey] || {
+        taskId: naKey,
+        taskCategory: safeAttempt.taskCategory || 'notation_theory',
+        instrumentId: safeAttempt.instrumentId,
+        evidenceClass: 'non_audio_task',
+        countsForAudioMastery: false,
+        provesInstrumentPerformance: false,
+        demonstrated: false,
+        bestScore: null,
+        attempts: []
+      };
+      if (typeof safeAttempt.score === 'number') {
+        prevNa.bestScore = prevNa.bestScore === null ? safeAttempt.score : Math.max(prevNa.bestScore, safeAttempt.score);
+      }
+      if (safeAttempt.passed === true) prevNa.demonstrated = true;
+      prevNa.latestOutcome = safeAttempt.outcome || (safeAttempt.passed ? 'notation_theory_demonstrated' : 'needs_practice');
+      prevNa.updatedAt = safeAttempt.recordedAt || new Date().toISOString();
+      prevNa.attempts = prevNa.attempts.concat([{
+        attemptId: safeAttempt.attemptId,
+        score: safeAttempt.score,
+        passed: Boolean(safeAttempt.passed),
+        rubricId: safeAttempt.rubricId || null,
+        recordedAt: prevNa.updatedAt
+      }]).slice(-25);
+      state.nonAudioOutcomesByTask[naKey] = prevNa;
+    } else {
+      const bundleId = safeAttempt.competencyBundleId || safeAttempt.taskId;
+      if (engine && bundleId) {
+        state.masteryByBundle[bundleId] = engine.applyAttemptToMastery(
+          state.masteryByBundle[bundleId],
+          safeAttempt,
+          opts
+        );
+      }
     }
 
     state.attempts = boundAttemptsPreservingMastery(state.attempts, state.masteryByBundle);
@@ -665,7 +809,12 @@
     MAX_QUEUE_SIZE,
     getAssessmentStorageKey,
     getQueueStorageKey,
+    FORMAL_EXAM_DRAWS_KEY_SUFFIX,
     getTransferStorageKey,
+    getFormalExamDrawsStorageKey,
+    loadFormalExamDrawState,
+    saveFormalExamDrawState,
+    selectFormalAssessmentDraw,
     attemptFingerprint,
     createEmptyInstrumentAssessmentState,
     loadInstrumentAssessmentState,
