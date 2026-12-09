@@ -57,3 +57,12 @@ No schema migration or production onboarding implementation is authorised by AC-
 No production Supabase migration/grant, `pg_cron` registration, reporting activation, account-deletion executor activation, payment/billing activation, paid service, personal-data collection/consent/retention change, app-store submission or public release without separate explicit Product Owner authorisation and required specialist approvals.
 
 The developer has no GitHub access. The Product Owner normally uploads/commits returned packs. ChatGPT may publish only after explicit instruction. Never claim a commit, deployment or test succeeded without direct evidence.
+
+
+## M3.5J closeout and next work — 9 December 2026
+
+M3.5J is closed: 26 Product Owner decisions are recorded in `docs/m3.5/M3_5J_PRODUCT_OWNER_DECISION_REGISTER.csv`. Read `docs/m3.5/M3_5J_ARCHITECT_DISPOSITION.md` and `docs/m3.5/M3_5K_READ_ONLY_HANDOFF.md` before starting the next curriculum work.
+
+Next recommended work: M3.5K read-only consolidation of 105 competency IDs, 48 level standards, M3.5G trace, M3.5I-R1 dispositions, maturity categories and unresolved gaps. No code changes or competency promotions without separate approval.
+
+Source baseline for this documentation commit: `ceb706bff70436636abb90575ce77bc4df7d8dda`. The accepted M3.3C.1-R1 return has not been verified as published on main; obtain/reinspect and reconcile it before treating its corrections as part of the application. M6.6 gates remain unchanged.

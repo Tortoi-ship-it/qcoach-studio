@@ -54,3 +54,10 @@ After upload/commit:
 3. Verify all files in `UPLOAD_FILE_INVENTORY.txt` are present at their specified paths.
 4. Run the documented regression checks in the M6.6 test/evidence matrix; do not infer a passing result from prior logs.
 5. Update this manifest in a follow-up commit if the actual SHA is to be recorded. Do not amend or rewrite history.
+
+
+## M3.5 curriculum and Product Owner decisions — 9 December 2026
+
+M3.5J decisions DEC-M3.5J-01 through DEC-M3.5J-26 are recorded in `docs/m3.5/M3_5J_PRODUCT_OWNER_DECISION_REGISTER.csv`; interpretation and boundaries are in `docs/m3.5/M3_5J_ARCHITECT_DISPOSITION.md`. The working inventory is 105 explicitly enumerated IDs: 41 common and 64 instrument-specific. Preserve all IDs pending explicit Product Owner approval of any merge/removal.
+
+DEC-M3.5J-25 requires a minimum validated foundation followed by controlled iteration. No competency is promoted to Ready/active or mandatory by this commit. The next recommended task is M3.5K read-only consolidation. This commit preserves application source at parent `ceb706bff70436636abb90575ce77bc4df7d8dda`; accepted M3.3C.1-R1 source changes are not verified on main. Documentation only; no app source changes.

@@ -70,3 +70,10 @@ Technical acceptance, repository publication, Owner UAT, specialist approval, ba
 ## Publication integrity
 
 The M6.6 pack is prepared against baseline commit `a9fdd2960f69346187395291f961fddf75348783`. The publication ZIP includes changed files only plus an upload inventory. After uploading and committing, record the actual commit SHA and verify the GitHub `main` HEAD. No deployment, Supabase operation, scheduler activation, payment activation or production release is implied.
+
+
+## M3 curriculum and competency framework — 9 December 2026
+
+M3.5J is closed with 26/26 Product Owner decisions recorded. The decision register and Architect disposition are in `docs/m3.5/`. The working inventory is 41 explicitly enumerated common musicianship IDs plus 64 instrument-specific IDs (105 total); preserve every ID. The recommended next work is M3.5K, a read-only curriculum consolidation/readiness exercise. No competencies are activated or made mandatory by this documentation update.
+
+The application source remains the version at parent commit `ceb706bff70436636abb90575ce77bc4df7d8dda`. The accepted M3.3C.1-R1 return has not been verified on main; reconcile before treating those corrections as published. This commit does not change application source code.

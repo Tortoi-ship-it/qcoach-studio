@@ -56,3 +56,19 @@ The 40-metric catalogue records 12 supported, 19 supported with limitations, 7 u
 - AC-08: detailed security/privacy design review before any implementation approval.
 
 No live Supabase migration, grants, scheduler activation, production reporting, payment/billing, new paid service, data-collection expansion or app-store release is authorised by this register.
+
+
+## 6. M3.5J approved curriculum decisions — 9 December 2026
+
+The Product Owner approved DEC-M3.5J-01 through DEC-M3.5J-26. See `docs/m3.5/M3_5J_PRODUCT_OWNER_DECISION_REGISTER.csv` and `docs/m3.5/M3_5J_ARCHITECT_DISPOSITION.md`.
+
+Key boundaries: 105 enumerated competency IDs remain the working inventory (41 common + 64 instrument-specific); no silent merge/removal/renumbering. Essentiality means necessary for the next-level musical role. Progression is introduced → practised → demonstrated. Evidence rules are competency-specific. Capstone readiness requires valid evidence for every essential competency; targeted remediation precedes full retake. Practice and gamification do not establish mastery. Instrument profiles remain independent; common evidence transfers only when genuinely equivalent. Placement remains Levels 1–5. Coach personalisation cannot alter deterministic mastery. Only explicitly approved Ready competencies may become mandatory.
+
+## 7. M3 publication and validation gates
+
+- M3.3C.1-R1 accepted source return is not verified as committed to main; reconcile package/source before claiming publication.
+- M3.4 findings require reconciliation against accepted M3.3 implementation.
+- M3.5J does not activate competencies, approve mandatory gates/capstone prerequisites or authorise source-code implementation.
+- T0 physical-device/audio reliability validation remains outstanding; DEC-M3-04 provisional thresholds remain unchanged pending validation.
+- Song rights/arrangement clearance remains governed by M6.7/M6.8/M6.9.
+- All M6.6 legal, privacy, retention, migration, IAM, trusted-reporting, UAT and production-activation gates remain open as previously recorded.

@@ -52,3 +52,14 @@
 9. M8.1 iOS native packaging and release.
 
 Technical acceptance, GitHub publication, UAT, specialist approval, backend activation and production release are separate gates.
+
+
+## M3 curriculum and song-bank work — addendum, 9 December 2026
+
+- M3.3A/B/C/C.1-R1: architect-reviewed returns recorded; M3.3C.1-R1 source publication to main is not verified.
+- M3.4: read-only curriculum/pedagogy audit accepted as discovery evidence, subject to source-baseline reconciliation.
+- M3.5A–I: framework discovery, taxonomy, profiles, proficiency and trace work accepted within stated scopes; no competency promoted to active mandatory gates.
+- M3.5J: Product Owner decision series closed, 26/26 decisions approved; see `docs/m3.5/`.
+- Recommended next: M3.5K read-only Curriculum Framework Consolidation and Publication Readiness.
+
+The working inventory is 41 common + 64 instrument-specific competency IDs (105 total). Do not silently merge, delete or renumber. DEC-M3.5J-25 requires a validated foundation and iterative development; only explicitly approved Ready competencies may enter mandatory progression. This addendum does not authorise implementation, activation, rights clearance, database changes or deployment.

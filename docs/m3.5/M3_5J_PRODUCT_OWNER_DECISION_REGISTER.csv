@@ -1,0 +1,27 @@
+decision_id,selected_option,decision_title,approved_outcome,status
+DEC-M3.5J-01,A,Strict progression necessity,"Essential only when necessary for the next-level musical role; supporting improves quality/fluency; optional enriches or specialises.",APPROVED
+DEC-M3.5J-02,B,Progressive proficiency,"Introduced → practised → increasingly demanding demonstrated; lesson completion is not mastery.",APPROVED
+DEC-M3.5J-03,B,Carry forward and reassess,"Historical achievement remains; reassess higher-level application when required; higher-level failure does not erase earlier achievement.",APPROVED
+DEC-M3.5J-04,B,Competency-specific evidence,"Evidence varies by skill and reliability; existing two-session/seven-day rule is not universal; inconclusive is neither pass nor fail.",APPROVED
+DEC-M3.5J-05,C,Hybrid capstone readiness,"Every essential competency needs sufficient valid evidence; separate prerequisite or valid integrated capstone; no compensation across essentials.",APPROVED
+DEC-M3.5J-06,C,Targeted remediation and full retake,"Remediate unmet competency, meet reassessment requirements, then repeat full musical capstone; preserve history.",APPROVED
+DEC-M3.5J-07,B,Unlimited attempts with remediation,"No arbitrary attempt limit; targeted remediation and readiness check before another attempt.",APPROVED
+DEC-M3.5J-08,B,Common foundations and independent instrument curricula,"Common musicianship definitions; instrument-specific standards, teaching and capstones.",APPROVED
+DEC-M3.5J-09,B,Separate specialisation pathways,"Eight levels remain core proficiency; musical roles and genres/traditions are separate dimensions.",APPROVED
+DEC-M3.5J-10,B,Integrated musicianship,"Integrate playing, theory, aural skills, listening and notation; practical playing primary; preserve instrument/tradition authenticity.",APPROVED
+DEC-M3.5J-11,B,Learner-led song choice,"Explore songs beyond level; Coach identifies gaps; song completion is not mastery; capstones remain readiness-, arrangement- and rights-gated.",APPROVED
+DEC-M3.5J-12,B,Transferable musicianship,"Transfer genuinely matching common musicianship after placement; assess instrument skills independently; placement remains Levels 1–5.",APPROVED
+DEC-M3.5J-13,B,Personalised teaching with fixed standards,"Adapt sequence, pace, explanations and remediation; do not change competencies, standards or deterministic mastery.",APPROVED
+DEC-M3.5J-14,C,Learner autonomy with guided practice,"Free practice plus Coach recommendations; practice time and activity are not mastery evidence.",APPROVED
+DEC-M3.5J-15,C,Competency progress plus recognition,"Competency evidence authoritative; gamification supports motivation without implying mastery.",APPROVED
+DEC-M3.5J-16,C,Historical recognition with targeted reassessment,"Preserve history; revision always available; reassess higher-level application or when requested; inactivity does not revoke.",APPROVED
+DEC-M3.5J-17,B,Independent instrument profiles,"Separate instrument progress and capstones; share valid common musicianship only; no automatic transfer of instrument proficiency.",APPROVED
+DEC-M3.5J-18,B,Personalised return experience,"Preserve achievements; offer diagnostic/revision; inactivity does not lower level; diagnostic is not automatically mastery evidence.",APPROVED
+DEC-M3.5J-19,B,Explanation and immediate retry,"Explain result and allow retry; preserve original result; no formal human-review process approved.",APPROVED
+DEC-M3.5J-20,B,Use learner own learning history,"Personalise from relevant learner history; no mastery override or general identifiable-data model-training approval; privacy gates remain.",APPROVED
+DEC-M3.5J-21,B,Learner-controlled Coach memory,"Review, correct, update and delete coaching preferences/goals; official records governed separately.",APPROVED
+DEC-M3.5J-22,B,One Coach with configurable teaching styles,"One primary persona with configurable teaching/communication; standards remain consistent.",APPROVED
+DEC-M3.5J-23,A,One standardised QCoach interpretation,"One preferred interpretation within each defined curriculum context; instrument/tradition authenticity remains.",APPROVED
+DEC-M3.5J-24,B,Benchmark recognised frameworks,"External frameworks are reference points, not copied syllabi; independent expert validation is not a mandatory gate.",APPROVED
+DEC-M3.5J-25,B,Validated foundation with iterative development,"Ready/Provisional/Future maturity; only Ready competencies may enter mandatory progression subject to Product Owner approval.",APPROVED
+DEC-M3.5J-26,B,Delegated Architect authority within boundaries,"Architect handles non-material clarifications; material curriculum, progression, assessment or capstone changes require Product Owner approval.",APPROVED
