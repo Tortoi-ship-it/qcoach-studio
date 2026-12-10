@@ -1,0 +1,8 @@
+file_path,status,rationale,changes_runtime
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/TECHNICAL_CONTRADICTION_DISPOSITION.md,updated,Corrected stale TR-03 and TR-04 passages so DEC-PROF-10 Option B and DEC-PROF-09 Option A are consistently marked approved/resolved while retaining Implementation authorised: NO,no
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/R5_1_CHANGELOG.md,added,"Before/after summary, rationale, and scope statement for R5.1 correction",no
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/README.md,updated,"Updated return metadata to R5.1, citing source R5 ZIP and exact 7 changed/added files",no
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/TEST_REPORT.md,updated,"Recorded fresh R5.1 re-test commands, consistency scan, byte-preservation check, and checksum/ZIP results",no
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/CHANGED_FILES.csv,updated,Listed only the 7 actual R5.1 changed/added files with explicit changes_runtime=no,no
+developer/returns/M3.5/M3.5K-PROFILES/R5.1/SHA256SUMS.txt,updated,Regenerated SHA-256 checksums for all 26 other files in R5.1 return folder,no
+developer/handoffs/M3.5/M3.5K-PROFILES-R5.1/README.md,updated,"Updated handoff README for R5.1 branch, return path, source R5 ZIP, and changed files",no
