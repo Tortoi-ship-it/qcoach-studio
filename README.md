@@ -89,3 +89,8 @@ Developer must fetch latest `main`, reconcile the actual baseline and return a Z
 The Architect owns musical research, pedagogical design, production-ready content specifications and content QA. Developers integrate supplied content faithfully and do not invent or substitute musical substance. Each content-producing milestone receives a versioned content pack, provenance/rights-status register, exact integration paths, acceptance tests and a self-contained developer prompt. See [Musical Content Production & Developer Integration Governance](docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md).
 
 W1.1 is not a musical-content production milestone; this governance applies to later approved content work and does not expand current W1.1 scope.
+
+
+## W1.1 R2 — Architect QA disposition
+
+The W1.1 R2 developer return is **ACCEPTED WITH CONDITIONS**. See [W1.1 R2 Architect QA Disposition](docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md). WP-A, WP-B and WP-C corrections are accepted. Developer-reported test results remain identified as developer-executed; the Architect did not independently rerun the full suite. The R2 source/pack/test implementation payload awaits explicit Product Owner authorisation before publication to `main`. QCD-23 proposals remain review-only; W1.2 is not authorised; Wave 1 remains NOT_READY.
