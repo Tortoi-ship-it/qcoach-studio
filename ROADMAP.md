@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.6  
+**Revision:** 4.7  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.5  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -139,3 +139,11 @@ The Product Owner approved the Wave 1 Ukulele + Guitar delivery plan and its seq
 - [W1.0 developer kit](docs/wave-1/W1_0_DEVELOPER_KIT.md)
 
 W1.0 is read-only and must not modify source, schemas, data, progression, rights or production services. The developer must fetch current `main`, record its exact HEAD and return a source-grounded audit. No Wave 2/3 instrument-specific implementation is in scope.
+
+
+## Wave 1 W1.0 status — 17 December 2026
+
+- **W1.0:** Audit return received and accepted with conditions as a read-only audit deliverable. Architect disposition: [W1.0 QA disposition](docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md).
+- **Wave 1 release status:** NOT_READY. No G1–G10 gate is passed by the W1.0 audit.
+- **Next approval checkpoint:** Product Owner decision required before W1.1 developer work begins. W1.1 must begin with reproducible clean-clone verification and controlled repository-hygiene resolution; do not infer permission to modify repository contents from this audit acceptance.
+- **Preserved constraints:** zero Ready promotion; no assessment/mastery/progression activation; physical T0 remains exploratory/non-calibrated; rights and arrangement status remain unverified until evidenced; M6 remains NOT_READY; no live billing or production activation.
