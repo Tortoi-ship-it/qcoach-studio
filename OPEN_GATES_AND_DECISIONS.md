@@ -167,7 +167,7 @@ No new pricing, plan-switching, billing, All Instruments activation, physical ca
 
 ### 12.1 Product Owner decision required
 
-- **PO-W1-01:** Approve or decline W1.1 developer handoff. Pending. W1.0 acceptance does not itself authorise W1.1.
+- **PO-W1-01:** Approve or decline W1.1 developer handoff. CLOSED — superseded by the explicit W1.1 approval record QCS-PO-2026-12-17-W1.1-01 in Section 13.
 
 ### 12.2 W1.0 conditions to carry forward
 
