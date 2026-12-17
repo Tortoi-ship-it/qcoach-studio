@@ -38,12 +38,12 @@ A completed lesson or assessment implementation is not automatically validated m
 
 Priority is inherited from the source gap register where it exists. The proposed sequencing also accounts for dependencies. It is not a claim that a package is already approved for implementation.
 
-## 4. Portfolio overview — every source gap mapped
+## 5. Portfolio overview — every source gap mapped
 
 | Work package | Priority | Source gap(s) | Main scope |
 |---|---:|---|---|
 | QCD-00 Source provenance and archival | P1 | GAP-PROF-01 | Archive and checksum verified M3.5E v2, M3.5G and M3.5I-R1 source packages; document provenance |
-| QCD-01 T0 calibration and rubric reliability | P0 | GAP-M35G-001 | Six-instrument physical T0, repeatability and reliability evidence |
+| QCD-01 T0 calibration and rubric reliability | P0 | GAP-M35G-001 | Wave-staged physical T0, repeatability and reliability evidence: Ukulele/Guitar first, then each later wave |
 | QCD-02 Sight-reading assessment routing defect | P0 | GAP-M35G-003 | Correct non-audio sight-reading rubric routing; prevent false audio mastery |
 | QCD-03 Bass monophonic target coverage | P0 | GAP-M35G-005 | Replace unsupported chord-array targets with verified monophonic sequences where appropriate |
 | QCD-04 Harmonica C-diatonic authenticity | P0 | GAP-M35G-006 | Redesign contradictory/unplayable drills for approved 10-hole C diatonic core |
@@ -69,7 +69,7 @@ Priority is inherited from the source gap register where it exists. The proposed
 
 **Coverage check:** 23 of 23 source gap-register rows are mapped (17 GAP-M35G entries + 6 GAP-PROF entries). QCD-23 additionally addresses the separate DEC-02 finding of 12 standards without demonstrated-by-grade competency mappings.
 
-## 5. Work package definitions
+## 6. Work package definitions
 
 ### QCD-00 — Source provenance and archival (P1)
 **Gap:** GAP-PROF-01.  
@@ -79,8 +79,8 @@ Priority is inherited from the source gap register where it exists. The proposed
 
 ### QCD-01 — T0 calibration and rubric reliability (P0)
 **Gap:** GAP-M35G-001.  
-**Deliverables:** approved physical test protocol; representative device/browser/instrument matrix; descriptive pilot results; calibration and repeatability dataset; test-retest and inter-rater study where applicable; instrument-specific reliability report; revised rubric calibration status only when evidence supports it.  
-**Acceptance:** Product Owner/specialist approval of protocol and thresholds before calibrated claims; reproducible evidence across all six instruments; explicit confidence/uncertainty and fail-closed handling. Existing DEC-T0-PHYS-01..04 permit only a limited non-calibrated exploratory pilot; that approval does not authorise calibrated thresholds or production profiles.  
+**Deliverables:** approved physical test protocol; representative device/browser/instrument matrix; Wave 1 Ukulele/Guitar descriptive pilot and calibration/repeatability dataset; test-retest and inter-rater study where applicable; instrument-specific reliability report; subsequent wave datasets before each instrument's calibrated claims; revised rubric calibration status only when evidence supports it.  
+**Acceptance:** Product Owner/specialist approval of protocol and thresholds before calibrated claims; reproducible evidence for each instrument before that instrument's calibrated claims; explicit confidence/uncertainty and fail-closed handling. Existing DEC-T0-PHYS-01..04 permit only a limited non-calibrated exploratory pilot; that approval does not authorise calibrated thresholds or production profiles.  
 **Dependency:** FW-01 physical pilot and T0 approvals; begin with Ukulele/Guitar (Wave 1), then extend calibration/validation to Piano/Bass (Wave 2) and Harmonium/Harmonica (Wave 3) before each instrument makes calibrated claims. Do not infer numeric pass thresholds.
 
 ### QCD-02 — Sight-reading assessment routing defect (P0)
@@ -215,7 +215,7 @@ Priority is inherited from the source gap register where it exists. The proposed
 **Acceptance:** all 12 standards have a transparent mapping disposition; no competency is promoted to Ready; no new pass criteria, progression gates or capstone requirements are inferred.  
 **Dependency:** 105 approved competency mappings and source provenance. Product Owner approval is required before any mapping becomes a mandatory progression rule.
 
-## 6. Proposed execution sequence
+## 7. Proposed execution sequence
 
 | Stage | Work packages | Exit condition |
 |---|---|---|
@@ -227,7 +227,7 @@ Priority is inherited from the source gap register where it exists. The proposed
 
 Stages may be split into small developer milestones. A P0 work package is not automatically the next coding task if it depends on physical testing, legal approval, unavailable hardware or a separate Product Owner decision.
 
-## 7. Required work-package lifecycle and status model
+## 8. Required work-package lifecycle and status model
 
 Each QCD item must be tracked through:
 1. `PLANNED` — gap confirmed and scope outlined.
@@ -244,7 +244,7 @@ Each QCD item must be tracked through:
 
 Do not skip states or equate a developer ZIP return with acceptance.
 
-## 8. Standard developer handoff requirements
+## 9. Standard developer handoff requirements
 
 Every milestone handoff must include:
 - exact GitHub `main` baseline commit and source paths;
@@ -261,7 +261,7 @@ Every milestone handoff must include:
 
 The developer does not have GitHub access. Return the complete milestone ZIP to the user for review and manual repository publication unless the Product Owner explicitly authorises another workflow.
 
-## 9. Programme controls and non-goals
+## 10. Programme controls and non-goals
 
 - No batch approval authorises runtime changes.
 - No capstone is assigned by this backlog.
@@ -272,7 +272,7 @@ The developer does not have GitHub access. Return the complete milestone ZIP to 
 - No work package can silently change approved instrument configurations or profile policy.
 - Maintain the six-instrument long-term product vision and approved competency framework, but sequence instrument-specific implementation by the approved waves: Ukulele/Guitar, Piano/Bass, Harmonium/Harmonica. Do not treat all six as simultaneous delivery priorities.
 
-## 10. Source references
+## 11. Source references
 
 - [Assessment Audit & Decision Record](ASSESSMENT_AUDIT_AND_DECISION_RECORD.md)
 - [M3.5 directory index](README.md)
