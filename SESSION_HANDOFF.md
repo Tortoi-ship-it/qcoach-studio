@@ -4,14 +4,14 @@
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Verified HEAD:** `3e0594c7ca57cc4941a668195c8dbe7fb369b62e`  
+**CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
 **Overall estimate:** approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band).
 
 ## 1. Mandatory first actions
 
-1. Fetch current `main` and verify HEAD; do not assume this SHA remains current.
+1. Fetch current `main` and verify HEAD; the integration SHA above is not necessarily the latest documentation commit.
 2. Read README, DEVELOPMENT_PLAN Revision 3.1, ROADMAP Revision 4.1, PROJECT_MANIFEST Revision 4.1, this file, OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
 3. Read `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` for effort and sequencing.
 4. Verify CAL-01 integration paths and archived return at commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
