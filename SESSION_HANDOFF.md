@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 6.1  
+**Revision:** 6.2  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -216,3 +216,10 @@ The R2 return is accepted as a milestone deliverable. Product Owner authorised p
 The Product Owner uploaded the W1.1 R2 implementation package to GitHub. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. Architect fetched all ten required paths from GitHub and verified every Git blob SHA against the original R2 payload. All ten match; none are missing. The W1.2 preparation kit Revision 0.9 is also present on main. It is preparation only, not implementation.
 
 Remaining verification: perform a fresh clone of the updated GitHub remote and, where a complete checkout is available, independently rerun the relevant validators and tests. Developer-reported 329/329 Node tests remain developer-executed evidence, not Architect-executed results. W1.1 remains ACCEPT WITH CONDITIONS, not Wave 1 release acceptance. W1.2 implementation remains unstarted and requires explicit Product Owner approval. Wave 1 remains NOT_READY; G1–G10 remain unpassed. QCD-23 proposals remain review-only. No rights, assessment/progression, production, billing or release authority is inferred.
+
+
+## 14. W1.2 implementation approval and handoff — 17 December 2026
+
+Product Owner authorised W1.2 implementation by instructing the Architect to finalise the developer kit and provide the developer prompt after W1.1 R2 GitHub publication was verified. Controlling kit: `docs/wave-1/W1_2_DEVELOPER_KIT.md`, Revision 1.0. Approval record: `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. All ten W1.1 R2 changed files were fetched from GitHub and exact Git blob SHA matches confirmed. W1.1 payload commit: `04b510ca643ca58ba523cbcfec24098c73defa07`.
+
+Developer must fetch latest `main`, run a fresh clean-clone/checkout validation and verify all ten W1.1 R2 paths/hashes before editing. Stop if any entry-gate check fails. Work is bounded to WP1–WP5 in kit Revision 1.0. Return ZIP only; no commit/push/PR. Preserve all restrictions in the kit and approval record. W1.2 is authorised to start but is not Wave 1 release acceptance. Wave 1 remains NOT_READY. Architect fresh-clone verification and independent full-suite rerun have not yet been performed; developer-reported 329/329 Node tests remain attributed to developer.
