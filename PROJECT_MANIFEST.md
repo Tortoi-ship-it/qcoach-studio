@@ -128,6 +128,6 @@ Published controlling Wave 1 artefacts:
 - `docs/wave-1/WAVE_1_DELIVERY_PLAN.md` — approved sequence, scope, exclusions, ten acceptance gates and critical constraints.
 - `docs/wave-1/W1_0_DEVELOPER_KIT.md` — first assignment; read-only source audit; return ZIP requirements.
 
-At approval, verified `main` HEAD was `cc1d057b8451faa86b34f598dc349f1f2f983e57`. Documentation files were then added sequentially; the final publication HEAD must be recorded after all updates and verified. W1.0 developer must fetch current `main` before starting and record the exact baseline SHA.
+At approval, verified `main` HEAD was `cc1d057b8451faa86b34f598dc349f1f2f983e57`. The complete Wave 1 approval/plan/kit and governing-document publication was verified on `main` at batch commit `81fee195498c91da2cb47bf31007b71fc00493e6`; this manifest reconciliation is a follow-on documentation commit. W1.0 developer must fetch current `main` before starting and record the exact baseline SHA.
 
 No application source, schema, content, rights status, production state or entitlement state is changed by this planning publication. W1.0 is read-only. M6 readiness remains NOT_READY. Wave 2/3 remain deferred until prior wave acceptance.
