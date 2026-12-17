@@ -93,6 +93,7 @@ Authoritative navigation and records:
 - `docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md` — audit evidence, findings, decisions, modality restrictions and source hierarchy.
 - `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` — 24 proposed QCD work packages mapping all 23 R5.1 gap-register rows plus DEC-02's 12 unmapped standards.
 - `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md` and `FW_07_DEC05_BATCH_DECISION_REGISTER.csv` — governing decisions and batch ledger.
+- `docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv` — row-level approved role/level/modality for all 105 IDs, with capstone unassigned and implementation_authorised=NO.
 - Seven individual `FW_07_DEC05_BATCH_*` review files — exact approved competency mapping detail.
 - `developer/returns/M3.5/M3.5K-PROFILES/R5.1/` — canonical crosswalk, evidence trace, gap register and modality exception register.
 
