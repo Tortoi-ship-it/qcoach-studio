@@ -4,7 +4,7 @@
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
-**Repository snapshot reviewed before this documentation refresh:** `cab0bfe8331cb3841ed1d07ca2b358541089db14`; fetch current `main` before action.
+**Repository snapshot reviewed before this documentation refresh:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5`; fetch current `main` before action.
 
 ## 1. Product Owner decisions recorded
 
