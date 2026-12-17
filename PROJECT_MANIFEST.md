@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.10  
+**Manifest revision:** 4.11  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
