@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 6.0  
+**Revision:** 6.1  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -209,3 +209,10 @@ The R2 return is accepted as a milestone deliverable. Product Owner authorised p
 - QCD-23 Grade 1/Grade 6 proposals: 12 rows remain PROPOSED_NOT_APPROVED; separate PO decision required.
 - Wave 1 G1–G10 remain unpassed; Wave 1 NOT_READY.
 - Latest checked main at this handoff: `0fd056d278d482a0425c5ede733c2cb1726bd1ff`; always fetch current `main` before continuing.
+
+
+## 13. W1.1 R2 publication completed — latest verified main
+
+The Product Owner uploaded the W1.1 R2 implementation package to GitHub. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. Architect fetched all ten required paths from GitHub and verified every Git blob SHA against the original R2 payload. All ten match; none are missing. The W1.2 preparation kit Revision 0.9 is also present on main. It is preparation only, not implementation.
+
+Remaining verification: perform a fresh clone of the updated GitHub remote and, where a complete checkout is available, independently rerun the relevant validators and tests. Developer-reported 329/329 Node tests remain developer-executed evidence, not Architect-executed results. W1.1 remains ACCEPT WITH CONDITIONS, not Wave 1 release acceptance. W1.2 implementation remains unstarted and requires explicit Product Owner approval. Wave 1 remains NOT_READY; G1–G10 remain unpassed. QCD-23 proposals remain review-only. No rights, assessment/progression, production, billing or release authority is inferred.
