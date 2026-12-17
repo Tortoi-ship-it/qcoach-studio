@@ -276,3 +276,15 @@ The Product Owner approved all 41 common competency recommendations exactly as p
 - **Capstone contribution:** unassigned for all eleven.
 - **Restrictions:** all maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. PNO-02, PNO-03, PNO-10 and PNO-11 remain Future. PNO-01 remains proxy-only for keyboard geography; PNO-02/03 remain human-observed/future-hybrid; PNO-04/08 remain limited by missing upper-level sequence metadata; PNO-05 retains provisional/unvalidated reliability; PNO-06 remains proxy-only with unsupported construct validity; PNO-07 remains partial; PNO-09 remains unassessable with no assessment task; PNO-10 remains supporting/optional and human-observed/future-hybrid; PNO-11 remains human-observed/future-hybrid and Future. Audio-bounded candidates remain subject to T0, construct-validity and reliability validation. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment.
 - **Scope boundary:** approval applies only to PNO-01 through PNO-11. The remaining 33 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
+
+
+## FW-07 DEC-05 — Batch 5 ratification log (2026-12-17)
+
+- **Decision:** FW-07-DEC-05-B05 — Option A approved by Product Owner on 2026-12-17.
+- **Scope:** All 11 Bass-specific competencies BAS-01 through BAS-11; approve the recommendations exactly as presented for role classification, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Capstone contribution:** Unassigned for all eleven competencies.
+- **Restrictions preserved:** Existing Future and pending-validation maturity/eligibility states, evidence coverage limitations, construct-validity and reliability conditions, modality restrictions, and all cited gap-register findings remain unchanged. DEC-PROF-09 (Bass Unit 7 double-stops formative and non-gated pending validated polyphonic assessment) remains in force.
+- **Not authorised:** Ready promotion, runtime implementation, assessment activation, mastery gates, deterministic progression changes or capstone assignment.
+- **Remaining instrument-specific competencies:** 22 (Harmonica and Harmonium batches remain pending separate Product Owner decisions).
+- **No inference:** No approvals beyond BAS-01–BAS-11 are granted by this decision.
+- **Record:** `docs/m3.5/FW_07_DEC05_BATCH_05_BASS_COMPETENCIES.md`.
