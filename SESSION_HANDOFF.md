@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.8  
+**Revision:** 5.9  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -173,7 +173,7 @@ W1.0 QA disposition and governing-document indexing are published on GitHub `mai
 
 The Product Owner has approved W1.1 Shared Foundations & Provenance. Read `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md` and issue the developer handoff in `docs/wave-1/W1_1_DEVELOPER_KIT.md`.
 
-Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048`; the developer must fetch latest `main` and reconcile the actual starting SHA. The sequence is gated: clean-clone reproduction/repository hygiene; QCD-00 provenance; shared metadata/schema; Ukulele/Guitar competency traceability and validators; QCD-23 review-only mapping proposals. Stop at any blocking failure.
+Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048d`; the developer must fetch latest `main` and reconcile the actual starting SHA. The sequence is gated: clean-clone reproduction/repository hygiene; QCD-00 provenance; shared metadata/schema; Ukulele/Guitar competency traceability and validators; QCD-23 review-only mapping proposals. Stop at any blocking failure.
 
 W1.1 is the only newly approved implementation assignment. It does not authorise assessment/scoring/mastery/progression activation, Ready promotion, capstone assignment, physical T0/CAL-01 execution, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY; G1–G10 are not passed. Developer must return a ZIP and must not commit/push to GitHub. Architect independently reviews and archives accepted evidence.
 
@@ -190,3 +190,10 @@ Read docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md before plan
 Every developer handoff must link the exact GitHub content pack and paths, identify stable IDs and instrument adaptations, specify rendering/playback behaviour, and include musical and technical acceptance criteria. Every prompt must be self-contained for a replacement developer chat with zero memory. After each publication, provide the Product Owner with the verified commit SHA, file links and ready-to-copy developer prompt. Keep musical correctness, specialist review, Product Owner approval, rights clearance, arrangement verification and runtime integration as separate states.
 
 W1.1 is not a content-production milestone. Do not add musical assets or expand its approved scope. Apply the content governance to later milestones only when content production/integration is included in their approved scope.
+
+
+## 11. W1.1 R2 — current Architect disposition
+
+W1.1 R2 developer return: `QCoach_W1_1_Shared_Foundations_Provenance_Return_R2.zip`; SHA-256 `af8e67bd9edaf3b721c529c0972f0ff1a4a9c415e058ffe7e3341d48208d6bb1`. Architect disposition: **ACCEPT WITH CONDITIONS**, recorded in `docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md`. WP-A validator hardening, WP-B malformed-entry helper/evidence and WP-C kit SHA correction are accepted. ZIP checksums, required deliverables and R1/R2 unchanged files were verified. Developer-reported tests are recorded as developer-executed; the Architect did not independently rerun the complete Node suite or fresh clone.
+
+The R2 return is accepted as a milestone deliverable, but its source/pack/test implementation payload has not been committed to `main`. Obtain explicit Product Owner authorisation before the Architect commits those files. QCD-23's 12 proposals remain review-only pending Product Owner decision. W1.2 is not authorised. Wave 1 remains NOT_READY and G1–G10 remain unpassed. Preserve all rights, assessment, progression, production, billing and release restrictions.
