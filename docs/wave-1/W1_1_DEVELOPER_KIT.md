@@ -6,7 +6,7 @@
 **Status:** APPROVED — BOUNDED IMPLEMENTATION  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**HEAD at kit publication:** `b79b26a629f36e0a21f5fff0f0ec9411ac49048`  
+**HEAD at kit publication:** `b79b26a629f36e0a21f5fff0f0ec9411ac49048d`  
 **Product Owner approval:** [QCS-PO-2026-12-17-W1.1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md)  
 **Wave plan:** [Wave 1 Delivery Plan](WAVE_1_DELIVERY_PLAN.md)  
 **Prior audit:** [W1.0 Architect QA Disposition](W1_0_ARCHITECT_QA_DISPOSITION_R1.md)
