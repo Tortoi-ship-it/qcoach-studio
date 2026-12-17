@@ -31,7 +31,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 |---|---|---|
 | FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **APPROVED — Option A** |
 | FW-07-DEC-02 | 12 level standards without demonstrated competency mapping | **APPROVED — Option A** |
-| FW-07-DEC-03 | Grade 6/7 role- and tradition-labelled level names | OPEN |
+| FW-07-DEC-03 | Grade 6/7 role- and tradition-labelled level names | **APPROVED — Option A** |
 | FW-07-DEC-04 | 16 modality exceptions | OPEN |
 | FW-07-DEC-05 | Product Owner ratification of 105 competency role/level mappings | OPEN |
 | FW-07-DEC-06 | Evidence sufficiency and validation principles | OPEN |
@@ -112,7 +112,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 **Architect recommendation:** Option B as the proportionate correction. It removes the assumption that one tradition defines advanced musicianship without creating a complex multi-track architecture prematurely.
 
-**Product Owner decision:** OPEN.
+**Product Owner decision: APPROVED — Option A.** Retain the canonical Grade 6 name **Worship Leader** and Grade 7 name **Worship Arranger** across all six instrument profiles. Accept the worship-oriented framing as the core progression identity; do not rename these levels or split them into separate pathways under this decision.
 
 ---
 
