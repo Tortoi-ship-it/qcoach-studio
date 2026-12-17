@@ -118,4 +118,4 @@ The 29-target inventory, 522 matrix cells and 31,320 planned trials are planning
 
 ### 9.3 Development plan reference
 
-The [M3.5 directory index](docs/m3.5/README.md) links the [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md), decision pack, batch register, seven batch reviews and canonical R5.1 evidence. The QCD backlog is planning only; each implementation package requires a separately approved developer handoff and validation/acceptance evidence.
+The [M3.5 directory index](docs/m3.5/README.md) links the [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md), decision pack, batch register, [105-row Competency Decision Overlay](docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv), seven batch reviews and canonical R5.1 evidence. The QCD backlog is planning only; each implementation package requires a separately approved developer handoff and validation/acceptance evidence.
