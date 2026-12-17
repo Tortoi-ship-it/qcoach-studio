@@ -1,7 +1,7 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.1  
+**Revision:** 1.2  
 **Date:** 17 December 2026  
 **Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
@@ -107,3 +107,8 @@ W1.1 Shared Foundations & Provenance is approved under record [QCS-PO-2026-12-17
 ## 9. Release governance
 
 Developer implementation returns require checksum/inventory validation, independent architect review, regression evidence and a recorded acceptance disposition. Product Owner approval is required for scope changes, new data collection, production operations, external paid services, rights decisions, progression authority and public release. Each material decision and accepted milestone must be archived on GitHub `main`.
+
+
+## 10. W1.1 R2 Architect QA disposition — 17 December 2026
+
+W1.1 R2 is **ACCEPTED WITH CONDITIONS** under [Architect QA Disposition R2](W1_1_ARCHITECT_QA_DISPOSITION_R2.md). The targeted WP-A validator, WP-B repository hygiene and WP-C kit-reference corrections are accepted. Developer-reported 329/329 Node tests are documented as developer-executed; Architect did not independently rerun the full suite or clean clone. The R2 source/pack/test payload remains uncommitted to `main` pending explicit Product Owner authorisation for the Architect to publish it. QCD-23 proposals remain review-only pending Product Owner decision. W1.2 remains unauthorised; Wave 1 remains NOT_READY and G1–G10 are not passed.
