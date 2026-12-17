@@ -1,8 +1,8 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.3  
+**Revision:** 4.4  
 **Date:** 17 December 2026  
-**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.3  
+**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.4  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed before this documentation reconciliation:** `cab0bfe8331cb3841ed1d07ca2b358541089db14` (fetch current `main` for the live HEAD).  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
@@ -84,3 +84,22 @@ CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 in
 - Latest M6 milestone remains M6.6; M6 readiness remains **NOT_READY**.
 - CAL-01 R1.1 is a separate FW-01 software integration; it does not close M6.7–M8 or launch gates.
 - Next sequence: M3.5K/M3 audit; M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
+
+## M3.5 assessment audit and competency development — 17 December 2026
+
+<badge>Documentation / planning</badge>
+
+- FW-07 DEC-05 ratification complete: 105/105 competency mappings approved across seven batches. Approval scope is role, level mapping and candidate modality only; capstones remain unassigned and implementation_authorised remains NO.
+- Canonical audit and decisions: [M3.5 directory index](docs/m3.5/README.md), [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [FW-07 decision pack](docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md), [batch decision register](docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv).
+- Consolidated backlog: [Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md), QCD-00 through QCD-23. It maps all 23 canonical R5.1 gap-register entries plus the 12 unmapped standards finding to 24 work packages.
+- The backlog is a planning baseline, not blanket implementation authority. Convert each package into a separately bounded developer handoff with dependencies, tests, acceptance and validation gates.
+- Existing Future/pending-validation, evidence, construct-validity, reliability and modality constraints remain unchanged. No Ready promotion, runtime assessment/mastery/progression gate activation or capstone assignment is authorised.
+
+### Next delivery focus
+
+1. QCD-00 source provenance and archival review.
+2. Plan bounded P0 packages QCD-01 through QCD-05, sequencing physical T0/reliability work and source defects appropriately.
+3. Prepare the first developer handoff only after its baseline, scope, dependencies and required approvals are explicit.
+4. Keep M6.7 legal/content governance and M6.8/M6.9 song rights/discovery as separate workstreams and dependencies where relevant.
+
+Revision 4.4 adds the M3.5 assessment audit and competency development portfolio. It does not change M6 readiness (**NOT_READY**) or authorise production operations, rights clearance, code changes or progression activation.
