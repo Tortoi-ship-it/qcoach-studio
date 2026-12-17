@@ -88,6 +88,39 @@ Priority is inherited from the source gap register where it exists. The proposed
 
 **Coverage check:** 23 of 23 source gap-register rows are mapped (17 GAP-M35G entries + 6 GAP-PROF entries). QCD-23 additionally addresses the separate DEC-02 finding of 12 standards without demonstrated-by-grade competency mappings.
 
+### 5.1 First-delivery slice by QCD package
+
+This table identifies the first wave in which each package must produce an instrument-specific delivery slice. Cross-wave packages are extended only when the later wave is scheduled.
+
+| Package | First delivery slice | Later-wave treatment |
+|---|---|---|
+| QCD-00 | Shared pre-wave provenance foundation | Reuse source inventory for every wave |
+| QCD-01 | Wave 1 Ukulele + Guitar | Repeat/extend T0 and reliability validation for each later wave |
+| QCD-02 | Wave 1 regression for applicable Ukulele/Guitar tasks | Shared fix may be reused; test each later instrument's task routing before release |
+| QCD-03 | Wave 2 Bass | Not a Wave 1 blocker; close before Bass assessment/mastery use |
+| QCD-04 | Wave 3 Harmonica | Close and validate before Harmonica assessment/mastery use |
+| QCD-05 | Wave 3 Harmonica | Separate code-fix approval and physical test required before relevant claims |
+| QCD-06 | Wave 1 common + Ukulele/Guitar competency links | Extend to Piano/Bass, then Harmonium/Harmonica |
+| QCD-07 | Wave 1 Ukulele/Guitar sequence targets | Extend sequence metadata per later wave before calibrated assessment claims |
+| QCD-08 | Wave 1 theory/notation tasks | Extend content and task mapping to later instruments |
+| QCD-09 | Wave 1 aural pathway | Extend instrument-specific aural demonstrations by wave |
+| QCD-10 | Wave 1 rhythm/sight-reading challenge evidence | Add and validate each later instrument's modality separately |
+| QCD-11 | Wave 1 Ukulele/Guitar idiomatic curriculum | Wave 2 Piano/Bass; Wave 3 Harmonium/Harmonica |
+| QCD-12 | Wave 1 exam pools and rights-cleared arrangements | Build each later instrument's pools before its release; no unverified song as mastery gate |
+| QCD-13 | Wave 1 Ukulele/Guitar pitch-band reconciliation | Wave 2 Bass bounds; only after relevant T0 evidence |
+| QCD-14 | Wave 3 Harmonica | Preserve approved 10-hole C diatonic scope |
+| QCD-15 | Wave 2 Bass | Preserve formative/non-gated double-stop policy |
+| QCD-16 | Shared pre-wave schema foundation | Maintain compatibility as each wave's content is added |
+| QCD-17 | Wave 1 physical-technique modality design for Ukulele/Guitar | Extend construct-by-construct to each later instrument |
+| QCD-18 | Wave 1 expression/dynamics curriculum | Extend with instrument-appropriate methods by wave |
+| QCD-19 | Wave 1 bounded creative musicianship slice | Extend only where construct and validation support it |
+| QCD-20 | Wave 1 ensemble pathway design/appropriate tasks | Extend interaction evidence by instrument and modality |
+| QCD-21 | Wave 1 independent-practice/metacognition pathway | Reuse common workflow; instrument-specific tasks by wave |
+| QCD-22 | Wave 1 setup/orientation for Ukulele/Guitar | Add Piano/Bass then Harmonium/Harmonica orientation |
+| QCD-23 | Wave 1 standards mapping for Ukulele/Guitar | Resolve relevant standards for each later wave before that instrument's mandatory progression claims |
+
+A package's first-delivery slice does not mean that the full cross-instrument gap is closed. Mark each later-wave slice separately in the work tracker. The instrument cannot use an assessment or progression construct until its own task, evidence, validation and approvals are complete.
+
 ## 6. Work package definitions
 
 ### QCD-00 — Source provenance and archival (P1)
