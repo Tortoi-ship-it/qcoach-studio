@@ -1,9 +1,9 @@
 # FW-07 DEC-05 — Batch 7: Harmonium Competencies (11)
 
-**Status:** DRAFT — Product Owner review required.  
+**Status:** APPROVED — PRODUCT OWNER (Option A).  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
-**Decision date:** Pending  
+**Decision date:** 2026-12-17  
 **Source branch:** `main`  
 **Primary source:** `developer/returns/M3.5/M3.5K-PROFILES/R5.1/PROFILE_COMPETENCY_CROSSWALK.csv`
 
@@ -134,9 +134,13 @@ The review identifies work that should enter a controlled future development bac
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition:** APPROVED — PRODUCT OWNER (Option A), 2026-12-17.
 
-The Product Owner may approve all eleven recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
+The Product Owner approved all eleven recommendations HMD-01 through HMD-11 exactly as presented for role classification, introduced/practised-from/demonstrated-by levels and candidate assessment modality. Capstone contribution remains unassigned for all eleven.
+
+**Restrictions preserved:** Existing Future and pending-validation maturity/eligibility states, evidence coverage limitations, construct-validity and reliability conditions, modality exceptions, Indian-music/instrument-authenticity constraints and cited gap-register findings remain unchanged. The corrected human-observed/future-hybrid modalities for HMD-07 and HMD-11 remain in force. Audio-bounded candidates remain conditional on T0, construct-validity and reliability validation. No Ready promotion, runtime implementation, assessment activation, mastery gates, deterministic progression changes or capstone assignment are authorised.
+
+**Scope boundary:** Approval applies only to HMD-01 through HMD-11. No other competencies, repertoire, ragas, traditions, modality methods or instrument configurations are approved or inferred.
 
 ## Source references
 
