@@ -1,5 +1,6 @@
 {
   "schemaVersion": "7.0.0",
+  "instrument": "ukulele",
   "updatedAt": "2026-12-01",
   "rankThresholds": {
     "intermediateStars": 30,
@@ -1368,5 +1369,18 @@
       }
     ]
   },
-  "standardRef": "QCoach Graded Ukulele (Grades 1–8)"
+  "standardRef": "QCoach Graded Ukulele (Grades 1–8)",
+  "metadata": {
+    "metadataSchemaVersion": "1.0.0",
+    "contentType": "syllabus",
+    "instrument": "ukulele",
+    "instrumentScope": "single_instrument",
+    "wave": "wave_1",
+    "provenance": {
+      "sourcePath": "packs/syllabus.json",
+      "baselineCommit": "9cec88f2606255e4a088f9879da31cf736708710",
+      "competencyFrameworkRef": "docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv",
+      "traceabilityManifestRef": "packs/traceability/ukulele_competency_traceability.json"
+    }
+  }
 }

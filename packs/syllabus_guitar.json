@@ -1411,5 +1411,18 @@
     ]
   },
   "instrument": "guitar",
-  "standardRef": "QCoach Graded Acoustic Guitar (Grades 1–8)"
+  "standardRef": "QCoach Graded Acoustic Guitar (Grades 1–8)",
+  "metadata": {
+    "metadataSchemaVersion": "1.0.0",
+    "contentType": "syllabus",
+    "instrument": "guitar",
+    "instrumentScope": "single_instrument",
+    "wave": "wave_1",
+    "provenance": {
+      "sourcePath": "packs/syllabus_guitar.json",
+      "baselineCommit": "9cec88f2606255e4a088f9879da31cf736708710",
+      "competencyFrameworkRef": "docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv",
+      "traceabilityManifestRef": "packs/traceability/guitar_competency_traceability.json"
+    }
+  }
 }

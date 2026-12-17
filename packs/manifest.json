@@ -45,8 +45,27 @@
       "url": "./packs/sword_of_the_spirit.json"
     }
   ],
+  "syllabus_ukulele": "syllabus.json",
+  "syllabus_guitar": "syllabus_guitar.json",
   "syllabus_piano": "syllabus_piano.json",
   "syllabus_bass": "syllabus_bass.json",
   "syllabus_harmonica": "syllabus_harmonica.json",
-  "syllabus_harmonium": "syllabus_harmonium.json"
+  "syllabus_harmonium": "syllabus_harmonium.json",
+  "metadata": {
+    "metadataSchemaVersion": "1.0.0",
+    "contentType": "content_manifest",
+    "instrumentScope": "all_six_instruments",
+    "supportedInstruments": [
+      "ukulele",
+      "guitar",
+      "piano",
+      "bass",
+      "harmonica",
+      "harmonium"
+    ],
+    "provenance": {
+      "sourcePath": "packs/manifest.json",
+      "baselineCommit": "9cec88f2606255e4a088f9879da31cf736708710"
+    }
+  }
 }
