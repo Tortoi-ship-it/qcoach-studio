@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.2  
+**Revision:** 5.3  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -13,7 +13,7 @@
 ## 1. Mandatory first actions
 
 1. Fetch current `main` and verify HEAD; the integration SHA above is not necessarily the latest documentation commit.
-2. Read README, DEVELOPMENT_PLAN Revision 3.3, ROADMAP Revision 4.3, PROJECT_MANIFEST Revision 4.3, this file (Revision 5.2), OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
+2. Read README, DEVELOPMENT_PLAN Revision 3.4, ROADMAP Revision 4.4, PROJECT_MANIFEST Revision 4.4, this file (Revision 5.3), OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
 3. Read `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` for effort and sequencing.
 4. Verify CAL-01 integration paths and archived return at commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 5. Check for newer commits and reconcile before proposing a developer baseline.
@@ -61,8 +61,45 @@ Act as software architect, technical analyst, milestone planner, developer-promp
 
 The repository was verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The commits after the pre-CAL-01 baseline `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d` include the CAL-01 integration, archive/acceptance evidence, documentation reconciliation and checksum corrections. Fetch `main` again before any new developer baseline or commit.
 
-The controlling forward plan is DEVELOPMENT_PLAN Revision 3.3; ROADMAP Revision 4.3; PROJECT_MANIFEST Revision 4.3; this handoff Revision 5.2; Open Gates register Revision 2.3. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
+The controlling forward plan is DEVELOPMENT_PLAN Revision 3.4; ROADMAP Revision 4.4; PROJECT_MANIFEST Revision 4.4; this handoff Revision 5.3; Open Gates register Revision 2.4. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
 
 ## 7. Immediate architect instruction
 
 Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work is CAL-01 physical UAT and the authorised limited physical T0 pilot, then M3.5K/M3 assessment audit. Do not infer any additional approvals.
+
+
+## 8. M3.5 assessment audit and development handoff — 17 December 2026
+
+### 8.1 Mandatory reading for the incoming architect
+
+Before proposing curriculum or assessment work, read these GitHub `main` records in order:
+1. `docs/m3.5/README.md` — index and navigation.
+2. `docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md` — source audit, QA findings, all governing Product Owner decisions and restrictions.
+3. `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` — QCD-00..QCD-23 prioritised portfolio, dependencies and acceptance/validation criteria.
+4. `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md` and `docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv`.
+5. All seven batch review files under `docs/m3.5/` for exact scope of the 105 approved mappings.
+6. Canonical evidence under `developer/returns/M3.5/M3.5K-PROFILES/R5.1/`: crosswalk, evidence trace, gap register and modality exception register.
+
+### 8.2 M3.5 current state
+
+- FW-07 DEC-05 is complete: 105/105 mappings ratified (41 common + 64 instrument-specific) in seven explicit Option A decisions.
+- Approved scope is role, introduced/practised-from/demonstrated-by levels and candidate assessment modality only.
+- Capstones remain unassigned for all 105; decision register records implementation_authorised=NO.
+- No Ready promotion, runtime assessment activation, mastery/progression gate change or capstone assignment is authorised.
+- Preserve 69 Provisional / 36 Future / zero Ready audit snapshot until a later source-grounded reconciliation changes it; do not infer maturity from mapping approval.
+- Preserve 16 modality exceptions, T0/calibration and reliability requirements, 12 unmapped standards, 23 source gap records and all 221 arrangement_unverified songs.
+- The consolidated backlog has 24 QCD work packages: all 23 source gap-register rows plus the DEC-02 12-standard mapping issue. It is a planning baseline, not an implementation blanket approval.
+
+### 8.3 Developer and QA operating instructions
+
+For each QCD work package, create a separate self-contained developer handoff referencing exact GitHub paths and baseline commit. Include affected competency IDs and gap IDs, explicit lesson/practice/assessment deliverables, construct and modality, tests, acceptance and validation evidence, exclusions, rollback, SHA manifest and return ZIP requirements. Keep curriculum/content approval, assessment validation, technical acceptance, Ready promotion and progression activation separate. Developer returns must be independently reviewed before acceptance or GitHub publication.
+
+Do not use microphone-only scoring for physical technique, expressive intent, ensemble behaviour, ornamentation or musical tradition interpretation where the source modality register disclaims it. Do not use unverified songs as capstones or imply rights clearance. Respect the approved 10-hole C diatonic Harmonica core, Indian-music-primary Harmonium profile and formative/non-gated Bass Unit 7 double-stops policy.
+
+### 8.4 Immediate next architect action
+
+Do not begin by coding. Verify current `main`, reconcile source files and statuses, then propose a first bounded QCD implementation sequence. Start with source provenance and P0 validity blockers, but do not treat P0 labels as permission to bypass physical T0, Product Owner or specialist approvals. Present the Product Owner with the proposed first milestone scope and decision checkpoint.
+
+### Revision 5.3 — 17 December 2026
+
+Adds M3.5 audit and competency development handoff instructions, exact GitHub reading order and restrictions for the next architect/developer. No runtime implementation or additional Product Owner approval is inferred.
