@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.0  
+**Revision:** 5.1  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  

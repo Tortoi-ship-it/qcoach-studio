@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.1  
+**Revision:** 3.2  
 **Plan date:** 17 December 2026  
 **Status:** Proposed controlling development plan — supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 upon Product Owner publication to the repository  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 2.1  
@@ -1272,16 +1272,18 @@ This cross-cutting audio-input reliability workstream is separate from the reusa
 - CAL-01 physical Product Owner UAT remains NOT RUN on Redmi Note 15 Pro+ 5G (Chrome) and Lenovo ThinkPad X13 Gen 5 (Chrome).
 - Harmonica remains unsupported for CAL-01 pending FW-02 due to the octave/reference-note conflict.
 
-### 22.1 Physical T0 decisions still open
+### 22.1 Physical T0 status and approved decisions
 
-Physical T0 Preflight & Acoustic Calibration Protocol v0.2 is prepared but not executed. Confirmation that a calibrated reference loudspeaker and SPL meter can be arranged establishes equipment availability only; it does not approve the protocol, volume, SNR tiers, production calibration method or thresholds.
+Physical T0 Preflight & Acoustic Calibration Protocol v0.2 includes the Product Owner approval record dated 10 December 2026. All four physical T0 decisions are approved as Option B. The limited exploratory pilot is authorised but has NOT YET BEEN RUN.
 
-- `DEC-T0-PHYS-01`: full 31,320-trial matrix or limited feasibility pilot first; architect recommends limited pilot.
-- `DEC-T0-PHYS-02`: approve thresholds or collect descriptive pilot metrics only; architect recommends keep thresholds unapproved.
-- `DEC-T0-PHYS-03`: approve calibrated reference acoustic-chain protocol; equipment availability indicated, protocol approval/execution open.
-- `DEC-T0-PHYS-04`: approve production calibration method or keep profile creation blocked; architect recommends keep blocked pending physical verification.
+- `DEC-T0-PHYS-01`: Option B — limited feasibility pilot first; do not commence the full 31,320-trial programme.
+- `DEC-T0-PHYS-02`: Option B — proposed statistical thresholds remain unapproved; collect descriptive pilot metrics only.
+- `DEC-T0-PHYS-03`: Option B — non-calibrated exploratory testing using available devices/equipment is authorised; calibrated acoustic claims are deferred.
+- `DEC-T0-PHYS-04`: Option B — production microphone calibration profile creation remains blocked pending a separately approved calibration method.
 
-Approved inventory: 29 required targets, 9 optional diagnostic presets, 522 required matrix cells and 31,320 planned trials. These are planning counts, not an approved fieldwork quota or pass threshold. CAL-01 input-readiness is not lab-grade SPL/SNR/frequency-response calibration. No DSP/YIN, assessment contract, threshold, instrument range, syllabus or competency promotion change is included.
+The user's confirmation that a calibrated reference loudspeaker and SPL meter can be arranged is equipment availability information; it does not expand the approved Option B scope or authorise calibrated acoustic claims.
+
+Approved inventory: 29 required targets, 9 optional diagnostic presets, 522 required matrix cells and 31,320 planned trials. These are planning counts, not the authorised pilot volume or a pass threshold. CAL-01 input-readiness is not lab-grade SPL/SNR/frequency-response calibration. No DSP/YIN, assessment contract, threshold, instrument range, syllabus or competency promotion change is included.
 
 ## 23. Programme progress and effort estimate — 17 December 2026
 

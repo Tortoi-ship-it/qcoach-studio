@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.1  
+**Register revision:** 2.2  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**
@@ -75,14 +75,24 @@ Key boundaries: 105 enumerated competency IDs remain the working inventory (41 c
 
 ## 8. FW-01 CAL-01 and physical T0 gates — 17 December 2026
 
+### 8.1 Approved physical T0 Product Owner decisions (10 December 2026)
+
+| Decision | Approved option | Approved position |
+|---|---|---|
+| DEC-T0-PHYS-01 | Option B | Limited feasibility pilot first; do not run the full 31,320-trial programme. |
+| DEC-T0-PHYS-02 | Option B | Keep all proposed statistical thresholds unapproved; descriptive metrics only. |
+| DEC-T0-PHYS-03 | Option B | Non-calibrated exploratory testing with available devices/equipment is authorised; defer calibrated acoustic claims. |
+| DEC-T0-PHYS-04 | Option B | Keep production microphone calibration profile creation blocked pending a separate approved calibration method. |
+
+Authoritative record: `FW01_Physical_T0_Preflight_Pack_v0_2/07_PRODUCT_OWNER_APPROVAL_RECORD.md`, included in the architect handoff reference files.
+
+### 8.2 Execution gates still open
+
 | ID | Gate | Owner | Status |
 |---|---|---|---|
-| CAL01-UAT-01 | UAT on Redmi Note 15 Pro+ 5G / Chrome | Product Owner | Open / not run |
-| CAL01-UAT-02 | UAT on Lenovo ThinkPad X13 Gen 5 / Chrome | Product Owner | Open / not run |
-| FW01-T0-PHYS-01 | Full 31,320-trial matrix vs limited feasibility pilot | Product Owner | Open |
-| FW01-T0-PHYS-02 | Thresholds vs descriptive pilot metrics | Product Owner | Open; architect recommends descriptive only |
-| FW01-T0-PHYS-03 | Approve reference acoustic-chain protocol | Product Owner | Equipment availability indicated; approval/execution open |
-| FW01-T0-PHYS-04 | Production acoustic calibration method vs keep blocked | Product Owner | Open; architect recommends keep blocked |
-| FW02-HARMONICA-01 | Resolve octave/reference-note conflict | Architect + Product Owner | Open |
+| CAL01-UAT-01 | Physical UAT on Redmi Note 15 Pro+ 5G / Chrome | Product Owner | Open / not run |
+| CAL01-UAT-02 | Physical UAT on Lenovo ThinkPad X13 Gen 5 / Chrome | Product Owner | Open / not run |
+| FW01-T0-PHYS-PILOT-01 | Execute the authorised limited exploratory feasibility pilot and record descriptive results | Architect + Product Owner/operator | Authorised; not yet run |
+| FW02-HARMONICA-01 | Resolve octave/reference-note conflict before enabling CAL-01 for Harmonica | Architect + Product Owner | Open |
 
-CAL-01 R1.1 is accepted for software integration only. The 29-target inventory, 522 cells and 31,320 trials are planning dimensions, not an approved fieldwork mandate or pass threshold. Equipment availability is not approval of DEC-T0-PHYS-01 through 04.
+The 29-target inventory, 522 matrix cells and 31,320 planned trials are planning dimensions; the full matrix is not authorised. The approved pilot is exploratory engineering evidence, not calibrated acoustic evidence. Record unavailable measurements as `NOT_MEASURED`; do not infer SPL/SNR tiers. No production calibration profile, threshold, DSP or assessment change is authorised.

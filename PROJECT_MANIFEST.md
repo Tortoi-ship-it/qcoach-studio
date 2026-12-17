@@ -75,3 +75,6 @@ Acceptance is limited to software integration. Physical Product Owner UAT is not
 ## 7. Repository documentation status — 17 December 2026
 
 The CAL-01 upload also introduced temporary pack-control files. The follow-up documentation commit removes those temporary files and retains `CHECKSUMS_SHA256.txt` as the canonical checksum inventory. README, development plan, roadmap, session handoff and open-gate register are reconciled. M6 programme readiness remains **NOT_READY**.
+## 8. Physical T0 Product Owner approval — 10 December 2026
+
+The v0.2 approval record confirms DEC-T0-PHYS-01 through DEC-T0-PHYS-04 all approved as Option B: limited feasibility pilot first; thresholds remain unapproved; non-calibrated exploratory testing is authorised; production microphone calibration profile creation remains blocked. The pilot is authorised but not yet executed. The approval record is included in the architect handoff reference files.

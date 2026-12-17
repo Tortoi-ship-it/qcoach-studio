@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.1  
+**Revision:** 4.2  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.0  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -70,7 +70,7 @@ The working inventory is 41 common + 64 instrument-specific competency IDs (105 
 |---|---|---|
 | FW-01 T0 Toolkit R1.6 | Software toolkit accepted | Physical T0 and acoustic validation not executed; thresholds and production calibration method remain unapproved. |
 | CAL-01 Two-Note Mic Readiness R1.1 | Software integration accepted and published | Commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical UAT remains outstanding on two nominated Chrome devices. |
-| FW-01 Physical T0 Preflight v0.2 | Protocol prepared | Equipment availability indicated; four explicit Product Owner decisions remain open. Limited pilot recommended, not approved. |
+| FW-01 Physical T0 Preflight v0.2 | Limited exploratory pilot approved | DEC-T0-PHYS-01..04 all Option B approved 10 Dec 2026; pilot authorised but not yet run. Thresholds and production calibration method remain unapproved. |
 
 CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 infrastructure. Harmonica remains unsupported pending FW-02.
 

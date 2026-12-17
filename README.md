@@ -25,7 +25,7 @@ QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass
 - M0–M5.9: historical accepted implementation baseline, subject to individual UAT qualifications.
 - M6.1–M6.6: analytics foundations and diagnostics technically progressed/accepted with material operational, privacy, security and UAT gates; M6 remains **NOT_READY**.
 - FW-01 CAL-01 R1.1: accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical Product Owner UAT remains outstanding.
-- FW-01 T0 physical acoustic validation: not executed; proposed protocol and four Product Owner decisions remain open.
+- FW-01 T0 physical exploratory pilot: Option B approved for a limited pilot; authorised but not yet executed. Thresholds and production calibration method remain unapproved.
 - Next: M3.5K/M3 audit; M6.7 legal/content; M6.8 rights; M6.9 discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
 
 Technical acceptance, Product Owner UAT, specialist approval, GitHub publication, backend activation and public release are separate gates. No production Supabase activation, paid commerce, rights clearance or app-store release is authorised merely by this README.
