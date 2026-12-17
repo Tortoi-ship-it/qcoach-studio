@@ -264,3 +264,15 @@ The Product Owner approved all 41 common competency recommendations exactly as p
 - **Capstone contribution:** unassigned for all eleven.
 - **Restrictions:** all maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. GTR-01, GTR-02, GTR-09, GTR-10 and GTR-11 remain Future. GTR-03's structured non-audio chord-vocabulary task gap remains; existing audio performance tasks are not evidence of chord-vocabulary knowledge. GTR-06 proxy-only evidence remains insufficient; GTR-07 upper-scale evidence remains unassessable; GTR-08 remains a teaching/assessment pathway gap. GTR-10 and GTR-11 remain human-observed/future-hybrid. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment.
 - **Scope boundary:** approval applies only to GTR-01 through GTR-11. The remaining 44 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
+
+
+### Batch 4 — Piano-specific competencies (PNO-01 to PNO-11)
+
+- **Decision ID:** FW-07-DEC-05-B04
+- **Product Owner decision:** Option A — approve all eleven recommendations as presented.
+- **Decision date:** 2026-12-17
+- **Approved scope:** all eleven Piano-specific competency recommendations in `FW_07_DEC05_BATCH_04_PIANO_COMPETENCIES.md`: role, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Configuration:** acoustic and digital keyboard share one Piano curriculum; no split pathway approved.
+- **Capstone contribution:** unassigned for all eleven.
+- **Restrictions:** all maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. PNO-02, PNO-03, PNO-10 and PNO-11 remain Future. PNO-01 remains proxy-only for keyboard geography; PNO-02/03 remain human-observed/future-hybrid; PNO-04/08 remain limited by missing upper-level sequence metadata; PNO-05 retains provisional/unvalidated reliability; PNO-06 remains proxy-only with unsupported construct validity; PNO-07 remains partial; PNO-09 remains unassessable with no assessment task; PNO-10 remains supporting/optional and human-observed/future-hybrid; PNO-11 remains human-observed/future-hybrid and Future. Audio-bounded candidates remain subject to T0, construct-validity and reliability validation. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment.
+- **Scope boundary:** approval applies only to PNO-01 through PNO-11. The remaining 33 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
