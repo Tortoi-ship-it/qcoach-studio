@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.6  
+**Register revision:** 2.7  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -159,3 +159,21 @@ The Product Owner approved the Wave 1 Ukulele + Guitar delivery sequence and pla
 **Follow-on sequence:** W1.1 shared foundations/provenance; W1.2 assessment validity/audio reliability; W1.3 curriculum/pathways; W1.4 product integration; W1.5 UAT/release candidate; W1.6 commercial readiness and separate release decision. Wave 2 and Wave 3 instrument-specific delivery remain conditional on preceding wave acceptance.
 
 No new pricing, plan-switching, billing, All Instruments activation, physical calibration thresholds or rights decisions are made by this approval.
+
+
+## 12. W1.0 audit disposition and new Wave 1 gates — 17 December 2026
+
+**W1.0 disposition:** ACCEPT WITH CONDITIONS as a read-only audit deliverable only. See `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. Audited baseline: `d9347029eb1f99b0c9bfeb1816fa387fa01bab48`. Return ZIP SHA-256: `62bd5f323e18b8de77bcc4e06d0678c9dca2fb4ef0aef7f8a2999816cd7f779e`.
+
+### 12.1 Product Owner decision required
+
+- **PO-W1-01:** Approve or decline W1.1 developer handoff. Pending. W1.0 acceptance does not itself authorise W1.1.
+
+### 12.2 W1.0 conditions to carry forward
+
+- Reproduce the reported malformed 335-byte root filename/clean-clone failure from a clean clone, record exact path bytes and error, and only then propose a controlled correction.
+- Treat songs as not demonstrated arrangement-verified until positive evidence exists; absence of an arrangement field is not itself a stored `arrangement_unverified` value.
+- Preserve developer-vs-Architect test execution provenance; 313/313 Node tests are developer-log evidence, not an Architect rerun.
+- Keep all 28 W1 gap-register entries and the stated maturity, modality, T0, rights, M6, privacy/security and commercial restrictions in force.
+
+Wave 1 remains NOT_READY. No G1–G10 gate is passed by W1.0. No Ready promotion, assessment activation, mastery/progression gate, rights clearance, production activation, live billing or public release is authorised.
