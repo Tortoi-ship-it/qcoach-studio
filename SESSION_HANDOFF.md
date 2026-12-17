@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.7  
+**Revision:** 5.8  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -181,3 +181,12 @@ W1.1 is the only newly approved implementation assignment. It does not authorise
 ### Revision 5.7 publication verification — 17 December 2026
 
 W1.1 approval and developer kit publication were verified on `main` at `25cd44e93ac42035bf0ecfe27b3a99c40fa973c1`. Fetch latest `main` before the developer starts; the kit's HEAD is a publication reference only. W1.1 is approved and is the immediate bounded developer assignment. No implementation result is yet accepted.
+
+
+## 10. Architect-owned musical content production and developer handoff
+
+Read docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md before planning any milestone that creates or integrates musical/instructional content. The Architect is accountable for researching, designing, supplying and validating the musical substance and for publishing versioned content packs, provenance/rights status, exact integration specifications and acceptance tests. The developer integrates that supplied content faithfully and must not invent or substitute songs, arrangements, exercises, notation, musical examples or pedagogy.
+
+Every developer handoff must link the exact GitHub content pack and paths, identify stable IDs and instrument adaptations, specify rendering/playback behaviour, and include musical and technical acceptance criteria. Every prompt must be self-contained for a replacement developer chat with zero memory. After each publication, provide the Product Owner with the verified commit SHA, file links and ready-to-copy developer prompt. Keep musical correctness, specialist review, Product Owner approval, rights clearance, arrangement verification and runtime integration as separate states.
+
+W1.1 is not a content-production milestone. Do not add musical assets or expand its approved scope. Apply the content governance to later milestones only when content production/integration is included in their approved scope.
