@@ -1,9 +1,9 @@
 # FW-07 DEC-05 — Batch 4: Piano Competencies (11)
 
-**Status:** DRAFT — Product Owner review required.  
+**Status:** APPROVED — PRODUCT OWNER (Option A).  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
-**Decision date:** Pending  
+**Decision date:** 2026-12-17  
 **Source branch:** `main`  
 **Primary source:** `developer/returns/M3.5/M3.5K-PROFILES/R5.1/PROFILE_COMPETENCY_CROSSWALK.csv`
 
@@ -114,9 +114,28 @@ The modality exception register corrects the original audio-bounded candidate to
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition: APPROVED — OPTION A — PRODUCT OWNER.**
 
-The Product Owner may approve all eleven recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
+**Decision date:** 2026-12-17
+
+The Product Owner approved all eleven recommendations PNO-01 through PNO-11 exactly as presented in this document: role, introduced/practised-from/demonstrated-by levels and candidate assessment modality. Capstone contribution remains unassigned for all eleven.
+
+**Approval boundaries and retained restrictions:**
+- Approval ratifies curriculum classifications only; it does not change maturity, active-curriculum eligibility, Future status, evidence sufficiency, construct validity, reliability or modality limitations.
+- PNO-02, PNO-03, PNO-10 and PNO-11 remain Future; no Ready promotion or active progression gating is authorised.
+- Audio-bounded candidate modalities remain conditional on T0 calibration, task-specific construct validity and reliability validation. Provisional heuristics are not validated mastery evidence.
+- PNO-01 remains proxy-only for keyboard geography; audible pitch output does not prove spatial keyboard knowledge. The bounded non-audio orientation/geography task gap remains.
+- PNO-02 and PNO-03 remain human-observed/future-hybrid; microphone-only evidence cannot establish fingering or physical hand coordination.
+- PNO-04 and PNO-08 remain limited by missing upper-level sequence metadata; C-major evidence must not be extrapolated to upper-level scales or melody tasks.
+- PNO-05 retains supported construct validity but provisional/unvalidated reliability; no assessment gate is activated.
+- PNO-06 remains proxy-only with unsupported construct validity; no mastery claim is authorised.
+- PNO-07 remains partial and subject to upper milestone exam-pool/arrangement-verification gaps.
+- PNO-09 remains unassessable with no current assessment task; the audio-bounded candidate is not approval to activate polyphonic scoring.
+- PNO-10 remains supporting/optional and human-observed/future-hybrid; pedal applicability across acoustic/digital configurations remains to be specified.
+- PNO-11 remains human-observed/future-hybrid and Future, with arrangement teaching, assessment, exam-pool and rights/verification gaps unresolved.
+- Capstone contribution is unassigned for all eleven.
+- No runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised.
+- No approval is inferred for any other instrument batch or competency.
 
 ## Source references
 
