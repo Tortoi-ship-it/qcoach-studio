@@ -1,10 +1,10 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.0  
-**Date:** 8 December 2026  
+**Revision:** 4.1  
+**Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.0  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**Publication baseline:** `a9fdd2960f69346187395291f961fddf75348783`  
+**Publication baseline:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
 **M6 programme status:** **NOT_READY**
 
@@ -63,3 +63,20 @@ Technical acceptance, GitHub publication, UAT, specialist approval, backend acti
 - Recommended next: M3.5K read-only Curriculum Framework Consolidation and Publication Readiness.
 
 The working inventory is 41 common + 64 instrument-specific competency IDs (105 total). Do not silently merge, delete or renumber. DEC-M3.5J-25 requires a validated foundation and iterative development; only explicitly approved Ready competencies may enter mandatory progression. This addendum does not authorise implementation, activation, rights clearance, database changes or deployment.
+
+## FW-01 audio-input reliability — status addendum, 17 December 2026
+
+| Workstream | Status | Qualification / next action |
+|---|---|---|
+| FW-01 T0 Toolkit R1.6 | Software toolkit accepted | Physical T0 and acoustic validation not executed; thresholds and production calibration method remain unapproved. |
+| CAL-01 Two-Note Mic Readiness R1.1 | Software integration accepted and published | Commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical UAT remains outstanding on two nominated Chrome devices. |
+| FW-01 Physical T0 Preflight v0.2 | Protocol prepared | Equipment availability indicated; four explicit Product Owner decisions remain open. Limited pilot recommended, not approved. |
+
+CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 infrastructure. Harmonica remains unsupported pending FW-02.
+
+## Current repository snapshot — 17 December 2026
+
+- `main` HEAD: `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
+- Latest M6 milestone remains M6.6; M6 readiness remains **NOT_READY**.
+- CAL-01 R1.1 is a separate FW-01 software integration; it does not close M6.7–M8 or launch gates.
+- Next sequence: M3.5K/M3 audit; M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.

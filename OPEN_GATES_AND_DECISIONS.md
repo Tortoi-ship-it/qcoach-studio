@@ -1,7 +1,7 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.0  
-**Prepared:** 8 December 2026  
+**Register revision:** 2.1  
+**Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**
 
@@ -72,3 +72,17 @@ Key boundaries: 105 enumerated competency IDs remain the working inventory (41 c
 - T0 physical-device/audio reliability validation remains outstanding; DEC-M3-04 provisional thresholds remain unchanged pending validation.
 - Song rights/arrangement clearance remains governed by M6.7/M6.8/M6.9.
 - All M6.6 legal, privacy, retention, migration, IAM, trusted-reporting, UAT and production-activation gates remain open as previously recorded.
+
+## 8. FW-01 CAL-01 and physical T0 gates — 17 December 2026
+
+| ID | Gate | Owner | Status |
+|---|---|---|---|
+| CAL01-UAT-01 | UAT on Redmi Note 15 Pro+ 5G / Chrome | Product Owner | Open / not run |
+| CAL01-UAT-02 | UAT on Lenovo ThinkPad X13 Gen 5 / Chrome | Product Owner | Open / not run |
+| FW01-T0-PHYS-01 | Full 31,320-trial matrix vs limited feasibility pilot | Product Owner | Open |
+| FW01-T0-PHYS-02 | Thresholds vs descriptive pilot metrics | Product Owner | Open; architect recommends descriptive only |
+| FW01-T0-PHYS-03 | Approve reference acoustic-chain protocol | Product Owner | Equipment availability indicated; approval/execution open |
+| FW01-T0-PHYS-04 | Production acoustic calibration method vs keep blocked | Product Owner | Open; architect recommends keep blocked |
+| FW02-HARMONICA-01 | Resolve octave/reference-note conflict | Architect + Product Owner | Open |
+
+CAL-01 R1.1 is accepted for software integration only. The 29-target inventory, 522 cells and 31,320 trials are planning dimensions, not an approved fieldwork mandate or pass threshold. Equipment availability is not approval of DEC-T0-PHYS-01 through 04.

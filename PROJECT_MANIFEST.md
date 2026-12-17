@@ -1,13 +1,13 @@
 # QCoach Studio — Project Manifest & M6.6 Publication Snapshot
 
-**Manifest revision:** 4.0  
-**Prepared:** 8 December 2026  
+**Manifest revision:** 4.1  
+**Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Baseline HEAD used for this publication pack:** `a9fdd2960f69346187395291f961fddf75348783`  
-**Latest milestone represented by this publication:** M6.6 — Analytics Consolidation & M6 Readiness  
+**Baseline HEAD used for this publication pack:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
+**Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; separate FW-01 CAL-01 R1.1 software integration is also published  
 **M6 programme readiness:** **NOT_READY**  
-**Actual publication commit SHA:** to be recorded after upload/commit; intentionally not pre-populated.
+**Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 
 ## 1. Authority and source hierarchy
 
@@ -61,3 +61,17 @@ After upload/commit:
 M3.5J decisions DEC-M3.5J-01 through DEC-M3.5J-26 are recorded in `docs/m3.5/M3_5J_PRODUCT_OWNER_DECISION_REGISTER.csv`; interpretation and boundaries are in `docs/m3.5/M3_5J_ARCHITECT_DISPOSITION.md`. The working inventory is 105 explicitly enumerated IDs: 41 common and 64 instrument-specific. Preserve all IDs pending explicit Product Owner approval of any merge/removal.
 
 DEC-M3.5J-25 requires a minimum validated foundation followed by controlled iteration. No competency is promoted to Ready/active or mandatory by this commit. The next recommended task is M3.5K read-only consolidation. This commit preserves application source at parent `ceb706bff70436636abb90575ce77bc4df7d8dda`; accepted M3.3C.1-R1 source changes are not verified on main. Documentation only; no app source changes.
+
+## 6. FW-01 CAL-01 R1.1 integration snapshot — 17 December 2026
+
+**Integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9` (parent `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`).
+
+Changed app/test paths: `index.html`, `sw.js`, `src/core/mic-readiness-calibration.js`, `tests/fw01_cal01_mic_readiness.test.js`, `tests/m2_ux_migration_and_entitlements.test.js`.
+
+Archived evidence: `developer/returns/FW01/CAL01/R1.1/CAL01_R1_1_Return.zip` and `developer/returns/FW01/CAL01/R1.1/ACCEPTANCE.md`.
+
+Acceptance is limited to software integration. Physical Product Owner UAT is not run. Developer reported 313/313 full Node tests; independent review verified supplied logs and focused checks but could not rerun the full suite from the overlay-only return. No lab-grade calibration, physical T0 completion, Harmonica support, DSP/YIN/threshold change, syllabus/range change or competency Ready promotion is implied.
+
+## 7. Repository documentation status — 17 December 2026
+
+The CAL-01 upload also introduced temporary pack-control files. The follow-up documentation commit removes those temporary files and retains `CHECKSUMS_SHA256.txt` as the canonical checksum inventory. README, development plan, roadmap, session handoff and open-gate register are reconciled. M6 programme readiness remains **NOT_READY**.

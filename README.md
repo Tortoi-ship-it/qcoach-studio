@@ -1,15 +1,31 @@
-# QCoach Studio — M3.3C.1-R1 Adaptive Pool Resolver Safety Correction Return
+# QCoach Studio
 
-**Workstream:** M3.3C.1-R1 — Adaptive Pool Resolver Safety Correction  
-**Repository:** `Tortoi-ship-it/qcoach-studio` (`main`)  
-**Verified Starting Baseline HEAD:** `ceb706bff70436636abb90575ce77bc4df7d8dda`  
-**Cumulative Overlay Input:** `QCoach_M3_3C_1_Closure_Return.zip` (M3.3A + M3.3B + M3.3C + M3.3C.1)  
-**Execution UTC Timestamp:** `2026-12-08T14:51:30Z`  
-**Governance Confirmation:** **No GitHub commit, no push, no database/Supabase/SQL/RPC/RLS changes, no deployment, no rights clearance, and no `mile-7`/`mile-8` pool changes performed.** Architect review and Product Owner acceptance remain required.
+QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass, harmonica and harmonium. It is being developed as a mobile-first web/PWA product, with Android native distribution before iOS.
 
-## Reconstruction Steps
-1. Checked out clean baseline `ceb706bff70436636abb90575ce77bc4df7d8dda` (`RAW_TEST_LOGS/00_clean_baseline.log`, `git status` empty).
-2. Captured `mile-7`/`mile-8` BEFORE hash (`e3267ce89b3e63e2e9401afe06f4c7ec61ffef1f19634515ebce460886fd185f`).
-3. Applied the full 24-file `source_changes/` overlay from `QCoach_M3_3C_1_Closure_Return.zip` and verified pre-edit M3 suites (`32/32` PASS, `RAW_TEST_LOGS/02_pre_edit_m3_suites.log`).
-4. Applied the two bounded R1 corrections (`src/core/assessment-contracts.js`) and added `R1-01`–`R1-14` regression tests (`tests/m3_3c_1_pool_equivalence.test.js`, plus 1-line fixture alignment in `tests/m3_3c_consolidated_closure.test.js`).
-5. Verified **296 / 296** full Node tests PASS, **36 / 36** M3 tests PASS, `git diff --check` exit `0`, all 4 static/content validators exit `0`, and `mile-7`/`mile-8` AFTER hash identical.
+## Repository authority
+
+- Repository: https://github.com/Tortoi-ship-it/qcoach-studio
+- Branch: `main`
+- Snapshot verified: 17 December 2026
+- Verified HEAD: `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`
+- Product Owner decisions are the highest authority. GitHub `main` is the implementation source of truth; milestone acceptance records define technical acceptance.
+
+## Start here
+
+1. [Unified Development Plan](DEVELOPMENT_PLAN.md)
+2. [Roadmap](ROADMAP.md)
+3. [Project Manifest](PROJECT_MANIFEST.md)
+4. [Session Handoff](SESSION_HANDOFF.md)
+5. [Open Gates & Decisions](OPEN_GATES_AND_DECISIONS.md)
+6. [GitHub Publication Governance](GITHUB_PUBLICATION_GOVERNANCE.md)
+7. [Project Status & Effort Estimate](docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md)
+
+## Current status — 17 December 2026
+
+- M0–M5.9: historical accepted implementation baseline, subject to individual UAT qualifications.
+- M6.1–M6.6: analytics foundations and diagnostics technically progressed/accepted with material operational, privacy, security and UAT gates; M6 remains **NOT_READY**.
+- FW-01 CAL-01 R1.1: accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical Product Owner UAT remains outstanding.
+- FW-01 T0 physical acoustic validation: not executed; proposed protocol and four Product Owner decisions remain open.
+- Next: M3.5K/M3 audit; M6.7 legal/content; M6.8 rights; M6.9 discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
+
+Technical acceptance, Product Owner UAT, specialist approval, GitHub publication, backend activation and public release are separate gates. No production Supabase activation, paid commerce, rights clearance or app-store release is authorised merely by this README.

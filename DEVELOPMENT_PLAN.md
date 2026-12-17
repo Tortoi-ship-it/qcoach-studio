@@ -1,15 +1,15 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.0  
-**Plan date:** 8 December 2026  
+**Revision:** 3.1  
+**Plan date:** 17 December 2026  
 **Status:** Proposed controlling development plan — supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 upon Product Owner publication to the repository  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 2.1  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Source repository baseline reviewed:** `main` at `b1b047902806b4cd70213153f4f87dc4daaffd4d`  
 **Current technically accepted implementation baseline:** M6.4 R4, qualified  
 **Product Owner:** QCoach Studio owner  
-**Plan authority:** Product Owner decisions and directions recorded through 8 December 2026  
+**Plan authority:** Product Owner decisions and directions recorded through 17 December 2026  
 **Controlling-document rule:** Once uploaded and designated by the Product Owner, this document is the controlling detailed development plan. `ROADMAP.md` remains a concise index and must point to this file. Historical milestone records remain historical evidence and are not rewritten by this plan.
 
 ---
@@ -1260,3 +1260,29 @@ This addendum updates the status of the plan; it does not rewrite historical mil
 The post-M6.6 sequence is: reconcile M3 Assessment & Song-Bank Audit; M6.7 Legal, Terms, Disclaimers & Content Governance; M6.8 Existing Song Catalogue Copyright & Rights Clearance; M6.9 Song Discovery, Rights Verification & Admin Assist; T0 reusable PWA/Android testing infrastructure and beta operations; M7.0 commercial strategy/commerce/controlled launch; M7.1 growth/retention/commercial optimisation; M8.0 Android native packaging/release; M8.1 iOS native packaging/release.
 
 The actual GitHub publication commit SHA must be recorded after the upload/commit. This document does not claim that a future commit has already occurred.
+
+---
+
+## 22. FW-01 audio-readiness workstream status — 17 December 2026
+
+This cross-cutting audio-input reliability workstream is separate from the reusable beta-testing T0 infrastructure in Section 10.
+
+- FW-01 T0 Toolkit R1.6: software lifecycle accepted. Physical T0, browser/hardware smoke testing and empirical acoustic validation were not completed. No production acoustic calibration method or pass/fail threshold was approved.
+- CAL-01 Two-Note Microphone Readiness R1.1: accepted for software integration and published to `main` at commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`. Developer-reported full suite: 313/313 passing; independent review verified supplied logs and focused checks but did not rerun the full repository suite from the overlay-only return.
+- CAL-01 physical Product Owner UAT remains NOT RUN on Redmi Note 15 Pro+ 5G (Chrome) and Lenovo ThinkPad X13 Gen 5 (Chrome).
+- Harmonica remains unsupported for CAL-01 pending FW-02 due to the octave/reference-note conflict.
+
+### 22.1 Physical T0 decisions still open
+
+Physical T0 Preflight & Acoustic Calibration Protocol v0.2 is prepared but not executed. Confirmation that a calibrated reference loudspeaker and SPL meter can be arranged establishes equipment availability only; it does not approve the protocol, volume, SNR tiers, production calibration method or thresholds.
+
+- `DEC-T0-PHYS-01`: full 31,320-trial matrix or limited feasibility pilot first; architect recommends limited pilot.
+- `DEC-T0-PHYS-02`: approve thresholds or collect descriptive pilot metrics only; architect recommends keep thresholds unapproved.
+- `DEC-T0-PHYS-03`: approve calibrated reference acoustic-chain protocol; equipment availability indicated, protocol approval/execution open.
+- `DEC-T0-PHYS-04`: approve production calibration method or keep profile creation blocked; architect recommends keep blocked pending physical verification.
+
+Approved inventory: 29 required targets, 9 optional diagnostic presets, 522 required matrix cells and 31,320 planned trials. These are planning counts, not an approved fieldwork quota or pass threshold. CAL-01 input-readiness is not lab-grade SPL/SNR/frequency-response calibration. No DSP/YIN, assessment contract, threshold, instrument range, syllabus or competency promotion change is included.
+
+## 23. Programme progress and effort estimate — 17 December 2026
+
+Use `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` as a management estimate, not an audited KPI. Indicative completion is approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band). The core learner application is materially further advanced than launch readiness. Do not describe QCoach as 80% complete or launch-ready. Re-estimate after M3 audit and M6.7–M6.9 scope is baselined. External counsel/CA/provider and Play Console waiting time is excluded.
