@@ -1,10 +1,10 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.3  
+**Revision:** 3.4  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
-**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 2.1  
+**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.3 (Revision 2.1 remains historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed for this revision:** `main` at `cab0bfe8331cb3841ed1d07ca2b358541089db14` (documentation reconciliation follows; always fetch current `main`).  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
@@ -1292,3 +1292,45 @@ Use `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` as a management estimate, 
 ### Revision 3.3 — 17 December 2026
 
 Reconciles controlling-plan status and source references with the verified GitHub `main` snapshot. Records CAL-01 R1.1 software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`, confirms the four physical T0 Product Owner decisions as Option B, and preserves the authorised-but-not-yet-executed limited exploratory pilot boundary. No application code, schema, assessment contract, production operation or release authorisation is changed by this documentation revision.
+
+
+---
+
+## 24. M3.5 assessment audit closure and competency development programme — 17 December 2026
+
+### 24.1 Audit and decision status
+
+The FW-07 DEC-05 controlled batch ratification is complete. Product Owner Option A approvals are recorded for all seven batches: 41 common, 9 Ukulele, 11 Guitar, 11 Piano, 11 Bass, 11 Harmonica and 11 Harmonium competencies (105 total). The approvals cover role classification, introduced/practised-from/demonstrated-by levels and candidate assessment modality exactly as recorded in each batch review.
+
+The approvals do **not** assign capstones (all 105 remain unassigned), promote competencies to Ready, validate assessment methods, activate runtime assessments/mastery/progression gates, or authorise implementation. Existing Future/pending-validation, eligibility, evidence, construct-validity, reliability and modality restrictions remain in force. The 16 modality exceptions remain controlling. The 12 standards without demonstrated-by-grade competency mappings remain draft under DEC-02 until mapped and separately approved.
+
+### 24.2 Controlling M3.5 records
+
+- Directory index: `docs/m3.5/README.md`
+- Consolidated audit/decision record: `docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md`
+- Competency development backlog: `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md`
+- Product Owner decisions DEC-01..06: `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md`
+- Batch ledger: `docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv`
+- Individual batch reviews: `docs/m3.5/FW_07_DEC05_BATCH_01_COMMON_COMPETENCIES.md` through `docs/m3.5/FW_07_DEC05_BATCH_07_HARMONIUM_COMPETENCIES.md`
+- Canonical evidence: `developer/returns/M3.5/M3.5K-PROFILES/R5.1/` (crosswalk, evidence trace, gap register, modality exception register).
+
+### 24.3 Development portfolio
+
+The consolidated backlog maps all 23 canonical R5.1 gap-register entries (17 GAP-M35G and 6 GAP-PROF) plus the separate DEC-02 finding of 12 unmapped Grade 1/Grade 6 standards to 24 work packages (QCD-00..QCD-23). It is prioritised P0/P1/P2 and includes deliverables, dependencies and acceptance/validation criteria.
+
+The proposed sequence is: (0) source provenance; (1) P0 assessment validity/safety blockers; (2) competency traceability, sequence metadata and core theory/aural/challenge/standards coverage; (3) instrument authenticity, profile-specific conflicts, arrangements/exam pools and schema hygiene; (4) physical/hybrid, expression, creativity, ensemble, metacognition and orientation capabilities.
+
+This is a planning baseline. It does not authorise code changes, schema changes, new data collection, paid services, rights use, assessment activation or progression gates. Each work package must be converted into a self-contained milestone handoff with exact baseline, scope, exclusions, tests, acceptance criteria, deliverables and required Product Owner/specialist approvals.
+
+### 24.4 Audit and development controls
+
+- Preserve the canonical R5.1 source files and all historical gap IDs/statuses; record resolution evidence by append-only milestone references.
+- Keep curriculum/content approval, assessment design, technical implementation, construct validation, reliability validation, Ready promotion and progression activation as separate gates.
+- Do not infer mastery from practice completion, streaks, song completion, Coach opinion or unsupported audio proxies.
+- Audio-bounded assessment remains conditional on T0 and task-specific validity/reliability evidence. No numeric thresholds are approved by this addendum.
+- Rights and arrangement clearance remain separate M6.8/M6.9 work; the 221 catalogue songs remain arrangement_unverified until evidence changes.
+- Future architects and developers must start from the M3.5 directory index and verify current GitHub `main` before acting.
+
+### Revision 3.4 — 17 December 2026
+
+Adds the completed 105-competency FW-07 ratification status, M3.5 audit navigation, and the 24-work-package Competency Development Backlog. This is a documentation and planning update only; it does not change application source, assessment contracts, maturity states, rights status or runtime behaviour.
