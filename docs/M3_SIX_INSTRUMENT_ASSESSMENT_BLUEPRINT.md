@@ -1,6 +1,6 @@
 # QCoach Studio — M3 Six-Instrument Assessment Blueprint (`v7.3.0-m3`)
 
-All six instruments hold equal product priority with distinct, instrument-appropriate signal methods, competency dimensions, and explicit physical-technique non-claims (defined in `src/core/assessment-contracts.js` and `src/core/assessment-audio.js`).
+The six instruments remain first-class in the long-term product scope, each with distinct, instrument-appropriate signal methods, competency dimensions, and explicit physical-technique non-claims (defined in `src/core/assessment-contracts.js` and `src/core/assessment-audio.js`). **Delivery priority was superseded by the Product Owner on 17 December 2026:** Wave 1 Ukulele + Guitar; Wave 2 Piano + Bass; Wave 3 Harmonium + Harmonica. This blueprint preserves the six-instrument assessment design scope; implementation and validation are staged by wave. See `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md`.
 
 | Instrument | Frequency Band | Primary Signal Modes | Competency Dimensions | Explicit Non-Claims (Never Claimed from Audio) |
 |---|---|---|---|---|
