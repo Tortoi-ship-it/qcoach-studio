@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.4  
+**Manifest revision:** 4.5  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -102,3 +102,19 @@ The QCD backlog is a planning baseline only. Each package needs its own approved
 ### Revision 4.4 — 17 December 2026
 
 Adds M3.5 audit/decision navigation and the controlled competency development portfolio. Documentation/planning only; no application source, assessment contract, schema, runtime, rights or production state changed.
+
+
+## 11. Product Owner strategy change — instrument waves and commercial packaging (17 December 2026)
+
+The controlling Product Owner decision is `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md`.
+
+- Instrument-specific end-to-end development is sequential: Wave 1 Ukulele + Guitar; Wave 2 Piano + Bass; Wave 3 Harmonium + Harmonica.
+- The long-term product vision remains six instruments. All 105 approved competency mappings and their maturity/evidence restrictions remain unchanged. Shared platform architecture should support all six; instrument-specific implementation is staged.
+- The paid offer direction is Free + Plus Single (one selected instrument) + Plus Duo (two selected instruments) + Plus All Instruments (all six). This supersedes the former single paid all-instrument plan concept.
+- Commercial model and entitlement design: `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md`.
+- QCD-00..QCD-23 delivery must be decomposed by wave where instrument-specific; shared foundations are built once. See `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1.
+- Prices, final plan names, billing intervals, instrument-switching/proration rules and All Instruments activation timing remain open. No live billing or production entitlement activation is authorised.
+
+### Revision 4.5 — 17 December 2026
+
+Records the approved phased delivery and tiered subscription strategy. No application code, assessment contract, production schema, payment integration or live entitlement state is changed by this documentation update.
