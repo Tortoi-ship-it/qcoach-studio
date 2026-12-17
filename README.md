@@ -38,6 +38,6 @@ The backlog maps all 23 canonical R5.1 source gap-register entries plus the 12 u
 - M6.1–M6.6: analytics foundations and diagnostics technically progressed/accepted with material operational, privacy, security and UAT gates; M6 remains **NOT_READY**.
 - FW-01 CAL-01 R1.1: accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical Product Owner UAT remains outstanding.
 - FW-01 T0 physical exploratory pilot: DEC-T0-PHYS-01..04 all approved as Option B. Limited non-calibrated pilot is authorised but not yet executed; thresholds remain unapproved and production microphone profile creation remains blocked.
-- Next: M3.5K/M3 audit; M6.7 legal/content; M6.8 rights; M6.9 discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
+- M3.5 assessment audit and FW-07 mapping ratification: complete; 24-work-package competency development backlog published. Next: sequence the first bounded QCD milestone while preserving the separate M6.7 legal/content, M6.8 rights, M6.9 discovery/admin, beta operations, M7.0 commerce, M7.1 growth, M8.0 Android and M8.1 iOS workstreams.
 
 Technical acceptance, Product Owner UAT, specialist approval, GitHub publication, backend activation and public release are separate gates. No production Supabase activation, paid commerce, rights clearance or app-store release is authorised merely by this README.
