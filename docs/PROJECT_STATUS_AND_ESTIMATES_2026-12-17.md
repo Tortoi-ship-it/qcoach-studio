@@ -75,3 +75,10 @@ Hours are founder/architect/developer working hours, not elapsed time. Estimates
 ## Estimation method
 
 The 45% estimate is a coarse effort-weighted synthesis across core application, assessment/content, governance, beta operations, commerce and native release. It is not computed from milestone count. Confidence is low-to-medium; revise after M3 and M6.8 audits.
+
+
+## Product Owner strategy update — 17 December 2026
+
+The project delivery strategy has changed since the effort estimates above were prepared. Instrument-specific end-to-end delivery is now phased: Wave 1 Ukulele + Guitar, Wave 2 Piano + Bass, Wave 3 Harmonium + Harmonica. The long-term six-instrument architecture and product vision remain intact. The 359–629 hour aggregate estimate has **not** been recalculated for this wave strategy; it must not be interpreted as a wave-specific estimate or as evidence that all six instruments will be completed concurrently. Re-estimate Wave 1 first, then refine Wave 2/3 after actual effort and acceptance data.
+
+The paid offer direction is now Free + Plus Single (one selected instrument) + Plus Duo (two selected instruments) + Plus All Instruments (all six). Prices and detailed entitlement-selection rules remain unapproved. See `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md` and `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md`.
