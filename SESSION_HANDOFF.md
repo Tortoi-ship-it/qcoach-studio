@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.5  
+**Revision:** 5.6  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -151,3 +151,14 @@ Immediate next action is W1.0 — read-only Wave 1 Baseline and Readiness Audit.
 Approved follow-on sequence: W1.1 shared foundations/provenance; W1.2 assessment validity/audio reliability; W1.3 curriculum/pathways; W1.4 product integration; W1.5 UAT/release candidate; W1.6 commercial readiness and separate release decision. No Wave 2/3 instrument-specific work before Wave 1 acceptance.
 
 Preserve all existing competency maturity/modality/evidence restrictions, T0 pilot limits, rights gates, M6 NOT_READY status and absence of live billing/production authorisation. The Wave 1 plan does not itself authorise code implementation; W1.0 is the only immediate assignment approved here.
+
+
+## 11. W1.0 audit return and immediate decision checkpoint — 17 December 2026
+
+The W1.0 developer return has been reviewed. Read `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md` and the developer's return ZIP SHA-256 recorded there. Disposition: **ACCEPT WITH CONDITIONS as the W1.0 audit deliverable only**. Audited baseline: `d9347029eb1f99b0c9bfeb1816fa387fa01bab48`.
+
+Key confirmed risks include the live legacy exam-pool song draw in `index.html`, incomplete Ukulele/Guitar competency traceability, incomplete non-audio assessment evidence, outstanding physical CAL-01/T0 validation, catalogue rights/arrangement evidence gaps, M6 governance gates and missing tiered instrument-ID entitlements. Wave 1 remains NOT_READY.
+
+**Next action:** present the QA disposition and W1.1 scope to the Product Owner for a separate explicit decision. Do not start W1.1 or modify the malformed root entry until clean-clone failure is reproducibly evidenced and W1.1 is authorised. If approved, clean-clone verification/repository hygiene is the first gated W1.1 task. The W1.0 audit does not authorise code, schema, rights, assessment, progression, production or billing changes.
+
+The developer's raw logs report 313/313 Node tests and successful static/artwork checks. These were hash-checked but not independently rerun by the Architect in a checked-out repository; preserve this provenance distinction.
