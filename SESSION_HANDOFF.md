@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.4  
+**Revision:** 5.5  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -135,3 +135,19 @@ Reconcile any in-flight milestone against the new wave strategy before issuing d
 ### Revision 5.4 — 17 December 2026
 
 Adds the Product Owner's revised instrument delivery and tiered commercial strategy. The earlier equal-priority instrument delivery and single all-instrument paid plan are superseded. No live billing or runtime changes are authorised.
+
+
+## 10. Product Owner approval of Wave 1 and immediate W1.0 assignment — 17 December 2026
+
+The Product Owner approved the Wave 1 Ukulele + Guitar plan and its sequence and directed that material decisions, plans, developer kits, QA/acceptance reports and critical work be archived on GitHub `main` contemporaneously.
+
+Read these controlling records:
+1. `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md`
+2. `docs/wave-1/WAVE_1_DELIVERY_PLAN.md`
+3. `docs/wave-1/W1_0_DEVELOPER_KIT.md`
+
+Immediate next action is W1.0 — read-only Wave 1 Baseline and Readiness Audit. Developer must fetch current `main`, record exact HEAD, audit Ukulele and Guitar separately, inspect source and tests, produce the specified evidence ZIP and make no repository changes. Developer has no GitHub write authority.
+
+Approved follow-on sequence: W1.1 shared foundations/provenance; W1.2 assessment validity/audio reliability; W1.3 curriculum/pathways; W1.4 product integration; W1.5 UAT/release candidate; W1.6 commercial readiness and separate release decision. No Wave 2/3 instrument-specific work before Wave 1 acceptance.
+
+Preserve all existing competency maturity/modality/evidence restrictions, T0 pilot limits, rights gates, M6 NOT_READY status and absence of live billing/production authorisation. The Wave 1 plan does not itself authorise code implementation; W1.0 is the only immediate assignment approved here.
