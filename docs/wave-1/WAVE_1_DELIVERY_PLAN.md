@@ -1,7 +1,7 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.3  
+**Revision:** 1.4  
 **Date:** 17 December 2026  
 **Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
@@ -112,3 +112,8 @@ Developer implementation returns require checksum/inventory validation, independ
 ## 10. W1.1 R2 Architect QA disposition — 17 December 2026
 
 W1.1 R2 is **ACCEPTED WITH CONDITIONS** under [Architect QA Disposition R2](W1_1_ARCHITECT_QA_DISPOSITION_R2.md). The targeted WP-A validator, WP-B repository hygiene and WP-C kit-reference corrections are accepted. Developer-reported 329/329 Node tests are documented as developer-executed; Architect did not independently rerun the full suite or clean clone. The Product Owner authorised publication on 17 December 2026. WP1 malformed-entry relocation is published at `main` and the original Git blob SHA is preserved at the approved archive path. The remaining R2 source/pack/test payload remains unpublished because the available GitHub write connector cannot ingest the materialised ZIP/local-file bytes; full W1.1 implementation publication is therefore incomplete. QCD-23 proposals remain review-only pending Product Owner decision. W1.2 preparation kit Revision 0.9 is published at [W1.2 Developer Kit](W1_2_DEVELOPER_KIT.md), but implementation remains unauthorised. Wave 1 remains NOT_READY and G1–G10 are not passed.
+
+
+## 11. W1.1 R2 implementation publication verified — 17 December 2026
+
+All ten original W1.1 R2 changed files have been uploaded to GitHub `main` and verified at their specified paths. Each Git blob SHA exactly matches the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. W1.2 Developer Kit Revision 0.9 is published as preparation material only; W1.2 implementation is not started and requires explicit Product Owner approval. Fresh remote clone and independent Architect full-suite rerun remain outstanding. W1.1 ACCEPT WITH CONDITIONS does not pass G1–G10 or make Wave 1 release-ready. Wave 1 remains NOT_READY.
