@@ -99,3 +99,8 @@ The W1.1 R2 developer return is **ACCEPTED WITH CONDITIONS**. See [W1.1 R2 Archi
 ## W1.1 R2 implementation publication verification — 17 December 2026
 
 The Product Owner's W1.1 R2 implementation publication package has now been uploaded to GitHub `main`. All ten original R2 changed files are present at their specified paths, and every Git blob SHA matches the expected value calculated from the accepted R2 payload. Verification was performed against GitHub after the owner-side upload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. The W1.2 Developer Kit Revision 0.9 is also present on `main` as preparation material only; it is not W1.2 implementation or implementation authorisation. A fresh clone of the updated GitHub remote and independent Architect rerun of the full test suite remain outstanding. W1.1 acceptance remains ACCEPT WITH CONDITIONS; Wave 1 remains NOT_READY and G1–G10 remain unpassed.
+
+
+## W1.2 implementation authorised — 17 December 2026
+
+The Product Owner has authorised W1.2 implementation within the bounded scope of `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0. The approval record is `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The developer must pass the W1.1 baseline entry gate before editing. W1.2 authorisation does not imply Wave 1 release readiness; Wave 1 remains NOT_READY.
