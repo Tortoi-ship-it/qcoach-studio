@@ -39,7 +39,7 @@ FW-01 T0 Toolkit R1.6 is accepted for software lifecycle scope. Physical T0 has 
 ## 4. Next sequence
 
 1. CAL-01 physical UAT on the two named devices.
-2. Obtain explicit DEC-T0-PHYS-01..04; architect recommends limited pilot, descriptive metrics only, and continued block on production calibration profile creation pending verification.
+2. Execute the already-authorised limited non-calibrated exploratory T0 pilot; collect descriptive metrics only, record unavailable measurements as NOT_MEASURED, and keep production calibration profile creation blocked.
 3. M3.5K read-only consolidation; reconcile/complete M3 assessment and song-bank audit.
 4. M6.7 Legal, Terms, Disclaimers & Content Governance.
 5. M6.8 existing song catalogue rights clearance.
