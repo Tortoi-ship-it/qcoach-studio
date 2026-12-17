@@ -143,3 +143,8 @@ No application source, schema, content, rights status, production state or entit
 - GitHub comparison verified ten documentation-only commits between the kit baseline and audited baseline; no source/schema/pack/test delta.
 - Wave 1 remains NOT_READY. W1.1 is not authorised by this disposition; separate Product Owner approval is required. Preserve the QA conditions, including clean-clone reproduction before root-entry correction and conservative arrangement-status wording.
 - No application source, schema, pack, assessment, progression, rights, database or production state changed during this audit review.
+
+
+### Revision 4.7 publication verification — 17 December 2026
+
+W1.0 return disposition and governing-document reconciliation were published and verified on `main`. The QA record is `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. The complete documentation publication batch was verified at commit `7a38d31fbe3934bab927e0f36b80a83bf019c801`; this manifest follow-up records that batch. Updated governing documents: DEVELOPMENT_PLAN Revision 3.7, ROADMAP Revision 4.7, PROJECT_MANIFEST Revision 4.7, SESSION_HANDOFF Revision 5.6, OPEN_GATES_AND_DECISIONS Revision 2.7 and README. No application source/runtime/schema/pack/test files were changed by this publication.
