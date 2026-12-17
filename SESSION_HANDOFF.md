@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.6  
+**Revision:** 5.7  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -167,3 +167,12 @@ The developer's raw logs report 313/313 Node tests and successful static/artwork
 ### Revision 5.6 publication verification — 17 December 2026
 
 W1.0 QA disposition and governing-document indexing are published on GitHub `main`. QA record: `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. The publication batch was verified at `7a38d31fbe3934bab927e0f36b80a83bf019c801`; fetch current `main` before any further action. W1.0 is accepted with conditions as an audit deliverable only. PO-W1-01 remains pending; W1.1 is not authorised.
+
+
+## 12. W1.1 approved — immediate developer assignment
+
+The Product Owner has approved W1.1 Shared Foundations & Provenance. Read `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md` and issue the developer handoff in `docs/wave-1/W1_1_DEVELOPER_KIT.md`.
+
+Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048`; the developer must fetch latest `main` and reconcile the actual starting SHA. The sequence is gated: clean-clone reproduction/repository hygiene; QCD-00 provenance; shared metadata/schema; Ukulele/Guitar competency traceability and validators; QCD-23 review-only mapping proposals. Stop at any blocking failure.
+
+W1.1 is the only newly approved implementation assignment. It does not authorise assessment/scoring/mastery/progression activation, Ready promotion, capstone assignment, physical T0/CAL-01 execution, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY; G1–G10 are not passed. Developer must return a ZIP and must not commit/push to GitHub. Architect independently reviews and archives accepted evidence.
