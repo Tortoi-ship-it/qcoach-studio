@@ -29,6 +29,7 @@ The M3.5 assessment/curriculum audit and FW-07 Product Owner decision exercise a
 - [Competency Development Backlog & Roadmap](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md)
 - [FW-07 Product Owner Decision Pack](docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md)
 - [FW-07 Batch Decision Register](docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv)
+- [105-Competency Product Owner Decision Overlay](docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv)
 
 The backlog maps all 23 canonical R5.1 source gap-register entries plus the 12 unmapped standards finding to 24 proposed work packages. It is a planning baseline; each implementation milestone requires its own approved developer handoff and acceptance gates.
 
