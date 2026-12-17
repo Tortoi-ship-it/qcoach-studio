@@ -4,7 +4,7 @@
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Verified HEAD:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
+**Verified HEAD:** `3e0594c7ca57cc4941a668195c8dbe7fb369b62e`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
 **Overall estimate:** approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band).

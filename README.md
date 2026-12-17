@@ -7,7 +7,7 @@ QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass
 - Repository: https://github.com/Tortoi-ship-it/qcoach-studio
 - Branch: `main`
 - Snapshot verified: 17 December 2026
-- Verified HEAD: `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`
+- Verified HEAD: `3e0594c7ca57cc4941a668195c8dbe7fb369b62e`
 - Product Owner decisions are the highest authority. GitHub `main` is the implementation source of truth; milestone acceptance records define technical acceptance.
 
 ## Start here
