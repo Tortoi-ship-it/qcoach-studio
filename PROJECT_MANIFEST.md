@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.3  
+**Manifest revision:** 4.4  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -82,3 +82,22 @@ The v0.2 approval record confirms DEC-T0-PHYS-01 through DEC-T0-PHYS-04 all appr
 ## 9. Current repository reconciliation — 17 December 2026
 
 The repository was re-verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The CAL-01 application integration remains at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; subsequent commits in the nine-commit comparison were documentation/checksum reconciliation only. No new application-source change is part of this manifest revision.
+
+
+## 10. M3.5 assessment audit, decisions and competency backlog — 17 December 2026
+
+The FW-07 DEC-05 controlled ratification is complete: all 105 competency mappings (41 common + 64 instrument-specific) are approved across seven batches. Approval scope is role, introduced/practised-from/demonstrated-by levels and candidate modality only. Capstone contribution remains unassigned for all 105; no Ready promotion, assessment activation, mastery/progression gate or runtime implementation is authorised.
+
+Authoritative navigation and records:
+- `docs/m3.5/README.md` — directory index and future architect/developer reading order.
+- `docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md` — audit evidence, findings, decisions, modality restrictions and source hierarchy.
+- `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` — 24 proposed QCD work packages mapping all 23 R5.1 gap-register rows plus DEC-02's 12 unmapped standards.
+- `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md` and `FW_07_DEC05_BATCH_DECISION_REGISTER.csv` — governing decisions and batch ledger.
+- Seven individual `FW_07_DEC05_BATCH_*` review files — exact approved competency mapping detail.
+- `developer/returns/M3.5/M3.5K-PROFILES/R5.1/` — canonical crosswalk, evidence trace, gap register and modality exception register.
+
+The QCD backlog is a planning baseline only. Each package needs its own approved handoff, acceptance criteria and validation evidence. The 16 modality exceptions, Future/pending-validation maturity and eligibility, construct-validity/reliability constraints, 12 unmapped standards, 221 arrangement_unverified songs and separate rights gates remain in force.
+
+### Revision 4.4 — 17 December 2026
+
+Adds M3.5 audit/decision navigation and the controlled competency development portfolio. Documentation/planning only; no application source, assessment contract, schema, runtime, rights or production state changed.
