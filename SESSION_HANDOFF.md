@@ -65,7 +65,7 @@ The controlling forward plan is DEVELOPMENT_PLAN Revision 3.5; ROADMAP Revision 
 
 ## 7. Immediate architect instruction
 
-Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work remains CAL-01 physical UAT and the authorised limited physical T0 pilot, followed by a bounded QCD competency-development milestone selected after reviewing `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md`. The M3.5 assessment audit and FW-07 mapping ratification are complete. Do not infer any additional approvals.
+Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work remains CAL-01 physical UAT and the authorised limited physical T0 pilot, followed by QCD-00 and Wave 1 Ukulele/Guitar slices. Use `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1 and its QCD first-delivery matrix. Do not develop all six instruments concurrently: Wave 2 Piano/Bass follows Wave 1 acceptance; Wave 3 Harmonium/Harmonica follows Wave 2 acceptance. The M3.5 assessment audit and FW-07 mapping ratification are complete. Do not infer any additional approvals.
 
 
 ## 8. M3.5 assessment audit and development handoff — 17 December 2026
@@ -92,7 +92,7 @@ Before proposing curriculum or assessment work, read these GitHub `main` records
 
 ### 8.3 Developer and QA operating instructions
 
-For each QCD work package, create a separate self-contained developer handoff referencing exact GitHub paths and baseline commit. Include affected competency IDs and gap IDs, explicit lesson/practice/assessment deliverables, construct and modality, tests, acceptance and validation evidence, exclusions, rollback, SHA manifest and return ZIP requirements. Keep curriculum/content approval, assessment validation, technical acceptance, Ready promotion and progression activation separate. Developer returns must be independently reviewed before acceptance or GitHub publication.
+For each QCD work package and wave slice, create a separate self-contained developer handoff referencing exact GitHub paths and baseline commit. Include affected competency IDs and gap IDs, explicit lesson/practice/assessment deliverables, construct and modality, tests, acceptance and validation evidence, exclusions, rollback, SHA manifest and return ZIP requirements. Keep curriculum/content approval, assessment validation, technical acceptance, Ready promotion and progression activation separate. Developer returns must be independently reviewed before acceptance or GitHub publication.
 
 Do not use microphone-only scoring for physical technique, expressive intent, ensemble behaviour, ornamentation or musical tradition interpretation where the source modality register disclaims it. Do not use unverified songs as capstones or imply rights clearance. Respect the approved 10-hole C diatonic Harmonica core, Indian-music-primary Harmonium profile and formative/non-gated Bass Unit 7 double-stops policy.
 
