@@ -19,7 +19,7 @@ A completed lesson or assessment implementation is not automatically validated m
 
 ## 2. Governing boundaries
 
-1. The 105 competency mappings are ratified: 41 common + 64 instrument-specific. See the seven batch reviews and decision register.
+1. The 105 competency mappings are ratified: 41 common + 64 instrument-specific. See the seven batch reviews, [batch decision register](FW_07_DEC05_BATCH_DECISION_REGISTER.csv) and [row-level competency decision overlay](FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv).
 2. The seven batch approvals cover role, introduced/practised-from/demonstrated-by levels and candidate assessment modality only.
 3. Capstone contribution is unassigned for all 105 competencies.
 4. Existing maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality restrictions remain unchanged.
@@ -278,4 +278,5 @@ The developer does not have GitHub access. Return the complete milestone ZIP to 
 - [M3.5 directory index](README.md)
 - [FW-07 Product Owner Decision Pack](FW_07_PRODUCT_OWNER_DECISION_PACK.md)
 - [FW-07 batch decision register](FW_07_DEC05_BATCH_DECISION_REGISTER.csv)
+- [Row-level competency decision overlay](FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv)
 - Canonical R5.1 crosswalk, evidence trace, gap register and modality exception register under `developer/returns/M3.5/M3.5K-PROFILES/R5.1/`.
