@@ -162,3 +162,8 @@ Key confirmed risks include the live legacy exam-pool song draw in `index.html`,
 **Next action:** present the QA disposition and W1.1 scope to the Product Owner for a separate explicit decision. Do not start W1.1 or modify the malformed root entry until clean-clone failure is reproducibly evidenced and W1.1 is authorised. If approved, clean-clone verification/repository hygiene is the first gated W1.1 task. The W1.0 audit does not authorise code, schema, rights, assessment, progression, production or billing changes.
 
 The developer's raw logs report 313/313 Node tests and successful static/artwork checks. These were hash-checked but not independently rerun by the Architect in a checked-out repository; preserve this provenance distinction.
+
+
+### Revision 5.6 publication verification — 17 December 2026
+
+W1.0 QA disposition and governing-document indexing are published on GitHub `main`. QA record: `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. The publication batch was verified at `7a38d31fbe3934bab927e0f36b80a83bf019c801`; fetch current `main` before any further action. W1.0 is accepted with conditions as an audit deliverable only. PO-W1-01 remains pending; W1.1 is not authorised.
