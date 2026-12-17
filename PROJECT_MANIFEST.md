@@ -158,3 +158,8 @@ W1.0 return disposition and governing-document reconciliation were published and
 - Scope: clean-clone/repository hygiene, QCD-00 provenance/checksum inventory, shared metadata/schema normalisation, Ukulele/Guitar competency traceability and validators, and review-only QCD-23 proposals.
 - Execution is checkpoint-gated. No assessment/progression activation, Ready promotion, capstone assignment, physical T0, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific implementation is authorised.
 - W1.1 does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY pending evidence and acceptance.
+
+
+### Revision 4.8 publication verification — 17 December 2026
+
+W1.1 approval, developer kit, Wave 1 plan revision and governing-document updates were fetched and verified on GitHub `main`. Publication batch HEAD at verification: `25cd44e93ac42035bf0ecfe27b3a99c40fa973c1`. W1.1 approval: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`; kit: `docs/wave-1/W1_1_DEVELOPER_KIT.md`; Wave 1 plan Revision 1.1. Governing documents: DEVELOPMENT_PLAN Revision 3.8, ROADMAP Revision 4.8, PROJECT_MANIFEST Revision 4.8, SESSION_HANDOFF Revision 5.7 and OPEN_GATES_AND_DECISIONS Revision 2.8. No source implementation has been made by this documentation publication.
