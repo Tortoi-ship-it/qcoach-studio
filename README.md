@@ -62,3 +62,12 @@ The Product Owner has approved the Wave 1 Ukulele + Guitar delivery plan and the
 - [W1.0 developer kit](docs/wave-1/W1_0_DEVELOPER_KIT.md)
 
 GitHub `main` is the canonical archive for material decisions, plans, developer kits, returns, QA and acceptance records. W1.0 must inspect current `main` and make no repository changes. Wave 2/3 instrument-specific delivery remains deferred until preceding wave acceptance.
+
+
+## W1.0 architect QA disposition — 17 December 2026
+
+The W1.0 Ukulele/Guitar audit return is accepted with conditions as a read-only audit deliverable only. Wave 1 remains NOT_READY, and W1.1 requires a separate Product Owner approval.
+
+- [W1.0 Architect QA disposition](docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md)
+
+The developer return ZIP SHA-256 is `62bd5f323e18b8de77bcc4e06d0678c9dca2fb4ef0aef7f8a2999816cd7f779e`. The raw test logs were hash-checked; the Architect did not independently rerun the full suite. No application source or production state changed during this review.
