@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.12  
+**Revision:** 3.13  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1434,3 +1434,12 @@ W1.1 acceptance does not pass Wave 1 G1–G10. The 12 QCD-23 proposals remain re
 Publication is now complete on GitHub `main`: all ten original W1.1 R2 changed files are present at the specified paths, and all ten Git blob SHA values match the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. The W1.2 Developer Kit Revision 0.9 is published as preparation material only; W1.2 implementation remains unstarted and requires explicit Product Owner approval.
 
 Architect-side fresh clone of the updated remote and independent full-suite rerun remain outstanding. Developer-reported 329/329 Node tests must continue to be identified as developer-executed. W1.1 disposition remains ACCEPT WITH CONDITIONS and does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY. QCD-23 proposals remain review-only. No restricted authority changes.
+
+
+## W1.2 implementation authorisation — 17 December 2026
+
+The Product Owner has authorised W1.2 implementation within the bounded scope of `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0. The formal approval record is `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The W1.1 R2 payload publication commit is `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original R2 changed files were fetched from GitHub and their Git blob SHA values matched exactly.
+
+Before editing, the developer must fetch current `main`, perform a fresh clean-clone/checkout validation, verify all ten R2 files and run the W1.1 validator/targeted tests. Any mismatch or failure is a stop condition. W1.2 comprises WP1 assessment routing, WP2 Guitar Unit 1 capstone-pool alignment, WP3 assessment construct/modality audit, WP4 audio reliability/confidence handling and WP5 evidence/testing/readiness reporting. Developer returns a checksum-complete ZIP only; no commits, pushes or PRs.
+
+All W1.2 exclusions remain binding: no competency Ready promotion or changes to approved FW-07 mappings; no assessment/mastery/progression/readiness/capstone activation or assignment; no invented musical content or repertoire; no rights/arrangement clearance claims; no unapproved scoring/audio/calibration thresholds; no new audio/device data collection or physical T0/CAL-01; no production Supabase, billing, deployment, public release or Wave 2/3 implementation. Musical content research and production remain Architect-owned. W1.2 authorisation does not pass Wave 1 G1–G10 or establish release readiness. Wave 1 remains NOT_READY.
