@@ -30,7 +30,7 @@ QCoach is beyond a prototype: it has a substantial functioning PWA, six-instrume
 | M6.6 | Published; programme NOT_READY | Close DEC-M66-04 and inherited gates; independently verify tests/operations. |
 | FW-01 T0 Toolkit R1.6 | Software accepted | Physical device/acoustic validation; thresholds/method unapproved. |
 | CAL-01 R1.1 | Software integration accepted | Physical UAT on Redmi phone and Lenovo laptop; Harmonica excluded pending FW-02. |
-| FW-01 Physical T0 | Not executed | Four PO decisions; limited pilot recommended; no thresholds inferred. |
+| FW-01 Physical T0 | Pilot authorised; not executed | DEC-T0-PHYS-01..04 all approved as Option B; limited non-calibrated exploratory pilot only; thresholds unapproved; production calibration profile creation blocked. |
 | M6.7 | Planned | Legal terms, privacy/disclaimer, age/consent and content governance with Counsel. |
 | M6.8 | Planned | Asset-level rights audit, provenance, arrangements, lyrics, recordings and permissions. |
 | M6.9 | Planned | Candidate discovery, source governance, rights verification and human publish approval. |
@@ -48,7 +48,7 @@ Hours are founder/architect/developer working hours, not elapsed time. Estimates
 |---:|---|---|---:|---|
 | 0 | Repository documentation/integrity reconciliation | **Completed** | 3–6 h (completed) | README, plan, roadmap, manifest, handoff, gates and checksum inventory reconciled on main. |
 | 1 | CAL-01 physical Product Owner UAT | Immediate | 2–4 h | Test Redmi Note 15 Pro+ 5G Chrome and Lenovo ThinkPad X13 Gen 5 Chrome; record evidence/defects. |
-| 2 | FW-01 physical T0 decisions + limited feasibility pilot | High | 12–25 h | Explicit DEC-T0-PHYS-01..04; calibrated chain; descriptive metrics only unless later approved. |
+| 2 | FW-01 authorised limited exploratory pilot and report | High | 12–25 h | Execute the approved non-calibrated pilot; record descriptive metrics and unavailable measurements as NOT_MEASURED; do not approve thresholds or production calibration. |
 | 3 | M3.5K read-only consolidation | High | 15–25 h | Reconcile 105 IDs, standards, trace and dispositions; no code/Ready promotions. |
 | 4 | M3 Assessment & Song-Bank Audit closure | High | 25–45 h | Source-baseline audit, instrument/test pools, five-item validity and gap report. |
 | 5 | M6.1–M6.6 readiness gate closure | High / parallel | 20–40 h | UAT, Counsel/Privacy TTL, Security/Ops IAM, trusted consumer and scheduler evidence. External approvals excluded. |

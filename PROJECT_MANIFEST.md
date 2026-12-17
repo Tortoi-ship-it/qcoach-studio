@@ -1,10 +1,10 @@
-# QCoach Studio — Project Manifest & M6.6 Publication Snapshot
+# QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.2  
+**Manifest revision:** 4.3  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Baseline HEAD used for this publication pack:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
+**Repository snapshot reviewed before this documentation reconciliation:** `cab0bfe8331cb3841ed1d07ca2b358541089db14` (fetch current `main` for the live HEAD).  
 **Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; separate FW-01 CAL-01 R1.1 software integration is also published  
 **M6 programme readiness:** **NOT_READY**  
 **Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
@@ -46,7 +46,7 @@ No production Supabase changes, grants, scheduler activation, reporting activati
 
 ## 5. Baseline and publication procedure
 
-This pack was prepared from the source ZIP identifying baseline `a9fdd2960f69346187395291f961fddf75348783`. If `main` advances before upload, stop and reconcile; do not overwrite intervening changes.
+This manifest is reconciled against GitHub `main` at `cab0bfe8331cb3841ed1d07ca2b358541089db14`, with the CAL-01 application integration separately anchored at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`. Always fetch current `main` before making changes; do not treat this historical snapshot SHA as the live branch head.
 
 After upload/commit:
 1. Record the actual new `main` commit SHA and UTC timestamp here.
@@ -78,3 +78,7 @@ The CAL-01 upload also introduced temporary pack-control files. The follow-up do
 ## 8. Physical T0 Product Owner approval — 10 December 2026
 
 The v0.2 approval record confirms DEC-T0-PHYS-01 through DEC-T0-PHYS-04 all approved as Option B: limited feasibility pilot first; thresholds remain unapproved; non-calibrated exploratory testing is authorised; production microphone calibration profile creation remains blocked. The pilot is authorised but not yet executed. The approval record is included in the architect handoff reference files.
+
+## 9. Current repository reconciliation — 17 December 2026
+
+The repository was re-verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The CAL-01 application integration remains at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; subsequent commits in the nine-commit comparison were documentation/checksum reconciliation only. No new application-source change is part of this manifest revision.

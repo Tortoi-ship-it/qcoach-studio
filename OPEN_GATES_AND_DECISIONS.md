@@ -1,9 +1,10 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.2  
+**Register revision:** 2.3  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
-**Programme status:** **NOT_READY**
+**Programme status:** **NOT_READY**  
+**Repository snapshot reviewed before this documentation refresh:** `cab0bfe8331cb3841ed1d07ca2b358541089db14`; fetch current `main` before action.
 
 ## 1. Product Owner decisions recorded
 

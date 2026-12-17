@@ -1,13 +1,13 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.2  
+**Revision:** 3.3  
 **Plan date:** 17 December 2026  
-**Status:** Proposed controlling development plan — supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 upon Product Owner publication to the repository  
+**Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 2.1  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**Source repository baseline reviewed:** `main` at `b1b047902806b4cd70213153f4f87dc4daaffd4d`  
-**Current technically accepted implementation baseline:** M6.4 R4, qualified  
+**Repository snapshot reviewed for this revision:** `main` at `cab0bfe8331cb3841ed1d07ca2b358541089db14` (documentation reconciliation follows; always fetch current `main`).  
+**Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
 **Product Owner:** QCoach Studio owner  
 **Plan authority:** Product Owner decisions and directions recorded through 17 December 2026  
 **Controlling-document rule:** Once uploaded and designated by the Product Owner, this document is the controlling detailed development plan. `ROADMAP.md` remains a concise index and must point to this file. Historical milestone records remain historical evidence and are not rewritten by this plan.
@@ -16,7 +16,7 @@
 
 ## 0. Supersession notice and interpretation
 
-> **SUPERSEDES:** This Revision 3.0 supersedes `DEVELOPMENT_PLAN.md` Revision 2.1 as the forward-looking development plan from the date the Product Owner publishes and designates it as controlling in GitHub. Revision 2.1 remains historical evidence and must not be deleted.
+> **SUPERSEDES:** Revision 3.3 is the controlling forward-looking development plan and supersedes Revision 2.1. Revisions 2.1 and earlier remain historical evidence and must not be deleted.
 
 This plan expands the previous development plan to include the complete product-readiness path: analytics, assessment/song-bank audit, legal and content governance, rights clearance, catalogue discovery/admin tooling, reusable PWA and Android beta-testing operations, commercialisation, launch operations, and final native distribution.
 
@@ -1288,3 +1288,7 @@ Approved inventory: 29 required targets, 9 optional diagnostic presets, 522 requ
 ## 23. Programme progress and effort estimate — 17 December 2026
 
 Use `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` as a management estimate, not an audited KPI. Indicative completion is approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band). The core learner application is materially further advanced than launch readiness. Do not describe QCoach as 80% complete or launch-ready. Re-estimate after M3 audit and M6.7–M6.9 scope is baselined. External counsel/CA/provider and Play Console waiting time is excluded.
+
+### Revision 3.3 — 17 December 2026
+
+Reconciles controlling-plan status and source references with the verified GitHub `main` snapshot. Records CAL-01 R1.1 software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`, confirms the four physical T0 Product Owner decisions as Option B, and preserves the authorised-but-not-yet-executed limited exploratory pilot boundary. No application code, schema, assessment contract, production operation or release authorisation is changed by this documentation revision.

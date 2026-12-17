@@ -1,10 +1,10 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.2  
+**Revision:** 4.3  
 **Date:** 17 December 2026  
-**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.0  
+**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.3  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**Publication baseline:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
+**Repository snapshot reviewed before this documentation reconciliation:** `cab0bfe8331cb3841ed1d07ca2b358541089db14` (fetch current `main` for the live HEAD).  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
 **M6 programme status:** **NOT_READY**
 
@@ -18,7 +18,9 @@
 | M6.3 / M6.3.1.1 | Technically accepted with limitations | Cloud-ingestion qualification and Owner UAT remain; first-practice evidence is cloud-observed, not proof of no prior offline practice. |
 | M6.4 R4 | Technically accepted with qualifications | Owner UAT, privacy/security/ops gates, trusted reporting consumer, live grants, scheduler and production activation remain open. |
 | M6.5 | Architecture/implementation work recorded in milestone packages | Preserve conditional technical acceptance and AC-08 design-only approval; no production onboarding migration authorised. |
-| **M6.6** | **Published to GitHub `main` by this update** | Analytics catalogue and evidence consolidated; readiness remains NOT_READY. |
+| **M6.6** | **Published to GitHub `main`** | Analytics catalogue and evidence consolidated; readiness remains NOT_READY. |
+| **FW-01 CAL-01 R1.1** | **Software integration published** | Commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical UAT remains open. |
+| **FW-01 physical T0 pilot** | **Authorised; not executed** | DEC-T0-PHYS-01..04 approved as Option B; descriptive exploratory results only; no thresholds or production calibration profile.
 | M3 Assessment & Song-Bank Audit | Planned; status/dependencies to reconcile | Reconcile prior assessment and song-bank work before scheduling. |
 | M6.7 | Planned | Legal, Terms, Disclaimers & Content Governance. |
 | M6.8 | Planned | Existing Song Catalogue Copyright & Rights Clearance. |
@@ -39,17 +41,19 @@
 - DEC-M66-02 and DEC-M66-03 approved as narrow corrections, subject to Privacy review and test/integrity verification.
 - DEC-M66-04: retention TTLs remain open; no defaults approved.
 
-## Sequence after M6.6
+## Immediate closeout and sequence after M6.6
 
-1. Reconcile M3 Assessment & Song-Bank Audit status and dependencies.
-2. M6.7 Legal, Terms, Disclaimers & Content Governance.
-3. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
-4. M6.9 Song Discovery, Rights Verification & Admin Assist.
-5. T0 reusable PWA/Android testing infrastructure and beta operations.
-6. M7.0 commercial strategy, commerce and controlled launch.
-7. M7.1 growth, retention and commercial optimisation.
-8. M8.0 Android native packaging and release.
-9. M8.1 iOS native packaging and release.
+1. Complete CAL-01 physical Product Owner UAT on the Redmi Note 15 Pro+ 5G (Chrome) and Lenovo ThinkPad X13 Gen 5 (Chrome); record results and defects.
+2. Execute the already-authorised limited, non-calibrated FW-01 physical T0 feasibility pilot; record descriptive metrics only and use `NOT_MEASURED` for unavailable measurements.
+3. M3.5K read-only curriculum framework consolidation, followed by reconciliation/closure of the M3 Assessment & Song-Bank Audit.
+4. M6.7 Legal, Terms, Disclaimers & Content Governance.
+5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
+6. M6.9 Song Discovery, Rights Verification & Admin Assist.
+7. T0 reusable PWA/Android testing infrastructure and beta operations.
+8. M7.0 commercial strategy, commerce and controlled launch.
+9. M7.1 growth, retention and commercial optimisation.
+10. M8.0 Android native packaging and release.
+11. M8.1 iOS native packaging and release.
 
 Technical acceptance, GitHub publication, UAT, specialist approval, backend activation and production release are separate gates.
 
