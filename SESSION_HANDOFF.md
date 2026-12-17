@@ -176,3 +176,8 @@ The Product Owner has approved W1.1 Shared Foundations & Provenance. Read `docs/
 Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048`; the developer must fetch latest `main` and reconcile the actual starting SHA. The sequence is gated: clean-clone reproduction/repository hygiene; QCD-00 provenance; shared metadata/schema; Ukulele/Guitar competency traceability and validators; QCD-23 review-only mapping proposals. Stop at any blocking failure.
 
 W1.1 is the only newly approved implementation assignment. It does not authorise assessment/scoring/mastery/progression activation, Ready promotion, capstone assignment, physical T0/CAL-01 execution, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY; G1–G10 are not passed. Developer must return a ZIP and must not commit/push to GitHub. Architect independently reviews and archives accepted evidence.
+
+
+### Revision 5.7 publication verification — 17 December 2026
+
+W1.1 approval and developer kit publication were verified on `main` at `25cd44e93ac42035bf0ecfe27b3a99c40fa973c1`. Fetch latest `main` before the developer starts; the kit's HEAD is a publication reference only. W1.1 is approved and is the immediate bounded developer assignment. No implementation result is yet accepted.
