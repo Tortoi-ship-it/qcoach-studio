@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.12  
+**Revision:** 4.13  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.8  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -173,3 +173,8 @@ W1.1 R2 is **ACCEPTED WITH CONDITIONS**. See [W1.1 R2 Architect QA Disposition](
 ## W1.1 R2 implementation publication verified — 17 December 2026
 
 All ten original W1.1 R2 changed files are now present on GitHub `main`; Architect fetched each path and confirmed exact Git blob SHA matches to the accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. W1.2 Developer Kit Revision 0.9 is published as preparation only. W1.2 implementation remains unstarted and awaits explicit Product Owner approval. Fresh remote clone and independent Architect full-suite rerun remain outstanding. W1.1 remains ACCEPT WITH CONDITIONS; Wave 1 remains NOT_READY and G1–G10 are not passed. QCD-23 remains review-only.
+
+
+## W1.2 implementation authorised — 17 December 2026
+
+W1.2 implementation is authorised under `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0 and approval record `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. W1.1 R2 payload publication is verified at commit `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files match their expected Git blob SHA values. Developer entry gate requires current-main fetch, clean clone/checkout, exact baseline verification and W1.1 validation before edits. Developer returns ZIP only. W1.2 authorisation is not Wave 1 release acceptance; Wave 1 remains NOT_READY.
