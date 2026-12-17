@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.8  
+**Manifest revision:** 4.9  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -163,3 +163,14 @@ W1.0 return disposition and governing-document reconciliation were published and
 ### Revision 4.8 publication verification — 17 December 2026
 
 W1.1 approval, developer kit, Wave 1 plan revision and governing-document updates were fetched and verified on GitHub `main`. Publication batch HEAD at verification: `25cd44e93ac42035bf0ecfe27b3a99c40fa973c1`. W1.1 approval: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`; kit: `docs/wave-1/W1_1_DEVELOPER_KIT.md`; Wave 1 plan Revision 1.1. Governing documents: DEVELOPMENT_PLAN Revision 3.8, ROADMAP Revision 4.8, PROJECT_MANIFEST Revision 4.8, SESSION_HANDOFF Revision 5.7 and OPEN_GATES_AND_DECISIONS Revision 2.8. No source implementation has been made by this documentation publication.
+
+
+## 15. Musical content production and developer integration governance — 17 December 2026
+
+Controlling policy: docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md (QCS-GOV-CONTENT-001, Revision 1.0). For content-producing milestones, the Architect owns research, musical/pedagogical design, production-ready content packs, source/provenance and rights-status documentation, content QA and developer integration specifications. The developer owns faithful technical integration and implementation QA; developers must not invent or substitute musical content. Every applicable developer prompt must link exact content pack versions/paths, integration contracts, instrument adaptations, acceptance tests and status distinctions. The Architect must provide a self-contained prompt for each new developer chat and verify GitHub publication.
+
+W1.1 is not a musical-content production milestone; no song, arrangement, lesson, exercise, notation or recording production is added to its scope. This governance applies to later approved milestones that explicitly require content work. No rights clearance, assessment activation, progression change or release approval is inferred.
+
+### Revision 4.9 — 17 December 2026
+
+Indexes the Architect-owned musical content production and developer integration governance. Documentation only; no application source, runtime content, rights status or production state changed.
