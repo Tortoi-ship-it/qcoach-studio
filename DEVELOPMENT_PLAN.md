@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.8  
+**Revision:** 3.9  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1409,3 +1409,12 @@ No application source, schema, pack, assessment, progression, rights, database o
 The Product Owner approved W1.1 under `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`. The controlling developer handoff is `docs/wave-1/W1_1_DEVELOPER_KIT.md`. W1.1 is a bounded implementation milestone covering clean-clone/repository hygiene, QCD-00 provenance and checksums, shared metadata/schema normalisation, Ukulele/Guitar competency traceability/validators, and review-only QCD-23 standards-mapping proposals.
 
 Execution is checkpoint-gated. No later checkpoint proceeds through a blocking failure. Preserve all maturity, eligibility, modality, T0, rights, M6, privacy/security and commercial restrictions. W1.1 does not authorise assessment/scoring/mastery/progression activation, Ready promotion, capstone assignment, production operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY and G1–G10 remain unpassed until independently evidenced.
+
+
+## Architect-owned musical content production and developer integration — 17 December 2026
+
+The controlling operating policy is [Musical Content Production & Developer Integration Governance](docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md). For every future milestone that requires musical or instructional content, the Architect is accountable for researching, designing, specifying, supplying and validating the musical substance before the developer begins integration. The developer is accountable for faithful technical integration, rendering/playback, schema and automated integration tests; the developer must not invent or substitute musical substance to fill gaps.
+
+Each applicable handoff must link the versioned content pack, source/provenance and rights register, exact repository paths, stable IDs, instrument adaptations, machine-readable assets, integration contract, musical/technical acceptance tests and review status. Musical correctness, specialist review, Product Owner approval, rights clearance, arrangement verification and runtime integration are separate statuses. The Architect publishes approved content specifications and developer kits to GitHub main, verifies the commit and paths, and supplies a ready-to-copy prompt for each developer chat. Assume replacement developer chats have zero memory and make each prompt self-contained.
+
+W1.1 remains limited to shared foundations/provenance and metadata/traceability. This policy does not expand W1.1 into musical-content production or authorise any restricted assessment, rights, progression, production or release activity.
