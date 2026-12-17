@@ -228,3 +228,16 @@ After each Product Owner response, this file will be updated on `main`. Decision
 - `developer/returns/M3.5/M3.5K-PROFILES/R5.1/SOURCE_TRACEABILITY.csv`
 - `docs/m3.5/M3_5K_READ_ONLY_HANDOFF.md`
 
+
+
+---
+
+## FW-07 DEC-05 — Batch ratification log
+
+### Batch 1 — Common competencies (41)
+
+**Status: APPROVED — OPTION A — PRODUCT OWNER, 2026-12-17.**
+
+The Product Owner approved all 41 common competency recommendations exactly as presented in `FW_07_DEC05_BATCH_01_COMMON_COMPETENCIES.md`, including role, introduced/practised-from/demonstrated-by levels and candidate modality. Capstone contribution remains unassigned for all 41.
+
+**Scope and constraints:** This approval applies only to the 41 common competencies in Batch 1. It does not ratify the remaining 64 instrument-specific mappings. Existing maturity, eligibility, Future and evidence restrictions remain in force; no Ready promotion is made. No runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised. Candidate modality recommendations remain subject to their stated validation and modality constraints. Future batches require separate explicit Product Owner decisions.
