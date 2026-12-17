@@ -1311,6 +1311,7 @@ The approvals do **not** assign capstones (all 105 remain unassigned), promote c
 - Competency development backlog: `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md`
 - Product Owner decisions DEC-01..06: `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md`
 - Batch ledger: `docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv`
+- Row-level Product Owner decision overlay for all 105 competency IDs: `docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv`
 - Individual batch reviews: `docs/m3.5/FW_07_DEC05_BATCH_01_COMMON_COMPETENCIES.md` through `docs/m3.5/FW_07_DEC05_BATCH_07_HARMONIUM_COMPETENCIES.md`
 - Canonical evidence: `developer/returns/M3.5/M3.5K-PROFILES/R5.1/` (crosswalk, evidence trace, gap register, modality exception register).
 
