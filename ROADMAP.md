@@ -21,7 +21,7 @@
 | **M6.6** | **Published to GitHub `main`** | Analytics catalogue and evidence consolidated; readiness remains NOT_READY. |
 | **FW-01 CAL-01 R1.1** | **Software integration published** | Commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; physical UAT remains open. |
 | **FW-01 physical T0 pilot** | **Authorised; not executed** | DEC-T0-PHYS-01..04 approved as Option B; descriptive exploratory results only; no thresholds or production calibration profile.
-| M3 Assessment & Song-Bank Audit | Planned; status/dependencies to reconcile | Reconcile prior assessment and song-bank work before scheduling. |
+| M3.5 assessment/curriculum audit & FW-07 | Ratification complete; development planned | 105/105 mappings ratified; see `docs/m3.5/`. QCD backlog published. Remaining M3 song-bank/rights reconciliation is separate and must be reconciled before capstone use. |
 | M6.7 | Planned | Legal, Terms, Disclaimers & Content Governance. |
 | M6.8 | Planned | Existing Song Catalogue Copyright & Rights Clearance. |
 | M6.9 | Planned | Song Discovery, Rights Verification & Admin Assist. |
@@ -45,7 +45,7 @@
 
 1. Complete CAL-01 physical Product Owner UAT on the Redmi Note 15 Pro+ 5G (Chrome) and Lenovo ThinkPad X13 Gen 5 (Chrome); record results and defects.
 2. Execute the already-authorised limited, non-calibrated FW-01 physical T0 feasibility pilot; record descriptive metrics only and use `NOT_MEASURED` for unavailable measurements.
-3. M3.5K read-only curriculum framework consolidation, followed by reconciliation/closure of the M3 Assessment & Song-Bank Audit.
+3. Sequence the QCD competency-development backlog and reconcile any remaining M3 song-bank audit work; the M3.5K read-only consolidation and FW-07 mapping ratification are complete.
 4. M6.7 Legal, Terms, Disclaimers & Content Governance.
 5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
 6. M6.9 Song Discovery, Rights Verification & Admin Assist.
@@ -64,7 +64,7 @@ Technical acceptance, GitHub publication, UAT, specialist approval, backend acti
 - M3.4: read-only curriculum/pedagogy audit accepted as discovery evidence, subject to source-baseline reconciliation.
 - M3.5A–I: framework discovery, taxonomy, profiles, proficiency and trace work accepted within stated scopes; no competency promoted to active mandatory gates.
 - M3.5J: Product Owner decision series closed, 26/26 decisions approved; see `docs/m3.5/`.
-- Recommended next: M3.5K read-only Curriculum Framework Consolidation and Publication Readiness.
+- Historical recommendation superseded: M3.5K read-only Curriculum Framework Consolidation and Publication Readiness was completed through the M3.5K R1 audit and FW-07 ratification; see the 17 December 2026 M3.5 addendum below.
 
 The working inventory is 41 common + 64 instrument-specific competency IDs (105 total). Do not silently merge, delete or renumber. DEC-M3.5J-25 requires a validated foundation and iterative development; only explicitly approved Ready competencies may enter mandatory progression. This addendum does not authorise implementation, activation, rights clearance, database changes or deployment.
 
@@ -83,11 +83,11 @@ CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 in
 - CAL-01 application integration commit: `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; fetch `main` to determine the current repository HEAD.
 - Latest M6 milestone remains M6.6; M6 readiness remains **NOT_READY**.
 - CAL-01 R1.1 is a separate FW-01 software integration; it does not close M6.7–M8 or launch gates.
-- Next sequence: M3.5K/M3 audit; M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
+- Next sequence: QCD competency-development backlog planning and first bounded milestone; continue M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
 
 ## M3.5 assessment audit and competency development — 17 December 2026
 
-<badge>Documentation / planning</badge>
+**Status: Documentation and planning baseline.**
 
 - FW-07 DEC-05 ratification complete: 105/105 competency mappings approved across seven batches. Approval scope is role, level mapping and candidate modality only; capstones remain unassigned and implementation_authorised remains NO.
 - Canonical audit and decisions: [M3.5 directory index](docs/m3.5/README.md), [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [FW-07 decision pack](docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md), [batch decision register](docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv).
