@@ -76,7 +76,7 @@ Before proposing curriculum or assessment work, read these GitHub `main` records
 1. `docs/m3.5/README.md` — index and navigation.
 2. `docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md` — source audit, QA findings, all governing Product Owner decisions and restrictions.
 3. `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` — QCD-00..QCD-23 prioritised portfolio, dependencies and acceptance/validation criteria.
-4. `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md` and `docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv`.
+4. `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md`, `docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv` and `docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv`.
 5. All seven batch review files under `docs/m3.5/` for exact scope of the 105 approved mappings.
 6. Canonical evidence under `developer/returns/M3.5/M3.5K-PROFILES/R5.1/`: crosswalk, evidence trace, gap register and modality exception register.
 
