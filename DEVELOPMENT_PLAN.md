@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.7  
+**Revision:** 3.8  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1402,3 +1402,10 @@ The W1.0 Ukulele/Guitar baseline and readiness audit return is accepted **with c
 Wave 1 remains NOT_READY; no G1–G10 release gate is passed by this audit. W1.0 does not authorise W1.1. Obtain a separate Product Owner approval before issuing the W1.1 developer handoff. Preserve the conditions and evidence refinements in the Architect QA disposition, including clean-clone reproduction of the malformed root entry, conservative arrangement-status wording, and the requirement to distinguish developer-reported from Architect-executed tests.
 
 No application source, schema, pack, assessment, progression, rights, database or production state changed as part of W1.0 review.
+
+
+## W1.1 approval — Shared Foundations & Provenance — 17 December 2026
+
+The Product Owner approved W1.1 under `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`. The controlling developer handoff is `docs/wave-1/W1_1_DEVELOPER_KIT.md`. W1.1 is a bounded implementation milestone covering clean-clone/repository hygiene, QCD-00 provenance and checksums, shared metadata/schema normalisation, Ukulele/Guitar competency traceability/validators, and review-only QCD-23 standards-mapping proposals.
+
+Execution is checkpoint-gated. No later checkpoint proceeds through a blocking failure. Preserve all maturity, eligibility, modality, T0, rights, M6, privacy/security and commercial restrictions. W1.1 does not authorise assessment/scoring/mastery/progression activation, Ready promotion, capstone assignment, production operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY and G1–G10 remain unpassed until independently evidenced.
