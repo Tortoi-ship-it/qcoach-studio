@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.11  
+**Revision:** 3.12  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1427,3 +1427,10 @@ The W1.1 R2 developer return has been reviewed and is **ACCEPTED WITH CONDITIONS
 Developer logs report 16/16 W1.1 tests and 329/329 full Node tests passing; these remain developer-executed results, not Architect reruns. The Architect verified ZIP integrity, all 40 checksum-manifest entries, required deliverables, R1/R2 preservation comparisons, source/diff payload and the cited GitHub commit references. The full suite and fresh clean clone were not independently rerun by the Architect.
 
 W1.1 acceptance does not pass Wave 1 G1–G10. The 12 QCD-23 proposals remain review-only pending Product Owner decision. W1.2 is not authorised. The Product Owner authorised publication on 17 December 2026. The WP1 malformed-entry relocation is committed to `main` and the original Git blob SHA is preserved at the archive path. The remaining R2 source/pack/test payload remains unpublished because the available GitHub write connector cannot ingest materialised ZIP/local-file bytes and the container has no outbound GitHub network route. Do not state that the full W1.1 implementation payload is published. W1.2 preparation kit Revision 0.9 is published at `docs/wave-1/W1_2_DEVELOPER_KIT.md`; it is not a start authorisation. No rights, assessment, progression, production, billing or release authority is inferred.
+
+
+## W1.1 R2 implementation publication — 17 December 2026
+
+Publication is now complete on GitHub `main`: all ten original W1.1 R2 changed files are present at the specified paths, and all ten Git blob SHA values match the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. The W1.2 Developer Kit Revision 0.9 is published as preparation material only; W1.2 implementation remains unstarted and requires explicit Product Owner approval.
+
+Architect-side fresh clone of the updated remote and independent full-suite rerun remain outstanding. Developer-reported 329/329 Node tests must continue to be identified as developer-executed. W1.1 disposition remains ACCEPT WITH CONDITIONS and does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY. QCD-23 proposals remain review-only. No restricted authority changes.
