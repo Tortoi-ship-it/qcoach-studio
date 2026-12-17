@@ -2,6 +2,13 @@
 
 This directory is the authoritative navigation point for the M3.5 curriculum and assessment framework, the FW-07 Product Owner decisions, and the follow-on competency development programme.
 
+## Programme strategy records
+
+- [Product Owner Decision — phased instrument rollout and tiered subscriptions](../PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md)
+- [Commercial Model & Instrument Entitlements](../COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md)
+
+The current delivery priority is Wave 1 Ukulele/Guitar, Wave 2 Piano/Bass, Wave 3 Harmonium/Harmonica. The six-instrument vision and all 105 competency approvals remain intact; the QCD backlog is sequenced by these waves.
+
 ## Read in this order
 
 1. [Assessment Audit & Decision Record](ASSESSMENT_AUDIT_AND_DECISION_RECORD.md) — audit scope, findings, approved decisions, boundaries and evidence trail.
