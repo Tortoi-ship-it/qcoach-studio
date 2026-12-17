@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.5  
+**Revision:** 3.6  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1375,3 +1375,21 @@ These are strategic and planning decisions. They do not approve prices, provider
 ### Revision 3.5 — 17 December 2026
 
 Supersedes equal-priority instrument delivery with three sequential waves (Ukulele/Guitar, Piano/Bass, Harmonium/Harmonica), and replaces the single all-instrument paid subscription concept with Free + Single/Duo/All instrument-count tiers. Preserves the six-instrument product vision and canonical competency framework. No price or live commerce activation approved.
+
+
+## 12. Wave 1 Product Owner approval and W1.0 authorisation — 17 December 2026
+
+The Product Owner explicitly approved the Wave 1 delivery sequence and plan and directed contemporaneous archival of material decisions, plans, developer handoffs, QA/acceptance records and critical architectural work on GitHub `main`.
+
+Authoritative records:
+- `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md` — approval record QCS-PO-2026-12-17-W1-01.
+- `docs/wave-1/WAVE_1_DELIVERY_PLAN.md` — approved Wave 1 plan and ten release acceptance gates.
+- `docs/wave-1/W1_0_DEVELOPER_KIT.md` — approved read-only W1.0 developer assignment.
+
+Approved sequence: W1.0 Baseline and Readiness Audit; W1.1 Shared Foundations and Provenance; W1.2 Assessment Validity and Audio Reliability; W1.3 Curriculum and Learning Pathways; W1.4 Product Experience Integration; W1.5 UAT and Release Candidate; W1.6 Commercial Readiness and separate Release Decision. Dependency-driven overlap is allowed only when documented and must not bypass gates.
+
+W1.0 is explicitly read-only. The developer must inspect current `main`, record the exact HEAD, audit Ukulele and Guitar separately, map source paths and test evidence, classify gaps using the approved taxonomy and return the specified evidence ZIP. No source edits, commits, schema/data changes, progression activation, rights changes, billing or production operations are authorised.
+
+Wave 1 scope, deferred Wave 2/3 work and constraints are governed by the Wave 1 plan. The six-instrument vision and 105 competency mappings remain intact. Existing maturity, modality, T0, rights, M6 and commercial restrictions remain controlling.
+
+This revision records planning and governance only; it does not change application code or authorise implementation beyond the read-only W1.0 audit.
