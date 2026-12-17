@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.7  
+**Manifest revision:** 4.8  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -148,3 +148,13 @@ No application source, schema, content, rights status, production state or entit
 ### Revision 4.7 publication verification — 17 December 2026
 
 W1.0 return disposition and governing-document reconciliation were published and verified on `main`. The QA record is `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. The complete documentation publication batch was verified at commit `7a38d31fbe3934bab927e0f36b80a83bf019c801`; this manifest follow-up records that batch. Updated governing documents: DEVELOPMENT_PLAN Revision 3.7, ROADMAP Revision 4.7, PROJECT_MANIFEST Revision 4.7, SESSION_HANDOFF Revision 5.6, OPEN_GATES_AND_DECISIONS Revision 2.7 and README. No application source/runtime/schema/pack/test files were changed by this publication.
+
+
+## 14. W1.1 Product Owner approval and developer kit — 17 December 2026
+
+- Product Owner approval: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md` (QCS-PO-2026-12-17-W1.1-01).
+- Developer handoff: `docs/wave-1/W1_1_DEVELOPER_KIT.md` (QCS-W1.1-DEVKIT-001, Revision 1.0).
+- Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048`; developer must fetch and reconcile the actual latest `main` before starting.
+- Scope: clean-clone/repository hygiene, QCD-00 provenance/checksum inventory, shared metadata/schema normalisation, Ukulele/Guitar competency traceability and validators, and review-only QCD-23 proposals.
+- Execution is checkpoint-gated. No assessment/progression activation, Ready promotion, capstone assignment, physical T0, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific implementation is authorised.
+- W1.1 does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY pending evidence and acceptance.
