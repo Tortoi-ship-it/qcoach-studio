@@ -4607,6 +4607,30 @@
 
   </main>
 
+  <!-- 🎙️ FW-01 CAL-01 TWO-NOTE MICROPHONE READINESS MODAL (Non-blocking, calm, musician-centric) -->
+  <div id="micReadinessModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="micReadinessHeading">
+    <div class="q-card rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-amber-500/40">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <div id="micReadinessProgress" class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold">1 of 2</div>
+          <h3 id="micReadinessHeading" class="text-lg font-black text-qtext">Microphone Check</h3>
+        </div>
+        <button id="btnMicReadinessCloseX" type="button" aria-label="Close microphone check" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-qmuted text-xs font-bold">✕</button>
+      </div>
+      <p id="micReadinessIntro" class="text-xs leading-relaxed text-qmuted">Let's check that QCoach can hear your instrument. Play two notes when prompted.</p>
+      <div id="micReadinessNoteCard" class="rounded-xl bg-[#121212] border border-[#2C2C2E] p-4 text-center space-y-2">
+        <div id="micReadinessTargetNote" class="text-4xl font-black font-mono text-amber-400">C4</div>
+        <p id="micReadinessInstruction" class="text-xs font-semibold text-qtext">Play this note and let it ring for 2–3 seconds.</p>
+        <div id="micReadinessStatusText" class="text-[11px] font-mono text-emerald-400" role="status" aria-live="polite">Listening…</div>
+      </div>
+      <p id="micReadinessOutcomeText" class="hidden text-xs leading-relaxed text-qtext" role="status" aria-live="polite"></p>
+      <div class="flex flex-col gap-2">
+        <button id="btnMicReadinessAction" type="button" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs transition">Listen for Note</button>
+        <button id="btnMicReadinessDismiss" type="button" class="w-full min-h-[40px] px-4 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-qmuted border border-zinc-700 text-xs font-semibold transition">Continue without check</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 🧠 LIVE COACH DIAGNOSIS MODAL (Root-level: pops up immediately on Stage!) -->
   <div id="coachDiagnosisModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="q-card rounded-2xl p-5 max-w-md w-full space-y-4 shadow-2xl border-2 border-emerald-500/60">
@@ -5393,6 +5417,19 @@
             </div>
           </div>
 
+          <!-- FW-01 CAL-01: Two-Note Microphone Input-Readiness Status & Controls -->
+          <div id="settingsMicReadinessSection" class="pt-3 border-t border-zinc-800 space-y-2" aria-label="Microphone Readiness">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-amber-400 font-bold">Microphone Readiness</h4>
+              <span id="micReadinessSettingsStatus" class="text-[11px] font-mono font-bold text-qmuted" role="status" aria-live="polite">Not checked yet</span>
+            </div>
+            <p id="micReadinessSettingsDetail" class="text-[11px] leading-relaxed text-qmuted">Quick two-note input check saved locally on this device (refreshed every 30 days or if your microphone changes). Normal per-activity pitch checks still apply.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnStartMicReadinessCheck" type="button" class="flex-1 min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">🎙️ Check Microphone</button>
+              <button id="btnForgetMicReadinessProfile" type="button" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-qmuted border border-zinc-700 text-xs font-semibold transition">Forget Saved Device</button>
+            </div>
+          </div>
+
           <div class="hidden" aria-hidden="true">
             <span id="syncConfidenceBadge"></span>
             <span id="humVoiceSourceLabel"></span>
@@ -5511,6 +5548,7 @@
   <script src="./src/core/assessment-engine.js"></script>
   <script src="./src/core/assessment-store.js"></script>
   <script src="./src/core/assessment-runtime.js"></script>
+  <script src="./src/core/mic-readiness-calibration.js"></script>
   <script src="./src/core/personalised-practice.js"></script>
   <script src="./src/core/achievement-catalogue.js"></script>
   <script src="./src/core/achievement-engine.js"></script>
@@ -13972,6 +14010,7 @@
           });
           if (m3Done && typeof renderM3PostAttemptFeedback === 'function') renderM3PostAttemptFeedback(m3Done.feedback);
           if (typeof updateM3LearnStripUi === 'function') updateM3LearnStripUi();
+          if (typeof flushDeferredMicDeviceChange === 'function') { try { flushDeferredMicDeviceChange(); } catch (_) {} }
         }
         if (typeof QCoach !== 'undefined' && QCoach.achievementStore && typeof QCoach.achievementStore.recordQualifyingEvent === 'function') {
           QCoach.achievementStore.recordQualifyingEvent({
@@ -14366,6 +14405,7 @@
         listenEngine.rafId = requestAnimationFrame(chordListenLoop);
         const ytTip = state.ytSyncEnabled ? ' (tip: use headphones with YouTube Sync!)' : '';
         showToast(`🎙️ Real-Time Chord Listening ON — strum now!${ytTip}`, 'success');
+        if (typeof maybeTriggerMicReadinessCheck === 'function') { try { maybeTriggerMicReadinessCheck({ stream: listenEngine.stream, audioContext: listenEngine.ctx, analyser: listenEngine.analyser, source: 'stage' }); } catch (_) {} }
       } catch (err) {
         if (source && typeof source.disconnect === 'function') {
           try { source.disconnect(); } catch (e) {}
@@ -14399,6 +14439,7 @@
         state.listenEnabled = false;
         updateListenStageUi();
         const isPermissionDenied = (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError'));
+        if (typeof notifyMicReadinessUnavailable === 'function') { try { notifyMicReadinessUnavailable({ permissionDenied: isPermissionDenied }); } catch (_) {} }
         const isSecurityBlock = (err && err.name === 'SecurityError');
         const isDeviceMissing = (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError'));
         const isInsecurePassive = (options.trigger === 'auto_stage_entry' && isSecurityBlock && typeof window !== 'undefined' && window.isSecureContext === false);
@@ -14465,6 +14506,7 @@
         if (typeof updateWaitModeButtonUi === 'function') updateWaitModeButtonUi();
       }
       updateListenStageUi();
+      if (typeof flushDeferredMicDeviceChange === 'function') { try { flushDeferredMicDeviceChange(); } catch (_) {} }
       if (!silent) showToast('🎙️ Listen OFF', 'info');
     }
 
@@ -20651,6 +20693,7 @@
           statusPill.textContent = 'Mic Standby — Click Start or Pluck Reference Tone';
           statusPill.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-zinc-800 text-zinc-400 border border-zinc-700';
         }
+        if (typeof flushDeferredMicDeviceChange === 'function') { try { flushDeferredMicDeviceChange(); } catch (_) {} }
         return;
       }
 
@@ -20725,6 +20768,7 @@
       }
       if (gotHardwareMic && typeof clearMicNotice === 'function') clearMicNotice();
       showToast(gotHardwareMic ? 'Pluck-Lock Microphone Tuner Active!' : 'No mic detected — opened built-in Tuning Simulator!', 'success');
+      if (gotHardwareMic && typeof maybeTriggerMicReadinessCheck === 'function') { try { maybeTriggerMicReadinessCheck({ stream: state.tunerStream, audioContext: ctx, analyser: analyser, source: 'tuner' }); } catch (_) {} }
 
       const buf = new Float32Array(analyser.fftSize);
       function loopTuner() {
@@ -26774,6 +26818,426 @@
       setTimeout(syncM61ConsentWithServer, 250);
     })();
 
+    // =========================================================================
+    // FW-01 CAL-01: Two-Note Microphone Input-Readiness UI & Lifecycle Bridge
+    // Reuses existing QCoach mic streams & pitch detector; zero duplicate getUserMedia.
+    // =========================================================================
+    (function initCal01MicReadinessUi() {
+      if (typeof QCoach === 'undefined' || !QCoach.micReadiness) return;
+      const MR = QCoach.micReadiness;
+      const controller = new MR.MicReadinessController({
+        softwareVersion: (QCoach.config && QCoach.config.APP_META && QCoach.config.APP_META.displayVersion) || '7.5.5'
+      });
+
+      const uiState = {
+        activeSession: null,
+        activeContext: null,
+        capturing: false,
+        captureTimerId: null,
+        captureCancelResolve: null,
+        dismissedThisSession: false,
+        pendingManualRecheck: false
+      };
+
+      function getCurrentInstrumentId() {
+        try {
+          if (typeof getActiveInstrument === 'function') return getActiveInstrument();
+        } catch (_) {}
+        return (typeof state !== 'undefined' && state && state.activeInstrument) ? state.activeInstrument : 'ukulele';
+      }
+
+      function getInstrumentOptions(instId) {
+        const opts = {};
+        if (instId === 'ukulele' && typeof tunerPluckState !== 'undefined' && tunerPluckState && tunerPluckState.gMode) {
+          opts.ukuleleGMode = tunerPluckState.gMode;
+        }
+        if (instId === 'harmonium' && typeof getHarmoniumSaPc === 'function') {
+          try { opts.harmoniumSaPc = getHarmoniumSaPc(); } catch (_) {}
+        }
+        if (instId === 'guitar' && typeof state !== 'undefined' && state && Number(state.capoFret) > 0) {
+          opts.capoFret = Number(state.capoFret);
+        }
+        return opts;
+      }
+
+      function isTrackLive(track) {
+        return Boolean(track && (!track.readyState || track.readyState === 'live'));
+      }
+
+      function getLiveTrackFromStream(stream) {
+        if (!stream || typeof stream.getAudioTracks !== 'function') return null;
+        const tracks = stream.getAudioTracks() || [];
+        for (let i = 0; i < tracks.length; i += 1) {
+          if (isTrackLive(tracks[i])) return tracks[i];
+        }
+        return null;
+      }
+
+      function getLiveActiveAudioBundle() {
+        if (typeof listenEngine !== 'undefined' && listenEngine && listenEngine.stream && listenEngine.analyser && listenEngine.ctx) {
+          const track = getLiveTrackFromStream(listenEngine.stream);
+          if (track) {
+            return { stream: listenEngine.stream, audioContext: listenEngine.ctx, analyser: listenEngine.analyser, activeTrack: track, source: 'stage' };
+          }
+        }
+        if (typeof state !== 'undefined' && state && state.tunerStream && state.tunerAnalyser && state.audioCtx) {
+          const track = getLiveTrackFromStream(state.tunerStream);
+          if (track) {
+            return { stream: state.tunerStream, audioContext: state.audioCtx, analyser: state.tunerAnalyser, activeTrack: track, source: 'tuner' };
+          }
+        }
+        return null;
+      }
+
+      function isMicReadinessRecordingBusy() {
+        try {
+          if (QCoach.assessmentRuntime) {
+            if (typeof QCoach.assessmentRuntime.getActiveAttempt === 'function' && QCoach.assessmentRuntime.getActiveAttempt()) {
+              return true;
+            }
+            if (typeof QCoach.assessmentRuntime.getRuntimeState === 'function') {
+              const rt = QCoach.assessmentRuntime.getRuntimeState();
+              if (rt && rt.activeAttempt) return true;
+            }
+          }
+        } catch (_) {}
+        if (typeof state !== 'undefined' && state && state.isPlaying) return true;
+        return uiState.capturing;
+      }
+
+      function updateSettingsMicReadinessUi(snapshotOverride) {
+        const snap = snapshotOverride || controller.getSnapshot();
+        const statusEl = document.getElementById('micReadinessSettingsStatus');
+        const detailEl = document.getElementById('micReadinessSettingsDetail');
+        if (!statusEl || !detailEl) return;
+
+        const instId = getCurrentInstrumentId();
+        const pair = MR.resolveReferenceNotePair(instId, getInstrumentOptions(instId));
+        if (!pair.supported) {
+          statusEl.textContent = 'Unavailable for instrument';
+          statusEl.className = 'text-[11px] font-mono font-bold text-amber-400';
+          detailEl.textContent = pair.message;
+          return;
+        }
+
+        if (snap.state === MR.LIFECYCLE_STATES.PROFILE_VALID || snap.state === MR.LIFECYCLE_STATES.EXACT_MATCH_REUSE) {
+          statusEl.textContent = 'Microphone ready';
+          statusEl.className = 'text-[11px] font-mono font-bold text-emerald-400';
+          detailEl.textContent = snap.userExplanation + ' ' + MR.UI_COPY.READINESS_DISCLAIMER;
+        } else if (snap.state === MR.LIFECYCLE_STATES.CHECKING) {
+          statusEl.textContent = 'Checking microphone';
+          statusEl.className = 'text-[11px] font-mono font-bold text-amber-400';
+          detailEl.textContent = 'Checking your microphone input readiness…';
+        } else if (snap.state === MR.LIFECYCLE_STATES.MICROPHONE_UNAVAILABLE) {
+          statusEl.textContent = 'Microphone unavailable';
+          statusEl.className = 'text-[11px] font-mono font-bold text-amber-400';
+          detailEl.textContent = MR.UI_COPY.MIC_UNAVAILABLE;
+        } else {
+          statusEl.textContent = 'Check recommended';
+          statusEl.className = 'text-[11px] font-mono font-bold text-qmuted';
+          detailEl.textContent = snap.userExplanation || MR.UI_COPY.INTRO;
+        }
+      }
+
+      async function flushDeferredMicDeviceChangeAtSafeBoundary() {
+        if (!controller.deferredDeviceChangePending || isMicReadinessRecordingBusy()) {
+          return { flushed: false, retainedPending: Boolean(controller.deferredDeviceChangePending), snapshot: controller.getSnapshot() };
+        }
+        const liveBundle = getLiveActiveAudioBundle();
+        const res = await controller.flushDeferredDeviceChange(
+          liveBundle ? { activeTrack: liveBundle.activeTrack, audioContext: liveBundle.audioContext } : null
+        );
+        if (res && res.flushed) {
+          updateSettingsMicReadinessUi(res.snapshot);
+        }
+        return res;
+      }
+
+      function stopActiveNoteCapture() {
+        uiState.capturing = false;
+        if (uiState.captureTimerId) {
+          clearInterval(uiState.captureTimerId);
+          uiState.captureTimerId = null;
+        }
+        if (typeof uiState.captureCancelResolve === 'function') {
+          const cancelFn = uiState.captureCancelResolve;
+          uiState.captureCancelResolve = null;
+          cancelFn();
+        }
+      }
+
+      function closeMicReadinessModal(markDismissed) {
+        stopActiveNoteCapture();
+        if (markDismissed) uiState.dismissedThisSession = true;
+        const modal = document.getElementById('micReadinessModal');
+        if (modal) modal.classList.add('hidden');
+        flushDeferredMicDeviceChangeAtSafeBoundary().catch(() => {});
+      }
+
+      function renderModalFromSession() {
+        const session = uiState.activeSession;
+        if (!session) return;
+        const prompt = session.getCurrentPrompt();
+        const progressEl = document.getElementById('micReadinessProgress');
+        const noteCard = document.getElementById('micReadinessNoteCard');
+        const targetEl = document.getElementById('micReadinessTargetNote');
+        const instrEl = document.getElementById('micReadinessInstruction');
+        const statusEl = document.getElementById('micReadinessStatusText');
+        const outcomeEl = document.getElementById('micReadinessOutcomeText');
+        const actionBtn = document.getElementById('btnMicReadinessAction');
+        const dismissBtn = document.getElementById('btnMicReadinessDismiss');
+
+        if (!prompt.supported) {
+          if (progressEl) progressEl.textContent = 'Microphone Check';
+          if (noteCard) noteCard.classList.add('hidden');
+          if (outcomeEl) {
+            outcomeEl.textContent = prompt.message;
+            outcomeEl.classList.remove('hidden');
+          }
+          if (actionBtn) actionBtn.classList.add('hidden');
+          if (dismissBtn) dismissBtn.textContent = 'Close';
+          return;
+        }
+
+        if (prompt.status === 'PASSED') {
+          if (progressEl) progressEl.textContent = '2 of 2 · Ready';
+          if (noteCard) noteCard.classList.add('hidden');
+          if (outcomeEl) {
+            outcomeEl.textContent = MR.UI_COPY.SUCCESS;
+            outcomeEl.className = 'text-xs leading-relaxed font-semibold text-emerald-400';
+            outcomeEl.classList.remove('hidden');
+          }
+          if (actionBtn) actionBtn.classList.add('hidden');
+          if (dismissBtn) dismissBtn.textContent = 'Done';
+          return;
+        }
+
+        if (prompt.status === 'FAILED') {
+          if (progressEl) progressEl.textContent = prompt.progressLabel;
+          if (noteCard) noteCard.classList.add('hidden');
+          if (outcomeEl) {
+            outcomeEl.textContent = MR.UI_COPY.FAILURE;
+            outcomeEl.className = 'text-xs leading-relaxed text-amber-300';
+            outcomeEl.classList.remove('hidden');
+          }
+          if (actionBtn) actionBtn.classList.add('hidden');
+          if (dismissBtn) dismissBtn.textContent = 'Continue without check';
+          return;
+        }
+
+        if (noteCard) noteCard.classList.remove('hidden');
+        if (outcomeEl) outcomeEl.classList.add('hidden');
+        if (actionBtn) actionBtn.classList.remove('hidden');
+        if (progressEl) progressEl.textContent = prompt.progressLabel;
+        if (targetEl && prompt.targetNote) targetEl.textContent = prompt.targetNote.displayLabel || prompt.targetNote.name;
+        if (instrEl) instrEl.textContent = prompt.instruction;
+        if (statusEl) statusEl.textContent = prompt.status === 'RETRY_NEEDED' ? 'One more try — tap Listen when ready.' : 'Ready to listen automatically.';
+        if (actionBtn) {
+          actionBtn.disabled = false;
+          actionBtn.textContent = prompt.status === 'RETRY_NEEDED' ? 'Try Note Again' : 'Listen for Note';
+        }
+        if (dismissBtn) dismissBtn.textContent = 'Continue without check';
+      }
+
+      async function runAutomaticNoteCapture() {
+        const session = uiState.activeSession;
+        const ctx = uiState.activeContext;
+        if (!session || !ctx || !ctx.analyser || !ctx.audioContext || uiState.capturing) return;
+
+        uiState.capturing = true;
+        const statusEl = document.getElementById('micReadinessStatusText');
+        const actionBtn = document.getElementById('btnMicReadinessAction');
+        if (statusEl) statusEl.textContent = 'Listening for 2–3 seconds…';
+        if (actionBtn) {
+          actionBtn.disabled = true;
+          actionBtn.textContent = 'Listening…';
+        }
+
+        const analyser = ctx.analyser;
+        const sampleRate = ctx.audioContext.sampleRate || 44100;
+        const frameSize = analyser.fftSize || 4096;
+        const collectedWindows = [];
+        const targetWindows = MR.MIN_CAPTURE_WINDOWS || 12; // ~2.4 seconds at 200ms intervals, transient in-memory only
+
+        let captureCancelled = false;
+        await new Promise((resolve) => {
+          let settled = false;
+          const finishCapture = (cancelled) => {
+            if (settled) return;
+            settled = true;
+            if (uiState.captureTimerId) {
+              clearInterval(uiState.captureTimerId);
+              uiState.captureTimerId = null;
+            }
+            uiState.captureCancelResolve = null;
+            if (cancelled) captureCancelled = true;
+            resolve();
+          };
+          uiState.captureCancelResolve = () => finishCapture(true);
+          uiState.captureTimerId = setInterval(() => {
+            if (!uiState.capturing) {
+              finishCapture(true);
+              return;
+            }
+            const frame = new Float32Array(frameSize);
+            try { analyser.getFloatTimeDomainData(frame); } catch (_) {}
+            collectedWindows.push(frame);
+            if (collectedWindows.length >= targetWindows) {
+              finishCapture(false);
+            }
+          }, 200);
+        });
+
+        uiState.capturing = false;
+        if (captureCancelled || !uiState.activeSession) {
+          collectedWindows.length = 0;
+          await flushDeferredMicDeviceChangeAtSafeBoundary();
+          return;
+        }
+
+        const res = session.submitNoteCapture({ sampleRate, windows: collectedWindows });
+        // Immediately drop in-memory PCM references
+        collectedWindows.length = 0;
+
+        if (res.completed && session.status === 'PASSED') {
+          const track = getLiveTrackFromStream(ctx.stream);
+          const saveRes = await controller.saveFromCompletedSession({
+            session,
+            activeTrack: track,
+            audioContext: ctx.audioContext
+          });
+          updateSettingsMicReadinessUi(saveRes.snapshot);
+        }
+        renderModalFromSession();
+        await flushDeferredMicDeviceChangeAtSafeBoundary();
+      }
+
+      function openMicReadinessModal(audioCtxBundle) {
+        const instId = getCurrentInstrumentId();
+        uiState.activeContext = audioCtxBundle;
+        uiState.activeSession = new MR.TwoNoteReadinessSession({
+          instrumentId: instId,
+          instrumentOptions: getInstrumentOptions(instId)
+        });
+        renderModalFromSession();
+        const modal = document.getElementById('micReadinessModal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      async function maybeTriggerMicReadinessCheck(audioCtxBundle, opts) {
+        const o = opts || {};
+        const shouldForce = Boolean(o.forceOpen || uiState.pendingManualRecheck);
+        uiState.pendingManualRecheck = false;
+        if (!audioCtxBundle || !audioCtxBundle.stream || !audioCtxBundle.analyser) return;
+        const track = typeof audioCtxBundle.stream.getAudioTracks === 'function'
+          ? audioCtxBundle.stream.getAudioTracks()[0]
+          : null;
+        const snap = await controller.evaluateActiveInput({
+          activeTrack: track,
+          audioContext: audioCtxBundle.audioContext
+        });
+        updateSettingsMicReadinessUi(snap);
+
+        if (!shouldForce && (!snap.requiresPrompt || uiState.dismissedThisSession || isMicReadinessRecordingBusy())) {
+          return;
+        }
+        if (!isTrackLive(track)) {
+          return;
+        }
+        const instId = getCurrentInstrumentId();
+        const pair = MR.resolveReferenceNotePair(instId, getInstrumentOptions(instId));
+        if (!pair.supported) {
+          if (shouldForce) openMicReadinessModal(audioCtxBundle);
+          return;
+        }
+        openMicReadinessModal(audioCtxBundle);
+      }
+
+      function notifyMicReadinessUnavailable(opts) {
+        uiState.pendingManualRecheck = false;
+        const o = opts || {};
+        if (o.permissionDenied === false) return;
+        controller.evaluateActiveInput({ permissionDenied: true }).then((snap) => {
+          updateSettingsMicReadinessUi(snap);
+        }).catch(() => {});
+      }
+
+      // Wire modal & Settings buttons safely
+      const btnAction = document.getElementById('btnMicReadinessAction');
+      if (btnAction) btnAction.addEventListener('click', () => { runAutomaticNoteCapture(); });
+
+      const btnDismiss = document.getElementById('btnMicReadinessDismiss');
+      if (btnDismiss) btnDismiss.addEventListener('click', () => { closeMicReadinessModal(true); });
+
+      const btnCloseX = document.getElementById('btnMicReadinessCloseX');
+      if (btnCloseX) btnCloseX.addEventListener('click', () => { closeMicReadinessModal(true); });
+
+      const btnStartSettings = document.getElementById('btnStartMicReadinessCheck');
+      if (btnStartSettings) {
+        btnStartSettings.addEventListener('click', () => {
+          uiState.dismissedThisSession = false;
+          const settingsBackdrop = document.getElementById('settingsModalBackdrop');
+          if (settingsBackdrop) settingsBackdrop.classList.add('hidden');
+          const liveBundle = getLiveActiveAudioBundle();
+          if (liveBundle) {
+            maybeTriggerMicReadinessCheck(liveBundle, { forceOpen: true });
+          } else if (typeof startChordListener === 'function') {
+            uiState.pendingManualRecheck = true;
+            startChordListener({ owner: 'stage' });
+          }
+        });
+      }
+
+      const btnForget = document.getElementById('btnForgetMicReadinessProfile');
+      if (btnForget) {
+        btnForget.addEventListener('click', async () => {
+          const res = await controller.forgetSavedProfile();
+          updateSettingsMicReadinessUi(res.snapshot);
+          if (typeof showToast === 'function') {
+            showToast('Saved microphone readiness profile forgotten.', 'info');
+          }
+        });
+      }
+
+      // Safe devicechange listener: defers during active recording/assessment,
+      // and evaluates immediately only when at a safe non-recording boundary with a live stream.
+      if (typeof navigator !== 'undefined' && navigator.mediaDevices && typeof navigator.mediaDevices.addEventListener === 'function') {
+        navigator.mediaDevices.addEventListener('devicechange', () => {
+          const busy = isMicReadinessRecordingBusy();
+          const res = controller.handleDeviceChange({ isRecording: busy });
+          if (!res.deferred) {
+            const liveBundle = getLiveActiveAudioBundle();
+            if (liveBundle) {
+              controller.evaluateActiveInput({
+                activeTrack: liveBundle.activeTrack,
+                audioContext: liveBundle.audioContext
+              }).then((snap) => updateSettingsMicReadinessUi(snap)).catch(() => {});
+            } else {
+              // No live stream right now; mark pending so next legitimate mic activation re-evaluates
+              controller.handleDeviceChange({ isRecording: true });
+            }
+          }
+        });
+      }
+
+      window.maybeTriggerMicReadinessCheck = maybeTriggerMicReadinessCheck;
+      window.notifyMicReadinessUnavailable = notifyMicReadinessUnavailable;
+      window.flushDeferredMicDeviceChange = flushDeferredMicDeviceChangeAtSafeBoundary;
+      window.QCoach.micReadinessController = controller;
+      window.QCoach.micReadinessBridge = {
+        runAutomaticNoteCapture,
+        closeMicReadinessModal,
+        flushDeferredMicDeviceChange: flushDeferredMicDeviceChangeAtSafeBoundary,
+        getUiState: () => ({
+          capturing: uiState.capturing,
+          dismissedThisSession: uiState.dismissedThisSession,
+          pendingManualRecheck: uiState.pendingManualRecheck,
+          hasActiveSession: Boolean(uiState.activeSession)
+        })
+      };
+      updateSettingsMicReadinessUi();
+    })();
+
     // === M3.1 LIVE ASSESSMENT & COMPETENCY RUNTIME BRIDGE ===
     function routeM3PlacementToGuidedPath(nextActivity, placementRec) {
       try {
@@ -26939,6 +27403,7 @@
     window.qcoachM3HandleInterruption = function (reason) {
       if (QCoach.assessmentRuntime && QCoach.assessmentRuntime.getActiveAttempt()) {
         const res = QCoach.assessmentRuntime.cancelOrInterruptAttempt(reason || 'interrupted');
+        if (typeof flushDeferredMicDeviceChange === 'function') { try { flushDeferredMicDeviceChange(); } catch (_) {} }
         updateM3LearnStripUi();
         return res;
       }

@@ -516,6 +516,7 @@ const CORE_ASSETS = [
   './src/core/assessment-engine.js',
   './src/core/assessment-store.js',
   './src/core/assessment-runtime.js',
+  './src/core/mic-readiness-calibration.js',
   './src/core/personalised-practice.js',
   './src/core/achievement-catalogue.js',
   './src/core/achievement-engine.js',
