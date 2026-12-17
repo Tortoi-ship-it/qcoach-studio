@@ -60,7 +60,7 @@ After upload/commit:
 
 M3.5J decisions DEC-M3.5J-01 through DEC-M3.5J-26 are recorded in `docs/m3.5/M3_5J_PRODUCT_OWNER_DECISION_REGISTER.csv`; interpretation and boundaries are in `docs/m3.5/M3_5J_ARCHITECT_DISPOSITION.md`. The working inventory is 105 explicitly enumerated IDs: 41 common and 64 instrument-specific. Preserve all IDs pending explicit Product Owner approval of any merge/removal.
 
-DEC-M3.5J-25 requires a minimum validated foundation followed by controlled iteration. No competency is promoted to Ready/active or mandatory by this commit. The next recommended task is M3.5K read-only consolidation. This commit preserves application source at parent `ceb706bff70436636abb90575ce77bc4df7d8dda`; accepted M3.3C.1-R1 source changes are not verified on main. Documentation only; no app source changes.
+DEC-M3.5J-25 requires a minimum validated foundation followed by controlled iteration. No competency is promoted to Ready/active or mandatory by this commit. The next recommended task at that historical point was M3.5K read-only consolidation; that audit and FW-07 DEC-05 ratification are now complete. Current audit evidence, decisions and QCD development planning are indexed in `docs/m3.5/README.md`. This commit preserves application source at parent `ceb706bff70436636abb90575ce77bc4df7d8dda`; accepted M3.3C.1-R1 source changes are not verified on main. Documentation only; no app source changes.
 
 ## 6. FW-01 CAL-01 R1.1 integration snapshot — 17 December 2026
 
