@@ -1,6 +1,15 @@
 # QCoach Studio
 
-QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass, harmonica and harmonium. It is being developed as a mobile-first web/PWA product, with Android native distribution before iOS.
+QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass, harmonica and harmonium. It is being developed as a mobile-first web/PWA product, with Android native distribution before iOS. Instrument-specific delivery is phased: Ukulele + Guitar, then Piano + Bass, then Harmonium + Harmonica.
+
+
+## Current Product Owner strategy — 17 December 2026
+
+- **Instrument rollout:** Wave 1 Ukulele + Guitar; Wave 2 Piano + Bass; Wave 3 Harmonium + Harmonica. The six-instrument vision and approved competency framework remain intact; instrument-specific development is sequential, not simultaneous.
+- **Commercial model:** Free + Plus Single (one selected instrument) + Plus Duo (two selected instruments) + Plus All Instruments (all six). This supersedes the former single paid subscription granting all six. Prices and detailed entitlement-switching policies remain open.
+- [Product Owner decision record](docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md)
+- [Commercial model and instrument entitlements](docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md)
+- [Controlling development plan](DEVELOPMENT_PLAN.md) and [roadmap](ROADMAP.md)
 
 ## Repository authority
 
