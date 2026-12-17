@@ -21,6 +21,17 @@ QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass
 6. [GitHub Publication Governance](GITHUB_PUBLICATION_GOVERNANCE.md)
 7. [Project Status & Effort Estimate](docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md)
 
+## M3.5 assessment and curriculum development — 17 December 2026
+
+The M3.5 assessment/curriculum audit and FW-07 Product Owner decision exercise are documented in [`docs/m3.5/README.md`](docs/m3.5/README.md). All 105 competency mappings (41 common + 64 instrument-specific) have been ratified across seven batches. This ratifies role/level/candidate-modality mappings only; capstones remain unassigned, no competency is promoted to Ready, and no runtime assessment, mastery gate or progression change is authorised.
+
+- [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md)
+- [Competency Development Backlog & Roadmap](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md)
+- [FW-07 Product Owner Decision Pack](docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md)
+- [FW-07 Batch Decision Register](docs/m3.5/FW_07_DEC05_BATCH_DECISION_REGISTER.csv)
+
+The backlog maps all 23 canonical R5.1 source gap-register entries plus the 12 unmapped standards finding to 24 proposed work packages. It is a planning baseline; each implementation milestone requires its own approved developer handoff and acceptance gates.
+
 ## Current status — 17 December 2026
 
 - M0–M5.9: historical accepted implementation baseline, subject to individual UAT qualifications.
