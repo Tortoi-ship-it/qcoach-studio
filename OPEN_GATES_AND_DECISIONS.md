@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.4  
+**Register revision:** 2.5  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -119,3 +119,30 @@ The 29-target inventory, 522 matrix cells and 31,320 planned trials are planning
 ### 9.3 Development plan reference
 
 The [M3.5 directory index](docs/m3.5/README.md) links the [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md), decision pack, batch register, [105-row Competency Decision Overlay](docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv), seven batch reviews and canonical R5.1 evidence. The QCD backlog is planning only; each implementation package requires a separately approved developer handoff and validation/acceptance evidence.
+
+
+## 10. Product Owner decisions — phased instrument rollout and tiered subscriptions (17 December 2026)
+
+### 10.1 Approved strategic direction
+
+- **DEC-IR-01:** instrument-specific end-to-end development is sequenced in three waves: Wave 1 Ukulele + Guitar; Wave 2 Piano + Bass; Wave 3 Harmonium + Harmonica. Wave 2 begins after Wave 1 acceptance; Wave 3 begins after Wave 2 acceptance.
+- **DEC-IR-02:** the long-term product vision remains six instruments. The 105 approved competency mappings and their maturity/evidence/modality restrictions remain intact. Shared platform foundations are built once; instrument-specific delivery is phased.
+- **DEC-COM-01:** replace the former single all-six paid subscription with Free + Plus Single (one selected instrument) + Plus Duo (two selected instruments) + Plus All Instruments (all six). Tier names are working labels.
+- **DEC-COM-02:** subscription architecture must use a versioned plan catalogue and server-authoritative instrument-ID entitlements; a generic client-side paid flag is insufficient.
+
+### 10.2 Open Product Owner/commercial decisions
+
+- Actual prices, billing intervals, regional pricing and final customer-facing tier names.
+- Instrument switching frequency/effective date, proration, progress-history behaviour and upgrade/downgrade rules.
+- Whether Plus All Instruments becomes purchasable only after all six instruments are released. Architect recommendation: defer sale until all six are released and supportable.
+- Treatment of existing tester, complimentary, referral and gift grants under instrument-count entitlements.
+
+No payment provider, checkout, live billing or production entitlement activation is approved by the strategy decision. M7.0 legal, privacy, security, finance, rights, support and launch gates remain mandatory.
+
+### 10.3 Controlling references
+
+- `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md`
+- `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md`
+- `DEVELOPMENT_PLAN.md` Revision 3.5
+- `ROADMAP.md` Revision 4.5
+- `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1
