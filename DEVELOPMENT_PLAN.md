@@ -1,10 +1,10 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.4  
+**Revision:** 3.5  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
-**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.3 (Revision 2.1 remains historical)  
+**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed for this revision:** `main` at `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` before the M3.5 audit/backlog publication; always fetch current `main`.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
@@ -50,7 +50,7 @@ QCoach is a music-specific learning and coaching product. It is intended to help
 
 Position QCoach as a general music-learning platform with a strong worship-music specialisation. It is **not** a worship-only product. Repository and website copy must not imply that learners must be worship musicians or that other musical goals are unsupported.
 
-### 1.2 Six equally first-class instruments
+### 1.2 Six-instrument product vision with phased delivery priority
 
 1. Ukulele
 2. Guitar
@@ -59,7 +59,7 @@ Position QCoach as a general music-learning platform with a strong worship-music
 5. Harmonica
 6. Harmonium
 
-No instrument may be treated as a placeholder or materially deprioritised without Product Owner approval.
+All six instruments remain first-class components of the long-term product vision, with their approved competency frameworks preserved. Product Owner-approved delivery priority is phased: Wave 1 Ukulele + Guitar; Wave 2 Piano + Bass; Wave 3 Harmonium + Harmonica. This supersedes the earlier equal/in-parallel delivery priority. Later-wave instruments are not cancelled or reduced in long-term scope; their instrument-specific implementation follows completion/acceptance of the preceding wave.
 
 ### 1.3 Learner experience
 
@@ -158,6 +158,24 @@ The following is the forward-looking sequence. If repository evidence shows that
 4. **M6.7 — Legal, Terms, Disclaimers & Content Governance.**
 5. **M6.8 — Existing Song Catalogue Copyright & Rights Clearance.**
 6. **M6.9 — Song Discovery, Rights Verification & Admin Assist.**
+
+### Instrument product delivery waves — Product Owner decision 17 December 2026
+
+This is the controlling instrument-specific development sequence. It supersedes the earlier equal-priority/in-parallel implementation approach.
+
+| Wave | Instruments | Delivery objective | Entry/exit control |
+|---|---|---|---|
+| Wave 1 | Ukulele + Guitar | Complete end-to-end learning and commercial-ready instrument experiences; first instrument launch | Shared foundations and relevant legal/content/assessment gates ready; both instruments pass their own acceptance and validation gates |
+| Wave 2 | Piano + Bass | Complete end-to-end instrument experiences using the proven shared platform | Start after Wave 1 acceptance; instrument-specific content and assessment validation required before release |
+| Wave 3 | Harmonium + Harmonica | Complete end-to-end instrument experiences, including their instrument/tradition-specific requirements | Start after Wave 2 acceptance; Indian-music-first Harmonium and 10-hole C diatonic Harmonica restrictions remain controlling |
+
+"End-to-end" includes curriculum and content, lesson/practice journeys, valid assessment and evidence, progression/readiness, rights-cleared song experience, Coach support, UX, analytics, QA, support and instrument entitlement integration. A wave is not complete merely because screens or lesson records exist.
+
+Shared platform capabilities (identity, content contracts, entitlement resolver, subscription domain, common UI, telemetry and reusable QA infrastructure) should be built once and remain compatible with all six instruments. Do not create six parallel implementations. Common competencies should be implemented once where possible, but learner-facing teaching and assessment must be prioritised for the active wave. Preserve all later-wave competency definitions and mappings; defer their instrument-specific implementation rather than deleting or rewriting them.
+
+For assessment validity, the T0/calibration and reliability work must be executed first for Ukulele and Guitar, then extended to Piano/Bass and Harmonium/Harmonica before making instrument-specific calibrated or mastery claims for those waves. A shared software fix may be implemented once, but acceptance must include the current wave's tasks and must not falsely imply later-wave instrument validation.
+
+The three waves are sequential for instrument-specific product delivery. Cross-cutting architecture and legal/operational foundations may progress earlier or in parallel where dependencies permit, but they must not be used to claim that all six instrument experiences are being developed simultaneously.
 
 ### Phase C — Reusable testing and beta operations
 
@@ -699,20 +717,22 @@ Build a reliable, compliant and supportable paid offering. The objective is not 
 
 ### 11.3 Initial offer strategy
 
-Recommendation for validation:
-- Launch with **Free + Individual Plus**.
-- Free must remain genuinely useful, including meaningful basic Coach support.
-- Plus should add curriculum depth, continuity, personalised recommendations and richer progress insights.
-- Avoid arbitrary quotas or making basic teaching unusable on Free.
-- Defer Family, gifts and referral complexity until Individual Plus demand and operations are proven.
+Product Owner-approved strategic packaging direction (17 December 2026):
+- Retain a genuinely useful **Free** experience, including meaningful basic Coach support and the approved free-tier value principles.
+- Replace the former single paid all-instrument Plus concept with three instrument-count tiers:
+  - **Plus Single:** one selected instrument.
+  - **Plus Duo:** two selected instruments.
+  - **Plus All Instruments:** all six instruments.
+- The tier labels are working names; final customer-facing names and copy require approval.
+- The initial instrument catalogue is Wave 1 (Ukulele and Guitar). Single and Duo packaging can be evaluated against the released Wave 1 catalogue. Architect recommendation: do not activate or sell Plus All Instruments until all six instrument experiences are released and supportable; this timing remains an open Product Owner confirmation.
+- Paid entitlements must identify the actual instrument IDs selected by the account. A generic paid/Pro flag is insufficient.
+- The versioned server-side plan catalogue must represent tier, permitted instrument count, selected instrument IDs, price, currency, billing interval, effective dates and purchase channel. The entitlement resolver remains server-authoritative and fail-closed.
+- Preserve the existing premium value direction: curriculum depth, continuity, personalised recommendations and richer progress insights. Avoid arbitrary quotas or making basic teaching unusable on Free.
+- Preserve existing referral, gifting and complimentary-grant decisions; their application to instrument-count tiers requires explicit mapping in the commercial design.
 
-Pricing hypotheses only; not approved:
-- Individual: ₹149/month and ₹999/year.
-- Family concept: ₹299/month and ₹1,999/year, deferred.
-- Gift concepts: 3 months ₹299, 6 months ₹549, 12 months ₹999, deferred.
-- Referral concept: 30 days Plus per qualifying new annual subscriber, deferred.
+Pricing remains unapproved. Earlier Individual and Family price hypotheses in this plan are historical research inputs only; they are not assigned to Plus Single, Plus Duo or Plus All Instruments and must be revalidated for the new model. Do not carry forward the old single all-instrument price as an approved tier price.
 
-Validate pricing through actual package/price choice and paid conversion, not stated willingness alone. Include tax, gateway/store fees, refunds, churn, AI/infra, support and CAC in the model.
+Validate each tier through actual package/price choice and paid conversion, not stated willingness alone. Include tax, gateway/store fees, refunds, churn, AI/infra, support and CAC in the model. See `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md` and the controlling Product Owner decision record.
 
 ### 11.4 Provider selection
 
@@ -797,7 +817,7 @@ The following register contains **40 distinct commercial/operating gaps**. Each 
 |---|---|---|
 | C01 | Customer segment definition | Validated primary learner segments by instrument, skill, goal and context. |
 | C02 | Product positioning and claims | General music-learning positioning with worship specialisation; claims substantiated. |
-| C03 | Free/Plus packaging | Approved feature/entitlement matrix and clear customer value. |
+| C03 | Free/Plus packaging | Approved Free + Plus Single (1 instrument), Plus Duo (2 instruments), Plus All Instruments (6 instruments) matrix; instrument-count entitlement and clear customer value. |
 | C04 | Free-tier usefulness | Meaningful learning and Coach value without arbitrary crippled quotas. |
 | C05 | Plus value proposition | Clear premium depth, continuity and insight benefits. |
 | C06 | Family plan decision | Explicit launch/defer decision; profile isolation design if later approved. |
@@ -805,7 +825,7 @@ The following register contains **40 distinct commercial/operating gaps**. Each 
 | C08 | Referral programme decision | Explicit launch/defer decision; fraud/refund reversal rules if later approved. |
 | C09 | Pricing validation | Evidence-based monthly/annual prices; no unvalidated price treated as approved. |
 | C10 | Tax and GST treatment | CA-reviewed tax, invoicing and disclosure requirements. |
-| C11 | Versioned plan catalogue | Server-controlled product IDs, prices, currencies, intervals and effective dates. |
+| C11 | Versioned plan catalogue | Server-controlled product IDs, prices, currencies, intervals, effective dates, tier count, eligible instrument IDs and selection rules. |
 | C12 | Provider selection | Written comparison and approved gateway decision. |
 | C13 | Merchant onboarding/KYC | Provider account and operational readiness. |
 | C14 | Checkout session creation | Secure server-created order/session and client handoff. |
@@ -1335,3 +1355,23 @@ This is a planning baseline. It does not authorise code changes, schema changes,
 ### Revision 3.4 — 17 December 2026
 
 Adds the completed 105-competency FW-07 ratification status, M3.5 audit navigation, and the 24-work-package Competency Development Backlog. This is a documentation and planning update only; it does not change application source, assessment contracts, maturity states, rights status or runtime behaviour.
+
+
+---
+
+## 25. Product Owner strategy change — phased instruments and tiered subscriptions (17 December 2026)
+
+The Product Owner has superseded the earlier equal-priority/in-parallel instrument delivery direction. The new sequential waves are Wave 1 Ukulele + Guitar, Wave 2 Piano + Bass, and Wave 3 Harmonium + Harmonica. The long-term six-instrument product vision, 105 approved competency mappings, instrument standards and six-instrument-capable shared architecture remain intact. Instrument-specific curriculum, assessment and end-to-end product delivery must follow the wave sequence; do not attempt to complete all six instrument experiences simultaneously.
+
+The Product Owner has also superseded the earlier single paid subscription that granted all six instruments. The strategic offer is Free plus Plus Single (one selected instrument), Plus Duo (two selected instruments) and Plus All Instruments (all six). Plan labels are working names. Prices, billing intervals, switching/proration rules, final tier names and All Instruments activation timing remain open. Architect recommendation: do not sell an all-six promise until all six instruments are released and supportable.
+
+Authoritative records:
+- Product Owner decision: `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md`.
+- Commercial offer and entitlement design: `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md`.
+- Wave-sequenced competency portfolio: `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md`.
+
+These are strategic and planning decisions. They do not approve prices, provider selection, live billing, production entitlement activation, instrument release or any assessment/Ready/progression gate. Existing legal, privacy, security, rights, QA and commercial launch gates remain in force.
+
+### Revision 3.5 — 17 December 2026
+
+Supersedes equal-priority instrument delivery with three sequential waves (Ukulele/Guitar, Piano/Bass, Harmonium/Harmonica), and replaces the single all-instrument paid subscription concept with Free + Single/Duo/All instrument-count tiers. Preserves the six-instrument product vision and canonical competency framework. No price or live commerce activation approved.
