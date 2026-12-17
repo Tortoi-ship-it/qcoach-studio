@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.8  
+**Register revision:** 2.9  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -193,3 +193,13 @@ Approved gated sequence:
 **Open/controlled conditions:** clean-clone exact-path/error evidence; source/blob preservation; provenance completeness; six-instrument compatibility; competency IDs and maturity/modality boundaries; no Ready promotion; QCD-23 proposals remain unapproved. W1.1 must stop at a blocking checkpoint failure.
 
 This approval does not authorise assessment/scoring/mastery/progression activation, capstone assignment, physical T0/CAL-01 execution, rights clearance, production database/Supabase operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY and G1–G10 remain unpassed.
+
+
+## 8. W1.1 R2 QA and remaining approval checkpoints — 17 December 2026
+
+- W1.1 R2 developer return is **ACCEPTED WITH CONDITIONS**; see `docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md`.
+- Explicit Product Owner authorisation remains required before the Architect commits the accepted W1.1 source/pack/test implementation payload to `main`.
+- QCD-23: all 12 Grade 1/Grade 6 mapping proposals remain `PROPOSED_NOT_APPROVED` / `NOT_ACTIVE_REVIEW_ONLY`; Product Owner decision pending.
+- W1.2: not authorised; requires its own bounded proposal and Product Owner approval.
+- Wave 1 remains NOT_READY; none of G1–G10 is passed by W1.1 acceptance.
+- Existing legal, privacy, security, rights, physical T0/CAL-01, assessment, progression, billing, production and release gates remain unchanged.
