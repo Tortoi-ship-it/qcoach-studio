@@ -1,27 +1,31 @@
-# QCoach Studio — W1.2 Developer Preparation Kit
+# QCoach Studio — W1.2 Developer Kit
 
 **Document ID:** QCS-W1.2-DEVKIT-001  
-**Revision:** 0.9 — preparation draft  
+**Revision:** 1.0 — approved for implementation  
 **Date:** 17 December 2026  
-**Status:** PREPARED FOR PRODUCT OWNER REVIEW — NOT AUTHORISED TO START  
+**Status:** PRODUCT OWNER AUTHORISED — IMPLEMENTATION MAY START WITH THE ENTRY GATES BELOW  
 **Repository:** https://github.com/Tortoi-ship-it/qcoach-studio  
 **Branch:** main  
 **Controlling plan:** docs/wave-1/WAVE_1_DELIVERY_PLAN.md  
-**Predecessor:** W1.1 Shared Foundations & Provenance — R2 accepted with conditions; complete implementation publication and final baseline verification remain an entry gate.
+**Predecessor:** W1.1 Shared Foundations & Provenance — R2 accepted with conditions; all ten original R2 changed files are now published and their Git blob SHA values were verified against the accepted return.  
+**W1.1 payload publication commit:** `04b510ca643ca58ba523cbcfec24098c73defa07`  
+**Repository HEAD at W1.2 approval:** `38341cbaa4ec1252ff6ed1e6bcdd8474a2838409` (fetch current `main` before starting; this reference is not a substitute for fetching latest).
 
 ## 1. Purpose and entry gate
 
 W1.2 is intended to establish assessment validity and audio-reliability foundations for Wave 1 Ukulele and Guitar. It must correct the two known runtime/curriculum alignment defects identified by W1.1 R2 and produce evidence that Wave 1 assessment tasks route to valid, instrument-appropriate evidence pathways.
 
-**This kit is a preparation draft, not a start authorisation.** Before any implementation:
-1. Architect/Owner must confirm that all accepted W1.1 R2 implementation files are present on current main.
-2. Confirm the final W1.1 implementation commit and exact tree.
-3. Confirm clean clone succeeds and historical malformed entry is absent while its original Git blob SHA remains preserved at the approved archive path.
-4. Confirm the W1.1 validator, traceability JSON, shared metadata, scripts and tests are present and match the accepted R2 return.
-5. Record the verified commit in this kit and replace Revision 0.9 with an approved executable revision.
-6. Obtain explicit Product Owner approval of W1.2 scope before the developer begins.
+**Product Owner authorisation:** The Product Owner authorised W1.2 implementation on 17 December 2026 by instructing the Architect to finalise this kit and issue the developer prompt, after the Architect confirmed all ten W1.1 R2 files are present on GitHub and their Git blob SHA values match the accepted R2 payload.
 
-If any precondition fails, STOP and return a concise blocker report. Do not reconstruct or invent W1.1 files.
+**Mandatory developer entry gate — perform before editing:**
+1. Fetch the latest `main` and record its complete 40-character commit SHA. The reference HEAD above is historical; do not assume it remains current.
+2. Confirm a clean working tree and perform a fresh clone/checkout validation from the remote. Record the exact commands and results.
+3. Verify all ten W1.1 R2 changed files at their specified paths. Compare their Git blob SHA values to the accepted R2 values recorded in the Architect handoff. The historical archive file must remain at `docs/m3.5/archive/FW_07_DEC05_BATCH_DECISION_REGISTER_B01_HISTORICAL_RECOVERED.csv` with blob SHA `ec2aa94fbd9660d73fdc2b7dd7fa06a37a923670`; the malformed root entry must be absent.
+4. Verify W1.1 validator, traceability JSON, shared metadata, validation script and test file are present.
+5. Run the W1.1 validation command and targeted W1.1 tests on the complete checkout. Record raw output, exit codes and environment. Run the full relevant regression suite before implementation if feasible; do not represent previous developer-reported test results as your own.
+6. If any file is missing, any hash differs, clone fails, or W1.1 validator/tests fail, STOP. Return a blocker report; do not reconstruct or repair the W1.1 baseline as part of W1.2.
+
+After the entry gate passes, proceed with the bounded W1.2 work packages below. Developer must not commit, push, create a PR or alter GitHub. Return a ZIP only for Architect QA.
 
 ## 2. Current known W1.2 problem statements
 
@@ -123,7 +127,7 @@ Stop immediately and report if:
 - A proposed audio reliability claim lacks empirical evidence.
 - A change requires new data collection, production permissions/schema, paid services or external APIs.
 
-## 8. Acceptance criteria (proposed; pending PO approval)
+## 8. Acceptance criteria (Product Owner approved)
 
 - W1.1 entry gate independently verified and exact SHA recorded.
 - Both sight-reading IDs have explicit, tested, correct end-to-end routes or are safely disabled from scored/progression contexts pending correction.
@@ -136,4 +140,4 @@ Stop immediately and report if:
 
 ## 9. Publication and authority
 
-This document is Revision 0.9 preparation material. It does not authorise developer implementation. A later approved revision must identify the exact verified W1.1 main commit, approval record, scope and acceptance criteria. Developer must fetch current main at start and stop if it differs from the recorded baseline without Architect reconciliation.
+This is Revision 1.0 and is authorised for W1.2 implementation within the exact scope and restrictions stated here. Product Owner authorisation was given on 17 December 2026; the approval record is `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. W1.2 authorisation does not imply Wave 1 release readiness or authorise any excluded activity. Developer must fetch current `main`, verify the W1.1 R2 baseline and stop if the entry gate fails. Developer return remains ZIP-only; no commit, push or PR.
