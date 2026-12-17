@@ -51,3 +51,14 @@ The backlog maps all 23 canonical R5.1 source gap-register entries plus the 12 u
 - M3.5 assessment audit and FW-07 mapping ratification: complete; 24-work-package competency development backlog published. Next: prioritise Wave 1 Ukulele/Guitar end-to-end development, beginning with shared provenance and P0 validity blockers. Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica follow after acceptance gates. M6.7–M6.9, beta operations and M7.0 remain separate enabling workstreams.
 
 Technical acceptance, Product Owner UAT, specialist approval, GitHub publication, backend activation and public release are separate gates. No production Supabase activation, paid commerce, rights clearance or app-store release is authorised merely by this README.
+
+
+## Wave 1 — approved delivery and developer handoff
+
+The Product Owner has approved the Wave 1 Ukulele + Guitar delivery plan and the read-only W1.0 baseline audit.
+
+- [Product Owner approval record](docs/PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)
+- [Wave 1 delivery plan](docs/wave-1/WAVE_1_DELIVERY_PLAN.md)
+- [W1.0 developer kit](docs/wave-1/W1_0_DEVELOPER_KIT.md)
+
+GitHub `main` is the canonical archive for material decisions, plans, developer kits, returns, QA and acceptance records. W1.0 must inspect current `main` and make no repository changes. Wave 2/3 instrument-specific delivery remains deferred until preceding wave acceptance.
