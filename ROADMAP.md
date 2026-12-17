@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.9  
+**Revision:** 4.10  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.8  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -163,3 +163,8 @@ W1.1 approval is not Wave 1 release acceptance. Wave 1 remains NOT_READY; G1–G
 ## Musical content production governance — 17 December 2026
 
 For every approved milestone that requires musical or instructional content, the Architect researches, designs, supplies and validates the content pack; the developer performs faithful technical integration and implementation QA. The governing policy, required content-pack structure, provenance/rights distinctions and developer handoff rules are documented in [Musical Content Production & Developer Integration Governance](docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md). W1.1 remains outside musical-content production scope.
+
+
+## W1.1 R2 — Architect QA disposition — 17 December 2026
+
+W1.1 R2 is **ACCEPTED WITH CONDITIONS**. See [W1.1 R2 Architect QA Disposition](docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md). WP-A, WP-B and WP-C corrections are accepted; developer-reported 329/329 Node tests are not represented as Architect-rerun. W1.1 does not pass Wave 1 G1–G10. QCD-23 proposals remain review-only; W1.2 is not authorised. Source/pack/test publication to `main` awaits explicit Product Owner authorisation.
