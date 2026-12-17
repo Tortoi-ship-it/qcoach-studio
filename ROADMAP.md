@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.11  
+**Revision:** 4.12  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.8  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -168,3 +168,8 @@ For every approved milestone that requires musical or instructional content, the
 ## W1.1 R2 — Architect QA disposition — 17 December 2026
 
 W1.1 R2 is **ACCEPTED WITH CONDITIONS**. See [W1.1 R2 Architect QA Disposition](docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md). WP-A, WP-B and WP-C corrections are accepted; developer-reported 329/329 Node tests are not represented as Architect-rerun. The Product Owner authorised publication. WP1 malformed-entry relocation is on `main` with original Git blob SHA preserved, but the remaining source/pack/test payload is not published due to a GitHub file-transfer limitation in the available connector/runtime. Do not treat W1.1 implementation publication as complete. W1.1 does not pass Wave 1 G1–G10. QCD-23 proposals remain review-only. W1.2 preparation kit is published at [W1.2 Developer Kit](docs/wave-1/W1_2_DEVELOPER_KIT.md), Revision 0.9, preparation only; implementation is not authorised.
+
+
+## W1.1 R2 implementation publication verified — 17 December 2026
+
+All ten original W1.1 R2 changed files are now present on GitHub `main`; Architect fetched each path and confirmed exact Git blob SHA matches to the accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. W1.2 Developer Kit Revision 0.9 is published as preparation only. W1.2 implementation remains unstarted and awaits explicit Product Owner approval. Fresh remote clone and independent Architect full-suite rerun remain outstanding. W1.1 remains ACCEPT WITH CONDITIONS; Wave 1 remains NOT_READY and G1–G10 are not passed. QCD-23 remains review-only.
