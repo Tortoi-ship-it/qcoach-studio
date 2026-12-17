@@ -71,6 +71,8 @@ Approved scope for every batch: role classification, introduced/practised-from/d
 
 **Capstone contribution is UNASSIGNED for all 105 competencies.** The register records `implementation_authorised=NO` for all seven batches.
 
+The [row-level Competency Decision Overlay](FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv) materialises all 105 approved mappings, links each row to its batch decision and review file, preserves source maturity/eligibility flags, and records capstone as UNASSIGNED and implementation_authorised as NO. It is a derived Product Owner decision record; it does not overwrite the canonical R5.1 crosswalk or source gap/modality registers. Read it together with the source crosswalk and individual batch reviews.
+
 The batch approvals do not:
 - promote any competency to Ready;
 - change maturity or active-curriculum eligibility;
