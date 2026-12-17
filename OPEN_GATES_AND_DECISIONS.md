@@ -203,3 +203,13 @@ This approval does not authorise assessment/scoring/mastery/progression activati
 - W1.2: not authorised; requires its own bounded proposal and Product Owner approval.
 - Wave 1 remains NOT_READY; none of G1–G10 is passed by W1.1 acceptance.
 - Existing legal, privacy, security, rights, physical T0/CAL-01, assessment, progression, billing, production and release gates remain unchanged.
+
+
+## W1.1 publication and W1.2 preparation — 17 December 2026
+
+- Product Owner authorised publication of accepted W1.1 R2 implementation on 17 December 2026.
+- WP1 malformed-entry relocation is on `main`; the archived file Git blob SHA is exactly `ec2aa94fbd9660d73fdc2b7dd7fa06a37a923670`.
+- The remaining R2 source/pack/test payload is not published. Existing similarly named pack files are not the accepted R2 payload: their Git blob SHAs do not match the R2 return manifest, and the two traceability JSON files, validator, validator script and test file are absent. This is a publication blocker, not an acceptance reversal.
+- The available GitHub write connector accepts text content but not local ZIP/file-byte inputs; the working container has no outbound GitHub network route. Do not claim complete W1.1 implementation publication or begin W1.2 against an unverified baseline.
+- W1.2 preparation kit Revision 0.9: `docs/wave-1/W1_2_DEVELOPER_KIT.md`, published in commit `9924e067dede55fec189a8a644794162a8b5b79e`. It is explicitly NOT AUTHORISED TO START. Its first gate is verification of the complete W1.1 R2 implementation on current `main`.
+- Latest checked main at the time of this register update: `9940523eb5a3cb9542196991f70662c749db140c`. Fetch current `main` before any action.
