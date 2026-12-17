@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.5  
+**Manifest revision:** 4.6  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -118,3 +118,16 @@ The controlling Product Owner decision is `docs/PRODUCT_OWNER_DECISION_2026-12-1
 ### Revision 4.5 — 17 December 2026
 
 Records the approved phased delivery and tiered subscription strategy. No application code, assessment contract, production schema, payment integration or live entitlement state is changed by this documentation update.
+
+
+## 12. Wave 1 Product Owner approval and W1.0 publication — 17 December 2026
+
+Product Owner approval record: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md` (QCS-PO-2026-12-17-W1-01).
+
+Published controlling Wave 1 artefacts:
+- `docs/wave-1/WAVE_1_DELIVERY_PLAN.md` — approved sequence, scope, exclusions, ten acceptance gates and critical constraints.
+- `docs/wave-1/W1_0_DEVELOPER_KIT.md` — first assignment; read-only source audit; return ZIP requirements.
+
+At approval, verified `main` HEAD was `cc1d057b8451faa86b34f598dc349f1f2f983e57`. Documentation files were then added sequentially; the final publication HEAD must be recorded after all updates and verified. W1.0 developer must fetch current `main` before starting and record the exact baseline SHA.
+
+No application source, schema, content, rights status, production state or entitlement state is changed by this planning publication. W1.0 is read-only. M6 readiness remains NOT_READY. Wave 2/3 remain deferred until prior wave acceptance.
