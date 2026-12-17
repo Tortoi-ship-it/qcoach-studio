@@ -8,6 +8,7 @@ This directory is the authoritative navigation point for the M3.5 curriculum and
 2. [Competency Development Backlog](COMPETENCY_DEVELOPMENT_BACKLOG.md) — prioritised development portfolio mapped to every recorded gap.
 3. [FW-07 Product Owner Decision Pack](FW_07_PRODUCT_OWNER_DECISION_PACK.md) — governing decisions DEC-01 through DEC-06 and ratification history.
 4. [Batch Decision Register](FW_07_DEC05_BATCH_DECISION_REGISTER.csv) — machine-readable approval ledger for all seven batches.
+5. [Competency Decision Overlay](FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv) — row-level Product Owner-approved role, levels and candidate modality for all 105 competencies; capstone unassigned and implementation_authorised=NO.
 5. Individual batch review records:
    - [Batch 1 — Common competencies (41)](FW_07_DEC05_BATCH_01_COMMON_COMPETENCIES.md)
    - [Batch 2 — Ukulele (9)](FW_07_DEC05_BATCH_02_UKULELE_COMPETENCIES.md)
@@ -26,7 +27,7 @@ The R5.1 evidence set is stored at `developer/returns/M3.5/M3.5K-PROFILES/R5.1/`
 - `PROFILE_GAP_REGISTER.csv` — 23 source gap records (17 M3.5G gaps and 6 profile-specific gaps).
 - `PROFILE_MODALITY_EXCEPTION_REGISTER.csv` — 16 corrected modality exceptions and non-claims.
 
-Do not edit or replace source evidence merely to make it agree with a later interpretation. Approved decisions are recorded separately in the FW-07 pack, individual batch reviews and decision register.
+Do not edit or replace source evidence merely to make it agree with a later interpretation. Approved decisions are recorded separately in the FW-07 pack, individual batch reviews, batch register and row-level decision overlay. The overlay is a derived decision record; the canonical crosswalk remains unchanged source evidence.
 
 ## Rules for future architects and developers
 
