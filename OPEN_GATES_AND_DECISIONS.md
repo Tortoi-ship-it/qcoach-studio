@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 3.0  
+**Register revision:** 3.1  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -213,3 +213,13 @@ This approval does not authorise assessment/scoring/mastery/progression activati
 - The available GitHub write connector accepts text content but not local ZIP/file-byte inputs; the working container has no outbound GitHub network route. Do not claim complete W1.1 implementation publication or begin W1.2 against an unverified baseline.
 - W1.2 preparation kit Revision 0.9: `docs/wave-1/W1_2_DEVELOPER_KIT.md`, published in commit `9924e067dede55fec189a8a644794162a8b5b79e`. It is explicitly NOT AUTHORISED TO START. Its first gate is verification of the complete W1.1 R2 implementation on current `main`.
 - Latest checked main at the time of this register update: `9940523eb5a3cb9542196991f70662c749db140c`. Fetch current `main` before any action.
+
+
+## W1.1 R2 publication verification — 17 December 2026
+
+- All ten original W1.1 R2 changed files are present on GitHub `main`; all ten Git blob SHA values exactly match the accepted R2 payload.
+- Latest W1.1 publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`.
+- W1.2 preparation kit Revision 0.9 is present on `main`; this is not implementation or start approval.
+- W1.2 implementation remains NOT STARTED and requires explicit Product Owner approval.
+- Architect fresh-clone verification of the updated remote and independent full Node suite rerun remain outstanding. Developer-reported 329/329 tests are not Architect-rerun.
+- W1.1 disposition remains ACCEPT WITH CONDITIONS. Wave 1 remains NOT_READY; G1–G10 remain unpassed. QCD-23 proposals remain review-only. Existing legal, privacy, security, rights, physical T0/CAL-01, assessment, progression, billing, production and release gates remain unchanged.
