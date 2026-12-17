@@ -1,9 +1,9 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.0  
+**Revision:** 1.1  
 **Date:** 17 December 2026  
-**Status:** Product Owner approved planning baseline  
+**Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
 **Controlling programme plan:** [DEVELOPMENT_PLAN.md](../../DEVELOPMENT_PLAN.md), Revision 3.5
 
@@ -100,6 +100,10 @@ W1.0 is read-only. Its report must include:
 
 Classify every relevant item as: COMPLETE_AND_EVIDENCED; IMPLEMENTED_NEEDS_REMEDIATION; PARTIAL; NOT_IMPLEMENTED; BLOCKED_EVIDENCE_OR_APPROVAL; NOT_REQUIRED_WAVE_1. Cite repository paths and test/report evidence for every classification. Do not infer completeness.
 
-## 8. Release governance
+## 8. W1.1 approval and execution
+
+W1.1 Shared Foundations & Provenance is approved under record [QCS-PO-2026-12-17-W1.1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md). The controlling developer handoff is [W1.1 Developer Kit](W1_1_DEVELOPER_KIT.md). Its gated sequence is: (1) clean-clone reproduction and non-destructive repository hygiene; (2) QCD-00 provenance/checksum inventory; (3) shared metadata/schema normalisation; (4) Ukulele/Guitar competency traceability and validators; (5) review-only QCD-23 mapping proposals. No later checkpoint may proceed through a blocking failure. W1.1 does not pass G1–G10 or authorise W1.2, Wave 2/3, production operations, assessment/progression activation, rights clearance or billing.
+
+## 9. Release governance
 
 Developer implementation returns require checksum/inventory validation, independent architect review, regression evidence and a recorded acceptance disposition. Product Owner approval is required for scope changes, new data collection, production operations, external paid services, rights decisions, progression authority and public release. Each material decision and accepted milestone must be archived on GitHub `main`.
