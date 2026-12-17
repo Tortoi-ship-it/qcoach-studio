@@ -1,6 +1,8 @@
 # FW-07 DEC-05 — Batch 1: Common Competencies (41)
 
-**Status:** DRAFT — Product Owner review required; no individual competency mapping is approved by this document.  
+**Status:** APPROVED — PRODUCT OWNER (Option A)  
+**Decision date:** 2026-12-17  
+**Approved scope:** All 41 common competency recommendations exactly as presented in this batch.  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
 **Source branch:** `main`  
@@ -84,14 +86,16 @@ This batch presents the 41 common competencies that apply across all six instrum
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition: APPROVED — OPTION A (PRODUCT OWNER, 2026-12-17).**
 
-The Product Owner may:
-- Approve all 41 recommendations as shown, with capstone contribution remaining unassigned; or
-- Approve with specified row-level amendments; or
-- Return the batch for rework.
+The Product Owner explicitly approved all 41 common competency recommendations as presented: role, introduced/practised-from/demonstrated-by levels and candidate modality. Capstone contribution remains unassigned for all 41 competencies.
 
-No approval is implied by review, silence, or approval of DEC-05 Option B itself.
+**Approval boundaries:**
+- This ratifies the 41 mappings in this batch only; it does not approve any of the remaining 64 instrument-specific competency mappings.
+- Existing maturity, eligibility, Future and evidence restrictions remain unchanged. No competency is promoted to Ready.
+- Candidate modality labels remain subject to the validation and modality constraints documented above; approval does not claim that an unvalidated assessment method is operationally valid.
+- No runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised by this batch decision.
+- All 41 capstone contributions remain unassigned pending validated competency-to-etude mapping and separate explicit Product Owner approval.
 
 ## Source references
 
