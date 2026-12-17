@@ -1,7 +1,7 @@
 # QCoach Studio — Competency Development Backlog & Roadmap
 
 **Document ID:** QCS-M35-BACKLOG-001  
-**Revision:** 1.0  
+**Revision:** 1.1  
 **Prepared:** 17 December 2026  
 **Status:** Prioritised planning baseline; no runtime implementation authorisation is conveyed by this document.  
 **Authority:** Product Owner direction to develop identified curriculum and assessment gaps; each milestone remains subject to a bounded developer handoff, required approvals and acceptance gates.  
@@ -9,7 +9,7 @@
 
 ## 1. Purpose
 
-Convert the M3.5 curriculum/assessment audit into a controlled, traceable development programme covering all six instruments and common musicianship competencies.
+Convert the M3.5 curriculum/assessment audit into a controlled, traceable development programme covering all six instruments and common musicianship competencies, delivered in Product Owner-approved sequential waves: Ukulele/Guitar, Piano/Bass, then Harmonium/Harmonica.
 
 The programme must produce a coherent learning system, not merely more drills. For each competency, the delivery chain is:
 
@@ -30,7 +30,7 @@ A completed lesson or assessment implementation is not automatically validated m
 9. Harmonium remains Indian-music-oriented. Harmonica remains initially a 10-hole C diatonic profile. Bass Unit 7 double-stops remain formative/non-gated pending validated polyphonic assessment.
 10. This backlog is a plan. It does not approve changes to production data, database schemas, assessment contracts, progression rules, paid services, external APIs, rights status or public release. Those require explicit milestone scope and approvals.
 
-## 3. Prioritisation model
+## 3. Product Owner-approved instrument delivery waves\n\nThe Product Owner changed the earlier equal-priority/in-parallel development approach on 17 December 2026. The six-instrument vision and all 105 approved competency mappings remain intact, but instrument-specific implementation must now follow this sequence:\n\n| Wave | Instruments | Scope | Rule |\n|---|---|---|---|\n| 1 | Ukulele + Guitar | Complete end-to-end learning, teaching, practice, assessment, evidence, progression, rights-cleared song experience, Coach, UX, analytics, QA and entitlement readiness | First instrument release candidate; no claim that later instruments are complete |\n| 2 | Piano + Bass | Same end-to-end scope using shared platform foundations | Start after Wave 1 acceptance; validate each instrument independently |\n| 3 | Harmonium + Harmonica | Same end-to-end scope with instrument/tradition-specific requirements | Start after Wave 2 acceptance; preserve Indian-music-first Harmonium and 10-hole C diatonic Harmonica boundaries |\n\n### 3.1 How the QCD work packages are to be sequenced\n\n- Shared architecture, data contracts, entitlement services and common UI should be implemented once with six-instrument compatibility; do not build duplicate systems per wave.\n- Common competencies may share teaching components, but implement and validate the learner-facing pathway for the active wave first. Later-wave instrument demonstrations remain pending until their own content and evidence are ready.\n- Split cross-instrument QCD packages into wave-specific slices. For example, QCD-01 calibration begins with Ukulele/Guitar and expands to Piano/Bass and Harmonium/Harmonica before those instruments make calibrated assessment claims.\n- P0 validity defects must be closed for each instrument before that instrument's assessment can be used for mastery or progression. A fix to shared code does not establish validation for every instrument.\n- Wave 2 starts only after Wave 1 has passed agreed product acceptance gates; Wave 3 starts only after Wave 2 acceptance. Shared foundations and compliance work may proceed in parallel where dependencies allow.\n- Preserve all later-wave competency IDs, role/level decisions, source gaps and maturity restrictions. Deferral is not deletion, demotion or a change to the approved mapping.\n\n## 4. Prioritisation model
 
 - **P0 — validity/safety blockers:** defects or evidence gaps that can produce false mastery, invalid scoring, physically impossible tasks or unsupported assessment claims.
 - **P1 — essential coverage and traceability:** missing mappings, curriculum, assessment tasks, source provenance or content prerequisites that block credible progression.
@@ -81,7 +81,7 @@ Priority is inherited from the source gap register where it exists. The proposed
 **Gap:** GAP-M35G-001.  
 **Deliverables:** approved physical test protocol; representative device/browser/instrument matrix; descriptive pilot results; calibration and repeatability dataset; test-retest and inter-rater study where applicable; instrument-specific reliability report; revised rubric calibration status only when evidence supports it.  
 **Acceptance:** Product Owner/specialist approval of protocol and thresholds before calibrated claims; reproducible evidence across all six instruments; explicit confidence/uncertainty and fail-closed handling. Existing DEC-T0-PHYS-01..04 permit only a limited non-calibrated exploratory pilot; that approval does not authorise calibrated thresholds or production profiles.  
-**Dependency:** FW-01 physical pilot and T0 approvals; do not infer numeric pass thresholds.
+**Dependency:** FW-01 physical pilot and T0 approvals; begin with Ukulele/Guitar (Wave 1), then extend calibration/validation to Piano/Bass (Wave 2) and Harmonium/Harmonica (Wave 3) before each instrument makes calibrated claims. Do not infer numeric pass thresholds.
 
 ### QCD-02 — Sight-reading assessment routing defect (P0)
 **Gap:** GAP-M35G-003.  
@@ -270,7 +270,7 @@ The developer does not have GitHub access. Return the complete milestone ZIP to 
 - No numeric assessment threshold is invented.
 - No physical/expressive/ensemble construct is scored using an invalid audio proxy.
 - No work package can silently change approved instrument configurations or profile policy.
-- Maintain six-instrument parity in planning; dependencies may alter execution order but not product priority.
+- Maintain the six-instrument long-term product vision and approved competency framework, but sequence instrument-specific implementation by the approved waves: Ukulele/Guitar, Piano/Bass, Harmonium/Harmonica. Do not treat all six as simultaneous delivery priorities.
 
 ## 10. Source references
 
@@ -280,3 +280,10 @@ The developer does not have GitHub access. Return the complete milestone ZIP to 
 - [FW-07 batch decision register](FW_07_DEC05_BATCH_DECISION_REGISTER.csv)
 - [Row-level competency decision overlay](FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv)
 - Canonical R5.1 crosswalk, evidence trace, gap register and modality exception register under `developer/returns/M3.5/M3.5K-PROFILES/R5.1/`.
+
+
+---
+
+## 12. Revision 1.1 — Product Owner wave sequencing update (17 December 2026)
+
+Supersedes the earlier all-six equal-priority execution assumption. All QCD packages remain in the long-term portfolio, but instrument-specific implementation is staged: Wave 1 Ukulele/Guitar, Wave 2 Piano/Bass, Wave 3 Harmonium/Harmonica. Shared foundations are built once; common competency teaching is implemented for the active wave first; cross-instrument assessment validation is repeated per wave. Later-wave work remains planned and traceable, not deleted. See `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md`.
