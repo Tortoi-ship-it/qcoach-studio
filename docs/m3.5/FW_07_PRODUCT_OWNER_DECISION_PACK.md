@@ -252,3 +252,15 @@ The Product Owner approved all 41 common competency recommendations exactly as p
 - **Capstone contribution:** unassigned for all nine.
 - **Restrictions:** existing maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment. Candidate audio modalities remain conditional on task-specific validation, T0 and reliability validation. UKU-09 remains human-observed/future-hybrid.
 - **Scope boundary:** approval applies only to UKU-01 through UKU-09. The remaining 55 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
+
+
+### Batch 3 — Guitar-specific competencies (GTR-01 to GTR-11)
+
+- **Decision ID:** FW-07-DEC-05-B03
+- **Product Owner decision:** Option A — approve all eleven recommendations as presented.
+- **Decision date:** 2026-12-17
+- **Approved scope:** all eleven guitar-specific competency recommendations in `FW_07_DEC05_BATCH_03_GUITAR_COMPETENCIES.md`: role, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Configuration:** unified acoustic/electric guitar curriculum; no split pathway approved.
+- **Capstone contribution:** unassigned for all eleven.
+- **Restrictions:** all maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. GTR-01, GTR-02, GTR-09, GTR-10 and GTR-11 remain Future. GTR-03's structured non-audio chord-vocabulary task gap remains; existing audio performance tasks are not evidence of chord-vocabulary knowledge. GTR-06 proxy-only evidence remains insufficient; GTR-07 upper-scale evidence remains unassessable; GTR-08 remains a teaching/assessment pathway gap. GTR-10 and GTR-11 remain human-observed/future-hybrid. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment.
+- **Scope boundary:** approval applies only to GTR-01 through GTR-11. The remaining 44 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
