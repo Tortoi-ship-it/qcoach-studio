@@ -41,7 +41,7 @@ FW-01 T0 Toolkit R1.6 is accepted for software lifecycle scope. Physical T0 has 
 
 1. CAL-01 physical UAT on the two named devices.
 2. Execute the already-authorised limited non-calibrated exploratory T0 pilot; collect descriptive metrics only, record unavailable measurements as NOT_MEASURED, and keep production calibration profile creation blocked.
-3. M3.5K read-only consolidation; reconcile/complete M3 assessment and song-bank audit.
+3. M3.5 audit and FW-07 DEC-05 mapping ratification are complete. Read `docs/m3.5/README.md` and sequence the QCD competency-development backlog; reconcile any remaining M3 song-bank/rights work separately.
 4. M6.7 Legal, Terms, Disclaimers & Content Governance.
 5. M6.8 existing song catalogue rights clearance.
 6. M6.9 song discovery, rights verification and admin assist.
@@ -65,7 +65,7 @@ The controlling forward plan is DEVELOPMENT_PLAN Revision 3.4; ROADMAP Revision 
 
 ## 7. Immediate architect instruction
 
-Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work is CAL-01 physical UAT and the authorised limited physical T0 pilot, then M3.5K/M3 assessment audit. Do not infer any additional approvals.
+Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work remains CAL-01 physical UAT and the authorised limited physical T0 pilot, followed by a bounded QCD competency-development milestone selected after reviewing `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md`. The M3.5 assessment audit and FW-07 mapping ratification are complete. Do not infer any additional approvals.
 
 
 ## 8. M3.5 assessment audit and development handoff — 17 December 2026
