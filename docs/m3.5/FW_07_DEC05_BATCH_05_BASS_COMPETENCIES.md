@@ -1,9 +1,9 @@
 # FW-07 DEC-05 — Batch 5: Bass Competencies (11)
 
-**Status:** DRAFT — Product Owner review required.  
+**Status:** APPROVED — PRODUCT OWNER (Option A)  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
-**Decision date:** Pending  
+**Decision date:** 2026-12-17  
 **Source branch:** `main`  
 **Primary source:** `developer/returns/M3.5/M3.5K-PROFILES/R5.1/PROFILE_COMPETENCY_CROSSWALK.csv`
 
@@ -118,9 +118,9 @@ The modality exception register corrects the original audio-bounded proposal to 
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition:** APPROVED — PRODUCT OWNER (Option A), 2026-12-17.
 
-The Product Owner may approve all eleven recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
+**Product Owner decision (2026-12-17):** Option A — approve all eleven recommendations exactly as presented. Approved scope: role classifications, introduced/practised-from/demonstrated-by levels and candidate assessment modalities for BAS-01 through BAS-11. Capstone contribution remains unassigned for all eleven. No additional approvals are implied.
 
 ## Source references
 
@@ -131,3 +131,8 @@ The Product Owner may approve all eleven recommendations as shown, approve with 
 - `FW_07_DEC05_BATCH_04_PIANO_COMPETENCIES.md` — prior batch format and approval boundaries.
 - `FW_07_PRODUCT_OWNER_DECISION_PACK.md` — governing FW-07 decisions, including DEC-01 and DEC-04.
 - Product Owner decision DEC-PROF-09 — Bass Unit 7 double-stops formative/non-gated policy, preserved in the Bass evidence trace.
+
+
+## Ratification record
+
+The Product Owner explicitly approved Option A on 2026-12-17. All eleven Bass competency recommendations (BAS-01–BAS-11) are approved exactly as presented: role, level triplet and candidate assessment modality. Capstone contribution remains unassigned for every competency. Existing Future and pending-validation maturity/eligibility states, construct-validity and reliability limitations, modality restrictions, all assessment-coverage gaps and DEC-PROF-09 remain unchanged. No Ready promotion, runtime implementation, assessment activation, mastery gate, deterministic progression change or capstone assignment is authorised. No other competency or instrument approval is inferred.
