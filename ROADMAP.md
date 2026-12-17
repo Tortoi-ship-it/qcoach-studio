@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.8  
+**Revision:** 4.9  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.8  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -158,3 +158,8 @@ W1.0 is read-only and must not modify source, schemas, data, progression, rights
 - **Boundaries:** no assessment/progression activation, Ready promotion, capstone assignment, physical T0/CAL-01 execution, rights clearance, production changes, billing, public release, W1.2 or Wave 2/3 content work.
 
 W1.1 approval is not Wave 1 release acceptance. Wave 1 remains NOT_READY; G1–G10 are not passed by W1.0 or by authorising W1.1.
+
+
+## Musical content production governance — 17 December 2026
+
+For every approved milestone that requires musical or instructional content, the Architect researches, designs, supplies and validates the content pack; the developer performs faithful technical integration and implementation QA. The governing policy, required content-pack structure, provenance/rights distinctions and developer handoff rules are documented in [Musical Content Production & Developer Integration Governance](docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md). W1.1 remains outside musical-content production scope.
