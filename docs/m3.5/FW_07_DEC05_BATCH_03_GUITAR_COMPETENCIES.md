@@ -1,9 +1,9 @@
 # FW-07 DEC-05 — Batch 3: Guitar Competencies (11)
 
-**Status:** DRAFT — Product Owner review required.  
+**Status:** APPROVED — PRODUCT OWNER (Option A).  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
-**Decision date:** Pending  
+**Decision date:** 2026-12-17  
 **Source branch:** `main`  
 **Primary source:** `developer/returns/M3.5/M3.5K-PROFILES/R5.1/PROFILE_COMPETENCY_CROSSWALK.csv`
 
@@ -110,9 +110,22 @@ The modality exception register corrects the original audio-bounded candidate to
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition: APPROVED — OPTION A — PRODUCT OWNER.**
 
-The Product Owner may approve all eleven recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
+**Decision date:** 2026-12-17
+
+The Product Owner approved all eleven recommendations GTR-01 through GTR-11 exactly as presented in this document: role, introduced/practised-from/demonstrated-by levels and candidate assessment modality. Capstone contribution remains unassigned for all eleven.
+
+**Approval boundaries and retained restrictions:**
+- Approval ratifies curriculum classifications only; it does not change maturity, active-curriculum eligibility, Future status, evidence sufficiency, construct validity, reliability or modality limitations.
+- GTR-01, GTR-02, GTR-09, GTR-10 and GTR-11 remain Future and ineligible for active progression gating.
+- GTR-03 retains the non-audio candidate for chord-vocabulary knowledge; the source mismatch remains explicit and a dedicated structured task is required. Existing audio performance tasks are not treated as proof of chord-vocabulary knowledge.
+- GTR-04 through GTR-07 retain their stated audio-bounded candidate status only within validated construct boundaries and subject to T0/reliability validation. GTR-06 proxy-only evidence remains insufficient; GTR-07 upper-scale evidence remains unassessable without verified sequence metadata/tasks.
+- GTR-08 remains a major teaching/assessment pathway gap; its candidate modality does not establish a functioning assessment pathway.
+- GTR-10 and GTR-11 remain human-observed/future-hybrid modality exceptions.
+- Capstone contribution is unassigned for all eleven.
+- No Ready promotion, runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised.
+- No approval is inferred for any other instrument batch or competency.
 
 ## Source references
 
