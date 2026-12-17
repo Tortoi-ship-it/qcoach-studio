@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.7  
+**Revision:** 4.8  
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.7  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -147,3 +147,14 @@ W1.0 is read-only and must not modify source, schemas, data, progression, rights
 - **Wave 1 release status:** NOT_READY. No G1–G10 gate is passed by the W1.0 audit.
 - **Next approval checkpoint:** Product Owner decision required before W1.1 developer work begins. W1.1 must begin with reproducible clean-clone verification and controlled repository-hygiene resolution; do not infer permission to modify repository contents from this audit acceptance.
 - **Preserved constraints:** zero Ready promotion; no assessment/mastery/progression activation; physical T0 remains exploratory/non-calibrated; rights and arrangement status remain unverified until evidenced; M6 remains NOT_READY; no live billing or production activation.
+
+
+## W1.1 — approved and ready for developer execution
+
+- **Approval:** `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`.
+- **Developer kit:** `docs/wave-1/W1_1_DEVELOPER_KIT.md`.
+- **Sequence:** clean-clone/repository hygiene → QCD-00 provenance → shared metadata/schema → Ukulele/Guitar competency traceability and validators → QCD-23 review-only mapping proposals.
+- **Control:** gated checkpoints; stop on blocking failures; developer has no GitHub write authority; Architect independently reviews the return.
+- **Boundaries:** no assessment/progression activation, Ready promotion, capstone assignment, physical T0/CAL-01 execution, rights clearance, production changes, billing, public release, W1.2 or Wave 2/3 content work.
+
+W1.1 approval is not Wave 1 release acceptance. Wave 1 remains NOT_READY; G1–G10 are not passed by W1.0 or by authorising W1.1.
