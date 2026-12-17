@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.6  
+**Manifest revision:** 4.7  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -131,3 +131,15 @@ Published controlling Wave 1 artefacts:
 At approval, verified `main` HEAD was `cc1d057b8451faa86b34f598dc349f1f2f983e57`. The complete Wave 1 approval/plan/kit and governing-document publication was verified on `main` at batch commit `81fee195498c91da2cb47bf31007b71fc00493e6`; this manifest reconciliation is a follow-on documentation commit. W1.0 developer must fetch current `main` before starting and record the exact baseline SHA.
 
 No application source, schema, content, rights status, production state or entitlement state is changed by this planning publication. W1.0 is read-only. M6 readiness remains NOT_READY. Wave 2/3 remain deferred until prior wave acceptance.
+
+
+## 13. W1.0 baseline/readiness audit return and Architect disposition — 17 December 2026
+
+- Developer return: `QCoach_W1_0_Baseline_Readiness_Audit_Return_R1.zip`.
+- Return ZIP SHA-256: `62bd5f323e18b8de77bcc4e06d0678c9dca2fb4ef0aef7f8a2999816cd7f779e`.
+- Audited baseline: `d9347029eb1f99b0c9bfeb1816fa387fa01bab48`.
+- Architect disposition: `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md` — ACCEPT WITH CONDITIONS as W1.0 audit deliverable only.
+- ZIP CRC passed; all 14 required audit deliverables were present; all 16 manifest-listed payload hashes matched. Developer raw logs report 313/313 Node tests, static syntax/secret scan pass and 221/221 artwork check. Architect did not independently rerun the full test suite in a checked-out repository.
+- GitHub comparison verified ten documentation-only commits between the kit baseline and audited baseline; no source/schema/pack/test delta.
+- Wave 1 remains NOT_READY. W1.1 is not authorised by this disposition; separate Product Owner approval is required. Preserve the QA conditions, including clean-clone reproduction before root-entry correction and conservative arrangement-status wording.
+- No application source, schema, pack, assessment, progression, rights, database or production state changed during this audit review.
