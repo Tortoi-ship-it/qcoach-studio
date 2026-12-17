@@ -241,3 +241,14 @@ After each Product Owner response, this file will be updated on `main`. Decision
 The Product Owner approved all 41 common competency recommendations exactly as presented in `FW_07_DEC05_BATCH_01_COMMON_COMPETENCIES.md`, including role, introduced/practised-from/demonstrated-by levels and candidate modality. Capstone contribution remains unassigned for all 41.
 
 **Scope and constraints:** This approval applies only to the 41 common competencies in Batch 1. It does not ratify the remaining 64 instrument-specific mappings. Existing maturity, eligibility, Future and evidence restrictions remain in force; no Ready promotion is made. No runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised. Candidate modality recommendations remain subject to their stated validation and modality constraints. Future batches require separate explicit Product Owner decisions.
+
+
+### Batch 2 — Ukulele-specific competencies (UKU-01 to UKU-09)
+
+- **Decision ID:** FW-07-DEC-05-B02
+- **Product Owner decision:** Option A — approve all nine recommendations as presented.
+- **Decision date:** 2026-12-17
+- **Approved scope:** all nine ukulele-specific competency recommendations in `FW_07_DEC05_BATCH_02_UKULELE_COMPETENCIES.md`: role, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Capstone contribution:** unassigned for all nine.
+- **Restrictions:** existing maturity, active-curriculum eligibility, Future status, evidence, construct-validity, reliability and modality constraints remain unchanged. No Ready promotion; no runtime implementation, assessment activation, mastery gate, progression change or capstone assignment. Candidate audio modalities remain conditional on task-specific validation, T0 and reliability validation. UKU-09 remains human-observed/future-hybrid.
+- **Scope boundary:** approval applies only to UKU-01 through UKU-09. The remaining 55 instrument-specific competencies remain pending separate Product Owner decisions. No additional approvals are inferred.
