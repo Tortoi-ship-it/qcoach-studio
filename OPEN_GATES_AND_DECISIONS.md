@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.7  
+**Register revision:** 2.8  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -177,3 +177,19 @@ No new pricing, plan-switching, billing, All Instruments activation, physical ca
 - Keep all 28 W1 gap-register entries and the stated maturity, modality, T0, rights, M6, privacy/security and commercial restrictions in force.
 
 Wave 1 remains NOT_READY. No G1–G10 gate is passed by W1.0. No Ready promotion, assessment activation, mastery/progression gate, rights clearance, production activation, live billing or public release is authorised.
+
+
+## 13. Product Owner approval — W1.1 Shared Foundations & Provenance — 17 December 2026
+
+**Decision:** APPROVED. Record: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md`. Developer kit: `docs/wave-1/W1_1_DEVELOPER_KIT.md`.
+
+Approved gated sequence:
+1. Reproduce clean-clone failure and make only an evidence-backed, non-destructive repository-hygiene correction.
+2. Complete QCD-00 provenance and checksum inventory.
+3. Normalise shared metadata/schema with six-instrument compatibility.
+4. Add Ukulele/Guitar competency traceability and validators against the approved FW-07 overlay.
+5. Prepare QCD-23 Grade 1/Grade 6 mapping proposals as unapproved review artefacts.
+
+**Open/controlled conditions:** clean-clone exact-path/error evidence; source/blob preservation; provenance completeness; six-instrument compatibility; competency IDs and maturity/modality boundaries; no Ready promotion; QCD-23 proposals remain unapproved. W1.1 must stop at a blocking checkpoint failure.
+
+This approval does not authorise assessment/scoring/mastery/progression activation, capstone assignment, physical T0/CAL-01 execution, rights clearance, production database/Supabase operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work. Wave 1 remains NOT_READY and G1–G10 remain unpassed.
