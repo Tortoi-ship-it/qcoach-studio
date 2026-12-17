@@ -59,7 +59,7 @@ Act as software architect, technical analyst, milestone planner, developer-promp
 
 ## 6. Repository publication state and documentation authority
 
-The repository was verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The nine commits after the pre-CAL-01 baseline `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d` include the CAL-01 integration, archive/acceptance evidence, documentation reconciliation and checksum corrections. Fetch `main` again before any new developer baseline or commit.
+The repository was verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The commits after the pre-CAL-01 baseline `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d` include the CAL-01 integration, archive/acceptance evidence, documentation reconciliation and checksum corrections. Fetch `main` again before any new developer baseline or commit.
 
 The controlling forward plan is DEVELOPMENT_PLAN Revision 3.3; ROADMAP Revision 4.3; PROJECT_MANIFEST Revision 4.3; this handoff Revision 5.2; Open Gates register Revision 2.3. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
 
