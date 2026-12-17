@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.9  
+**Manifest revision:** 4.10  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -154,7 +154,7 @@ W1.0 return disposition and governing-document reconciliation were published and
 
 - Product Owner approval: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md` (QCS-PO-2026-12-17-W1.1-01).
 - Developer handoff: `docs/wave-1/W1_1_DEVELOPER_KIT.md` (QCS-W1.1-DEVKIT-001, Revision 1.0).
-- Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048`; developer must fetch and reconcile the actual latest `main` before starting.
+- Kit-publication baseline reference: `b79b26a629f36e0a21f5fff0f0ec9411ac49048d`; developer must fetch and reconcile the actual latest `main` before starting.
 - Scope: clean-clone/repository hygiene, QCD-00 provenance/checksum inventory, shared metadata/schema normalisation, Ukulele/Guitar competency traceability and validators, and review-only QCD-23 proposals.
 - Execution is checkpoint-gated. No assessment/progression activation, Ready promotion, capstone assignment, physical T0, rights clearance, production operations, billing, W1.2 or Wave 2/3 instrument-specific implementation is authorised.
 - W1.1 does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY pending evidence and acceptance.
@@ -174,3 +174,14 @@ W1.1 is not a musical-content production milestone; no song, arrangement, lesson
 ### Revision 4.9 — 17 December 2026
 
 Indexes the Architect-owned musical content production and developer integration governance. Documentation only; no application source, runtime content, rights status or production state changed.
+
+
+## 16. W1.1 R2 Architect QA — 17 December 2026
+
+Architect QA record: `docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md`. Developer return ZIP SHA-256: `af8e67bd9edaf3b721c529c0972f0ff1a4a9c415e058ffe7e3341d48208d6bb1`. Disposition: **ACCEPT WITH CONDITIONS**. ZIP integrity, mandatory deliverables, 40 listed checksums, R1/R2 unchanged-file comparisons and the WP-A/WP-B/WP-C correction payload were reviewed. Developer reports 329/329 Node tests passing; Architect did not independently rerun the full suite or perform a fresh clean clone.
+
+The accepted return includes WP1 repository hygiene evidence, 268-entry provenance inventory, six-instrument-compatible metadata contracts, Wave 1 Ukulele/Guitar traceability and 12 review-only QCD-23 proposals. QCD-23 remains pending Product Owner decision. Wave 1 remains NOT_READY; W1.2 is not authorised. The returned source/pack/test implementation payload is not yet published to `main`; explicit Product Owner authorisation is required before Architect commit. No rights clearance, assessment/progression activation, production operation, billing or release authority is implied.
+
+### Revision 4.10 — 17 December 2026
+
+Records W1.1 R2 Architect QA disposition and corrects the kit-publication SHA references to the verified 40-character value. Documentation-only publication; no W1.1 source/pack/test implementation files are committed by this update.
