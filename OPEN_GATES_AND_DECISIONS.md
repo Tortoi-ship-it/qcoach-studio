@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 3.1  
+**Register revision:** 3.2  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -223,3 +223,15 @@ This approval does not authorise assessment/scoring/mastery/progression activati
 - W1.2 implementation remains NOT STARTED and requires explicit Product Owner approval.
 - Architect fresh-clone verification of the updated remote and independent full Node suite rerun remain outstanding. Developer-reported 329/329 tests are not Architect-rerun.
 - W1.1 disposition remains ACCEPT WITH CONDITIONS. Wave 1 remains NOT_READY; G1–G10 remain unpassed. QCD-23 proposals remain review-only. Existing legal, privacy, security, rights, physical T0/CAL-01, assessment, progression, billing, production and release gates remain unchanged.
+
+
+## W1.2 approval and active entry gate — 17 December 2026
+
+- W1.2 implementation: **AUTHORISED TO START**, bounded by `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0.
+- Product Owner approval record: `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`.
+- W1.1 R2 payload publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed-file Git blob SHA values verified against accepted R2.
+- Developer must pass clean-clone/current-main/W1.1 hash and validator entry checks before editing. Any failure blocks W1.2 work.
+- Developer return: checksum-complete ZIP only; no commit, push or PR.
+- W1.2 approval does not activate assessment, mastery, progression, readiness or capstone gates and does not alter any of the 105 approved competencies.
+- QCD-23 12 proposals remain review-only pending Product Owner decision. Wave 1 remains NOT_READY; G1–G10 remain unpassed.
+- Legal, privacy, security, rights, physical T0/CAL-01, production, billing, deployment and public-release restrictions remain unchanged.
