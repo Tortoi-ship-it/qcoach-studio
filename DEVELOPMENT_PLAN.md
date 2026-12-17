@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.9  
+**Revision:** 3.10  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1418,3 +1418,12 @@ The controlling operating policy is [Musical Content Production & Developer Inte
 Each applicable handoff must link the versioned content pack, source/provenance and rights register, exact repository paths, stable IDs, instrument adaptations, machine-readable assets, integration contract, musical/technical acceptance tests and review status. Musical correctness, specialist review, Product Owner approval, rights clearance, arrangement verification and runtime integration are separate statuses. The Architect publishes approved content specifications and developer kits to GitHub main, verifies the commit and paths, and supplies a ready-to-copy prompt for each developer chat. Assume replacement developer chats have zero memory and make each prompt self-contained.
 
 W1.1 remains limited to shared foundations/provenance and metadata/traceability. This policy does not expand W1.1 into musical-content production or authorise any restricted assessment, rights, progression, production or release activity.
+
+
+## 13. W1.1 R2 Architect QA disposition — 17 December 2026
+
+The W1.1 R2 developer return has been reviewed and is **ACCEPTED WITH CONDITIONS**. Architect QA record: `docs/wave-1/W1_1_ARCHITECT_QA_DISPOSITION_R2.md`. Return ZIP SHA-256: `af8e67bd9edaf3b721c529c0972f0ff1a4a9c415e058ffe7e3341d48208d6bb1`. WP-A validator hardening, WP-B exact malformed-entry relocation helper/evidence and WP-C developer-kit SHA correction satisfy the targeted R1 correction requests. R1 source inventory, traceability CSVs, exception register, QCD-23 proposals and shared pack/traceability files claimed unchanged were byte-compared and matched.
+
+Developer logs report 16/16 W1.1 tests and 329/329 full Node tests passing; these remain developer-executed results, not Architect reruns. The Architect verified ZIP integrity, all 40 checksum-manifest entries, required deliverables, R1/R2 preservation comparisons, source/diff payload and the cited GitHub commit references. The full suite and fresh clean clone were not independently rerun by the Architect.
+
+W1.1 acceptance does not pass Wave 1 G1–G10. The 12 QCD-23 proposals remain review-only pending Product Owner decision. W1.2 is not authorised. The returned source/pack/test changes have not been committed to `main`; explicit Product Owner authorisation is required before the Architect publishes that implementation payload. No rights, assessment, progression, production, billing or release authority is inferred.
