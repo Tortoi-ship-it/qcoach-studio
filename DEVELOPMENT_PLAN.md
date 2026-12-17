@@ -1,7 +1,7 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.6  
+**Revision:** 3.7  
 **Plan date:** 17 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
@@ -1393,3 +1393,12 @@ W1.0 is explicitly read-only. The developer must inspect current `main`, record 
 Wave 1 scope, deferred Wave 2/3 work and constraints are governed by the Wave 1 plan. The six-instrument vision and 105 competency mappings remain intact. Existing maturity, modality, T0, rights, M6 and commercial restrictions remain controlling.
 
 This revision records planning and governance only; it does not change application code or authorise implementation beyond the read-only W1.0 audit.
+
+
+## W1.0 audit disposition — 17 December 2026
+
+The W1.0 Ukulele/Guitar baseline and readiness audit return is accepted **with conditions as an audit deliverable only**. Architect disposition: `docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md`. Return ZIP SHA-256: `62bd5f323e18b8de77bcc4e06d0678c9dca2fb4ef0aef7f8a2999816cd7f779e`. Audited baseline: `d9347029eb1f99b0c9bfeb1816fa387fa01bab48`.
+
+Wave 1 remains NOT_READY; no G1–G10 release gate is passed by this audit. W1.0 does not authorise W1.1. Obtain a separate Product Owner approval before issuing the W1.1 developer handoff. Preserve the conditions and evidence refinements in the Architect QA disposition, including clean-clone reproduction of the malformed root entry, conservative arrangement-status wording, and the requirement to distinguish developer-reported from Architect-executed tests.
+
+No application source, schema, pack, assessment, progression, rights, database or production state changed as part of W1.0 review.
