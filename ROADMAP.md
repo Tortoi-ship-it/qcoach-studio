@@ -4,7 +4,7 @@
 **Date:** 17 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.4  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**Repository snapshot reviewed before this documentation reconciliation:** `cab0bfe8331cb3841ed1d07ca2b358541089db14` (fetch current `main` for the live HEAD).  
+**Repository snapshot reviewed before this documentation reconciliation:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` (fetch current `main` for the live HEAD).  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
 **M6 programme status:** **NOT_READY**
 
