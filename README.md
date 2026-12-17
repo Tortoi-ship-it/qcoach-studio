@@ -82,3 +82,10 @@ The Product Owner has approved W1.1. This is the current bounded developer assig
 - [W1.0 architect QA disposition](docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md)
 
 Developer must fetch latest `main`, reconcile the actual baseline and return a ZIP. Developer has no GitHub write authority. W1.1 does not authorise assessment/progression activation, Ready promotion, rights clearance, production operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work.
+
+
+## Musical content production and developer integration
+
+The Architect owns musical research, pedagogical design, production-ready content specifications and content QA. Developers integrate supplied content faithfully and do not invent or substitute musical substance. Each content-producing milestone receives a versioned content pack, provenance/rights-status register, exact integration paths, acceptance tests and a self-contained developer prompt. See [Musical Content Production & Developer Integration Governance](docs/CONTENT_PRODUCTION_AND_DEVELOPER_INTEGRATION_GOVERNANCE.md).
+
+W1.1 is not a musical-content production milestone; this governance applies to later approved content work and does not expand current W1.1 scope.
