@@ -45,7 +45,7 @@
 
 1. Complete CAL-01 physical Product Owner UAT on the Redmi Note 15 Pro+ 5G (Chrome) and Lenovo ThinkPad X13 Gen 5 (Chrome); record results and defects.
 2. Execute the already-authorised limited, non-calibrated FW-01 physical T0 feasibility pilot; record descriptive metrics only and use `NOT_MEASURED` for unavailable measurements.
-3. Sequence the QCD competency-development backlog and reconcile any remaining M3 song-bank audit work; the M3.5K read-only consolidation and FW-07 mapping ratification are complete.
+3. Prioritise QCD Wave 1 Ukulele/Guitar slices, beginning with source provenance and P0 validity blockers; plan later-wave work without implementing all six instrument experiences concurrently. Reconcile any remaining M3 song-bank audit work separately.
 4. M6.7 Legal, Terms, Disclaimers & Content Governance.
 5. M6.8 Existing Song Catalogue Copyright & Rights Clearance.
 6. M6.9 Song Discovery, Rights Verification & Admin Assist.
@@ -83,7 +83,7 @@ CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 in
 - CAL-01 application integration commit: `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`; fetch `main` to determine the current repository HEAD.
 - Latest M6 milestone remains M6.6; M6 readiness remains **NOT_READY**.
 - CAL-01 R1.1 is a separate FW-01 software integration; it does not close M6.7–M8 or launch gates.
-- Next sequence: QCD competency-development backlog planning and first bounded milestone; continue M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
+- Next sequence: Wave 1 Ukulele/Guitar QCD delivery; Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica after acceptance; continue M6.7 legal/content governance; M6.8 rights; M6.9 song discovery/admin; beta operations; M7.0 tiered commerce; M7.1 growth; M8.0 Android; M8.1 iOS.
 
 ## M3.5 assessment audit and competency development — 17 December 2026
 
@@ -98,7 +98,8 @@ CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 in
 ### Next delivery focus
 
 1. QCD-00 source provenance and archival review.
-2. Plan bounded P0 packages QCD-01 through QCD-05, sequencing physical T0/reliability work and source defects appropriately.
+2. Plan Wave 1 slices of QCD-01 and QCD-02, plus common/Ukulele/Guitar slices of QCD-06 through QCD-13 and QCD-17 through QCD-23 as required for a complete Wave 1 product.
+3. Keep Bass-specific QCD-03/QCD-15 for Wave 2 and Harmonica-specific QCD-04/QCD-05/QCD-14 for Wave 3; do not let later-wave implementation delay Wave 1 unless a shared foundation dependency requires it.
 3. Prepare the first developer handoff only after its baseline, scope, dependencies and required approvals are explicit.
 4. Keep M6.7 legal/content governance and M6.8/M6.9 song rights/discovery as separate workstreams and dependencies where relevant.
 
