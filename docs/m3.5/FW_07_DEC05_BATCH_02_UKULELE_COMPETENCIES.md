@@ -1,6 +1,6 @@
 # FW-07 DEC-05 — Batch 2: Ukulele Competencies (9)
 
-**Status:** DRAFT — Product Owner review required.  
+**Status:** APPROVED — PRODUCT OWNER (Option A).  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
 **Decision date:** Pending  
@@ -97,7 +97,17 @@ The source flags a modality exception. The corrected candidate is human-observed
 
 ## Product Owner response
 
-**Batch disposition:** PENDING.
+**Batch disposition:** APPROVED — OPTION A.
+
+## Product Owner decision record
+
+On 2026-12-17, the Product Owner explicitly approved all nine recommendations (UKU-01 through UKU-09) as presented. Capstone contribution remains unassigned for all nine.
+
+**Approved scope:** role, introduced/practised-from/demonstrated-by levels and candidate assessment modality exactly as proposed in this review. This is a curriculum-mapping ratification only.
+
+**Restrictions preserved:** all existing maturity, active-curriculum eligibility, Future status, evidence sufficiency, construct-validity, reliability and modality constraints remain unchanged. UKU-01, UKU-02 and UKU-09 remain Future and not eligible; UKU-03 through UKU-08 remain pending validation and not eligible pending validation. No competency is promoted to Ready. Candidate audio modalities remain conditional on task-specific construct validation, T0 and reliability validation. UKU-09 remains human-observed/future-hybrid. No runtime implementation, assessment activation, mastery gate, progression change or capstone assignment is authorised.
+
+**No additional approvals are inferred:** this decision applies only to the nine ukulele competencies in Batch 2. The remaining 55 instrument-specific competencies remain pending separate Product Owner decisions.
 
 The Product Owner may approve all nine recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
 
