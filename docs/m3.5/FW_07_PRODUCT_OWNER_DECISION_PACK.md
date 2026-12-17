@@ -29,18 +29,20 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 | ID | Topic | Status |
 |---|---|---|
-| FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **APPROVED — Option A** |
+| FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **RECORDED AS OPTION A — PO CONFIRMATION REQUIRED** |
 | FW-07-DEC-02 | 12 level standards without demonstrated competency mapping | **APPROVED — Option A** |
 | FW-07-DEC-03 | Grade 6/7 role- and tradition-labelled level names | **APPROVED — Option A** |
-| FW-07-DEC-04 | 16 modality exceptions | OPEN |
-| FW-07-DEC-05 | Product Owner ratification of 105 competency role/level mappings | OPEN |
-| FW-07-DEC-06 | Evidence sufficiency and validation principles | OPEN |
+| FW-07-DEC-04 | 16 modality exceptions | **APPROVED — Option A** |
+| FW-07-DEC-05 | Product Owner ratification of 105 competency role/level mappings | **APPROVED — Option B** |
+| FW-07-DEC-06 | Evidence sufficiency and validation principles | **APPROVED — Option A** |
 
 ---
 
 ## FW-07-DEC-01 — Essentiality versus maturity
 
-**Status: APPROVED — Option A**
+**Status: RECORDED AS OPTION A — PRODUCT OWNER CONFIRMATION REQUIRED**
+
+**Governance note:** The existing file records Option A, but the available decision history does not establish an explicit Product Owner approval. Treat the option as provisional and do not rely on it as an approved policy until the Product Owner confirms it.
 
 **Finding:** 19 competencies are flagged as `essential_candidate` and `B_future`. Essentiality answers whether a competency is important to progression; maturity answers whether it is sufficiently teachable, measurable and validated for implementation.
 
@@ -142,7 +144,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 **Architect recommendation:** Option A, subject to the explicit non-activation guardrail. It approves a defensible direction, not a functioning assessment or mastery claim.
 
-**Product Owner decision:** OPEN.
+**Product Owner decision: APPROVED — Option A.** Approve the corrected candidate modality direction for all 16 exceptions as a design direction only. Keep each competency unassessed / Future until a valid teaching and assessment method is designed and validated. Do not activate assessment or claim microphone-only evidence proves physical technique, expressive intent or ensemble behaviour.
 
 ---
 
@@ -173,7 +175,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 **Architect recommendation:** Option B. A batch-by-batch approval is the safest governance approach for 105 competencies across six distinct instruments.
 
-**Product Owner decision:** OPEN.
+**Product Owner decision: APPROVED — Option B.** Ratify the 105 competency role and level mappings in controlled batches: common competencies first, followed by each instrument profile. Each batch must expose role, introduced/practised/demonstrated levels, modality and capstone contribution, and flag deviations, Future status and unresolved evidence. This approval selects the batch-review process only; it does not ratify any individual mapping or activate gates.
 
 ---
 
@@ -205,7 +207,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 **Architect recommendation:** Option A. Approve the validity principles now; do not freeze numerical criteria before empirical calibration and reliability work.
 
-**Product Owner decision:** OPEN.
+**Product Owner decision: APPROVED — Option A.** Approve conservative evidence principles: evidence must be competency-specific and construct-aligned; audio is usable only where modality is supported and measurement validated; physical technique, expressive intent and ensemble behaviour cannot be inferred from microphone audio alone; inconclusive/low-confidence evidence is neither pass nor fail; mastery requires repeatable valid evidence; practice completion, streaks, song completion and Coach opinion are not mastery. Defer numeric tolerances, attempt counts and reliability thresholds until T0 calibration and validation data exist.
 
 ---
 
