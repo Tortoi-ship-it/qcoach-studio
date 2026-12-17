@@ -29,7 +29,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 | ID | Topic | Status |
 |---|---|---|
-| FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **RECORDED AS OPTION A — PO CONFIRMATION REQUIRED** |
+| FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **APPROVED — Option A** |
 | FW-07-DEC-02 | 12 level standards without demonstrated competency mapping | **APPROVED — Option A** |
 | FW-07-DEC-03 | Grade 6/7 role- and tradition-labelled level names | **APPROVED — Option A** |
 | FW-07-DEC-04 | 16 modality exceptions | **APPROVED — Option A** |
@@ -40,9 +40,9 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 ## FW-07-DEC-01 — Essentiality versus maturity
 
-**Status: RECORDED AS OPTION A — PRODUCT OWNER CONFIRMATION REQUIRED**
+**Status: APPROVED — Option A**
 
-**Governance note:** The existing file records Option A, but the available decision history does not establish an explicit Product Owner approval. Treat the option as provisional and do not rely on it as an approved policy until the Product Owner confirms it.
+**Product Owner confirmation:** Explicitly confirmed in the conversation on 17 December 2026.
 
 **Finding:** 19 competencies are flagged as `essential_candidate` and `B_future`. Essentiality answers whether a competency is important to progression; maturity answers whether it is sufficiently teachable, measurable and validated for implementation.
 
