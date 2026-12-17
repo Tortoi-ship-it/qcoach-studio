@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 5.3  
+**Revision:** 5.4  
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -13,7 +13,7 @@
 ## 1. Mandatory first actions
 
 1. Fetch current `main` and verify HEAD; the integration SHA above is not necessarily the latest documentation commit.
-2. Read README, DEVELOPMENT_PLAN Revision 3.4, ROADMAP Revision 4.4, PROJECT_MANIFEST Revision 4.4, this file (Revision 5.3), OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
+2. Read README, DEVELOPMENT_PLAN Revision 3.5, ROADMAP Revision 4.5, PROJECT_MANIFEST Revision 4.5, this file (Revision 5.4), OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
 3. Read `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` for effort and sequencing.
 4. Verify CAL-01 integration paths and archived return at commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 5. Check for newer commits and reconcile before proposing a developer baseline.
@@ -61,7 +61,7 @@ Act as software architect, technical analyst, milestone planner, developer-promp
 
 The repository was verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The commits after the pre-CAL-01 baseline `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d` include the CAL-01 integration, archive/acceptance evidence, documentation reconciliation and checksum corrections. Fetch `main` again before any new developer baseline or commit.
 
-The controlling forward plan is DEVELOPMENT_PLAN Revision 3.4; ROADMAP Revision 4.4; PROJECT_MANIFEST Revision 4.4; this handoff Revision 5.3; Open Gates register Revision 2.4. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
+The controlling forward plan is DEVELOPMENT_PLAN Revision 3.5; ROADMAP Revision 4.5; PROJECT_MANIFEST Revision 4.5; this handoff Revision 5.4; Open Gates register Revision 2.5. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
 
 ## 7. Immediate architect instruction
 
@@ -103,3 +103,35 @@ Do not begin by coding. Verify current `main`, reconcile source files and status
 ### Revision 5.3 — 17 December 2026
 
 Adds M3.5 audit and competency development handoff instructions, exact GitHub reading order and restrictions for the next architect/developer. No runtime implementation or additional Product Owner approval is inferred.
+
+
+## 9. Product Owner strategy change — instrument rollout and commercial model (17 December 2026)
+
+### 9.1 Mandatory strategy records
+
+Read these before planning further instrument or commerce work:
+1. `docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md` — authoritative Product Owner decisions and superseded directions.
+2. `docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md` — tier definitions, entitlement architecture, open policy decisions and M7.0 implications.
+3. `DEVELOPMENT_PLAN.md` Revision 3.5 — controlling development plan.
+4. `ROADMAP.md` Revision 4.5 and `PROJECT_MANIFEST.md` Revision 4.5.
+5. `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1 — QCD work packages sequenced by instrument wave.
+
+### 9.2 Controlling instrument sequence
+
+- Wave 1: Ukulele + Guitar — complete end-to-end product experiences and first instrument launch.
+- Wave 2: Piano + Bass — begin after Wave 1 acceptance.
+- Wave 3: Harmonium + Harmonica — begin after Wave 2 acceptance.
+
+The long-term product remains six instruments. The 105 competency mappings, approved role/level/modality decisions, instrument-specific restrictions and evidence limitations remain intact. Shared platform architecture should support all six instruments; implement shared foundations once and deliver instrument-specific curriculum, assessment and UX by wave. Do not run all six instrument-specific builds concurrently.
+
+### 9.3 Controlling commercial direction
+
+Retain Free and replace the earlier single paid all-six subscription concept with Plus Single (one selected instrument), Plus Duo (two selected instruments) and Plus All Instruments (all six). Names are working labels. Prices, billing intervals, instrument switching/proration and All Instruments activation timing remain open. Architect recommendation: do not sell an all-six promise until all six instruments are released and supportable. No live billing or entitlement activation is authorised.
+
+### 9.4 Next architect responsibilities
+
+Reconcile any in-flight milestone against the new wave strategy before issuing developer work. Prioritise shared foundations and Wave 1 completeness; defer instrument-specific Wave 2/3 implementation while preserving all their approved competency and audit records. For commercial work, design instrument-count entitlements as server-authoritative selected instrument IDs; do not hard-code a generic paid flag. Bring open switching/pricing/activation policies to the Product Owner before customer-facing implementation.
+
+### Revision 5.4 — 17 December 2026
+
+Adds the Product Owner's revised instrument delivery and tiered commercial strategy. The earlier equal-priority instrument delivery and single all-instrument paid plan are superseded. No live billing or runtime changes are authorised.
