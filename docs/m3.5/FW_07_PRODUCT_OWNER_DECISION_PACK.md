@@ -301,3 +301,16 @@ The Product Owner approved all 41 common competency recommendations exactly as p
 - **Remaining instrument-specific competencies:** 11 (Harmonium batch remains pending a separate Product Owner decision).
 - **No inference:** No approvals beyond HMC-01–HMC-11 are granted by this decision.
 - **Record:** `docs/m3.5/FW_07_DEC05_BATCH_06_HARMONICA_COMPETENCIES.md`.
+
+
+## FW-07 DEC-05 — Batch 7 ratification log (2026-12-17)
+
+- **Decision:** FW-07-DEC-05-B07 — Option A approved by Product Owner on 2026-12-17.
+- **Scope:** All 11 Harmonium-specific competencies HMD-01 through HMD-11; approve the recommendations exactly as presented for role classification, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Configuration:** Indian music orientation remains the primary Harmonium profile direction. No additional raga syllabus, repertoire, tradition taxonomy or instrument configuration is approved by this decision.
+- **Capstone contribution:** Unassigned for all eleven competencies.
+- **Restrictions preserved:** Existing Future and pending-validation maturity/eligibility states, evidence coverage limitations, construct-validity and reliability conditions, corrected modality exceptions for HMD-07 and HMD-11, instrument-authenticity constraints and cited gap-register findings remain unchanged. Audio-bounded candidates remain conditional on T0, construct-validity and reliability validation.
+- **Not authorised:** Ready promotion, runtime implementation, assessment activation, mastery gates, deterministic progression changes or capstone assignment.
+- **Remaining instrument-specific competencies:** 0; all six instrument batches have now been ratified under DEC-05. This does not mean all competencies are Ready or implementation-ready.
+- **No inference:** No approvals beyond HMD-01–HMD-11 are granted by this decision.
+- **Record:** `docs/m3.5/FW_07_DEC05_BATCH_07_HARMONIUM_COMPETENCIES.md`.
