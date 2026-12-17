@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.3  
+**Register revision:** 2.4  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -97,3 +97,25 @@ Authoritative record: `FW01_Physical_T0_Preflight_Pack_v0_2/07_PRODUCT_OWNER_APP
 | FW02-HARMONICA-01 | Resolve octave/reference-note conflict before enabling CAL-01 for Harmonica | Architect + Product Owner | Open |
 
 The 29-target inventory, 522 matrix cells and 31,320 planned trials are planning dimensions; the full matrix is not authorised. The approved pilot is exploratory engineering evidence, not calibrated acoustic evidence. Record unavailable measurements as `NOT_MEASURED`; do not infer SPL/SNR tiers. No production calibration profile, threshold, DSP or assessment change is authorised.
+
+
+## 9. M3.5 assessment and curriculum decisions — 17 December 2026
+
+### 9.1 Completed Product Owner decisions
+
+- FW-07 DEC-01 through DEC-06 dispositions are recorded in `docs/m3.5/FW_07_PRODUCT_OWNER_DECISION_PACK.md`.
+- FW-07 DEC-05 batch approvals B01 through B07 are complete: 105/105 competency mappings ratified.
+- Exact approved scope is role, introduced/practised-from/demonstrated-by levels and candidate assessment modality. Capstone contribution remains unassigned for all 105. The batch register records `implementation_authorised=NO` for every batch.
+
+### 9.2 Open evidence/development gates
+
+- 12 Grade 1/Grade 6 standards remain without demonstrated-by-grade competency mapping; DEC-02 requires explicit mapping, with no progression gate or capstone requirement until validated and separately approved.
+- 16 modality exceptions remain unassessed/Future until valid methods are designed and validated.
+- All 12 rubric families remain provisional heuristics pending T0 physical-device calibration and empirical reliability evidence.
+- 23 canonical source gap-register entries remain mapped to the controlled QCD backlog; source status values remain in the canonical register and must not be silently changed.
+- 221 catalogue songs remain arrangement_unverified; rights clearance remains separate under M6.8/M6.9.
+- All Future/pending-validation maturity and eligibility restrictions remain in force. No Ready promotion, assessment activation, mastery/progression gate or capstone assignment is authorised by batch ratification.
+
+### 9.3 Development plan reference
+
+The [M3.5 directory index](docs/m3.5/README.md) links the [Assessment Audit & Decision Record](docs/m3.5/ASSESSMENT_AUDIT_AND_DECISION_RECORD.md), [Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md), decision pack, batch register, seven batch reviews and canonical R5.1 evidence. The QCD backlog is planning only; each implementation package requires a separately approved developer handoff and validation/acceptance evidence.
