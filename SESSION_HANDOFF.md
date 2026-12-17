@@ -4,7 +4,7 @@
 **Date:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Last repository snapshot reviewed before this handoff documentation refresh:** `cab0bfe8331cb3841ed1d07ca2b358541089db14`  
+**Last repository snapshot reviewed before this handoff documentation refresh:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5`  
 **CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
