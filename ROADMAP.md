@@ -1,8 +1,8 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.4  
+**Revision:** 4.5  
 **Date:** 17 December 2026  
-**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.4  
+**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.5  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed before this documentation reconciliation:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` (fetch current `main` for the live HEAD).  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
@@ -103,3 +103,27 @@ CAL-01 is a QCoach product feature and distinct from reusable beta-testing T0 in
 4. Keep M6.7 legal/content governance and M6.8/M6.9 song rights/discovery as separate workstreams and dependencies where relevant.
 
 Revision 4.4 adds the M3.5 assessment audit and competency development portfolio. It does not change M6 readiness (**NOT_READY**) or authorise production operations, rights clearance, code changes or progression activation.
+
+
+## Instrument delivery and subscription strategy — Product Owner decision 17 December 2026
+
+The previous equal-priority/in-parallel instrument delivery assumption is superseded. QCoach will deliver instrument-specific end-to-end product experiences in three sequential waves:
+
+1. **Wave 1 — Ukulele + Guitar:** first complete product and first instrument launch.
+2. **Wave 2 — Piano + Bass:** begin after Wave 1 acceptance.
+3. **Wave 3 — Harmonium + Harmonica:** begin after Wave 2 acceptance.
+
+The six-instrument product vision, canonical competency framework and shared six-instrument-capable architecture remain intact. Shared platform foundations are built once; instrument-specific curriculum, content, assessment and release readiness are sequenced by wave. Do not imply that all six instruments are being developed concurrently.
+
+The paid offer direction also changes. Retain Free and replace the former single all-instrument paid plan with **Plus Single** (one selected instrument), **Plus Duo** (two selected instruments) and **Plus All Instruments** (all six). Plan names are working labels. Prices, billing intervals, instrument-switching/proration rules and exact All Instruments activation timing remain open. Architect recommendation: do not sell an all-six promise until all six instruments are released and supportable.
+
+Controlling records:
+- [Product Owner Decision Record](docs/PRODUCT_OWNER_DECISION_2026-12-17_INSTRUMENT_ROLLOUT_AND_SUBSCRIPTION_TIERS.md)
+- [Commercial Model & Instrument Entitlements](docs/COMMERCIAL_MODEL_AND_INSTRUMENT_ENTITLEMENTS.md)
+- [Wave-sequenced Competency Development Backlog](docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md)
+
+This is strategy and planning only. It does not approve prices, payment-provider selection, live billing, instrument release, Ready promotion, assessment activation or progression gates. Existing legal, privacy, security, rights and operational gates remain controlling.
+
+### Revision 4.5 — 17 December 2026
+
+Records the Product Owner's phased instrument rollout and tiered instrument-count subscription strategy. Supersedes equal-priority delivery and the single all-instrument paid subscription concept. No live commerce or production entitlement activation is authorised.
