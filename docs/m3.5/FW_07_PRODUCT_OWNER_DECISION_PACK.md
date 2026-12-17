@@ -30,7 +30,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 | ID | Topic | Status |
 |---|---|---|
 | FW-07-DEC-01 | Essentiality versus maturity for 19 essential-candidate/Future exceptions | **APPROVED — Option A** |
-| FW-07-DEC-02 | 12 level standards without demonstrated competency mapping | OPEN |
+| FW-07-DEC-02 | 12 level standards without demonstrated competency mapping | **APPROVED — Option A** |
 | FW-07-DEC-03 | Grade 6/7 role- and tradition-labelled level names | OPEN |
 | FW-07-DEC-04 | 16 modality exceptions | OPEN |
 | FW-07-DEC-05 | Product Owner ratification of 105 competency role/level mappings | OPEN |
@@ -84,7 +84,7 @@ After each Product Owner response, this file will be updated on `main`. Decision
 
 **Architect recommendation:** Option A. The evidence supports the existence of standards, but not a defensible competency mapping. Do not infer a relationship merely to fill the matrix.
 
-**Product Owner decision:** OPEN.
+**Product Owner decision: APPROVED — Option A.** Retain all 12 as draft standards, mark competency mapping unresolved/not demonstrated, prohibit their use as progression gates, assessment pass criteria or capstone requirements until mapped and validated, and commission explicit competency-to-standard mapping as follow-on work.
 
 ---
 
