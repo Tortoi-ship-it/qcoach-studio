@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.12  
+**Manifest revision:** 4.13  
 **Prepared:** 17 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -192,3 +192,8 @@ Records W1.1 R2 Architect QA disposition and corrects the kit-publication SHA re
 Owner-side upload has completed. GitHub `main` now contains all ten original files from the accepted W1.1 R2 `changed_files` payload at their exact intended paths. All ten Git blob SHA values were fetched from GitHub and matched the expected Git blob SHA-1 values calculated from the original R2 files. This includes the historical archive CSV, W1.1 developer kit, three pack/manifest files, two instrument traceability JSON files, validation script, hardened metadata validator and test file. Publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`.
 
 W1.2 kit `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 0.9 is present on `main` (preparation only). W1.2 implementation has not been started or committed and remains subject to explicit Product Owner approval. Architect has not yet performed a fresh clone of the updated remote or independently rerun the complete Node suite; developer-reported test results remain attributed to the developer. W1.1 disposition remains ACCEPT WITH CONDITIONS. Wave 1 remains NOT_READY; G1–G10 are not passed. QCD-23's 12 proposals remain review-only pending Product Owner decision. All legal, privacy, rights, assessment, progression, production, billing and release restrictions remain unchanged.
+
+
+## 18. W1.2 Product Owner approval — 17 December 2026
+
+W1.2 is authorised to start within the exact scope and restrictions in `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0. Approval record: `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The verified W1.1 R2 payload publication commit is `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files were fetched from GitHub and matched their expected Git blob SHA values. The developer must fetch current `main`, perform a clean-clone/preflight check and pass the W1.1 entry gate before implementation. Return ZIP only; no developer commits, pushes or PRs. W1.2 does not authorise Ready promotion, assessment/progression/capstone activation, musical-content invention, rights clearance, new audio thresholds/data collection, physical T0/CAL-01, production changes, billing, deployment, public release or Wave 2/3 implementation. Wave 1 remains NOT_READY; W1.2 authorisation is not release acceptance.
