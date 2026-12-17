@@ -288,3 +288,16 @@ The Product Owner approved all 41 common competency recommendations exactly as p
 - **Remaining instrument-specific competencies:** 22 (Harmonica and Harmonium batches remain pending separate Product Owner decisions).
 - **No inference:** No approvals beyond BAS-01–BAS-11 are granted by this decision.
 - **Record:** `docs/m3.5/FW_07_DEC05_BATCH_05_BASS_COMPETENCIES.md`.
+
+
+## FW-07 DEC-05 — Batch 6 ratification log (2026-12-17)
+
+- **Decision:** FW-07-DEC-05-B06 — Option A approved by Product Owner on 2026-12-17.
+- **Scope:** All 11 Harmonica-specific competencies HMC-01 through HMC-11; approve the recommendations exactly as presented for role classification, introduced/practised-from/demonstrated-by levels and candidate assessment modality.
+- **Configuration:** 10-hole C diatonic harmonica; no other configuration or position-playing pathway approved.
+- **Capstone contribution:** Unassigned for all eleven competencies.
+- **Restrictions preserved:** Existing Future and pending-validation maturity/eligibility states, evidence coverage limitations, construct-validity and reliability conditions, modality exceptions, instrument-authenticity constraints and cited gap-register findings remain unchanged. In particular, GAP-M35G-006 remains open; HMC-01/HMC-04/HMC-09 modality corrections and HMC-10 deferred method remain unchanged.
+- **Not authorised:** Ready promotion, runtime implementation, assessment activation, mastery gates, deterministic progression changes or capstone assignment.
+- **Remaining instrument-specific competencies:** 11 (Harmonium batch remains pending a separate Product Owner decision).
+- **No inference:** No approvals beyond HMC-01–HMC-11 are granted by this decision.
+- **Record:** `docs/m3.5/FW_07_DEC05_BATCH_06_HARMONICA_COMPETENCIES.md`.
