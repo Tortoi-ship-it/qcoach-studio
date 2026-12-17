@@ -61,7 +61,7 @@ Hours are founder/architect/developer working hours, not elapsed time. Estimates
 | 12 | M8.0 Android release | After launch gates | 35–55 h | Capacitor packaging, device QA, Play compliance and release. |
 | 13 | M8.1 iOS release | Last | 25–45 h | iOS packaging, TestFlight and App Store release. |
 
-**Indicative remaining effort: 340–595 hours.** At approximately 20 hours/week, this is about 17–30 working weeks, excluding external counsel/CA/provider/Play Console delays. Full physical T0 matrix execution (31,320 planned trials) is excluded and could materially increase effort.
+**Indicative remaining effort: 359–629 hours.** At approximately 20 hours/week, this is about 18–32 working weeks, excluding external counsel/CA/provider/Play Console delays. Full physical T0 matrix execution (31,320 planned trials) is excluded and could materially increase effort.
 
 ## Key schedule risks
 
