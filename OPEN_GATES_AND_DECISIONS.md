@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 2.5  
+**Register revision:** 2.6  
 **Prepared:** 17 December 2026  
 **Latest milestone publication:** M6.6  
 **Programme status:** **NOT_READY**  
@@ -146,3 +146,16 @@ No payment provider, checkout, live billing or production entitlement activation
 - `DEVELOPMENT_PLAN.md` Revision 3.5
 - `ROADMAP.md` Revision 4.5
 - `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1
+
+
+## 11. Product Owner approval — Wave 1 delivery plan (17 December 2026)
+
+**Decision:** Approved. Record: `docs/PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md`.
+
+The Product Owner approved the Wave 1 Ukulele + Guitar delivery sequence and plan, including the W1.0 first assignment and ten acceptance gates. The detailed controlling plan is `docs/wave-1/WAVE_1_DELIVERY_PLAN.md`.
+
+**Immediate authorised scope:** W1.0 read-only baseline/readiness audit only. Developer kit: `docs/wave-1/W1_0_DEVELOPER_KIT.md`. No source modifications, commits, schema/data changes, production operations, rights changes, assessment activation, progression/Ready promotion or billing implementation are authorised.
+
+**Follow-on sequence:** W1.1 shared foundations/provenance; W1.2 assessment validity/audio reliability; W1.3 curriculum/pathways; W1.4 product integration; W1.5 UAT/release candidate; W1.6 commercial readiness and separate release decision. Wave 2 and Wave 3 instrument-specific delivery remain conditional on preceding wave acceptance.
+
+No new pricing, plan-switching, billing, All Instruments activation, physical calibration thresholds or rights decisions are made by this approval.
