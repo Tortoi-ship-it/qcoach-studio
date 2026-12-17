@@ -1,7 +1,7 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.4  
+**Revision:** 1.5  
 **Date:** 17 December 2026  
 **Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
@@ -117,3 +117,8 @@ W1.1 R2 is **ACCEPTED WITH CONDITIONS** under [Architect QA Disposition R2](W1_1
 ## 11. W1.1 R2 implementation publication verified — 17 December 2026
 
 All ten original W1.1 R2 changed files have been uploaded to GitHub `main` and verified at their specified paths. Each Git blob SHA exactly matches the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. W1.2 Developer Kit Revision 0.9 is published as preparation material only; W1.2 implementation is not started and requires explicit Product Owner approval. Fresh remote clone and independent Architect full-suite rerun remain outstanding. W1.1 ACCEPT WITH CONDITIONS does not pass G1–G10 or make Wave 1 release-ready. Wave 1 remains NOT_READY.
+
+
+## 12. W1.2 implementation approval — 17 December 2026
+
+The Product Owner has authorised W1.2 implementation under `W1_2_DEVELOPER_KIT.md` Revision 1.0. Approval record: `PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The accepted W1.1 R2 payload is published and hash-verified on `main` (payload commit `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files matched). Developer must independently fetch current `main`, verify a clean clone and exact R2 hashes, and run the W1.1 validator/targeted tests before editing. Stop on any entry-gate failure. Scope is WP1–WP5 only; all kit exclusions remain binding. Developer return is ZIP only, with no commit/push/PR. W1.2 authorisation does not pass Wave 1 G1–G10 or establish release readiness. Wave 1 remains NOT_READY.
