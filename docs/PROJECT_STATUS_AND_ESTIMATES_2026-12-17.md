@@ -46,7 +46,7 @@ Hours are founder/architect/developer working hours, not elapsed time. Estimates
 
 | Order | Work package | Priority | Effort | Exit condition |
 |---:|---|---|---:|---|
-| 0 | Repository documentation/integrity reconciliation | Immediate | 3–6 h | Controlling docs and checksum inventory aligned to main. |
+| 0 | Repository documentation/integrity reconciliation | **Completed** | 3–6 h (completed) | README, plan, roadmap, manifest, handoff, gates and checksum inventory reconciled on main. |
 | 1 | CAL-01 physical Product Owner UAT | Immediate | 2–4 h | Test Redmi Note 15 Pro+ 5G Chrome and Lenovo ThinkPad X13 Gen 5 Chrome; record evidence/defects. |
 | 2 | FW-01 physical T0 decisions + limited feasibility pilot | High | 12–25 h | Explicit DEC-T0-PHYS-01..04; calibrated chain; descriptive metrics only unless later approved. |
 | 3 | M3.5K read-only consolidation | High | 15–25 h | Reconcile 105 IDs, standards, trace and dispositions; no code/Ready promotions. |

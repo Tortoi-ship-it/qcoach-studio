@@ -47,7 +47,7 @@ FW-01 T0 Toolkit R1.6 is accepted for software lifecycle scope. Physical T0 has 
 7. Close M6.1–M6.6 specialist/UAT/operational gates.
 8. Reusable beta operations, M7.0 commerce, M7.1 growth, M8.0 Android, M8.1 iOS.
 
-Estimated remaining work: 340–595 hours, about 17–30 working weeks at 20 hours/week, excluding external approval delays and full physical T0 matrix execution. See status estimate.
+Estimated remaining work: 359–629 hours, about 18–32 working weeks at 20 hours/week, excluding external approval delays and full physical T0 matrix execution. See status estimate.
 
 ## 5. Working method
 
