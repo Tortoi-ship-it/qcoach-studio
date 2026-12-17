@@ -71,3 +71,14 @@ The W1.0 Ukulele/Guitar audit return is accepted with conditions as a read-only 
 - [W1.0 Architect QA disposition](docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md)
 
 The developer return ZIP SHA-256 is `62bd5f323e18b8de77bcc4e06d0678c9dca2fb4ef0aef7f8a2999816cd7f779e`. The raw test logs were hash-checked; the Architect did not independently rerun the full suite. No application source or production state changed during this review.
+
+
+## W1.1 — Shared Foundations & Provenance — approved
+
+The Product Owner has approved W1.1. This is the current bounded developer assignment, with checkpoint gates and explicit restrictions; Wave 1 remains NOT_READY.
+
+- [W1.1 Product Owner approval](docs/PRODUCT_OWNER_APPROVAL_2026-12-17_W1_1.md)
+- [W1.1 developer kit](docs/wave-1/W1_1_DEVELOPER_KIT.md)
+- [W1.0 architect QA disposition](docs/wave-1/W1_0_ARCHITECT_QA_DISPOSITION_R1.md)
+
+Developer must fetch latest `main`, reconcile the actual baseline and return a ZIP. Developer has no GitHub write authority. W1.1 does not authorise assessment/progression activation, Ready promotion, rights clearance, production operations, billing, public release, W1.2 or Wave 2/3 instrument-specific work.
