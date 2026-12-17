@@ -3,7 +3,7 @@
 **Status:** APPROVED — PRODUCT OWNER (Option A).  
 **Decision authority:** Product Owner  
 **Process authority:** FW-07 DEC-05 Option B (controlled batch review)  
-**Decision date:** Pending  
+**Decision date:** 2026-12-17  
 **Source branch:** `main`  
 **Source register:** `developer/returns/M3.5/M3.5K-PROFILES/R5.1/PROFILE_COMPETENCY_CROSSWALK.csv`
 
@@ -109,7 +109,7 @@ On 2026-12-17, the Product Owner explicitly approved all nine recommendations (U
 
 **No additional approvals are inferred:** this decision applies only to the nine ukulele competencies in Batch 2. The remaining 55 instrument-specific competencies remain pending separate Product Owner decisions.
 
-The Product Owner may approve all nine recommendations as shown, approve with specified row-level amendments, or return the batch for rework. No approval is implied by review, silence or approval of DEC-05 Option B.
+The Product Owner decision is recorded above as APPROVED — OPTION A. No approval is implied for any other batch or competency.
 
 ## Source references
 
