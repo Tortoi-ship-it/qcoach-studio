@@ -1,15 +1,15 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.13  
-**Plan date:** 17 December 2026  
+**Revision:** 3.14  
+**Plan date:** 29 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed for this revision:** `main` at `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` before the M3.5 audit/backlog publication; always fetch current `main`.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
 **Product Owner:** QCoach Studio owner  
-**Plan authority:** Product Owner decisions and directions recorded through 17 December 2026  
+**Plan authority:** Product Owner decisions and directions recorded through 29 December 2026  
 **Controlling-document rule:** Once uploaded and designated by the Product Owner, this document is the controlling detailed development plan. `ROADMAP.md` remains a concise index and must point to this file. Historical milestone records remain historical evidence and are not rewritten by this plan.
 
 ---
@@ -1443,3 +1443,47 @@ The Product Owner has authorised W1.2 implementation within the bounded scope of
 Before editing, the developer must fetch current `main`, perform a fresh clean-clone/checkout validation, verify all ten R2 files and run the W1.1 validator/targeted tests. Any mismatch or failure is a stop condition. W1.2 comprises WP1 assessment routing, WP2 Guitar Unit 1 capstone-pool alignment, WP3 assessment construct/modality audit, WP4 audio reliability/confidence handling and WP5 evidence/testing/readiness reporting. Developer returns a checksum-complete ZIP only; no commits, pushes or PRs.
 
 All W1.2 exclusions remain binding: no competency Ready promotion or changes to approved FW-07 mappings; no assessment/mastery/progression/readiness/capstone activation or assignment; no invented musical content or repertoire; no rights/arrangement clearance claims; no unapproved scoring/audio/calibration thresholds; no new audio/device data collection or physical T0/CAL-01; no production Supabase, billing, deployment, public release or Wave 2/3 implementation. Musical content research and production remain Architect-owned. W1.2 authorisation does not pass Wave 1 G1–G10 or establish release readiness. Wave 1 remains NOT_READY.
+
+
+---
+
+## 14. Current W1.2 position and Product Owner direction — 29 December 2026
+
+This section is the latest controlling status addendum. It supersedes earlier statements in this plan that W1.2 was not started, that R11 was awaiting a Product Owner persistence decision, or that the next step was another client-only trust correction. Historical milestone records remain unchanged.
+
+### 14.1 W1.2 R11 interim disposition
+
+The R11 developer return is recorded as **ACCEPTED WITH QUALIFICATION AS THE INTERIM FAIL-CLOSED CLIENT IMPLEMENTATION**. It is not final W1.2 closure and does not make Wave 1 ready.
+
+- Return: `QCoach_W1_2_Assessment_Validity_Audio_Reliability_Return_R11.zip`
+- SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`
+- Baseline: `628f29d80072f9c752ed2320b060f25c3f383c77`
+- Developer-reported regression: 84/84 repository test files passed; W1.1 16/16; W1.2 unit 43/43; R11 browser 4/4. These are developer execution results, not an independent Architect rerun.
+- R11 closes the in-process fabricated-result, cross-context, replay and mutation paths described in its reports.
+- Persisted browser records are retained for history but are not trusted qualifying evidence after reload.
+- R11 remains client-local: `verification_status: client_reported`; it does not establish server-verified musical correctness or physical microphone origin.
+
+### 14.2 DEC-R11-01 — Server-backed assessment attestation
+
+The Product Owner approved Option B as the target architecture for durable evidence, mastery and retention. This is a design direction only; it is not implementation or production deployment authority.
+
+**Additional Product Owner clarification, 29 December 2026:** authentication is a necessary eligibility condition for durable mastery evidence. An assessment may contribute to durable mastery only when the learner is already signed in when the assessment is completed. Guest attempts must not be retroactively attached to an account after login.
+
+The intended submission behaviour is direct and online:
+- Submit the completed attempt to the authenticated server when connectivity is available.
+- Bind the server record to the authenticated identity; do not accept a caller-supplied account ID as authority.
+- No offline queue, background synchronisation or later guest-to-account transfer is required.
+- If submission cannot be completed, the attempt may be lost and must not count as durable mastery evidence. The learner must be told clearly that the result was not saved; local formative feedback may still be shown.
+- Server receipt time and account ownership are authoritative for durable recordkeeping.
+
+Login is necessary, not sufficient: the existing canonical task/rubric, independent-mode, assistance, confidence, scoring, separate-session, two-demonstration and seven-day retention rules remain unchanged. A server receipt of a browser-calculated score is **server-attested receipt of a client-reported result**, not proof of musical correctness. The design must not label it `server_verified` unless a trusted server evaluator independently validates the assessment.
+
+### 14.3 Next authorised work
+
+The next work is **W1.2-SBA architecture discovery and security design only**. The architect must inspect the current repository and Supabase foundations, compare client-result receipt with server-side evaluation, and produce the design artefacts listed in `docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md`.
+
+No schema migration, Edge Function implementation, production Supabase change, audio upload/retention, new data collection, billing, deployment or source publication is authorised by DEC-R11-01. Obtain separate Product Owner and required Privacy/Security/Operations approvals before implementation.
+
+### 14.4 Wave 1 status
+
+Wave 1 remains **NOT_READY**. Physical T0/CAL-01, curriculum/content, rights, privacy/security, UAT and release gates remain distinct. R11 technical acceptance does not pass G1–G10.
