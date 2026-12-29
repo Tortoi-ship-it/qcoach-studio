@@ -236,7 +236,7 @@ Developer must fetch latest `main`, run a fresh clean-clone/checkout validation 
 - Repository: `Tortoi-ship-it/qcoach-studio`, branch `main`.
 - Baseline checked before documentation reconciliation: `628f29d80072f9c752ed2320b060f25c3f383c77`. Fetch current `main` before any source work.
 - R11 return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`.
-- R11 cumulative source overlay is not yet on GitHub `main`; do not assume source publication.
+- R11 cumulative source overlay is published on GitHub `main` at `9e8a0511ae1175d935c5191f84fa5641603b2d91`; verify current `main` and the 36-file checksum manifest before new work.
 - R11 is accepted with qualification as an interim fail-closed client implementation, not final W1.2 closure.
 - Developer-reported regression: 84/84 repository test files PASS. Do not describe this as independently rerun by the Architect.
 
