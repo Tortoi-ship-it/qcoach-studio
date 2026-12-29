@@ -3,7 +3,7 @@
 **Document ID:** QCS-W1-PLAN-001  
 **Revision:** 1.6  
 **Date:** 29 December 2026  
-**Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
+**Status:** Product Owner approved planning baseline; W1.2 R11 accepted with qualification as interim implementation; Wave 1 remains NOT_READY  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
 **Controlling programme plan:** [DEVELOPMENT_PLAN.md](../../DEVELOPMENT_PLAN.md), Revision 3.14
 
