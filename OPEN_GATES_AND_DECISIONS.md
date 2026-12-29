@@ -255,7 +255,7 @@ Additional Product Owner clarification:
 
 ### R11 disposition
 
-R11 is accepted with qualification as the interim fail-closed client implementation. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported regression is 84/84 repository test files PASS; Architect independent full-suite rerun is not claimed. R11 source is not yet published to `main`.
+R11 is accepted with qualification as the interim fail-closed client implementation. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported regression is 84/84 repository test files PASS; Architect independent full-suite rerun is not claimed. R11 source publication is verified on `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`.
 
 ### Open gates
 
