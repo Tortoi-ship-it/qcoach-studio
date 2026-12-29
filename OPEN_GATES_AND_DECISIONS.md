@@ -1,6 +1,6 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 3.3  
+**Register revision:** 3.4  
 **Prepared:** 29 December 2026  
 **Latest milestone publication:** M6.6; W1.2 R11 accepted with qualification as interim implementation  
 **Programme status:** **NOT_READY**  
@@ -268,3 +268,12 @@ R11 is accepted with qualification as the interim fail-closed client implementat
 7. Physical T0/CAL-01 and all other Wave 1 G1–G10 gates remain open as previously recorded.
 
 No production migration, grant, scheduler, audio collection, billing, deployment or public release is authorised by DEC-R11-01. M6 and Wave 1 remain NOT_READY.
+
+
+## 10. R11 publication and commercial launch transition — 29 December 2026
+
+R11 source publication is complete on GitHub `main` at `9e8a0511ae1175d935c5191f84fa5641603b2d91`. The 38-path publication comprises 36 source/test files, original R11 return archive and SHA-256 manifest. The local package passed CRC and all 36 source/test files matched the manifest. GitHub returned no Actions runs/status checks; developer test claims remain developer-reported.
+
+The next objective is a commercially usable Wave 1 Ukulele + Guitar V1, followed by Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica. W1.2-SBA remains design-only; implementation authority is not granted. W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness are the Wave 1 sequence. M3, M6.7 legal, M6.8 copyright, M6.9 song verification, T0 beta operations and M7.0 commercialisation must be dependency-mapped.
+
+No public launch, payment collection, production entitlement activation, production Supabase change or app-store submission is authorised by source publication. Wave 1 and M6 remain NOT_READY until their distinct gates are evidenced and approved.
