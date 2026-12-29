@@ -4,7 +4,7 @@
 **Revision:** 3.14  
 **Plan date:** 29 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
-**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
+**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.13 (earlier revisions remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed for this revision:** `main` at `628f29d80072f9c752ed2320b060f25c3f383c77` before the M3.5 audit/backlog publication; always fetch current `main`.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
@@ -16,7 +16,7 @@
 
 ## 0. Supersession notice and interpretation
 
-> **SUPERSEDES:** Revision 3.3 is the controlling forward-looking development plan and supersedes Revision 2.1. Revisions 2.1 and earlier remain historical evidence and must not be deleted.
+> **SUPERSEDES:** Revision 3.14 is the controlling forward-looking development plan and supersedes Revision 3.13. Earlier revisions remain historical evidence and must not be deleted.
 
 This plan expands the previous development plan to include the complete product-readiness path: analytics, assessment/song-bank audit, legal and content governance, rights clearance, catalogue discovery/admin tooling, reusable PWA and Android beta-testing operations, commercialisation, launch operations, and final native distribution.
 
