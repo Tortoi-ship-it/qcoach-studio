@@ -4,7 +4,7 @@
 **Prepared:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Repository snapshot anchor before this documentation reconciliation:** `628f29d80072f9c752ed2320b060f25c3f383c77` (fetch current `main` for the live HEAD).  
+**R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits follow; fetch current `main` for the live HEAD).  
 **Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; separate FW-01 CAL-01 R1.1 software integration is also published  
 **M6 programme readiness:** **NOT_READY**  
 **Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
