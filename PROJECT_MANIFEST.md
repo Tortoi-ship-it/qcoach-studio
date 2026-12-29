@@ -1,10 +1,10 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.13  
-**Prepared:** 17 December 2026  
+**Manifest revision:** 4.14  
+**Prepared:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Repository snapshot reviewed before this documentation reconciliation:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` (fetch current `main` for the live HEAD).  
+**Repository snapshot anchor before this documentation reconciliation:** `628f29d80072f9c752ed2320b060f25c3f383c77` (fetch current `main` for the live HEAD).  
 **Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; separate FW-01 CAL-01 R1.1 software integration is also published  
 **M6 programme readiness:** **NOT_READY**  
 **Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
@@ -197,3 +197,28 @@ W1.2 kit `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 0.9 is present on `main` (
 ## 18. W1.2 Product Owner approval — 17 December 2026
 
 W1.2 is authorised to start within the exact scope and restrictions in `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0. Approval record: `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The verified W1.1 R2 payload publication commit is `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files were fetched from GitHub and matched their expected Git blob SHA values. The developer must fetch current `main`, perform a clean-clone/preflight check and pass the W1.1 entry gate before implementation. Return ZIP only; no developer commits, pushes or PRs. W1.2 does not authorise Ready promotion, assessment/progression/capstone activation, musical-content invention, rights clearance, new audio thresholds/data collection, physical T0/CAL-01, production changes, billing, deployment, public release or Wave 2/3 implementation. Wave 1 remains NOT_READY; W1.2 authorisation is not release acceptance.
+
+
+## 8. Current repository and W1.2 state — 29 December 2026
+
+**Snapshot anchor:** GitHub `main` at `628f29d80072f9c752ed2320b060f25c3f383c77` before this documentation reconciliation. Fetch current `main` for the live HEAD. The R11 source overlay has not yet been published to `main`.
+
+### 8.1 R11 interim implementation
+
+- R11 return archive SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`.
+- Disposition: accepted with qualification as interim fail-closed client implementation; not final W1.2 closure.
+- Developer-reported test result: 84/84 repository test files PASS; W1.1 16/16; W1.2 unit 43/43; R11 browser 4/4. These logs are developer evidence, not independent Architect execution.
+- R11 persisted records remain historical/unverified after reload; no self-authentication or silent promotion.
+- Client-side assessment remains `client_reported`, not server-verified.
+
+### 8.2 DEC-R11-01 and authentication boundary
+
+The Product Owner approved server-backed attestation (Option B) as the target durable evidence architecture. Only assessments completed while the learner is already authenticated may contribute to durable mastery. Guest attempts are not transferred retroactively after login.
+
+Submission is direct and online only. No offline queue or background synchronisation is required. If server submission fails or connectivity is unavailable, the attempt may be lost and does not count toward durable mastery; the learner must be told that it was not saved. Local formative feedback may still be provided.
+
+Authentication is necessary but not sufficient. Existing assessment qualification, rubric, confidence, independent-mode, assistance, two-demonstration, separate-session and seven-day retention rules remain unchanged. Server receipt of a client-calculated score is not server verification of musical correctness.
+
+### 8.3 Next workstream and restrictions
+
+Next: W1.2-SBA architecture discovery/security design only. No schema, Edge Function, RLS/grant, production Supabase, audio upload/retention, data-collection, billing or deployment change is authorised. Wave 1 remains NOT_READY. See `docs/wave-1/README.md` for the current controlling W1.2 records.
