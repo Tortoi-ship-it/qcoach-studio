@@ -10,6 +10,7 @@
 - Wave 1 remains NOT_READY; M6 remains NOT_READY.
 
 **Current controlling W1.2 records:** [Wave 1 document index](docs/wave-1/README.md), [R11 QA disposition](docs/wave-1/W1_2_R11_ARCHITECT_QA_DISPOSITION.md), [DEC-R11-01](docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md), [W1.2-SBA design brief](docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md).
+- [Current project status snapshot — 29 December 2026](docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-29.md)
 
 QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass, harmonica and harmonium. It is being developed as a mobile-first web/PWA product, with Android native distribution before iOS. Instrument-specific delivery is phased: Ukulele + Guitar, then Piano + Bass, then Harmonium + Harmonica.
 
