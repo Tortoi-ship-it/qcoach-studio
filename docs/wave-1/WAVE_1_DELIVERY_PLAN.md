@@ -1,11 +1,11 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.5  
-**Date:** 17 December 2026  
+**Revision:** 1.6  
+**Date:** 29 December 2026  
 **Status:** Product Owner approved planning baseline; W1.1 separately approved on 17 December 2026  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
-**Controlling programme plan:** [DEVELOPMENT_PLAN.md](../../DEVELOPMENT_PLAN.md), Revision 3.5
+**Controlling programme plan:** [DEVELOPMENT_PLAN.md](../../DEVELOPMENT_PLAN.md), Revision 3.14
 
 ## 1. Objective
 
@@ -122,3 +122,20 @@ All ten original W1.1 R2 changed files have been uploaded to GitHub `main` and v
 ## 12. W1.2 implementation approval — 17 December 2026
 
 The Product Owner has authorised W1.2 implementation under `W1_2_DEVELOPER_KIT.md` Revision 1.0. Approval record: `PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. The accepted W1.1 R2 payload is published and hash-verified on `main` (payload commit `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files matched). Developer must independently fetch current `main`, verify a clean clone and exact R2 hashes, and run the W1.1 validator/targeted tests before editing. Stop on any entry-gate failure. Scope is WP1–WP5 only; all kit exclusions remain binding. Developer return is ZIP only, with no commit/push/PR. W1.2 authorisation does not pass Wave 1 G1–G10 or establish release readiness. Wave 1 remains NOT_READY.
+
+
+---
+
+## 12. W1.2 R11 disposition and server-backed mastery direction — 29 December 2026
+
+R11 is accepted with qualification as the interim fail-closed client implementation, not final W1.2 closure. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported full repository regression is 84/84 test files PASS; W1.1 16/16, W1.2 unit 43/43 and R11 browser 4/4. These are developer-reported results, not an independent Architect rerun. The cumulative R11 source overlay is not yet published to GitHub `main`.
+
+The Product Owner approved DEC-R11-01: server-backed attestation is the target architecture for durable evidence. Additional clarification:
+- Learner must already be signed in when the assessment is completed for it to contribute to durable mastery.
+- Guest attempts are not retroactively attached after login.
+- Submit directly when online; no offline queue or background sync.
+- If submission fails, the attempt may be lost and must not count toward durable mastery. Show a clear not-saved message; local formative feedback may still be shown.
+- Authentication is necessary, not sufficient. Existing task/rubric, scoring, confidence, mode, assistance, two-demonstration, separate-session and seven-day retention rules remain unchanged.
+- Server receipt of a client-calculated score is not proof of musical correctness.
+
+Next work is W1.2-SBA architecture/security design only. No implementation, schema migration, RLS/grant change, Edge Function deployment, production Supabase operation, audio upload/retention, new data collection or release is authorised. Wave 1 remains NOT_READY; G1–G10 remain separate acceptance gates.
