@@ -1,6 +1,6 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.14  
+**Manifest revision:** 4.15  
 **Prepared:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -222,3 +222,16 @@ Authentication is necessary but not sufficient. Existing assessment qualificatio
 ### 8.3 Next workstream and restrictions
 
 Next: W1.2-SBA architecture discovery/security design only. No schema, Edge Function, RLS/grant, production Supabase, audio upload/retention, data-collection, billing or deployment change is authorised. Wave 1 remains NOT_READY. See `docs/wave-1/README.md` for the current controlling W1.2 records.
+
+
+## 9. R11 source publication verified and next commercial phase — 29 December 2026
+
+- Verified GitHub `main` publication commit: `9e8a0511ae1175d935c5191f84fa5641603b2d91`.
+- R11 cumulative overlay is published; prior “pending upload” status is superseded.
+- Commit contains 36 source/test paths, original R11 return archive and 36-entry SHA-256 manifest (38 paths total).
+- The 38-entry local upload ZIP passed CRC validation; all 36 source/test files matched the manifest. All source/test paths and manifest were fetched from GitHub and confirmed present.
+- GitHub Actions returned no workflow runs and no status checks. Do not claim GitHub CI passed.
+- Developer-reported tests remain 84/84 repository test files, W1.1 16/16, W1.2 unit 43/43 and R11 browser 4/4. No independent full-suite rerun is claimed.
+- R11 remains accepted with qualification as interim fail-closed client implementation; W1.2 is not finally closed.
+- Next objective: commercial launch of Wave 1 Ukulele + Guitar V1, then Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica. See `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md`.
+- M6 and Wave 1 remain NOT_READY until their distinct gates are evidenced and approved.
