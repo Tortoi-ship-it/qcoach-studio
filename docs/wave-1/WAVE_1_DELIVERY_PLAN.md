@@ -1,7 +1,7 @@
 # QCoach Studio — Wave 1 Delivery Plan
 
 **Document ID:** QCS-W1-PLAN-001  
-**Revision:** 1.6  
+**Revision:** 1.7  
 **Date:** 29 December 2026  
 **Status:** Product Owner approved planning baseline; W1.2 R11 accepted with qualification as interim implementation; Wave 1 remains NOT_READY  
 **Approval record:** [QCS-PO-2026-12-17-W1-01](../PRODUCT_OWNER_APPROVAL_2026-12-17_WAVE_1.md)  
@@ -139,3 +139,10 @@ The Product Owner approved DEC-R11-01: server-backed attestation is the target a
 - Server receipt of a client-calculated score is not proof of musical correctness.
 
 Next work is W1.2-SBA architecture/security design only. No implementation, schema migration, RLS/grant change, Edge Function deployment, production Supabase operation, audio upload/retention, new data collection or release is authorised. Wave 1 remains NOT_READY; G1–G10 remain separate acceptance gates.
+
+
+## 13. R11 source publication and commercial launch direction — 29 December 2026
+
+The cumulative R7–R11 source/test overlay is published on GitHub `main` at `9e8a0511ae1175d935c5191f84fa5641603b2d91`. The 38-path commit contains 36 source/test files, the original R11 return ZIP and a SHA-256 manifest. Package CRC and 36-file manifest checks passed locally; all source paths and the manifest are present on GitHub. No GitHub Actions runs/status checks were returned. Developer-reported tests remain distinct from independent Architect execution.
+
+The next business objective is a commercially usable Ukulele + Guitar V1. Complete W1.2-SBA design, W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness, coordinating M3, M6.7–M6.9, T0 and M7.0 dependencies. After Wave 1 is live and stable, proceed to Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica. This plan does not itself approve implementation, production operations or launch.
