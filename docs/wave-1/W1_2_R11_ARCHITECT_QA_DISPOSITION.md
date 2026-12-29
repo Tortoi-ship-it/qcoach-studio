@@ -45,7 +45,7 @@ Authentication is necessary, not sufficient. Server receipt of a client-reported
 
 ## 5. Acceptance qualifications and next work
 
-1. R11 source overlay is not yet published to GitHub `main`.
+1. R11 source overlay publication is verified on GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91` (36 source/test paths, return archive and checksum manifest).
 2. W1.2-SBA architecture/security design remains outstanding.
 3. Design must distinguish client-reported, server-attested receipt and server-verified assessment.
 4. No audio upload/retention, schema migration, Edge Function, RLS/grant update, production Supabase change or deployment is authorised.
