@@ -1,6 +1,6 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 6.3  
+**Revision:** 6.4  
 **Date:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
@@ -262,3 +262,14 @@ Read, in order:
 The architect must audit current source and Supabase schema, design the authenticated online evidence submission path, compare server-attested client results with trusted server evaluation, and produce a threat model, API/data/RLS design, migration/rollback plan, privacy/security review and cost/test plan.
 
 **Do not implement or deploy** migrations, Edge Functions, RLS/grants, audio upload/retention, data collection, or production Supabase changes during the design phase. No billing, subscription or unrelated instrument-wave scope. Obtain separate approval before implementation. Wave 1 remains NOT_READY; M6 remains NOT_READY.
+
+
+## 8. R11 publication verified and transition to commercial launch — 29 December 2026
+
+R11 cumulative source/test overlay is now published on GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`. It comprises 36 source/test files, the original return ZIP and a 36-entry SHA-256 manifest. The 38-entry upload ZIP passed CRC and all 36 source/test hashes matched the manifest. All source paths and the manifest are present on GitHub. No GitHub Actions runs or status checks were returned. Developer-reported 84/84 repository test files PASS is not an independent Architect rerun.
+
+**Immediate next architect objective:** carry Wave 1 Ukulele + Guitar V1 through curriculum, product integration, UAT, commercial readiness and controlled live launch. Then proceed with Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica.
+
+The detailed incoming-architect instruction, Product Owner preferences, governance, technical decisions, commercial roadmap, release gates and next deliverable are in `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md`.
+
+Do not treat R11 publication as final W1.2 closure or Wave 1 release readiness. W1.2-SBA architecture/security design remains the immediate technical work. W1.3–W1.6 and M3/M6.7–M6.9/T0/M7.0 work must be dependency-planned toward a usable commercial V1. Keep M6 and Wave 1 NOT_READY until separate gates close.
