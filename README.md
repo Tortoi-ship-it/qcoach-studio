@@ -1,5 +1,16 @@
 # QCoach Studio
 
+
+## Current W1.2 status — 29 December 2026
+
+- W1.2 R11 is accepted with qualification as the interim fail-closed client implementation; it is not final W1.2 closure.
+- Product Owner DEC-R11-01 approves server-backed attestation as the target durable evidence architecture. Only assessments completed while the learner is already signed in may contribute to durable mastery.
+- Submit directly when online. No offline queue or background sync; failed submission means no durable mastery credit and a clear not-saved message. Guest attempts are not retroactively attached after login.
+- Next work: W1.2-SBA architecture/security design only. No backend implementation or production Supabase changes are authorised.
+- Wave 1 remains NOT_READY; M6 remains NOT_READY.
+
+**Current controlling W1.2 records:** [Wave 1 document index](docs/wave-1/README.md), [R11 QA disposition](docs/wave-1/W1_2_R11_ARCHITECT_QA_DISPOSITION.md), [DEC-R11-01](docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md), [W1.2-SBA design brief](docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md).
+
 QCoach is a music-learning and coaching product for ukulele, guitar, piano, bass, harmonica and harmonium. It is being developed as a mobile-first web/PWA product, with Android native distribution before iOS. Instrument-specific delivery is phased: Ukulele + Guitar, then Piano + Bass, then Harmonium + Harmonica.
 
 
