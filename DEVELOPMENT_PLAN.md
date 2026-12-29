@@ -1,10 +1,10 @@
 # QCoach Studio — Unified Development Plan
 
 **Document ID:** QCS-PLAN-002  
-**Revision:** 3.14  
+**Revision:** 3.15  
 **Plan date:** 29 December 2026  
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
-**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.13 (earlier revisions remain historical)  
+**Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.14 (earlier revisions remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed for this revision:** `main` at `628f29d80072f9c752ed2320b060f25c3f383c77` before the M3.5 audit/backlog publication; always fetch current `main`.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
@@ -1487,3 +1487,15 @@ No schema migration, Edge Function implementation, production Supabase change, a
 ### 14.4 Wave 1 status
 
 Wave 1 remains **NOT_READY**. Physical T0/CAL-01, curriculum/content, rights, privacy/security, UAT and release gates remain distinct. R11 technical acceptance does not pass G1–G10.
+
+
+## R11 source publication verified — 29 December 2026
+
+The Product Owner uploaded the cumulative R7–R11 source/test overlay to GitHub `main`. Publication commit: `9e8a0511ae1175d935c5191f84fa5641603b2d91`. The commit adds 36 source/test files, the original R11 return archive at `docs/wave-1/returns/QCoach_W1_2_Assessment_Validity_Audio_Reliability_Return_R11.zip`, and the 36-entry SHA-256 manifest at `docs/wave-1/returns/R11_SOURCE_OVERLAY_SHA256SUMS.txt`.
+
+The publication comparison showed exactly 38 paths: 36 source/test paths plus the archive and checksum manifest. All 36 source/test paths and the checksum manifest were fetched from GitHub and confirmed present. The local 38-entry upload ZIP passed CRC validation and all 36 source-file hashes matched its manifest. GitHub Actions returned no workflow runs and the commit had no status checks; no GitHub CI result is claimed.
+
+This verifies repository publication and package integrity, not an independent full-suite execution. Developer-reported regression remains 84/84 repository test files PASS, W1.1 16/16, W1.2 unit 43/43 and R11 browser 4/4. Architect fresh-clone/full-suite rerun remains outstanding.
+
+
+The next architect's controlling transition brief is `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md`. The objective is a commercially usable Wave 1 Ukulele + Guitar V1, then Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica. W1.2-SBA design, W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness must be dependency-planned with M3, M6.7–M6.9, T0 and M7.0.
