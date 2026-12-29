@@ -187,7 +187,7 @@ W1.2 implementation is authorised under `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revi
 This addendum supersedes earlier roadmap statements that W1.2 implementation had not started or that R11 was still awaiting the persistence architecture decision.
 
 - **W1.2 R11:** accepted with qualification as the interim fail-closed client implementation. Developer reports 84/84 repository test files passed; Architect must preserve the distinction between developer-reported and independently rerun evidence.
-- **R11 return SHA-256:** `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. The return ZIP is not yet published on GitHub `main`; its cumulative source overlay is packaged separately for controlled upload.
+- **R11 return SHA-256:** `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Its cumulative source overlay is published on GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`; see the later publication verification below.
 - **DEC-R11-01:** Product Owner approved server-backed attestation (Option B) as the target durable evidence architecture.
 - **Authentication rule:** only assessments completed while the learner is already signed in may contribute to durable mastery. Guest attempts are not retroactively transferred after login.
 - **Submission rule:** direct online submission only; no offline queue/background sync. Failed submission means no durable mastery credit and a clear “not saved” learner message.
