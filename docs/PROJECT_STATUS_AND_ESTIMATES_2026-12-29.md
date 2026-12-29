@@ -12,7 +12,7 @@
 - M6 programme: **NOT_READY**.
 - Wave 1: **NOT_READY**.
 - W1.2 R11: accepted with qualification as interim fail-closed client implementation; not final W1.2 closure.
-- R11 source overlay: not yet published to GitHub `main`.
+- R11 cumulative source/test overlay: published to GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`.
 - DEC-R11-01: Option B server-backed attestation approved as target architecture; implementation is not authorised.
 - Next work: W1.2-SBA architecture/security design only.
 
@@ -36,7 +36,7 @@ Submission is direct and online:
 - The server derives account identity from the authenticated context and records server receipt time.
 - Server receipt of a browser-calculated result is not proof of musical correctness. The W1.2-SBA design must resolve whether server-attested client-reported results are sufficient or whether server-side evaluation is required.
 
-## Remaining work and gates
+## Commercial launch objective\n\nThe next objective is a commercially usable Wave 1 Ukulele + Guitar V1. Follow W1.2-SBA design, W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness. Coordinate M3 audit, M6.7 legal, M6.8 copyright, M6.9 song verification, T0 beta operations and M7.0 controlled launch. After Wave 1 is live and stable, continue Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica.\n\nSee [Architect Transition & Commercial Launch Handoff](ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md).\n\n## Remaining work and gates
 
 1. W1.2-SBA current-state audit, threat model, trust model and architecture design.
 2. Product Owner approval of the detailed design.
