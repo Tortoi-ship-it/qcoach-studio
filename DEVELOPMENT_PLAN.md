@@ -6,7 +6,7 @@
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.4 (Revisions 3.3, 2.1 and earlier remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**Repository snapshot reviewed for this revision:** `main` at `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` before the M3.5 audit/backlog publication; always fetch current `main`.  
+**Repository snapshot reviewed for this revision:** `main` at `628f29d80072f9c752ed2320b060f25c3f383c77` before the M3.5 audit/backlog publication; always fetch current `main`.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
 **Product Owner:** QCoach Studio owner  
 **Plan authority:** Product Owner decisions and directions recorded through 29 December 2026  
