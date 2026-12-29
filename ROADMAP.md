@@ -1,6 +1,6 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.14  
+**Revision:** 4.15  
 **Date:** 29 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.14  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
@@ -195,3 +195,12 @@ This addendum supersedes earlier roadmap statements that W1.2 implementation had
 - **Programme status:** Wave 1 remains **NOT_READY**; M6 remains **NOT_READY**. Physical T0/CAL-01 and all other release gates remain separate.
 
 See `docs/wave-1/README.md`, `docs/wave-1/W1_2_R11_ARCHITECT_QA_DISPOSITION.md`, `docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md`, and `docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md`.
+
+
+## R11 publication and commercial launch transition — 29 December 2026
+
+R11 cumulative source/test overlay is published on GitHub `main` at `9e8a0511ae1175d935c5191f84fa5641603b2d91`: 36 source/test files, original return archive and 36-entry SHA-256 manifest (38 paths total). The local upload ZIP passed CRC and manifest validation; all source paths and the manifest are present on GitHub. No GitHub Actions runs/status checks were returned. Developer-reported 84/84 test files PASS is not an independent Architect rerun.
+
+**Next objective:** complete and commercially launch Wave 1 Ukulele + Guitar V1, then continue Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonium. Follow W1.2-SBA design, W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness. Coordinate M3 audit, M6.7 legal, M6.8 copyright, M6.9 song verification, T0 beta operations and M7.0 controlled commerce/launch. No one workstream automatically authorises release.
+
+See `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md`.
