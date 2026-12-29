@@ -4,7 +4,7 @@
 **Prepared:** 29 December 2026  
 **Latest milestone publication:** M6.6; W1.2 R11 accepted with qualification as interim implementation  
 **Programme status:** **NOT_READY**  
-**Repository snapshot reviewed before this documentation refresh:** `628f29d80072f9c752ed2320b060f25c3f383c77`; fetch current `main` before action.
+**R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91`; fetch current `main` before action.
 
 ## 1. Product Owner decisions recorded
 
