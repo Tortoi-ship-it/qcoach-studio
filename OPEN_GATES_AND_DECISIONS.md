@@ -1,8 +1,8 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 3.2  
-**Prepared:** 17 December 2026  
-**Latest milestone publication:** M6.6  
+**Register revision:** 3.3  
+**Prepared:** 29 December 2026  
+**Latest milestone publication:** M6.6; W1.2 R11 accepted with qualification as interim implementation  
 **Programme status:** **NOT_READY**  
 **Repository snapshot reviewed before this documentation refresh:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5`; fetch current `main` before action.
 
@@ -235,3 +235,36 @@ This approval does not authorise assessment/scoring/mastery/progression activati
 - W1.2 approval does not activate assessment, mastery, progression, readiness or capstone gates and does not alter any of the 105 approved competencies.
 - QCD-23 12 proposals remain review-only pending Product Owner decision. Wave 1 remains NOT_READY; G1–G10 remain unpassed.
 - Legal, privacy, security, rights, physical T0/CAL-01, production, billing, deployment and public-release restrictions remain unchanged.
+
+
+---
+
+## 9. W1.2 R11 and DEC-R11-01 — 29 December 2026
+
+### DEC-R11-01 — Server-backed assessment attestation
+
+**Decision:** Option B approved as the target architecture for durable assessment evidence, mastery and retention. **Implementation authority: not granted.** The detailed Product Owner decision record is `docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md`.
+
+Additional Product Owner clarification:
+- Durable mastery eligibility requires the learner to be signed in when the assessment is completed.
+- Guest attempts must not be attached retroactively to an account after login.
+- Submit directly to the server when online; no offline queue or background sync.
+- If the attempt cannot be submitted, it may be lost and must not count as durable mastery evidence. Display a clear not-saved message; local formative feedback may still be shown.
+- Authentication is necessary, not sufficient; all existing assessment qualification and mastery rules remain binding.
+- Server receipt of a client-reported result is not server verification of musical correctness.
+
+### R11 disposition
+
+R11 is accepted with qualification as the interim fail-closed client implementation. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported regression is 84/84 repository test files PASS; Architect independent full-suite rerun is not claimed. R11 source is not yet published to `main`.
+
+### Open gates
+
+1. W1.2-SBA architecture and security design acceptance.
+2. Decide whether server-attested receipt of a client-reported result is sufficient for durable mastery, or whether a trusted server-side evaluator is required. Do not resolve this by silently setting `server_verified`.
+3. Privacy/Counsel review of any data transmitted or stored; no audio upload/retention is authorised.
+4. Security review of Supabase Auth, ownership, RLS, privileged RPC/Edge Function boundaries and replay/idempotency.
+5. Cost/operations review for new backend activity.
+6. Separate Product Owner approval for implementation, schema migrations, staging and production operations.
+7. Physical T0/CAL-01 and all other Wave 1 G1–G10 gates remain open as previously recorded.
+
+No production migration, grant, scheduler, audio collection, billing, deployment or public release is authorised by DEC-R11-01. M6 and Wave 1 remain NOT_READY.
