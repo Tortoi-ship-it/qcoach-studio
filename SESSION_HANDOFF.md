@@ -1,10 +1,10 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 6.2  
-**Date:** 17 December 2026  
+**Revision:** 6.3  
+**Date:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Last repository snapshot reviewed before this handoff documentation refresh:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5`  
+**Repository snapshot anchor before this handoff refresh:** `628f29d80072f9c752ed2320b060f25c3f383c77`  
 **CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
@@ -223,3 +223,42 @@ Remaining verification: perform a fresh clone of the updated GitHub remote and, 
 Product Owner authorised W1.2 implementation by instructing the Architect to finalise the developer kit and provide the developer prompt after W1.1 R2 GitHub publication was verified. Controlling kit: `docs/wave-1/W1_2_DEVELOPER_KIT.md`, Revision 1.0. Approval record: `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. All ten W1.1 R2 changed files were fetched from GitHub and exact Git blob SHA matches confirmed. W1.1 payload commit: `04b510ca643ca58ba523cbcfec24098c73defa07`.
 
 Developer must fetch latest `main`, run a fresh clean-clone/checkout validation and verify all ten W1.1 R2 paths/hashes before editing. Stop if any entry-gate check fails. Work is bounded to WP1–WP5 in kit Revision 1.0. Return ZIP only; no commit/push/PR. Preserve all restrictions in the kit and approval record. W1.2 is authorised to start but is not Wave 1 release acceptance. Wave 1 remains NOT_READY. Architect fresh-clone verification and independent full-suite rerun have not yet been performed; developer-reported 329/329 Node tests remain attributed to developer.
+
+
+---
+
+## 7. Current architect transition — 29 December 2026
+
+**This section is the current handoff and supersedes the older “Next sequence” in Section 4 where it conflicts.**
+
+### Current baseline and publication state
+
+- Repository: `Tortoi-ship-it/qcoach-studio`, branch `main`.
+- Baseline checked before documentation reconciliation: `628f29d80072f9c752ed2320b060f25c3f383c77`. Fetch current `main` before any source work.
+- R11 return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`.
+- R11 cumulative source overlay is not yet on GitHub `main`; do not assume source publication.
+- R11 is accepted with qualification as an interim fail-closed client implementation, not final W1.2 closure.
+- Developer-reported regression: 84/84 repository test files PASS. Do not describe this as independently rerun by the Architect.
+
+### Product Owner direction to preserve
+
+- DEC-R11-01: server-backed attestation (Option B) is the target durable evidence architecture.
+- A learner must already be signed in when an assessment is completed for it to contribute to durable mastery.
+- Guest attempts are not retroactively transferred to an account after login.
+- Submit directly to the server when online. No offline queue or background sync.
+- If submission fails or the learner is offline, the attempt may be lost and does not count toward durable mastery. Tell the learner it was not saved; local formative feedback may remain available.
+- Existing rubric, scoring, confidence, independent-mode, assistance, two-demonstration, separate-session and seven-day retention rules are unchanged.
+- Server receipt of a client-reported score is not proof of musical correctness and must not be labelled `server_verified`.
+
+### Next task: W1.2-SBA design only
+
+Read, in order:
+1. `docs/wave-1/README.md`
+2. `docs/wave-1/W1_2_R11_ARCHITECT_QA_DISPOSITION.md`
+3. `docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md`
+4. `docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md`
+5. `docs/wave-1/W1_2_ARCHITECT_TRANSITION_HANDOFF.md`
+
+The architect must audit current source and Supabase schema, design the authenticated online evidence submission path, compare server-attested client results with trusted server evaluation, and produce a threat model, API/data/RLS design, migration/rollback plan, privacy/security review and cost/test plan.
+
+**Do not implement or deploy** migrations, Edge Functions, RLS/grants, audio upload/retention, data collection, or production Supabase changes during the design phase. No billing, subscription or unrelated instrument-wave scope. Obtain separate approval before implementation. Wave 1 remains NOT_READY; M6 remains NOT_READY.
