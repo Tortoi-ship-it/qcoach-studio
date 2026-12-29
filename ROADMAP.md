@@ -1,8 +1,8 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.13  
-**Date:** 17 December 2026  
-**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.8  
+**Revision:** 4.14  
+**Date:** 29 December 2026  
+**Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.14  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Repository snapshot reviewed before this documentation reconciliation:** `444ea5d3fe853edbd2ef22dbd9d585e47ee902a5` (fetch current `main` for the live HEAD).  
 **Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
@@ -178,3 +178,20 @@ All ten original W1.1 R2 changed files are now present on GitHub `main`; Archite
 ## W1.2 implementation authorised — 17 December 2026
 
 W1.2 implementation is authorised under `docs/wave-1/W1_2_DEVELOPER_KIT.md` Revision 1.0 and approval record `docs/wave-1/PRODUCT_OWNER_APPROVAL_W1_2_2026-12-17.md`. W1.1 R2 payload publication is verified at commit `04b510ca643ca58ba523cbcfec24098c73defa07`; all ten original changed files match their expected Git blob SHA values. Developer entry gate requires current-main fetch, clean clone/checkout, exact baseline verification and W1.1 validation before edits. Developer returns ZIP only. W1.2 authorisation is not Wave 1 release acceptance; Wave 1 remains NOT_READY.
+
+
+---
+
+## Latest status addendum — 29 December 2026
+
+This addendum supersedes earlier roadmap statements that W1.2 implementation had not started or that R11 was still awaiting the persistence architecture decision.
+
+- **W1.2 R11:** accepted with qualification as the interim fail-closed client implementation. Developer reports 84/84 repository test files passed; Architect must preserve the distinction between developer-reported and independently rerun evidence.
+- **R11 return SHA-256:** `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. The return ZIP is not yet published on GitHub `main`; its cumulative source overlay is packaged separately for controlled upload.
+- **DEC-R11-01:** Product Owner approved server-backed attestation (Option B) as the target durable evidence architecture.
+- **Authentication rule:** only assessments completed while the learner is already signed in may contribute to durable mastery. Guest attempts are not retroactively transferred after login.
+- **Submission rule:** direct online submission only; no offline queue/background sync. Failed submission means no durable mastery credit and a clear “not saved” learner message.
+- **Next workstream:** W1.2-SBA architecture discovery and security design only. No backend implementation or production Supabase operation is authorised.
+- **Programme status:** Wave 1 remains **NOT_READY**; M6 remains **NOT_READY**. Physical T0/CAL-01 and all other release gates remain separate.
+
+See `docs/wave-1/README.md`, `docs/wave-1/W1_2_R11_ARCHITECT_QA_DISPOSITION.md`, `docs/wave-1/PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md`, and `docs/wave-1/W1_2_SBA_ARCHITECTURE_DESIGN_BRIEF.md`.
