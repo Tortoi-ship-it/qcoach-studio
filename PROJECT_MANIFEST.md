@@ -201,7 +201,7 @@ W1.2 is authorised to start within the exact scope and restrictions in `docs/wav
 
 ## 8. Current repository and W1.2 state — 29 December 2026
 
-**Snapshot anchor:** GitHub `main` at `628f29d80072f9c752ed2320b060f25c3f383c77` before this documentation reconciliation. Fetch current `main` for the live HEAD. The R11 source overlay has not yet been published to `main`.
+**R11 source publication baseline:** GitHub `main` at `9e8a0511ae1175d935c5191f84fa5641603b2d91`. The cumulative R7–R11 source overlay is now published at this commit; fetch current `main` for the live HEAD.
 
 ### 8.1 R11 interim implementation
 
