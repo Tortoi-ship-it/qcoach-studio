@@ -3,7 +3,7 @@
 **Return archive:** `QCoach_W1_2_Assessment_Validity_Audio_Reliability_Return_R11.zip`  
 **SHA-256:** `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`  
 **Baseline:** `628f29d80072f9c752ed2320b060f25c3f383c77`  
-**Publication status:** R11 source overlay is pending upload to GitHub `main`.
+**Publication status:** PUBLISHED AND VERIFIED on GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`.
 
 The source package contains the following 36 cumulative changed/added files relative to the stated baseline. The package paths must be placed at repository root exactly as listed; do not retain the archive's `changed_files/` prefix.
 
@@ -46,7 +46,7 @@ tests/w1_2_r8_browser_qualification_and_container_boundary.test.js
 tests/w1_2_r9_browser_qualification_contract.test.js
 ```
 
-This is a cumulative overlay, not merely the R11 delta. It includes the accepted R7–R10 corrections as well as R11 changes. Before upload, fetch current `main`, compare the baseline, inspect all 36 paths and resolve any intervening changes. Do not overwrite newer unrelated work.
+This is a cumulative overlay, not merely the R11 delta. It includes the accepted R7–R10 corrections as well as R11 changes. The Product Owner uploaded the 36 source/test paths, original return archive and this checksum manifest in a 38-path commit. The publication commit is `9e8a0511ae1175d935c5191f84fa5641603b2d91`. All source paths and the manifest were fetched from GitHub and confirmed present. The local upload ZIP passed CRC validation and all 36 source/test files matched the manifest. No GitHub Actions workflow runs or status checks were returned.
 
 The original return archive should be preserved at:
 `docs/wave-1/returns/QCoach_W1_2_Assessment_Validity_Audio_Reliability_Return_R11.zip`
