@@ -4,7 +4,7 @@
 **Date:** 29 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**Repository snapshot anchor before this handoff refresh:** `628f29d80072f9c752ed2320b060f25c3f383c77`  
+**R11 source publication commit:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits must be fetched from live `main`)  
 **CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
@@ -13,8 +13,8 @@
 ## 1. Mandatory first actions
 
 1. Fetch current `main` and verify HEAD; the integration SHA above is not necessarily the latest documentation commit.
-2. Read README, DEVELOPMENT_PLAN Revision 3.5, ROADMAP Revision 4.5, PROJECT_MANIFEST Revision 4.5, this file (Revision 5.4), OPEN_GATES_AND_DECISIONS and GITHUB_PUBLICATION_GOVERNANCE.
-3. Read `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-17.md` for effort and sequencing.
+2. Read README, DEVELOPMENT_PLAN Revision 3.15, ROADMAP Revision 4.15, PROJECT_MANIFEST Revision 4.15, this file (Revision 6.4), OPEN_GATES_AND_DECISIONS Revision 3.4 and GITHUB_PUBLICATION_GOVERNANCE.
+3. Read `docs/PROJECT_STATUS_AND_ESTIMATES_2026-12-29.md` and `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md` for current status and launch sequence.
 4. Verify CAL-01 integration paths and archived return at commit `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 5. Check for newer commits and reconcile before proposing a developer baseline.
 6. Product Owner decisions are authoritative; do not infer approvals from equipment availability.
@@ -61,11 +61,11 @@ Act as software architect, technical analyst, milestone planner, developer-promp
 
 The repository was verified at `cab0bfe8331cb3841ed1d07ca2b358541089db14` before this documentation refresh. The commits after the pre-CAL-01 baseline `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d` include the CAL-01 integration, archive/acceptance evidence, documentation reconciliation and checksum corrections. Fetch `main` again before any new developer baseline or commit.
 
-The controlling forward plan is DEVELOPMENT_PLAN Revision 3.5; ROADMAP Revision 4.5; PROJECT_MANIFEST Revision 4.5; this handoff Revision 5.4; Open Gates register Revision 2.5. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
+The controlling forward plan is DEVELOPMENT_PLAN Revision 3.15; ROADMAP Revision 4.15; PROJECT_MANIFEST Revision 4.15; this handoff Revision 6.4; Open Gates register Revision 3.4. The project status estimate remains approximately 45% complete to controlled commercial launch and native distribution (40–50% uncertainty band), with 359–629 working hours remaining at approximately 20 hours/week. These are effort-weighted management estimates, not audited KPIs.
 
 ## 7. Immediate architect instruction
 
-Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The first practical work remains CAL-01 physical UAT and the authorised limited physical T0 pilot, followed by QCD-00 and Wave 1 Ukulele/Guitar slices. Use `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1 and its QCD first-delivery matrix. Do not develop all six instruments concurrently: Wave 2 Piano/Bass follows Wave 1 acceptance; Wave 3 Harmonium/Harmonica follows Wave 2 acceptance. The M3.5 assessment audit and FW-07 mapping ratification are complete. Do not infer any additional approvals.
+Do not start implementation immediately. First verify the actual current `main` HEAD, read the controlling documents above and inspect the latest status/estimate file. Present the Product Owner with a short baseline/status checkpoint. The current product objective is a commercially usable Wave 1 Ukulele + Guitar V1. Start with R11 publication/baseline verification and W1.2-SBA architecture/security design, then dependency-plan W1.3 curriculum/pathways, W1.4 product integration, W1.5 UAT/release candidate and W1.6 commercial readiness. Coordinate M3, M6.7–M6.9, T0 and M7.0 dependencies. CAL-01 physical UAT and the limited T0 pilot remain separate open evidence workstreams. Use `docs/m3.5/COMPETENCY_DEVELOPMENT_BACKLOG.md` Revision 1.1 and its QCD first-delivery matrix. Do not develop all six instruments concurrently: Wave 2 Piano/Bass follows Wave 1 acceptance; Wave 3 Harmonium/Harmonica follows Wave 2 acceptance. The M3.5 assessment audit and FW-07 mapping ratification are complete. Do not infer any additional approvals.
 
 
 ## 8. M3.5 assessment audit and development handoff — 17 December 2026
