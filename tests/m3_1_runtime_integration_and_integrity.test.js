@@ -26,6 +26,7 @@ const audio = require(path.join(ROOT, 'src/core/assessment-audio.js'));
 const engine = require(path.join(ROOT, 'src/core/assessment-engine.js'));
 const store = require(path.join(ROOT, 'src/core/assessment-store.js'));
 const runtime = require(path.join(ROOT, 'src/core/assessment-runtime.js'));
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 
 function createMemoryStorage() {
   const map = new Map();
@@ -265,8 +266,8 @@ test('INT-08/INT-15: All 6 instruments route to distinct calibrated rubrics & ad
   const mem = createMemoryStorage();
   const sr = 44100;
   const cases = [
-    { inst: 'ukulele', drill: { id: 'u1', chords: ['C'] }, taskSpec: { taskType: 'chord', expectedChord: 'C' }, pcm: genChordPcm([261.63, 329.63, 392.0, 523.25], sr, 8192), expectedRubric: 'uke_chord_progression_v1', expectedPass: 72 },
-    { inst: 'guitar', drill: { id: 'g1', chords: ['G'] }, taskSpec: { taskType: 'chord', expectedChord: 'G', capoFret: 2 }, pcm: genChordPcm([110, 164.81, 220, 277.18, 329.63], sr, 8192), expectedRubric: 'gtr_chord_voicing_v1', expectedPass: 72 },
+    { inst: 'ukulele', drill: { id: 'drill-ch-c', chords: ['C'] }, taskSpec: { taskType: 'chord', expectedChord: 'C' }, pcm: genChordPcm([261.63, 329.63, 392.0, 523.25], sr, 8192), expectedRubric: 'uke_chord_progression_v1', expectedPass: 72 },
+    { inst: 'guitar', drill: { id: 'drill-ch-g', chords: ['G'] }, taskSpec: { taskType: 'chord', expectedChord: 'G', capoFret: 2 }, pcm: genChordPcm([110, 164.81, 220, 277.18, 329.63], sr, 8192), expectedRubric: 'gtr_chord_voicing_v1', expectedPass: 72 },
     { inst: 'piano', drill: { id: 'p1', playMode: 'scale' }, taskSpec: { taskType: 'melody', expectedNote: 'A4' }, pcm: genSine(440, sr, 4096), expectedRubric: 'pno_melody_onset_v1', expectedPass: 80 },
     { inst: 'bass', drill: { id: 'b1' }, taskSpec: { taskType: 'monophonic_note', expectedNote: 'E1' }, pcm: genSine(41.203, sr, 8192, 0.35, [[2, 0.42]]), expectedRubric: 'bss_low_root_pocket_v1', expectedPass: 74 },
     { inst: 'harmonica', drill: { id: 'h1' }, taskSpec: { taskType: 'monophonic_note', expectedNote: 'C5' }, pcm: genSine(523.25, sr, 4096), expectedRubric: 'hca_single_note_v1', expectedPass: 74 },
@@ -310,7 +311,7 @@ test('INT-16/INT-17: evidenceCount increments ONCE; duplicate attemptId is a tru
       requestedMode: 'independent'
     }),
     { score: 88, confidence: 'high', evidenceClass: 'audio_independent' },
-    { nowIso: '2026-12-02T10:00:00Z' }
+    { nowIso: '2026-12-02T10:00:00Z', competencyLinks: [{ competencyId: 'UKU-03', candidateModality: 'audio_bounded_candidate_subject_to_T0' }] }
   );
 
   const st1 = store.recordAttempt(att, { storage: mem, instrumentId: 'ukulele' });
@@ -335,14 +336,15 @@ test('INT-16/INT-17: evidenceCount increments ONCE; duplicate attemptId is a tru
 test('INT-18/INT-19/INT-20: Out-of-order offline demos sort chronologically for 2nd demo & >=7d retention; repeated merge deduplicates history', () => {
   let rec = engine.createEmptyMasteryRecord('uke_chord_progression_v1', 'ukulele');
   // Demo from Dec 5 arrives FIRST (out of order), demo from Dec 1 arrives SECOND
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-dec5', sessionId: 'sess-2', instrumentId: 'ukulele', competencyBundleId: 'uke_chord_progression_v1',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 85, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-05T12:00:00Z'
-  });
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-dec1', sessionId: 'sess-1', instrumentId: 'ukulele', competencyBundleId: 'uke_chord_progression_v1',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 82, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-01T12:00:00Z'
-  });
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-dec5', sessionId: 'sess-2', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'uke_chord_progression_v1',
+    score: 85, confidence: 'high', recordedAt: '2026-12-05T12:00:00Z'
+  }));
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-dec1', sessionId: 'sess-1', instrumentId: 'ukulele', taskId: 'drill-tr-c-g', competencyBundleId: 'uke_chord_progression_v1',
+    score: 82, confidence: 'high', recordedAt: '2026-12-01T12:00:00Z'
+  }));
   // Chronological 2nd demo is Dec 5 -> retention eligible at Dec 12T12:00:00Z (NOT Dec 8!)
   const evBefore = engine.evaluateMasteryState(rec, '2026-12-12T11:59:59Z');
   const evAt = engine.evaluateMasteryState(rec, '2026-12-12T12:00:00Z');

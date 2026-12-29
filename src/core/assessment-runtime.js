@@ -51,6 +51,818 @@
   // In-memory session cache (backed by scoped storage when available)
   const activeSessions = new Map();
 
+  // W1.2 R5: Controlled browser-compatible authoritative competency register & traceability loader.
+  // Objective A: Registry registration/clearing is strictly internal (no public setter, mutable
+  // reference, or fetch/baseUrl override on QCoach.assessmentRuntime; immutable once ready).
+  // Objective B: Every competency ID is validated for membership against the authoritative 105-ID
+  // FW-07 DEC-05 CSV register (no regex/prefix heuristic as final validity test, no duplicated list).
+  const nativeFetch = (typeof root.fetch === 'function')
+    ? root.fetch.bind(root)
+    : (typeof fetch === 'function' ? fetch : null);
+
+  const AUTHORITATIVE_COMPETENCY_OVERLAY_FILE = './docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv';
+  const EXPECTED_APPROVED_COMPETENCY_COUNT = 105;
+  const WAVE1_TRACEABILITY_FILES = Object.freeze({
+    ukulele: './packs/traceability/ukulele_competency_traceability.json',
+    guitar: './packs/traceability/guitar_competency_traceability.json'
+  });
+  const WAVE1_PROFILE_CODES = Object.freeze({
+    ukulele: 'PROF-UKULELE',
+    guitar: 'PROF-GUITAR'
+  });
+  const EXPECTED_TRACEABILITY_SCHEMA_VERSION = '1.0.0';
+  const VALID_TRACEABILITY_MODALITIES = Object.freeze([
+    'audio_bounded_candidate_subject_to_T0',
+    'non_audio',
+    'human_observed_or_future_hybrid'
+  ]);
+
+  let approvedRegisterState = {
+    status: 'unloaded',
+    allIds: null,
+    byInstrument: null,
+    modalityById: null,
+    sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+    count: 0,
+    reason: 'approved_competency_register_not_loaded',
+    promise: null
+  };
+
+  const traceabilityRegistry = new Map();
+
+  function logTraceabilityDiag(level, message, detail) {
+    try {
+      if (QCoach.diagnostics && typeof QCoach.diagnostics[level] === 'function') {
+        QCoach.diagnostics[level]('assessment-traceability', message, detail || {});
+      }
+    } catch (_) {}
+  }
+
+  function parseCsvRows(csvText) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    const str = String(csvText || '');
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (i + 1 < str.length && str[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(field);
+        field = '';
+      } else if (ch === '\r') {
+        if (i + 1 < str.length && str[i + 1] === '\n') i++;
+        row.push(field);
+        field = '';
+        if (row.length > 1 || (row.length === 1 && row[0].trim() !== '')) rows.push(row);
+        row = [];
+      } else if (ch === '\n') {
+        row.push(field);
+        field = '';
+        if (row.length > 1 || (row.length === 1 && row[0].trim() !== '')) rows.push(row);
+        row = [];
+      } else {
+        field += ch;
+      }
+    }
+    row.push(field);
+    if (row.length > 1 || (row.length === 1 && row[0].trim() !== '')) rows.push(row);
+    return rows;
+  }
+
+  function parseApprovedCompetencyOverlayCsv(csvText) {
+    if (typeof csvText !== 'string' || !csvText.trim()) {
+      return { ok: false, reason: 'empty_approved_competency_register' };
+    }
+    const rows = parseCsvRows(csvText);
+    if (rows.length < 2) {
+      return { ok: false, reason: 'malformed_approved_competency_register' };
+    }
+    const header = rows[0].map((c) => c.trim());
+    const idIdx = header.indexOf('competency_id');
+    const profIdx = header.indexOf('applicable_profiles');
+    const modIdx = header.indexOf('approved_candidate_assessment_modality');
+    const capIdx = header.indexOf('capstone_contribution');
+    const authIdx = header.indexOf('implementation_authorised');
+    if (idIdx < 0 || profIdx < 0 || modIdx < 0 || capIdx < 0 || authIdx < 0) {
+      return { ok: false, reason: 'invalid_approved_competency_register_schema' };
+    }
+
+    const allIds = new Set();
+    const ukeIds = new Set();
+    const gtrIds = new Set();
+    const modalityById = new Map();
+
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i];
+      if (!Array.isArray(cols) || cols.length < header.length) {
+        return { ok: false, reason: 'malformed_approved_competency_register_row' };
+      }
+      const cid = String(cols[idIdx] || '').trim();
+      const profs = String(cols[profIdx] || '').split(';').map((s) => s.trim()).filter(Boolean);
+      const mod = String(cols[modIdx] || '').trim();
+      const cap = String(cols[capIdx] || '').trim();
+      const auth = String(cols[authIdx] || '').trim();
+
+      if (!cid || allIds.has(cid)) {
+        return { ok: false, reason: !cid ? 'missing_approved_competency_id' : 'duplicate_approved_competency_id' };
+      }
+      if (cap !== 'UNASSIGNED' || auth !== 'NO') {
+        return { ok: false, reason: 'approved_register_governance_violation' };
+      }
+      allIds.add(cid);
+      modalityById.set(cid, mod);
+      if (profs.includes(WAVE1_PROFILE_CODES.ukulele)) ukeIds.add(cid);
+      if (profs.includes(WAVE1_PROFILE_CODES.guitar)) gtrIds.add(cid);
+    }
+
+    if (allIds.size !== EXPECTED_APPROVED_COMPETENCY_COUNT) {
+      return { ok: false, reason: 'unexpected_approved_competency_count' };
+    }
+
+    return {
+      ok: true,
+      allIds,
+      byInstrument: Object.freeze({ ukulele: ukeIds, guitar: gtrIds }),
+      modalityById,
+      count: allIds.size,
+      reason: null
+    };
+  }
+
+  function registerApprovedOverlayCsvInternal(csvText) {
+    if (approvedRegisterState.status === 'ready') {
+      return {
+        ok: true,
+        status: 'ready',
+        count: approvedRegisterState.count,
+        sourceRef: approvedRegisterState.sourceRef,
+        reason: null
+      };
+    }
+    const parsed = parseApprovedCompetencyOverlayCsv(csvText);
+    if (!parsed.ok) {
+      approvedRegisterState = {
+        status: 'failed',
+        allIds: null,
+        byInstrument: null,
+        modalityById: null,
+        sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+        count: 0,
+        reason: parsed.reason,
+        promise: null
+      };
+      logTraceabilityDiag('warn', 'Rejected invalid authoritative competency register CSV', {
+        sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+        reason: parsed.reason
+      });
+      return { ok: false, status: 'failed', count: 0, sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, reason: parsed.reason };
+    }
+
+    approvedRegisterState = {
+      status: 'ready',
+      allIds: parsed.allIds,
+      byInstrument: parsed.byInstrument,
+      modalityById: parsed.modalityById,
+      sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+      count: parsed.count,
+      reason: null,
+      promise: null
+    };
+    logTraceabilityDiag('info', 'Loaded authoritative 105-competency register', {
+      sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+      count: parsed.count
+    });
+    return { ok: true, status: 'ready', count: parsed.count, sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, reason: null };
+  }
+
+  async function loadApprovedCompetencyRegisterInternal() {
+    if (approvedRegisterState.status === 'ready') {
+      return {
+        ok: true,
+        status: 'ready',
+        count: approvedRegisterState.count,
+        sourceRef: approvedRegisterState.sourceRef,
+        reason: null
+      };
+    }
+    if (approvedRegisterState.status === 'loading' && approvedRegisterState.promise) {
+      return approvedRegisterState.promise;
+    }
+    if (!nativeFetch) {
+      approvedRegisterState = {
+        status: 'failed',
+        allIds: null,
+        byInstrument: null,
+        modalityById: null,
+        sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+        count: 0,
+        reason: 'fetch_api_unavailable',
+        promise: null
+      };
+      return { ok: false, status: 'failed', count: 0, sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, reason: 'fetch_api_unavailable' };
+    }
+
+    const loadPromise = (async () => {
+      try {
+        const res = await nativeFetch(AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, { cache: 'no-store' });
+        if (!res || !res.ok) {
+          const reason = `http_${res && res.status ? res.status : 'error'}_loading_approved_competency_register`;
+          approvedRegisterState = {
+            status: 'failed',
+            allIds: null,
+            byInstrument: null,
+            modalityById: null,
+            sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+            count: 0,
+            reason,
+            promise: null
+          };
+          logTraceabilityDiag('warn', 'Failed HTTP fetch for authoritative competency register', {
+            sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+            status: res && res.status
+          });
+          return { ok: false, status: 'failed', count: 0, sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, reason };
+        }
+        const csvText = await res.text();
+        return registerApprovedOverlayCsvInternal(csvText);
+      } catch (_) {
+        approvedRegisterState = {
+          status: 'failed',
+          allIds: null,
+          byInstrument: null,
+          modalityById: null,
+          sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+          count: 0,
+          reason: 'network_error_loading_approved_competency_register',
+          promise: null
+        };
+        return { ok: false, status: 'failed', count: 0, sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE, reason: 'network_error_loading_approved_competency_register' };
+      }
+    })();
+
+    approvedRegisterState = Object.assign({}, approvedRegisterState, {
+      status: 'loading',
+      reason: 'approved_competency_register_loading',
+      promise: loadPromise
+    });
+    return loadPromise;
+  }
+
+  function validateTraceabilityManifestInternal(instrumentId, manifest) {
+    const inst = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    if (!inst || !WAVE1_TRACEABILITY_FILES[inst]) {
+      return { valid: false, reason: 'unsupported_traceability_instrument' };
+    }
+    if (approvedRegisterState.status !== 'ready' || !approvedRegisterState.allIds || approvedRegisterState.allIds.size !== EXPECTED_APPROVED_COMPETENCY_COUNT || !approvedRegisterState.byInstrument || !approvedRegisterState.byInstrument[inst]) {
+      return { valid: false, reason: 'approved_competency_register_unavailable' };
+    }
+    if (!manifest || typeof manifest !== 'object' || Array.isArray(manifest) || manifest.__loadError) {
+      return { valid: false, reason: 'malformed_traceability_manifest' };
+    }
+    if (typeof manifest.schemaVersion !== 'string' || manifest.schemaVersion.trim() !== EXPECTED_TRACEABILITY_SCHEMA_VERSION) {
+      return { valid: false, reason: 'invalid_traceability_schema_version' };
+    }
+    const manifestInst = typeof manifest.instrument === 'string' ? manifest.instrument.trim().toLowerCase() : '';
+    if (!manifestInst || manifestInst !== inst) {
+      return { valid: false, reason: 'traceability_instrument_mismatch' };
+    }
+    if (manifest.governanceConstraints && typeof manifest.governanceConstraints === 'object') {
+      const g = manifest.governanceConstraints;
+      if (g.approvedCompetencyTotalUnchanged !== EXPECTED_APPROVED_COMPETENCY_COUNT || g.readyCompetenciesCount !== 0 || g.mandatoryGateActive !== false || g.assessmentsActivated !== false || g.capstoneAssigned !== false) {
+        return { valid: false, reason: 'traceability_governance_contract_violation' };
+      }
+    }
+    if (!Array.isArray(manifest.items) || manifest.items.length === 0) {
+      return { valid: false, reason: 'empty_or_invalid_traceability_items' };
+    }
+
+    const approvedAll = approvedRegisterState.allIds;
+    const approvedForInst = approvedRegisterState.byInstrument[inst];
+    const seenItems = new Set();
+
+    for (let i = 0; i < manifest.items.length; i++) {
+      const it = manifest.items[i];
+      if (!it || typeof it !== 'object' || typeof it.itemId !== 'string' || !it.itemId.trim()) {
+        return { valid: false, reason: 'malformed_traceability_item_entry' };
+      }
+      const tid = it.itemId.trim();
+      if (seenItems.has(tid)) {
+        return { valid: false, reason: 'duplicate_traceability_item_id' };
+      }
+      seenItems.add(tid);
+
+      if (it.mappingStatus === 'UNMAPPED') {
+        if (Array.isArray(it.competencyLinks) && it.competencyLinks.length > 0) {
+          return { valid: false, reason: 'unmapped_item_with_non_empty_links' };
+        }
+        continue;
+      }
+      if (it.mappingStatus !== 'MAPPED') {
+        return { valid: false, reason: 'invalid_traceability_mapping_status' };
+      }
+      if (!Array.isArray(it.competencyLinks) || it.competencyLinks.length === 0) {
+        return { valid: false, reason: 'mapped_item_missing_competency_links' };
+      }
+      const seenLinks = new Set();
+      for (let j = 0; j < it.competencyLinks.length; j++) {
+        const l = it.competencyLinks[j];
+        if (!l || typeof l !== 'object') {
+          return { valid: false, reason: 'malformed_competency_link_entry' };
+        }
+        const cid = typeof l.competencyId === 'string' ? l.competencyId.trim() : '';
+        const mod = typeof l.candidateModality === 'string' ? l.candidateModality.trim() : '';
+        if (!cid) {
+          return { valid: false, reason: 'missing_competency_id' };
+        }
+        if (!approvedAll.has(cid)) {
+          return { valid: false, reason: 'unapproved_competency_id' };
+        }
+        if (!approvedForInst.has(cid)) {
+          return { valid: false, reason: 'competency_not_applicable_to_instrument' };
+        }
+        if (seenLinks.has(cid)) {
+          return { valid: false, reason: 'duplicate_competency_link_for_task' };
+        }
+        seenLinks.add(cid);
+        if (!VALID_TRACEABILITY_MODALITIES.includes(mod)) {
+          return { valid: false, reason: 'invalid_competency_candidate_modality' };
+        }
+      }
+    }
+
+    return { valid: true, reason: null, itemCount: manifest.items.length };
+  }
+
+  function registerCompetencyTraceabilityInternal(instrumentId, manifest) {
+    const inst = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    const sourceRef = WAVE1_TRACEABILITY_FILES[inst] || null;
+    if (!inst || !sourceRef) {
+      return { ok: false, instrumentId: inst || null, status: 'failed', reason: 'unsupported_traceability_instrument', sourceRef: null };
+    }
+
+    // Objective A: Once a valid authoritative registry is loaded, it is immutable and cannot be replaced.
+    const existing = traceabilityRegistry.get(inst);
+    if (existing && existing.status === 'ready') {
+      logTraceabilityDiag('warn', `Blocked attempt to replace locked authoritative traceability registry for ${inst}`, {
+        instrumentId: inst,
+        sourceRef
+      });
+      return {
+        ok: false,
+        instrumentId: inst,
+        status: 'rejected_registry_locked',
+        reason: 'authoritative_registry_immutable_once_ready',
+        sourceRef
+      };
+    }
+
+    const check = validateTraceabilityManifestInternal(inst, manifest);
+    if (!check.valid) {
+      traceabilityRegistry.set(inst, {
+        status: 'failed',
+        manifest: null,
+        itemIndex: null,
+        sourceRef,
+        schemaVersion: null,
+        itemCount: 0,
+        reason: check.reason,
+        promise: null
+      });
+      logTraceabilityDiag('warn', `Rejected invalid competency traceability manifest for ${inst}`, {
+        instrumentId: inst,
+        sourceRef,
+        reason: check.reason
+      });
+      return { ok: false, instrumentId: inst, status: 'failed', reason: check.reason, sourceRef };
+    }
+
+    const itemIndex = new Map();
+    const clonedItems = manifest.items.map((it) => Object.freeze({
+      itemId: it.itemId.trim(),
+      mappingStatus: it.mappingStatus,
+      competencyLinks: Object.freeze((Array.isArray(it.competencyLinks) ? it.competencyLinks : []).map((l) => Object.freeze({
+        competencyId: l.competencyId.trim(),
+        competencyName: l.competencyName || null,
+        candidateModality: l.candidateModality.trim(),
+        role: l.role || null,
+        activeCurriculumEligibility: l.activeCurriculumEligibility || null
+      })))
+    }));
+    clonedItems.forEach((it) => itemIndex.set(it.itemId, it));
+
+    const frozenManifest = Object.freeze({
+      schemaVersion: manifest.schemaVersion.trim(),
+      instrument: inst,
+      items: Object.freeze(clonedItems)
+    });
+
+    traceabilityRegistry.set(inst, {
+      status: 'ready',
+      manifest: frozenManifest,
+      itemIndex,
+      sourceRef,
+      schemaVersion: frozenManifest.schemaVersion,
+      itemCount: clonedItems.length,
+      reason: null,
+      promise: null
+    });
+
+    logTraceabilityDiag('info', `Registered authoritative competency traceability manifest for ${inst}`, {
+      instrumentId: inst,
+      sourceRef,
+      schemaVersion: frozenManifest.schemaVersion,
+      itemCount: clonedItems.length
+    });
+    return {
+      ok: true,
+      instrumentId: inst,
+      status: 'ready',
+      schemaVersion: frozenManifest.schemaVersion,
+      itemCount: clonedItems.length,
+      sourceRef,
+      reason: null
+    };
+  }
+
+  function clearCompetencyTraceabilityCacheInternal(instrumentId) {
+    if (typeof instrumentId === 'string' && instrumentId.trim()) {
+      traceabilityRegistry.delete(instrumentId.trim().toLowerCase());
+    } else {
+      traceabilityRegistry.clear();
+      approvedRegisterState = {
+        status: 'unloaded',
+        allIds: null,
+        byInstrument: null,
+        modalityById: null,
+        sourceRef: AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+        count: 0,
+        reason: 'approved_competency_register_not_loaded',
+        promise: null
+      };
+    }
+  }
+
+  function getApprovedCompetencyRegisterStatus() {
+    return Object.freeze({
+      status: approvedRegisterState.status,
+      ready: approvedRegisterState.status === 'ready',
+      sourceRef: approvedRegisterState.sourceRef,
+      count: approvedRegisterState.count,
+      reason: approvedRegisterState.reason
+    });
+  }
+
+  const CANONICAL_SUPPORTED_INSTRUMENTS = Object.freeze([
+    'ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'
+  ]);
+
+  /**
+   * W1.2 R7: Read-only authoritative competency-ID & instrument-applicability verifier.
+   * Fail-closed: requires (1) ready, complete 105-ID global register, (2) valid canonical
+   * non-empty string instrumentId, (3) valid non-empty per-instrument approved Set,
+   * (4) global approval, AND (5) per-instrument membership. Never falls through on
+   * missing/blank/non-string/unsupported instrumentId or missing per-instrument Set.
+   */
+  function isApprovedCompetencyId(competencyId, instrumentId) {
+    // 1. Trusted global register readiness & completeness
+    if (
+      approvedRegisterState.status !== 'ready' ||
+      !(approvedRegisterState.allIds instanceof Set) ||
+      approvedRegisterState.allIds.size !== EXPECTED_APPROVED_COMPETENCY_COUNT
+    ) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: false,
+        reason: 'approved_competency_register_unavailable'
+      });
+    }
+
+    // 2. Canonical instrument identity validation (non-empty string, no aliases)
+    if (typeof instrumentId !== 'string' || !instrumentId.trim()) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'unsupported_or_missing_instrument_id'
+      });
+    }
+    const inst = instrumentId.trim().toLowerCase();
+    const contracts = getMod('assessmentContracts', './assessment-contracts.js');
+    const isCanonical = (contracts && typeof contracts.isValidInstrumentId === 'function')
+      ? contracts.isValidInstrumentId(inst)
+      : CANONICAL_SUPPORTED_INSTRUMENTS.includes(inst);
+    if (!isCanonical) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'unsupported_or_missing_instrument_id'
+      });
+    }
+
+    // 3. Trusted per-instrument approved Set presence & usable shape
+    const instSet = (approvedRegisterState.byInstrument && Object.prototype.hasOwnProperty.call(approvedRegisterState.byInstrument, inst))
+      ? approvedRegisterState.byInstrument[inst]
+      : null;
+    if (!(instSet instanceof Set) || instSet.size === 0) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'instrument_approved_set_unavailable'
+      });
+    }
+
+    // 4. Competency ID presence & global approval check
+    const cid = typeof competencyId === 'string' ? competencyId.trim() : '';
+    if (!cid) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'missing_competency_id'
+      });
+    }
+    if (!approvedRegisterState.allIds.has(cid)) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'unapproved_competency_id'
+      });
+    }
+
+    // 5. Per-instrument applicability check
+    if (!instSet.has(cid)) {
+      return Object.freeze({
+        approved: false,
+        applicable: false,
+        registerReady: true,
+        reason: 'competency_not_applicable_to_instrument'
+      });
+    }
+
+    return Object.freeze({
+      approved: true,
+      applicable: true,
+      registerReady: true,
+      reason: null
+    });
+  }
+
+  function getCompetencyTraceabilityStatus(instrumentId) {
+    if (typeof instrumentId === 'string' && instrumentId.trim()) {
+      const inst = instrumentId.trim().toLowerCase();
+      const sourceRef = WAVE1_TRACEABILITY_FILES[inst] || null;
+      const entry = traceabilityRegistry.get(inst);
+      if (!entry) {
+        return Object.freeze({
+          instrumentId: inst,
+          status: 'unloaded',
+          ready: false,
+          sourceRef,
+          schemaVersion: null,
+          itemCount: 0,
+          reason: sourceRef ? 'traceability_manifest_not_loaded' : 'instrument_outside_wave1_traceability_scope'
+        });
+      }
+      return Object.freeze({
+        instrumentId: inst,
+        status: entry.status,
+        ready: entry.status === 'ready',
+        sourceRef: entry.sourceRef || sourceRef,
+        schemaVersion: entry.schemaVersion || null,
+        itemCount: entry.itemCount || 0,
+        reason: entry.reason || null
+      });
+    }
+    return Object.freeze({
+      approvedRegister: getApprovedCompetencyRegisterStatus(),
+      ukulele: getCompetencyTraceabilityStatus('ukulele'),
+      guitar: getCompetencyTraceabilityStatus('guitar')
+    });
+  }
+
+  async function loadCompetencyTraceabilityInternal(instrumentId) {
+    const inst = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    const sourceRef = WAVE1_TRACEABILITY_FILES[inst] || null;
+    if (!inst || !sourceRef) {
+      return { ok: false, instrumentId: inst || null, status: 'failed', reason: 'unsupported_traceability_instrument', sourceRef: null };
+    }
+
+    const existing = traceabilityRegistry.get(inst);
+    if (existing && existing.status === 'ready') {
+      return {
+        ok: true,
+        instrumentId: inst,
+        status: 'ready',
+        schemaVersion: existing.schemaVersion,
+        itemCount: existing.itemCount,
+        sourceRef: existing.sourceRef,
+        reason: null
+      };
+    }
+    if (existing && existing.status === 'loading' && existing.promise) {
+      return existing.promise;
+    }
+
+    if (!nativeFetch) {
+      traceabilityRegistry.set(inst, {
+        status: 'failed',
+        manifest: null,
+        itemIndex: null,
+        sourceRef,
+        schemaVersion: null,
+        itemCount: 0,
+        reason: 'fetch_api_unavailable',
+        promise: null
+      });
+      return { ok: false, instrumentId: inst, status: 'failed', reason: 'fetch_api_unavailable', sourceRef };
+    }
+
+    const loadPromise = (async () => {
+      const regRes = await loadApprovedCompetencyRegisterInternal();
+      if (!regRes || !regRes.ok) {
+        const reason = (regRes && regRes.reason) || 'approved_competency_register_unavailable';
+        if (!traceabilityRegistry.get(inst) || traceabilityRegistry.get(inst).status !== 'ready') {
+          traceabilityRegistry.set(inst, {
+            status: 'failed',
+            manifest: null,
+            itemIndex: null,
+            sourceRef,
+            schemaVersion: null,
+            itemCount: 0,
+            reason,
+            promise: null
+          });
+        }
+        return { ok: false, instrumentId: inst, status: 'failed', reason, sourceRef };
+      }
+
+      try {
+        const res = await nativeFetch(sourceRef, { cache: 'no-store' });
+        if (!res || !res.ok) {
+          const reason = `http_${res && res.status ? res.status : 'error'}_loading_traceability_manifest`;
+          if (!traceabilityRegistry.get(inst) || traceabilityRegistry.get(inst).status !== 'ready') {
+            traceabilityRegistry.set(inst, {
+              status: 'failed',
+              manifest: null,
+              itemIndex: null,
+              sourceRef,
+              schemaVersion: null,
+              itemCount: 0,
+              reason,
+              promise: null
+            });
+          }
+          logTraceabilityDiag('warn', `Failed HTTP fetch for ${inst} competency traceability`, { instrumentId: inst, sourceRef, status: res && res.status });
+          return { ok: false, instrumentId: inst, status: 'failed', reason, sourceRef };
+        }
+
+        let parsed = null;
+        try {
+          parsed = await res.json();
+        } catch (_) {
+          if (!traceabilityRegistry.get(inst) || traceabilityRegistry.get(inst).status !== 'ready') {
+            traceabilityRegistry.set(inst, {
+              status: 'failed',
+              manifest: null,
+              itemIndex: null,
+              sourceRef,
+              schemaVersion: null,
+              itemCount: 0,
+              reason: 'malformed_traceability_json',
+              promise: null
+            });
+          }
+          logTraceabilityDiag('warn', `Malformed JSON in ${inst} competency traceability`, { instrumentId: inst, sourceRef });
+          return { ok: false, instrumentId: inst, status: 'failed', reason: 'malformed_traceability_json', sourceRef };
+        }
+
+        return registerCompetencyTraceabilityInternal(inst, parsed);
+      } catch (_) {
+        if (!traceabilityRegistry.get(inst) || traceabilityRegistry.get(inst).status !== 'ready') {
+          traceabilityRegistry.set(inst, {
+            status: 'failed',
+            manifest: null,
+            itemIndex: null,
+            sourceRef,
+            schemaVersion: null,
+            itemCount: 0,
+            reason: 'network_error_loading_traceability_manifest',
+            promise: null
+          });
+        }
+        logTraceabilityDiag('warn', `Network error loading ${inst} competency traceability`, { instrumentId: inst, sourceRef });
+        return { ok: false, instrumentId: inst, status: 'failed', reason: 'network_error_loading_traceability_manifest', sourceRef };
+      }
+    })();
+
+    traceabilityRegistry.set(inst, {
+      status: 'loading',
+      manifest: null,
+      itemIndex: null,
+      sourceRef,
+      schemaVersion: null,
+      itemCount: 0,
+      reason: 'traceability_manifest_loading',
+      promise: loadPromise
+    });
+
+    return loadPromise;
+  }
+
+  async function ensureWave1TraceabilityReady() {
+    // Ignores any caller-supplied options/overrides: always loads authoritative CSV + JSON assets via nativeFetch.
+    const [ukulele, guitar] = await Promise.all([
+      loadCompetencyTraceabilityInternal('ukulele'),
+      loadCompetencyTraceabilityInternal('guitar')
+    ]);
+    return {
+      ready: Boolean(ukulele && ukulele.ok && guitar && guitar.ok),
+      approvedRegister: getApprovedCompetencyRegisterStatus(),
+      instruments: { ukulele, guitar }
+    };
+  }
+
+  function whenTraceabilityReady(instrumentId) {
+    if (typeof instrumentId === 'string' && instrumentId.trim()) {
+      const inst = instrumentId.trim().toLowerCase();
+      const entry = traceabilityRegistry.get(inst);
+      if (entry && entry.status === 'ready') return Promise.resolve(getCompetencyTraceabilityStatus(inst));
+      if (entry && entry.status === 'loading' && entry.promise) return entry.promise;
+      return loadCompetencyTraceabilityInternal(inst);
+    }
+    return ensureWave1TraceabilityReady();
+  }
+
+  /**
+   * W1.2 R5: Deterministically resolves approved FW-07 competency links from the
+   * locked authoritative W1.1 traceability manifest for `(instrumentId, taskId)`.
+   * Production callers cannot override or replace the approved manifest.
+   * Fails safely on unloaded, loading, failed, missing, malformed, or unapproved mappings.
+   */
+  function resolveApprovedCompetencyLinks(instrumentId, taskId, options) {
+    const inst = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    const tid = typeof taskId === 'string' ? taskId.trim() : '';
+    const sourceRef = WAVE1_TRACEABILITY_FILES[inst] || null;
+    const opts = options && typeof options === 'object' ? options : null;
+    const overrideAttemptIgnored = Boolean(opts && (opts.manifestOverride !== undefined || opts.competencyLinks !== undefined));
+    if (overrideAttemptIgnored) {
+      logTraceabilityDiag('warn', 'Ignored caller attempt to override authoritative competency traceability', { instrumentId: inst, taskId: tid });
+    }
+
+    if (!inst || !tid) {
+      return { status: 'invalid_mapping', links: [], sourceRef, reason: 'missing_instrument_or_task_id', overrideAttemptIgnored };
+    }
+
+    if (!WAVE1_TRACEABILITY_FILES[inst]) {
+      return { status: 'unmapped', links: [], sourceRef: null, reason: 'instrument_outside_wave1_traceability_scope', overrideAttemptIgnored };
+    }
+
+    const entry = traceabilityRegistry.get(inst);
+    if (!entry || entry.status === 'unloaded') {
+      return { status: 'manifest_not_ready', links: [], sourceRef, reason: 'traceability_manifest_not_loaded', overrideAttemptIgnored };
+    }
+    if (entry.status === 'loading') {
+      return { status: 'manifest_not_ready', links: [], sourceRef, reason: 'traceability_manifest_loading', overrideAttemptIgnored };
+    }
+    if (entry.status !== 'ready' || !entry.manifest || !entry.itemIndex) {
+      return { status: 'invalid_mapping', links: [], sourceRef, reason: entry.reason || 'traceability_manifest_load_failed', overrideAttemptIgnored };
+    }
+
+    const item = entry.itemIndex.get(tid);
+    if (!item) {
+      return { status: 'missing_mapping', links: [], sourceRef, reason: 'task_not_in_traceability_manifest', overrideAttemptIgnored };
+    }
+
+    if (item.mappingStatus === 'UNMAPPED' || !Array.isArray(item.competencyLinks) || item.competencyLinks.length === 0) {
+      return { status: 'unmapped', links: [], sourceRef, reason: 'task_unmapped', overrideAttemptIgnored };
+    }
+
+    return {
+      status: 'mapped',
+      links: item.competencyLinks.slice(),
+      sourceRef,
+      reason: null,
+      overrideAttemptIgnored
+    };
+  }
+
   function getSessionStorageKey(scopeId, instrumentId) {
     const inst = String(instrumentId || 'ukulele').toLowerCase();
     const instSuffix = inst === 'ukulele' ? '' : `${inst}_`;
@@ -123,6 +935,21 @@
   function clearInMemorySessionCache() {
     activeSessions.clear();
   }
+
+  // W1.2 R11-A: Private sealed bindings to audio result verifier & engine execution authority
+  const ACTIVE_VERIFIED_WINDOW_COUNTS = new WeakMap();
+  let _runtimeExecutionAuthority = null;
+  let _audioResultVerifier = null;
+  (function bindAudioExecutionAuthoritiesOnce() {
+    const eng = getMod('assessmentEngine', './assessment-engine.js');
+    if (eng && typeof eng.__bindRuntimeExecutionAuthorityOnce === 'function') {
+      _runtimeExecutionAuthority = eng.__bindRuntimeExecutionAuthorityOnce();
+    }
+    const aud = getMod('assessmentAudio', './assessment-audio.js');
+    if (aud && typeof aud.__bindAudioResultVerifierOnce === 'function') {
+      _audioResultVerifier = aud.__bindAudioResultVerifierOnce();
+    }
+  })();
 
   const runtimeState = {
     independentModeRequested: false,
@@ -398,7 +1225,7 @@
       sessionId,
       instrumentId: inst,
       taskId: mergedTaskSpec.taskId || (p.drillMeta && p.drillMeta.id) || 'practice-task',
-      competencyBundleId: (rubric && rubric.rubricId) || mergedTaskSpec.taskId || 'general',
+      competencyBundleId: (typeof p.competencyBundleId === 'string' && p.competencyBundleId.trim()) ? p.competencyBundleId.trim() : ((rubric && rubric.rubricId) || mergedTaskSpec.taskId || 'general'),
       taskSpec: mergedTaskSpec,
       taskRubric: rubric,
       requestedMode: effectiveRequestedMode,
@@ -406,6 +1233,15 @@
     });
     if (enforcementDowngradeReason) {
       tracker.enforcementDowngradeReason = enforcementDowngradeReason;
+    }
+    if (_runtimeExecutionAuthority) {
+      _runtimeExecutionAuthority.registerActiveExecution(tracker, {
+        instrumentId: inst,
+        taskId: tracker.taskId,
+        sessionId: tracker.sessionId,
+        attemptId: tracker.attemptId,
+        rubricId: (tracker.taskRubric && tracker.taskRubric.rubricId) || (rubric && rubric.rubricId) || null
+      });
     }
 
     const micOwnership = p.sharedStream
@@ -549,6 +1385,9 @@
       active.windowSummaries.shift();
     }
     active.windowSummaries.push(summaryRecord);
+    if (_audioResultVerifier && _audioResultVerifier.verifyAudioResult(evalRes)) {
+      ACTIVE_VERIFIED_WINDOW_COUNTS.set(active, (ACTIVE_VERIFIED_WINDOW_COUNTS.get(active) || 0) + 1);
+    }
 
     if (active.taskSpec && active.taskSpec.taskType === 'chord_progression') {
       if (active.progressionWindowSummaries.length >= MAX_PROGRESSION_WINDOWS) {
@@ -572,6 +1411,9 @@
     const engine = getMod('assessmentEngine', './assessment-engine.js');
     if (!active || !engine) return false;
     engine.recordAttemptInterruption(active.tracker, reason || 'interrupted');
+    if (_runtimeExecutionAuthority) {
+      _runtimeExecutionAuthority.markExecutionCancelledOrClosed(active.tracker, reason || 'interrupted');
+    }
     return true;
   }
 
@@ -860,10 +1702,14 @@
       // re-evaluate the bounded transient retained windows against the final taskSpec cleanly.
       if (p.taskSpec && Object.keys(p.taskSpec).length > 0 && active.retainedWindows.length > 0) {
         const winTask = Object.assign({}, taskSpec, { expectedBeatsMs: [] });
+        let reVerifiedCount = 0;
         active.windowSummaries = active.retainedWindows.map((rw) => {
           const ev = audioMod.assessInstrumentAttempt(inst, winTask, { pcm: rw.pcm, sampleRate: rw.sampleRate }, {
             isIndependent: active.tracker.requestedMode === 'independent'
           });
+          if (_audioResultVerifier && _audioResultVerifier.verifyAudioResult(ev)) {
+            reVerifiedCount += 1;
+          }
           return {
             frameTimeMs: rw.frameTimeMs,
             windowLen: rw.pcm.length,
@@ -875,6 +1721,9 @@
             feedback: ev.feedback
           };
         });
+        if (reVerifiedCount > 0) {
+          ACTIVE_VERIFIED_WINDOW_COUNTS.set(active, reVerifiedCount);
+        }
       }
       audioResult = aggregateWindowSummaries(active, taskSpec);
     } else {
@@ -886,10 +1735,44 @@
       }, { isIndependent: false });
     }
 
+    const callerOverrideAttempted = p.competencyLinks !== undefined || p.traceabilityManifestOverride !== undefined;
+    if (callerOverrideAttempted) {
+      logTraceabilityDiag('warn', 'Blocked caller-supplied competencyLinks/manifestOverride in finishPracticeAttempt', {
+        instrumentId: inst,
+        taskId: active.tracker.taskId
+      });
+    }
+    // W1.2 R11-A: Bind verified acoustic result to this active execution before finalisation
+    if (_runtimeExecutionAuthority && audioResult && typeof audioResult === 'object') {
+      if (p.signalBundle) {
+        const verifiedSnap = _audioResultVerifier ? _audioResultVerifier.verifyAudioResult(audioResult) : null;
+        if (verifiedSnap) {
+          _runtimeExecutionAuthority.bindExecutionResult(active.tracker, audioResult, verifiedSnap);
+        }
+      } else if (active.windowSummaries.length > 0 && (ACTIVE_VERIFIED_WINDOW_COUNTS.get(active) || 0) > 0) {
+        _runtimeExecutionAuthority.bindExecutionResult(active.tracker, audioResult, {
+          score: audioResult.score,
+          confidence: audioResult.confidence,
+          evidenceClass: audioResult.evidenceClass,
+          passed: audioResult.musicalOutcome === 'passed' || audioResult.passed === true,
+          instrumentId: inst,
+          taskId: active.tracker.taskId
+        });
+      }
+    }
+
+    const resolvedTrace = resolveApprovedCompetencyLinks(inst, active.tracker.taskId);
     const finalized = engine.finalizeAttemptEvidence(active.tracker, audioResult, {
       nowIso: p.nowIso,
-      taskRubric: effectiveRubric
+      taskRubric: effectiveRubric,
+      availableModality: p.availableModality || 'audio_mic_only',
+      competencyLinks: resolvedTrace.links,
+      mappingStatus: resolvedTrace.reason === 'instrument_outside_wave1_traceability_scope' ? null : resolvedTrace.status,
+      mappingInvalid: resolvedTrace.status === 'invalid_mapping'
     });
+    finalized.traceabilityStatus = resolvedTrace.status;
+    finalized.traceabilityReason = resolvedTrace.reason || null;
+    finalized.overrideAttemptIgnored = callerOverrideAttempted;
     if (active.tracker.enforcementDowngradeReason && !finalized.downgradeReasons.includes(active.tracker.enforcementDowngradeReason)) {
       finalized.downgradeReasons.push(active.tracker.enforcementDowngradeReason);
       finalized.qualifiesAsIndependentDemo = false;
@@ -920,7 +1803,11 @@
       measuredSummary: (finalized.feedback && finalized.feedback.measuredSummary) || '',
       notMeasured: (finalized.feedback && finalized.feedback.notMeasured) || [],
       nextStep: (finalized.feedback && finalized.feedback.nextStep) || '',
-      headline: (finalized.feedback && finalized.feedback.headline) || ''
+      headline: (finalized.feedback && finalized.feedback.headline) || '',
+      competencyEvidenceEvaluation: finalized.competencyEvidenceEvaluation || null,
+      traceabilityStatus: resolvedTrace.status,
+      traceabilityReason: resolvedTrace.reason || null,
+      overrideAttemptIgnored: callerOverrideAttempted
     };
 
     runtimeState.lastFeedback = feedbackView;
@@ -941,6 +1828,310 @@
 
   function getActiveAttempt() {
     return runtimeState.activeAttempt;
+  }
+
+  /**
+   * W1.2 R2 (WP1): Single authoritative runtime drill-launch dispatcher.
+   * Delegates all routing validation to `assessmentContracts.resolveAssessmentTaskRoute()`
+   * so application launch paths share one routing authority and fail closed on mismatch.
+   */
+  function resolveAndDispatchDrillLaunch(instrumentId, drill, handlers) {
+    const contracts = getMod('assessmentContracts', './assessment-contracts.js');
+    const h = handlers && typeof handlers === 'object' ? handlers : {};
+    const route = (contracts && typeof contracts.resolveAssessmentTaskRoute === 'function')
+      ? contracts.resolveAssessmentTaskRoute(instrumentId, drill)
+      : { valid: false, route: 'reject', reason: 'assessment_contracts_unavailable', instrumentId: instrumentId || null, taskId: drill && drill.id ? drill.id : null };
+
+    if (!route || !route.valid || route.route === 'reject') {
+      if (typeof h.onReject === 'function') h.onReject(route);
+      return { dispatched: false, handler: 'onReject', route };
+    }
+
+    if (route.route === 'sight_reading_staff' || route.route === 'sight_reading_symbols') {
+      if (typeof h.openSightReading === 'function') {
+        const opened = h.openSightReading(drill, route);
+        return { dispatched: opened !== false, handler: 'openSightReading', route };
+      }
+      if (typeof h.onReject === 'function') h.onReject(Object.assign({}, route, { valid: false, route: 'reject', reason: 'missing_sight_reading_handler' }));
+      return { dispatched: false, handler: 'onReject', route };
+    }
+
+    if (route.route === 'legacy_song_milestone_non_qualifying') {
+      if (typeof h.launchLegacyMilestone === 'function') {
+        h.launchLegacyMilestone(drill, route);
+        return { dispatched: true, handler: 'launchLegacyMilestone', route };
+      }
+      if (typeof h.launchStageAudio === 'function') {
+        h.launchStageAudio(drill, route);
+        return { dispatched: true, handler: 'launchStageAudio', route };
+      }
+      return { dispatched: false, handler: 'none', route };
+    }
+
+    if (route.route === 'stage_audio_drill') {
+      if (typeof h.launchStageAudio === 'function') {
+        h.launchStageAudio(drill, route);
+        return { dispatched: true, handler: 'launchStageAudio', route };
+      }
+      return { dispatched: false, handler: 'none', route };
+    }
+
+    if (typeof h.onReject === 'function') h.onReject(Object.assign({}, route, { valid: false, route: 'reject', reason: 'unsupported_resolved_route' }));
+    return { dispatched: false, handler: 'onReject', route };
+  }
+
+  /**
+   * W1.2 R2 (WP3): Observable sight-reading completion & evidence persistence lifecycle.
+   * Explicitly distinguishes activityStatus ('attempted' | 'completed') from
+   * persistenceStatus ('persisted' | 'failed' | 'unavailable' | 'invalid_payload' | 'preview_not_persisted').
+   * Never silently swallows persistence failures or falsely claims evidence was stored.
+   */
+  function completeSightReadingActivity(params) {
+    const p = params && typeof params === 'object' ? params : {};
+    const contracts = p.contracts || getMod('assessmentContracts', './assessment-contracts.js');
+    const engine = p.engine || getMod('assessmentEngine', './assessment-engine.js');
+    const storeApi = p.storeApi !== undefined ? p.storeApi : getMod('assessmentStore', './assessment-store.js');
+
+    const inst = typeof p.instrumentId === 'string' && p.instrumentId.trim()
+      ? p.instrumentId.trim().toLowerCase()
+      : 'ukulele';
+    const drill = p.drill && typeof p.drill === 'object' ? p.drill : null;
+    const total = Number(p.total) || 0;
+    const answered = p.answered !== undefined ? Number(p.answered) : total;
+    const correct = Number(p.correct) || 0;
+    const activityCompleted = total > 0 && answered >= total;
+    const activityStatus = activityCompleted ? 'completed' : 'attempted';
+    const score = total > 0 ? Math.round((correct / total) * 100) : null;
+    const passReq = typeof p.passThreshold === 'number' && Number.isFinite(p.passThreshold) ? p.passThreshold : 80;
+    const passed = activityCompleted && score !== null && score >= passReq;
+    const nowIso = p.nowIso || new Date().toISOString();
+    const attemptId = (typeof p.attemptId === 'string' && p.attemptId.trim())
+      ? p.attemptId.trim()
+      : `na_${inst}_${(drill && drill.id) || 'drill-sr-unknown'}_${Date.now()}`;
+
+    const route = (contracts && typeof contracts.resolveAssessmentTaskRoute === 'function')
+      ? contracts.resolveAssessmentTaskRoute(inst, drill)
+      : null;
+
+    if (!activityCompleted) {
+      return {
+        activityStatus,
+        persistenceStatus: 'pending',
+        persisted: false,
+        duplicate: false,
+        retryable: false,
+        passed: false,
+        score,
+        attemptId,
+        route,
+        evidence: null,
+        reason: 'activity_not_completed',
+        userMessage: 'Activity in progress — finish all questions to record your result.'
+      };
+    }
+
+    if (p.isPreview) {
+      return {
+        activityStatus,
+        persistenceStatus: 'preview_not_persisted',
+        persisted: false,
+        duplicate: false,
+        retryable: false,
+        passed,
+        score,
+        attemptId,
+        route,
+        evidence: null,
+        reason: 'preview_mode',
+        userMessage: 'Preview completed — practice evidence is not saved in preview mode.'
+      };
+    }
+
+    if (!route || !route.valid || (route.route !== 'sight_reading_staff' && route.route !== 'sight_reading_symbols')) {
+      return {
+        activityStatus,
+        persistenceStatus: 'invalid_payload',
+        persisted: false,
+        duplicate: false,
+        retryable: false,
+        passed,
+        score,
+        attemptId,
+        route,
+        evidence: null,
+        reason: (route && route.reason) || 'invalid_sight_reading_route',
+        userMessage: 'Activity completed, but this task route could not be verified so structured evidence was not saved.'
+      };
+    }
+
+    if (!engine || typeof engine.finalizeNonAudioTaskEvidence !== 'function') {
+      return {
+        activityStatus,
+        persistenceStatus: 'unavailable',
+        persisted: false,
+        duplicate: false,
+        retryable: true,
+        passed,
+        score,
+        attemptId,
+        route,
+        evidence: null,
+        reason: 'assessment_engine_unavailable',
+        userMessage: 'Activity completed, but evidence recording is currently unavailable. Your completion is still shown here.'
+      };
+    }
+
+    const callerOverrideAttempted = p.competencyLinks !== undefined || p.traceabilityManifestOverride !== undefined;
+    if (callerOverrideAttempted) {
+      logTraceabilityDiag('warn', 'Blocked caller-supplied competencyLinks/manifestOverride in completeSightReadingActivity', {
+        instrumentId: inst,
+        taskId: drill.id
+      });
+    }
+    const resolvedTrace = resolveApprovedCompetencyLinks(inst, drill.id);
+    const evidence = p.existingEvidence && typeof p.existingEvidence === 'object'
+      ? p.existingEvidence
+      : engine.finalizeNonAudioTaskEvidence({
+        attemptId,
+        sessionId: p.sessionId || 'sess_non_audio',
+        instrumentId: inst,
+        taskId: drill.id,
+        taskSpec: { id: drill.id, sightReadingMode: route.sightReadingMode },
+        score,
+        nowIso,
+        availableModality: p.availableModality || 'non_audio_notation_theory',
+        competencyLinks: resolvedTrace.links,
+          mappingStatus: resolvedTrace.status,
+        mappingInvalid: resolvedTrace.status === 'invalid_mapping'
+      });
+    if (evidence && typeof evidence === 'object') {
+      evidence.traceabilityStatus = resolvedTrace.status;
+      evidence.traceabilityReason = resolvedTrace.reason || null;
+      evidence.overrideAttemptIgnored = callerOverrideAttempted;
+    }
+
+    if (!evidence || evidence.evidenceClass !== 'non_audio_task' || !evidence.rubricId || typeof evidence.score !== 'number' || !Number.isFinite(evidence.score)) {
+      return {
+        activityStatus,
+        persistenceStatus: 'invalid_payload',
+        persisted: false,
+        duplicate: false,
+        retryable: false,
+        passed,
+        score,
+        attemptId,
+        route,
+        evidence,
+        reason: 'invalid_non_audio_evidence_payload',
+        userMessage: 'Activity completed, but the evidence record was incomplete and could not be saved.'
+      };
+    }
+
+    if (!storeApi || typeof storeApi.recordAttempt !== 'function') {
+      return {
+        activityStatus,
+        persistenceStatus: 'unavailable',
+        persisted: false,
+        duplicate: false,
+        retryable: true,
+        passed,
+        score,
+        attemptId,
+        route,
+        evidence,
+        reason: 'assessment_store_unavailable',
+        userMessage: 'Activity completed, but local storage is currently unavailable so your evidence was not saved.'
+      };
+    }
+
+    try {
+      const storeOpts = {
+        instrumentId: inst,
+        user: p.user || null,
+        nowIso
+      };
+      if (p.storage !== undefined) storeOpts.storage = p.storage;
+      const recordedState = storeApi.recordAttempt(evidence, storeOpts);
+      const pr = recordedState && recordedState._lastPersistenceResult ? recordedState._lastPersistenceResult : null;
+
+      const compAssessmentOk = Boolean(evidence && evidence.competencyEvidenceEvaluation && evidence.competencyEvidenceEvaluation.competencyAssessmentOk !== false);
+      if (pr && pr.ok && pr.persisted) {
+        const persistedMsg = !compAssessmentOk
+          ? 'Activity completed and saved, but competency mapping was unavailable — no competency assessment was claimed.'
+          : (pr.duplicate
+            ? 'Activity completed — structured evidence was already saved.'
+            : 'Activity completed and structured evidence saved.');
+        return {
+          activityStatus,
+          persistenceStatus: 'persisted',
+          persisted: true,
+          duplicate: Boolean(pr.duplicate),
+          retryable: false,
+          passed,
+          score,
+          attemptId: evidence.attemptId,
+          route,
+          evidence,
+          traceabilityStatus: resolvedTrace.status,
+          competencyAssessmentOk: compAssessmentOk,
+          overrideAttemptIgnored: callerOverrideAttempted,
+          reason: compAssessmentOk ? null : (resolvedTrace.reason || 'competency_mapping_unavailable'),
+          userMessage: persistedMsg
+        };
+      }
+
+      const failStatus = (pr && pr.status) || 'failed';
+      const retryable = failStatus === 'failed' || failStatus === 'unavailable';
+      const userMessage = failStatus === 'unavailable'
+        ? 'Activity completed, but device storage is currently unavailable so your evidence was not saved. Tap Retry Save to try again.'
+        : (failStatus === 'invalid_payload'
+          ? 'Activity completed, but the evidence payload was invalid and could not be saved.'
+          : 'Activity completed, but we could not save your structured evidence right now. Tap Retry Save to try again.');
+
+      return {
+        activityStatus,
+        persistenceStatus: failStatus,
+        persisted: false,
+        duplicate: false,
+        retryable,
+        passed,
+        score,
+        attemptId: evidence.attemptId,
+        route,
+        evidence,
+        reason: (pr && pr.reason) || 'persistence_failed',
+        userMessage
+      };
+    } catch (err) {
+      return {
+        activityStatus,
+        persistenceStatus: 'failed',
+        persisted: false,
+        duplicate: false,
+        retryable: true,
+        passed,
+        score,
+        attemptId: evidence.attemptId,
+        route,
+        evidence,
+        reason: (err && err.name) || 'persistence_exception',
+        userMessage: 'Activity completed, but we could not save your structured evidence right now. Tap Retry Save to try again.'
+      };
+    }
+  }
+
+  function retrySightReadingPersistence(previousResult, retryOpts) {
+    const prev = previousResult && typeof previousResult === 'object' ? previousResult : {};
+    const o = retryOpts && typeof retryOpts === 'object' ? retryOpts : {};
+    return completeSightReadingActivity(Object.assign({}, o, {
+      instrumentId: o.instrumentId || (prev.evidence && prev.evidence.instrumentId) || (prev.route && prev.route.instrumentId),
+      drill: o.drill || (prev.route ? { id: prev.route.taskId, sightReadingMode: prev.route.sightReadingMode } : null),
+      total: o.total !== undefined ? o.total : 10,
+      answered: o.answered !== undefined ? o.answered : 10,
+      correct: o.correct !== undefined ? o.correct : (typeof prev.score === 'number' ? Math.round(prev.score / 10) : 0),
+      attemptId: prev.attemptId,
+      existingEvidence: prev.evidence || null
+    }));
   }
 
   function getActivePlacementSession() {
@@ -968,13 +2159,52 @@
     cancelOrInterruptAttempt,
     releaseAttemptMicSafely,
     finishPracticeAttempt,
+    AUTHORITATIVE_COMPETENCY_OVERLAY_FILE,
+    WAVE1_TRACEABILITY_FILES,
+    ensureWave1TraceabilityReady,
+    whenTraceabilityReady,
+    getApprovedCompetencyRegisterStatus,
+    isApprovedCompetencyId,
+    getCompetencyTraceabilityStatus,
+    resolveApprovedCompetencyLinks,
+    resolveAndDispatchDrillLaunch,
+    completeSightReadingActivity,
+    retrySightReadingPersistence,
     getActiveAttempt,
     getActivePlacementSession
   });
 
-  QCoach.assessmentRuntime = assessmentRuntime;
+  // Objective A: Lock QCoach.assessmentRuntime as non-writable and non-configurable in production
+  if (!Object.getOwnPropertyDescriptor(QCoach, 'assessmentRuntime')) {
+    Object.defineProperty(QCoach, 'assessmentRuntime', {
+      value: assessmentRuntime,
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  }
 
+  // Explicit Node-only test seam: strictly unavailable in browser environments (typeof window !== 'undefined')
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = assessmentRuntime;
+    if (typeof window === 'undefined') {
+      const nodeExport = Object.freeze(Object.assign({}, assessmentRuntime, {
+        __nodeTestOnly: Object.freeze({
+          registerApprovedOverlayCsv: registerApprovedOverlayCsvInternal,
+          registerCompetencyTraceability: registerCompetencyTraceabilityInternal,
+          clearCompetencyTraceabilityCache: clearCompetencyTraceabilityCacheInternal,
+          validateTraceabilityManifest: validateTraceabilityManifestInternal,
+          corruptInstrumentApprovedSetForTest: function (instrumentId) {
+            const inst = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+            if (!inst || !approvedRegisterState.byInstrument) return;
+            const mutated = Object.assign({}, approvedRegisterState.byInstrument);
+            mutated[inst] = null;
+            approvedRegisterState = Object.assign({}, approvedRegisterState, { byInstrument: Object.freeze(mutated) });
+          }
+        })
+      }));
+      module.exports = nodeExport;
+    } else {
+      module.exports = assessmentRuntime;
+    }
   }
 })(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

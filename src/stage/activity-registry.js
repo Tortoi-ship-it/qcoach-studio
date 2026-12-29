@@ -9,6 +9,14 @@
 
   const QCoach = (root.QCoach = root.QCoach || {});
 
+  function getAssessmentContracts() {
+    if (QCoach.assessmentContracts) return QCoach.assessmentContracts;
+    if (typeof require === 'function') {
+      try { return require('../core/assessment-contracts.js'); } catch (e) {}
+    }
+    return null;
+  }
+
   function getDescriptorModule() {
     if (QCoach.activityDescriptor) return QCoach.activityDescriptor;
     if (typeof require === 'function') return require('./activity-descriptor.js');
@@ -186,9 +194,29 @@
       if (resolvedEntity) {
         derivedLaunchContext.drillId = resolvedEntity.id || sourceRef;
         derivedLaunchContext.title = derivedLaunchContext.title || resolvedEntity.title || sourceRef;
-        if (resolvedEntity.sightReadingMode) {
-          derivedLaunchContext.sightReadingMode = resolvedEntity.sightReadingMode;
-          derivedLaunchContext.playMode = 'sight_reading';
+        const contracts = getAssessmentContracts();
+        if (contracts && typeof contracts.resolveAssessmentTaskRoute === 'function') {
+          const route = contracts.resolveAssessmentTaskRoute(requestedInstrument, resolvedEntity);
+          if (!route || !route.valid || route.route === 'reject') {
+            const isSrErr = route && (route.reason === 'malformed_or_unsupported_sight_reading_mode' || route.reason === 'sight_reading_task_mode_mismatch');
+            return {
+              ok: false,
+              code: isSrErr ? 'INVALID_SIGHT_READING_MODE' : 'INVALID_ASSESSMENT_ROUTE',
+              errors: [`Guided lesson "${sourceRef}" failed assessment route validation (${route ? route.reason : 'unknown'})`],
+              descriptor: null,
+              renderer: null,
+              resolvedEntity: null
+            };
+          }
+          derivedLaunchContext.resolvedRoute = route;
+          if (route.route === 'sight_reading_staff' || route.route === 'sight_reading_symbols') {
+            derivedLaunchContext.sightReadingMode = route.sightReadingMode;
+            derivedLaunchContext.playMode = 'sight_reading';
+          } else if (resolvedEntity.playMode === 'scale') {
+            derivedLaunchContext.playMode = 'scale';
+          } else {
+            derivedLaunchContext.playMode = derivedLaunchContext.playMode || 'chord';
+          }
         } else if (resolvedEntity.playMode === 'scale') {
           derivedLaunchContext.playMode = 'scale';
         } else {
@@ -221,9 +249,30 @@
       derivedLaunchContext.drillId = sourceRef;
       if (resolvedEntity) {
         derivedLaunchContext.title = derivedLaunchContext.title || resolvedEntity.title || sourceRef;
-        derivedLaunchContext.playMode = resolvedEntity.sightReadingMode
-          ? 'sight_reading'
-          : (resolvedEntity.playMode === 'scale' ? 'scale' : 'chord');
+        const contracts = getAssessmentContracts();
+        if (contracts && typeof contracts.resolveAssessmentTaskRoute === 'function') {
+          const route = contracts.resolveAssessmentTaskRoute(requestedInstrument, resolvedEntity);
+          if (!route || !route.valid || route.route === 'reject') {
+            const isSrErr = route && (route.reason === 'malformed_or_unsupported_sight_reading_mode' || route.reason === 'sight_reading_task_mode_mismatch');
+            return {
+              ok: false,
+              code: isSrErr ? 'INVALID_SIGHT_READING_MODE' : 'INVALID_ASSESSMENT_ROUTE',
+              errors: [`Skill Gym drill "${sourceRef}" failed assessment route validation (${route ? route.reason : 'unknown'})`],
+              descriptor: null,
+              renderer: null,
+              resolvedEntity: null
+            };
+          }
+          derivedLaunchContext.resolvedRoute = route;
+          if (route.route === 'sight_reading_staff' || route.route === 'sight_reading_symbols') {
+            derivedLaunchContext.sightReadingMode = route.sightReadingMode;
+            derivedLaunchContext.playMode = 'sight_reading';
+          } else {
+            derivedLaunchContext.playMode = resolvedEntity.playMode === 'scale' ? 'scale' : 'chord';
+          }
+        } else {
+          derivedLaunchContext.playMode = resolvedEntity.playMode === 'scale' ? 'scale' : 'chord';
+        }
       }
       if (!derivedSequenceContext.source) derivedSequenceContext.source = 'skill_gym';
     } else if (activityType === 'song-practice') {
@@ -333,7 +382,8 @@
       errors: [],
       descriptor: built.descriptor,
       renderer: rendererRes.renderer,
-      resolvedEntity
+      resolvedEntity,
+      resolvedRoute: derivedLaunchContext.resolvedRoute || null
     };
   }
 

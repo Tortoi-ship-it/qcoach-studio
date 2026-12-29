@@ -16988,8 +16988,11 @@
     async function startSightReadingMic() {
       if (srMic.active) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        updateSightReadingMicUi('Microphone not supported in this browser');
+        updateSightReadingMicUi('Microphone not supported in this browser — use Skip or switch browser');
         return;
+      }
+      if (typeof state !== 'undefined' && state && state.listenEnabled && typeof stopChordListener === 'function') {
+        try { stopChordListener(true); } catch (e) {}
       }
       updateSightReadingMicUi('');
       try {
@@ -17062,7 +17065,17 @@
         srMic.rafId = requestAnimationFrame(tick);
       } catch (err) {
         stopSightReadingMic();
-        updateSightReadingMicUi('Mic permission needed — tap Allow Mic to play');
+        const isPerm = err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError');
+        const isSec = err && err.name === 'SecurityError';
+        const isMissing = err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError');
+        const errText = isPerm
+          ? 'Mic permission needed — tap Allow Mic to play'
+          : (isSec
+            ? 'Microphone blocked in this context — open on HTTPS to use live mic'
+            : (isMissing
+              ? 'No microphone detected — connect a mic or use Skip'
+              : 'Microphone unavailable — tap Allow Mic to retry'));
+        updateSightReadingMicUi(errText);
       }
     }
 
@@ -17142,18 +17155,35 @@
       </svg>`;
     }
 
-    function openSightReadingTrainer(drill, isPreview = false) {
+    function openSightReadingTrainer(drill, isPreview = false, resolvedRoute = null) {
       const modal = document.getElementById('sightReadingModal');
-      if (!modal) return;
-      stopSightReadingMic();
-      const mode = drill.sightReadingMode || 'staff';
+      if (!modal || !drill || typeof drill !== 'object') return false;
       const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+      const route = resolvedRoute || ((typeof QCoach !== 'undefined' && QCoach.assessmentContracts && typeof QCoach.assessmentContracts.resolveAssessmentTaskRoute === 'function')
+        ? QCoach.assessmentContracts.resolveAssessmentTaskRoute(activeInst, drill)
+        : null);
+      if (!route || !route.valid || (route.route !== 'sight_reading_staff' && route.route !== 'sight_reading_symbols')) {
+        stopSightReadingMic();
+        if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.interrupt === 'function') {
+          try { QCoach.stageShell.interrupt('invalid_sight_reading_route', { returnToLearn: true }); } catch (e) {}
+        }
+        if (typeof showToast === 'function') {
+          showToast('Unsupported sight-reading task route — activity could not be opened.', 'warn');
+        }
+        return false;
+      }
+      if (typeof stopPlayback === 'function') {
+        try { stopPlayback(); } catch (e) {}
+      }
+      stopSightReadingMic();
+      const mode = route.sightReadingMode;
       const pool = mode === 'staff' ? getSightReadingStaffPool(activeInst) : SR_SYMBOL_QUESTIONS.slice();
       for (let i = pool.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
-      srState = { drill, mode, isPreview: !!isPreview, qIdx: 0, total: 10, correct: 0, currentAns: '', queue: pool.slice(0, 10), answering: false };
+      const completionAttemptId = `na_${activeInst}_${drill.id || 'sr'}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      srState = { drill, mode, resolvedRoute: route, completionAttemptId, lastPersistenceOutcome: null, isPreview: !!isPreview, qIdx: 0, total: 10, correct: 0, currentAns: '', queue: pool.slice(0, 10), answering: false };
       const passReq = getPassThresholdForItem(drill);
       document.getElementById('srModeBadge').textContent = mode === 'staff' ? '🎼 Unit 7 · Live Sight-Reading' : '🎼 Unit 8 · Maestro Notation';
       document.getElementById('srTitle').textContent = drill.title;
@@ -17179,26 +17209,88 @@
         const pct = Math.round((srState.correct / srState.total) * 100);
         const passReq = getPassThresholdForItem(srState.drill);
         const passed = pct >= passReq;
+        const srInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
         if (!srState.isPreview) {
           const isGymSr = !!(srState.drill && srState.drill.isSkillGym);
           saveDrillScore(isGymSr ? ('gym:' + srState.drill.id) : srState.drill.id, pct);
           if (!isGymSr && typeof recordSightReadingProficiency === 'function') recordSightReadingProficiency(pct, false);
         }
+        const srOutcome = (typeof QCoach !== 'undefined' && QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.completeSightReadingActivity === 'function')
+          ? QCoach.assessmentRuntime.completeSightReadingActivity({
+            instrumentId: srInst,
+            drill: srState.drill,
+            total: srState.total,
+            answered: srState.qIdx,
+            correct: srState.correct,
+            passThreshold: passReq,
+            isPreview: srState.isPreview,
+            attemptId: srState.completionAttemptId,
+            storage: typeof localStorage !== 'undefined' ? localStorage : undefined,
+            user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null
+          })
+          : {
+            activityStatus: 'completed',
+            persistenceStatus: 'unavailable',
+            persisted: false,
+            retryable: false,
+            userMessage: 'Activity completed, but evidence recording is currently unavailable.'
+          };
+        srState.lastPersistenceOutcome = srOutcome;
         recordDailyPracticeStreak();
         incrementTodayLessonsCompleted();
         if (typeof renderLearnPathView === 'function') renderLearnPathView();
+        const srMappingWarning = Boolean(srOutcome && srOutcome.competencyAssessmentOk === false);
+        const persistenceNoticeHtml = (!srState.isPreview && (!srOutcome.persisted || srMappingWarning))
+          ? `<div id="srPersistenceNotice" class="mt-2 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/50 text-amber-200 text-[11px] font-medium">${srOutcome.userMessage}</div>`
+          : (!srState.isPreview
+            ? `<div id="srPersistenceNotice" class="mt-2 text-[11px] text-emerald-300/90">${srOutcome.userMessage}</div>`
+            : '');
         visual.innerHTML = `<div class="text-4xl font-black ${passed ? 'text-emerald-400' : 'text-amber-400'}">${pct}%</div>
-          <div class="text-xs text-qmuted">${srState.correct} / ${srState.total} Played Cleanly · Target ≥ ${passReq}%</div>`;
+          <div class="text-xs text-qmuted">${srState.correct} / ${srState.total} Played Cleanly · Target ≥ ${passReq}%</div>${persistenceNoticeHtml}`;
         prompt.textContent = passed
-          ? '🎉 Sight-Reading Mastery Passed! Your Lead & Reading pillar has been updated.'
+          ? (srState.isPreview
+            ? '🎉 Sight-Reading Activity Passed! Preview completed.'
+            : (srOutcome.persisted
+              ? (srMappingWarning
+                ? '🎉 Sight-Reading Activity Completed! Note: competency mapping was unavailable, so no competency assessment was recorded.'
+                : '🎉 Sight-Reading Activity Passed! Your practice result is recorded.')
+              : '🎉 Sight-Reading Activity Completed! Note: your structured evidence could not be saved yet.'))
           : `Keep playing! You need ≥ ${passReq}% to pass this sight-reading test.`;
+        const retrySaveBtnHtml = (!srState.isPreview && !srOutcome.persisted && srOutcome.retryable)
+          ? `<button id="btnSrRetrySave" type="button" class="py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/60 text-sky-200 font-bold text-xs">💾 Retry Save</button>`
+          : '';
         grid.innerHTML = `
+          ${retrySaveBtnHtml}
           <button id="btnSrRetry" type="button" class="py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 text-amber-300 font-bold text-xs">🔁 Play Again</button>
           <button id="btnSrDone" type="button" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs">✓ Back to Learn</button>`;
+        document.getElementById('btnSrRetrySave')?.addEventListener('click', () => {
+          if (typeof QCoach !== 'undefined' && QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.retrySightReadingPersistence === 'function') {
+            const retried = QCoach.assessmentRuntime.retrySightReadingPersistence(srState.lastPersistenceOutcome, {
+              instrumentId: srInst,
+              drill: srState.drill,
+              total: srState.total,
+              answered: srState.qIdx,
+              correct: srState.correct,
+              passThreshold: passReq,
+              storage: typeof localStorage !== 'undefined' ? localStorage : undefined,
+              user: typeof qcoachCloudUser !== 'undefined' ? qcoachCloudUser : null
+            });
+            srState.lastPersistenceOutcome = retried;
+            const noticeEl = document.getElementById('srPersistenceNotice');
+            if (noticeEl) noticeEl.textContent = retried.userMessage;
+            if (retried.persisted) {
+              document.getElementById('btnSrRetrySave')?.remove();
+              if (passed) prompt.textContent = '🎉 Sight-Reading Activity Passed! Your practice result is recorded.';
+            }
+          }
+        });
         document.getElementById('btnSrRetry')?.addEventListener('click', () => openSightReadingTrainer(srState.drill, srState.isPreview));
         document.getElementById('btnSrDone')?.addEventListener('click', () => {
           stopSightReadingMic();
           document.getElementById('sightReadingModal')?.classList.add('hidden');
+          if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.complete === 'function') {
+            try { QCoach.stageShell.complete(); } catch (e) {}
+          }
         });
         if (fb) fb.textContent = '';
         return;
@@ -17239,12 +17331,19 @@
 
     function pickRandomExamSongForDrill(drill) {
       if (!drill || !drill.id) return null;
+      const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
       const poolTitles = getExamPoolForDrill(drill.id);
       if (!Array.isArray(poolTitles) || !poolTitles.length) return null;
-      const candidates = poolTitles
-        .map(t => state.songs.find(sg => normalizeSongTitleKey(sg.title) === normalizeSongTitleKey(t)))
-        .filter(Boolean);
-      if (!candidates.length) return null;
+      // W1.2 (WP1/WP2): Fail closed — never substitute unverified or uncleared catalogue songs into milestone assessments
+      if (typeof QCoach !== 'undefined' && QCoach.assessmentContracts && typeof QCoach.assessmentContracts.selectVerifiedExamPoolSong === 'function') {
+        const verifiedPool = QCoach.assessmentContracts.selectVerifiedExamPoolSong(inst, drill.id, poolTitles, state.songs);
+        if (!verifiedPool || !verifiedPool.eligible || !Array.isArray(verifiedPool.candidates) || !verifiedPool.candidates.length) {
+          return null;
+        }
+        var candidates = verifiedPool.candidates;
+      } else {
+        return null;
+      }
       if (QCoach.assessmentStore && typeof QCoach.assessmentStore.selectFormalAssessmentDraw === 'function') {
         const inst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
         const draw = QCoach.assessmentStore.selectFormalAssessmentDraw(candidates, {
@@ -17273,19 +17372,56 @@
     };
     function launchInteractiveDrill(drill, isAutoRamp = false) {
       if (typeof clearPendingPracticePlanContext === 'function') clearPendingPracticePlanContext();
-      if (drill && drill.sightReadingMode) {
-        openSightReadingTrainer(drill);
-        return;
-      }
+      if (!drill || typeof drill !== 'object') return false;
+      const activeInst = (typeof getActiveInstrument === 'function') ? getActiveInstrument() : 'ukulele';
+      let resolvedRoute = null;
+      let dispatchedStage = false;
+      const dispatch = (typeof QCoach !== 'undefined' && QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.resolveAndDispatchDrillLaunch === 'function')
+        ? QCoach.assessmentRuntime.resolveAndDispatchDrillLaunch(activeInst, drill, {
+          onReject(route) {
+            if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.interrupt === 'function') {
+              try { QCoach.stageShell.interrupt((route && route.reason) || 'invalid_assessment_route', { returnToLearn: true }); } catch (e) {}
+            }
+            if (typeof showToast === 'function') {
+              showToast('This activity route could not be verified and was not opened.', 'warn');
+            }
+          },
+          openSightReading(d, route) {
+            return openSightReadingTrainer(d, false, route);
+          },
+          launchLegacyMilestone(d, route) {
+            resolvedRoute = route;
+            dispatchedStage = true;
+          },
+          launchStageAudio(d, route) {
+            resolvedRoute = route;
+            dispatchedStage = true;
+          }
+        })
+        : { dispatched: false, handler: 'onReject', route: { valid: false, route: 'reject', reason: 'assessment_runtime_unavailable' } };
+
+      if (!dispatch.dispatched || !dispatchedStage) return dispatch.dispatched;
+
       stopPlayback();
       if (typeof resetListenSessionScores === 'function') resetListenSessionScores();
       if (!(drill && drill.isSkillGym)) { try { localStorage.setItem(getActiveUserScopePrefix() + 'started_guided_v1', '1'); } catch (e) {} }
       const u0Now = document.getElementById('unit0AbsoluteBeginnerCard');
       if (u0Now) { delete u0Now.dataset.userToggled; u0Now.removeAttribute('open'); }
-      const examDrawnSong = (drill && QCOACH_EXAM_POOLS[drill.id]) ? pickRandomExamSongForDrill(drill) : null;
+      const isLegacySongMilestone = Boolean(resolvedRoute && resolvedRoute.route === 'legacy_song_milestone_non_qualifying');
+      const examDrawnSong = (isLegacySongMilestone && getExamPoolForDrill(drill.id)) ? pickRandomExamSongForDrill(drill) : null;
+      // W1.2 R3 (WP4): Fail closed — never bypass selectVerifiedExamPoolSong via drill.songKey or Jump Here for unverified milestones
+      if ((isLegacySongMilestone || drill.isJumpExam) && !examDrawnSong) {
+        if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.interrupt === 'function') {
+          try { QCoach.stageShell.interrupt('uncleared_or_unverified_milestone_song', { returnToLearn: true }); } catch (e) {}
+        }
+        if (typeof showToast === 'function') {
+          showToast('This milestone exam is unavailable until its repertoire arrangement is verified for this instrument.', 'warn');
+        }
+        return false;
+      }
       const activeMeta = examDrawnSong
-        ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title, isUnclearedSongMilestone: true }
-        : drill;
+        ? { ...drill, title: `${drill.title.split(':')[0]} · 🎲 ${examDrawnSong.title}`, drawnSongTitle: examDrawnSong.title, isUnclearedSongMilestone: true, resolvedRoute }
+        : { ...drill, resolvedRoute };
       state.activeDrillMeta = activeMeta;
       if (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.beginPracticeAttempt === 'function') {
         QCoach.assessmentRuntime.beginPracticeAttempt({
@@ -17305,8 +17441,18 @@
       if (examDrawnSong) {
         state.currentSongId = examDrawnSong.id;
       } else if (drill.songKey) {
-        const found = state.songs.find(sg => normalizeSongTitleKey(sg.title) === drill.songKey) || state.songs[0];
-        if (found) state.currentSongId = found.id;
+        const found = state.songs.find(sg => normalizeSongTitleKey(sg.title) === drill.songKey);
+        const verifiedDirect = (found && typeof QCoach !== 'undefined' && QCoach.assessmentContracts && typeof QCoach.assessmentContracts.evaluateExamPoolCandidate === 'function')
+          ? QCoach.assessmentContracts.evaluateExamPoolCandidate(activeInst, found)
+          : { eligible: false };
+        if (found && verifiedDirect.eligible && typeof QCoach !== 'undefined' && QCoach.assessmentContracts && QCoach.assessmentContracts.FUTURE_SONG_CAPSTONE_ADAPTER_CONTRACT && QCoach.assessmentContracts.FUTURE_SONG_CAPSTONE_ADAPTER_CONTRACT.active) {
+          state.currentSongId = found.id;
+        } else {
+          if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.interrupt === 'function') {
+            try { QCoach.stageShell.interrupt('unverified_song_key_blocked', { returnToLearn: true }); } catch (e) {}
+          }
+          return false;
+        }
       } else {
         // Synthesize or update a dedicated in-memory Practice Drill song so Stage renders it cleanly!
         const drillSongId = 'qcoach-active-drill';
@@ -22925,6 +23071,9 @@
       document.getElementById('btnCloseSightReading')?.addEventListener('click', () => {
         stopSightReadingMic();
         document.getElementById('sightReadingModal')?.classList.add('hidden');
+        if (typeof QCoach !== 'undefined' && QCoach.stageShell && typeof QCoach.stageShell.interrupt === 'function') {
+          try { QCoach.stageShell.interrupt('sight_reading_closed', { returnToLearn: true }); } catch (e) {}
+        }
       });
       document.getElementById('btnSrEnableMic')?.addEventListener('click', () => {
         startSightReadingMic();
@@ -25116,6 +25265,10 @@
       qcoachBootStarted = true;
       try { QCoach.stateStore.bindAppState(state); } catch (e) {}
       try { QCoach.bootstrap.initShell(); } catch (e) {}
+      const _w1TraceabilityBootPromise = (QCoach.bootstrap && typeof QCoach.bootstrap.getTraceabilityReadyPromise === 'function' && QCoach.bootstrap.getTraceabilityReadyPromise())
+        || (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.ensureWave1TraceabilityReady === 'function'
+          ? QCoach.assessmentRuntime.ensureWave1TraceabilityReady()
+          : Promise.resolve(null));
       try { initScreenWakeLock(); } catch (e) {}
       try { initFirstLaunchWelcomeStrip(); } catch (e) {}
       try { initThemeSystem(); } catch (e) {}
@@ -25139,6 +25292,7 @@
       if (window.QCoachSongCatalogueLifecycle && typeof window.QCoachSongCatalogueLifecycle.markReady === 'function') {
         window.QCoachSongCatalogueLifecycle.markReady(_bootGen, 'boot_indexeddb_complete');
       }
+      try { await _w1TraceabilityBootPromise; } catch (e) {}
 
       let preferredMix = 'beat_only';
       try { preferredMix = localStorage.getItem('qcoach_preferred_mix_v2') || 'beat_only'; } catch (e) {}

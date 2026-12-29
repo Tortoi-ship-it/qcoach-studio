@@ -543,7 +543,10 @@ const CORE_ASSETS = [
   './packs/syllabus_piano.json',
   './packs/syllabus_harmonium.json',
   './packs/syllabus_bass.json',
-  './packs/syllabus_harmonica.json'
+  './packs/syllabus_harmonica.json',
+  './docs/m3.5/FW_07_DEC05_COMPETENCY_DECISION_OVERLAY.csv',
+  './packs/traceability/ukulele_competency_traceability.json',
+  './packs/traceability/guitar_competency_traceability.json'
 ];
 
 self.addEventListener('install', (event) => {

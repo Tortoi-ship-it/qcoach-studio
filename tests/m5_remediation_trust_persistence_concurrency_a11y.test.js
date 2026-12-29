@@ -10,6 +10,7 @@
  *           inert/aria-hidden background, Escape/Close focus restoration.
  */
 'use strict';
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 
 const assert = require('assert');
 const crypto = require('crypto');
@@ -366,12 +367,16 @@ async function test(name, fn) {
     const m3StateA = {
       schemaVersion: 1,
       instrumentId: 'ukulele',
-      attempts: [
-        { attemptId: 'a1', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', dimensions: ['chord_accuracy'], score: 70, confidence: 'high', evidenceClass: 'audio_independent', qualifiesAsIndependentDemo: true, recordedAt: '2026-12-01T10:00:00Z', sessionId: 's1' },
-        { attemptId: 'a2', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', dimensions: ['chord_accuracy'], score: 70, confidence: 'high', evidenceClass: 'audio_independent', qualifiesAsIndependentDemo: true, recordedAt: '2026-12-01T11:00:00Z', sessionId: 's1' },
-        { attemptId: 'a3', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', dimensions: ['chord_accuracy'], score: 78, confidence: 'high', evidenceClass: 'audio_independent', qualifiesAsIndependentDemo: true, recordedAt: '2026-12-02T10:00:00Z', sessionId: 's2' },
-        { attemptId: 'a4', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', dimensions: ['chord_accuracy'], score: 80, confidence: 'high', evidenceClass: 'audio_independent', qualifiesAsIndependentDemo: true, recordedAt: '2026-12-03T10:00:00Z', sessionId: 's2' }
-      ],
+      attempts: (() => {
+        const assEng = require(path.join(ROOT, 'src/core/assessment-engine.js'));
+        const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+        return [
+          createCanonicalFinalizedAttempt(assEng, { attemptId: 'a1', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', score: 70, confidence: 'high', recordedAt: '2026-12-01T10:00:00Z', sessionId: 's1' }),
+          createCanonicalFinalizedAttempt(assEng, { attemptId: 'a2', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', score: 70, confidence: 'high', recordedAt: '2026-12-01T11:00:00Z', sessionId: 's1' }),
+          createCanonicalFinalizedAttempt(assEng, { attemptId: 'a3', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', score: 78, confidence: 'high', recordedAt: '2026-12-02T10:00:00Z', sessionId: 's2' }),
+          createCanonicalFinalizedAttempt(assEng, { attemptId: 'a4', instrumentId: 'ukulele', taskId: 'drill-ch-c', competencyBundleId: 'drill-ch-c', score: 80, confidence: 'high', recordedAt: '2026-12-03T10:00:00Z', sessionId: 's2' })
+        ];
+      })(),
       masteryByBundle: {
         'drill-ch-c': {
           state: 'mastery_confirmed',

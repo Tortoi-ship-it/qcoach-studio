@@ -686,9 +686,16 @@
     const reliableAttempts = deduplicateReliableAttempts(m3State.attempts || [], instrumentId, { now: p.now });
 
     // 3a. First qualifying independent demonstration (per task/bundle)
+    // W1.2 R9: Must verify through centralized qualification authority (fail closed if unavailable)
+    const _r9Contracts = (typeof QCoach !== 'undefined' && QCoach && QCoach.assessmentContracts)
+      ? QCoach.assessmentContracts
+      : (typeof require === 'function' ? (() => { try { return require('./assessment-contracts.js'); } catch (_) { return null; } })() : null);
     const firstDemoByTask = new Map();
     for (const a of reliableAttempts) {
-      if (a.qualifiesAsIndependentDemo !== true) continue;
+      const qual = (_r9Contracts && typeof _r9Contracts.deriveTrustedAttemptQualification === 'function')
+        ? _r9Contracts.deriveTrustedAttemptQualification(a, { expectedInstrumentId: instrumentId })
+        : { qualifies: false, competencyRejected: true, reason: 'qualification_authority_unavailable' };
+      if (!qual || qual.qualifies !== true) continue;
       const key = a.competencyBundleId || a.taskId;
       if (!key || firstDemoByTask.has(key)) continue;
       firstDemoByTask.set(key, a);

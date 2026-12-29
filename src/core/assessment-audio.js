@@ -12,6 +12,10 @@
 
   const QCoach = (root.QCoach = root.QCoach || {});
 
+  // W1.2 R11-A: Private WeakMap binding real acoustic signal evaluations to their result objects
+  const EVALUATED_AUDIO_RESULTS = new WeakMap();
+  let _audioVerifierBound = false;
+
   function getContracts() {
     if (QCoach.assessmentContracts) return QCoach.assessmentContracts;
     if (typeof require === 'function') return require('./assessment-contracts.js');
@@ -887,6 +891,17 @@
       rawAudioUploaded: false
     };
     result.feedback = buildHonestFeedback(id, task, result);
+    if (sig.pcm && sig.pcm.length > 0 && quality && quality.usable !== false && confidence !== 'unassessable') {
+      EVALUATED_AUDIO_RESULTS.set(result, Object.freeze({
+        instrumentId: id,
+        taskId: result.taskId,
+        score: result.score,
+        confidence: result.confidence,
+        evidenceClass: result.evidenceClass,
+        passed: result.passed !== false,
+        musicalOutcome: result.musicalOutcome
+      }));
+    }
     return result;
   }
 
@@ -1743,7 +1758,17 @@
     assessNoteSequence,
     segmentObservedChordEvents,
     assessChordProgression,
-    releaseMediaStreamTracks
+    releaseMediaStreamTracks,
+    __bindAudioResultVerifierOnce: function () {
+      if (_audioVerifierBound) return null;
+      _audioVerifierBound = true;
+      return Object.freeze({
+        verifyAudioResult: function (res) {
+          if (!res || typeof res !== 'object') return null;
+          return EVALUATED_AUDIO_RESULTS.has(res) ? EVALUATED_AUDIO_RESULTS.get(res) : null;
+        }
+      });
+    }
   });
 
   QCoach.assessmentAudio = assessmentAudio;

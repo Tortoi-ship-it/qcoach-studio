@@ -9,6 +9,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const contracts = require('../src/core/assessment-contracts.js');
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const engine = require('../src/core/assessment-engine.js');
 const store = require('../src/core/assessment-store.js');
 const runtime = require('../src/core/assessment-runtime.js');
@@ -98,55 +99,46 @@ test('A-03/A-04/A-05: Repeating drill-ch-c across 2 sessions cannot confirm broa
   const t4 = '2026-12-04T10:00:00Z';
   const tRet = '2026-12-12T10:00:00Z';
 
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
   // Demo 1: drill-ch-c in sess-1
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'att-c1', sessionId: 'sess-1', instrumentId: 'ukulele', taskId: 'drill-ch-c',
-    rubricId: 'uke_chord_progression_v1', competencyBundleId: 'uke_chord_progression_v1',
-    dimensions: ['chord_accuracy', 'strum_rhythm'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 85, qualifiesAsIndependentDemo: true, recordedAt: t1
-  });
+    competencyBundleId: 'uke_chord_progression_v1', score: 85, confidence: 'high', recordedAt: t1
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated');
   assert.strictEqual(rec.qualifyingIndependentDemos[0].taskId, 'drill-ch-c');
 
   // Gaming attempt: exact same drill-ch-c in separate sess-2 -> MUST NOT confirm mastery!
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'att-c2', sessionId: 'sess-2', instrumentId: 'ukulele', taskId: 'drill-ch-c',
-    rubricId: 'uke_chord_progression_v1', competencyBundleId: 'uke_chord_progression_v1',
-    dimensions: ['chord_accuracy', 'strum_rhythm'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 88, qualifiesAsIndependentDemo: true, recordedAt: t2
-  });
+    competencyBundleId: 'uke_chord_progression_v1', score: 88, confidence: 'high', recordedAt: t2
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated', 'Repeating one drill across 2 sessions must NOT confirm broad bundle mastery');
   assert.strictEqual(rec.qualifyingIndependentDemos.length, 1);
   assert.ok(rec.history.some((h) => h.event === 'same_task_repeat_insufficient_for_bundle_mastery'));
 
   // Distinct taskId but IRRELEVANT competency (melody rubric/dimensions) -> MUST be rejected!
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'att-irrel', sessionId: 'sess-3', instrumentId: 'ukulele', taskId: 'drill-sc-cmaj',
-    rubricId: 'uke_single_note_v1', competencyBundleId: 'uke_chord_progression_v1',
-    dimensions: ['single_note_pitch'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 92, qualifiesAsIndependentDemo: true, recordedAt: t3
-  });
+    competencyBundleId: 'uke_chord_progression_v1', score: 92, confidence: 'high', recordedAt: t3
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated', 'Irrelevant task must NOT satisfy chord bundle');
   assert.ok(rec.history.some((h) => h.event === 'irrelevant_task_for_competency'));
 
   // Distinct competency-relevant task (drill-tr-c-g) in separate sess-4 -> confirms mastery!
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'att-cg', sessionId: 'sess-4', instrumentId: 'ukulele', taskId: 'drill-tr-c-g',
-    rubricId: 'uke_chord_progression_v1', competencyBundleId: 'uke_chord_progression_v1',
-    dimensions: ['chord_accuracy', 'strum_rhythm'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 86, qualifiesAsIndependentDemo: true, recordedAt: t4
-  });
+    competencyBundleId: 'uke_chord_progression_v1', score: 86, confidence: 'high', recordedAt: t4
+  }));
   assert.strictEqual(rec.state, 'mastery_confirmed');
   assert.strictEqual(rec.qualifyingIndependentDemos.length, 2);
   assert.deepStrictEqual(rec.qualifyingIndependentDemos.map((d) => d.taskId), ['drill-ch-c', 'drill-tr-c-g']);
 
   // Delayed retention check persists taskId
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'att-ret', sessionId: 'sess-5', instrumentId: 'ukulele', taskId: 'drill-tr-4chord',
-    rubricId: 'uke_chord_progression_v1', competencyBundleId: 'uke_chord_progression_v1',
-    dimensions: ['chord_accuracy', 'strum_rhythm'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 89, qualifiesAsIndependentDemo: true, recordedAt: tRet
-  }, { isRetentionCheck: true });
+    competencyBundleId: 'uke_chord_progression_v1', score: 89, confidence: 'high', recordedAt: tRet
+  }), { isRetentionCheck: true });
   assert.strictEqual(rec.state, 'retention_confirmed');
   assert.strictEqual(rec.retentionChecks[0].taskId, 'drill-tr-4chord');
 });
@@ -257,23 +249,26 @@ test('A-10: competencyProfile strengths/gaps follow rubric-specific passScore (7
   // Ukulele chord rubric passScore = 72% (gap < 62%)
   assert.strictEqual(contracts.TASK_ASSESSMENT_RUBRICS.ukulele.chord_progression.passScore, 72);
   let ukeProf = store.updateCompetencyProfileFromAttempt(null, {
-    instrumentId: 'ukulele', dimensions: ['chord_accuracy'], rubricId: 'uke_chord_progression_v1',
-    rubricPassScore: 72, score: 73, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:00:00Z'
+    attemptId: 'a10-uke-1', sessionId: 'sess-a10-1', taskId: 'drill-ch-c',
+    instrumentId: 'ukulele', dimensions: ['chord_accuracy'], rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1',
+    rubricPassScore: 72, score: 73, passed: true, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:00:00Z'
   });
   assert.ok(ukeProf.strengths.includes('chord_accuracy'), '73% >= 72% rubric passScore should register as strength for ukulele chords');
 
   // Piano melody rubric passScore = 80% (gap < 70%)
   assert.strictEqual(contracts.TASK_ASSESSMENT_RUBRICS.piano.single_note_melody.passScore, 80);
   let pnoProf = store.updateCompetencyProfileFromAttempt(null, {
-    instrumentId: 'piano', dimensions: ['note_melody_accuracy'], rubricId: 'pno_melody_onset_v1',
-    rubricPassScore: 80, score: 78, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:00:00Z'
+    attemptId: 'a10-pno-1', sessionId: 'sess-a10-2', taskId: 'drill-sc-cmaj',
+    instrumentId: 'piano', dimensions: ['note_melody_accuracy'], rubricId: 'pno_melody_onset_v1', rubricVersion: 'v1',
+    rubricPassScore: 80, score: 78, passed: false, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:00:00Z'
   });
   assert.strictEqual(pnoProf.strengths.includes('note_melody_accuracy'), false, '78% < 80% rubric passScore must NOT register as strength for piano melody');
   assert.strictEqual(pnoProf.gaps.includes('note_melody_accuracy'), false, '78% >= 70% gap cutoff must NOT register as gap');
 
   let pnoGap = store.updateCompetencyProfileFromAttempt(null, {
-    instrumentId: 'piano', dimensions: ['note_melody_accuracy'], rubricId: 'pno_melody_onset_v1',
-    rubricPassScore: 80, score: 68, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:01:00Z'
+    attemptId: 'a10-pno-2', sessionId: 'sess-a10-3', taskId: 'drill-sc-cmaj',
+    instrumentId: 'piano', dimensions: ['note_melody_accuracy'], rubricId: 'pno_melody_onset_v1', rubricVersion: 'v1',
+    rubricPassScore: 80, score: 68, passed: false, confidence: 'high', evidenceClass: 'audio_independent', recordedAt: '2026-12-08T10:01:00Z'
   });
   assert.ok(pnoGap.gaps.includes('note_melody_accuracy'), '68% < 70% gap cutoff should register as gap for piano melody');
 });

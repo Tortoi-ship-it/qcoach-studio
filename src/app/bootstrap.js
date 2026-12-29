@@ -10,6 +10,7 @@
   const QCoach = (root.QCoach = root.QCoach || {});
 
   let initialized = false;
+  let traceabilityReadyPromise = null;
 
   function verifyCoreArchitecture() {
     const missing = [];
@@ -110,12 +111,22 @@
       });
     }
     registerServiceWorkerIfSupported(opts);
+    const loc = (opts && opts.location) || (typeof location !== 'undefined' ? location : null);
+    const isLocalFile = Boolean(loc && (loc.protocol === 'file:' || loc.protocol === 'about:' || loc.protocol === 'data:'));
+    if (!isLocalFile && QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.ensureWave1TraceabilityReady === 'function' && typeof fetch === 'function') {
+      traceabilityReadyPromise = QCoach.assessmentRuntime.ensureWave1TraceabilityReady();
+    }
     return status;
+  }
+
+  function getTraceabilityReadyPromise() {
+    return traceabilityReadyPromise;
   }
 
   const bootstrapModule = Object.freeze({
     verifyCoreArchitecture,
     registerServiceWorkerIfSupported,
+    getTraceabilityReadyPromise,
     initShell
   });
 

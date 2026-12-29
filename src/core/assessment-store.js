@@ -31,10 +31,367 @@
     return null;
   }
 
+  // W1.2 R11-B: Persisted localStorage records MUST NOT self-authenticate via unkeyed digest.
+  // Historical attempts are preserved for display without silently upgrading or certifying origin.
+  function markPersistedAttemptHistory(attemptsArr) {
+    if (!Array.isArray(attemptsArr)) return;
+    for (const a of attemptsArr) {
+      if (a && typeof a === 'object') {
+        a.originTrustClass = 'unverified_persisted_client_record';
+      }
+    }
+  }
+
   function getEngine() {
     if (QCoach.assessmentEngine) return QCoach.assessmentEngine;
     if (typeof require === 'function') return require('./assessment-engine.js');
     return null;
+  }
+
+  function getRuntimeAuthority() {
+    if (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.isApprovedCompetencyId === 'function') {
+      return QCoach.assessmentRuntime;
+    }
+    if (typeof require === 'function') {
+      try {
+        const mod = require('./assessment-runtime.js');
+        if (mod && typeof mod.isApprovedCompetencyId === 'function') return mod;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  /**
+   * W1.2 R6 Trust Boundary: Sanitizes any attempt payload before persistence so direct calls
+   * to assessmentStore.recordAttempt() or saveInstrumentAssessmentState() cannot smuggle
+   * accepted competency evidence or demonstrations for unapproved/unvalidated competency IDs.
+   */
+  function sanitizeAttemptCompetencyEvidence(attempt, expectedInstrumentId) {
+    if (!attempt || typeof attempt !== 'object') return attempt;
+    const callerForgedVerificationStatus = (
+      attempt.verification_status !== undefined &&
+      attempt.verification_status !== null &&
+      attempt.verification_status !== 'client_reported'
+    );
+    const safe = Object.assign({}, attempt, {
+      verification_status: 'client_reported',
+      rawAudioRetained: false,
+      rawAudioUploaded: false
+    });
+    if (callerForgedVerificationStatus) {
+      safe._forgedVerificationStatus = true;
+    }
+    // Never persist caller-supplied trust overrides or instrument aliases
+    delete safe.approvedCompetencyIds;
+    delete safe.approvedIds;
+    delete safe.approvedSet;
+    delete safe.approvedMap;
+    delete safe.trustedCompetencyIds;
+    delete safe.bypassApprovedCheck;
+    delete safe.traceabilityManifestOverride;
+    delete safe.manifestOverride;
+    delete safe.instrument;
+    delete safe.instrument_id;
+
+    const rawAttemptInst = (typeof safe.instrumentId === 'string' && safe.instrumentId.trim())
+      ? safe.instrumentId.trim().toLowerCase()
+      : null;
+    const expectedInst = (typeof expectedInstrumentId === 'string' && expectedInstrumentId.trim())
+      ? expectedInstrumentId.trim().toLowerCase()
+      : null;
+    const instConflict = Boolean(expectedInst && rawAttemptInst && rawAttemptInst !== expectedInst);
+    const rt = getRuntimeAuthority();
+    const rejectedCompetencyIds = [];
+    let sanitizedUnsupported = false;
+
+    function verifyId(cid) {
+      if (instConflict) return { ok: false, reason: 'conflicting_instrument_id' };
+      if (!rawAttemptInst) return { ok: false, reason: 'unsupported_or_missing_instrument_id' };
+      if (!rt) return { ok: false, reason: 'approved_competency_register_unavailable' };
+      const check = rt.isApprovedCompetencyId(cid, safe.instrumentId);
+      if (!check || !check.registerReady || !check.approved || !check.applicable) {
+        return { ok: false, reason: (check && check.reason) || 'approved_competency_register_unavailable' };
+      }
+      return { ok: true, reason: null };
+    }
+
+    // 1. Sanitize competencyEvidenceEvaluation if present
+    if (safe.competencyEvidenceEvaluation && typeof safe.competencyEvidenceEvaluation === 'object') {
+      const ev = Object.assign({}, safe.competencyEvidenceEvaluation);
+      const entries = Array.isArray(ev.competencyEvidence) ? ev.competencyEvidence : [];
+      let anyRejected = false;
+      const cleanEntries = entries.map((entry) => {
+        if (!entry || typeof entry !== 'object') {
+          anyRejected = true;
+          sanitizedUnsupported = true;
+          return {
+            competencyId: null,
+            mappingStatus: 'INVALID_MAPPING',
+            evidenceSufficient: false,
+            permittedCompetencyOutcome: 'rejected_invalid_mapping',
+            competencyDemonstrated: false,
+            promoted: false,
+            limitation: 'malformed_competency_evidence_entry'
+          };
+        }
+        const e = Object.assign({}, entry);
+        // W1.2 governance invariant: no competency demonstration or Ready promotion may be persisted
+        if (e.competencyDemonstrated === true || e.promoted === true) {
+          sanitizedUnsupported = true;
+        }
+        e.competencyDemonstrated = false;
+        e.promoted = false;
+
+        const cid = typeof e.competencyId === 'string' ? e.competencyId.trim() : '';
+        const isExplicitUnmappedOrUnavailable = !cid && (
+          e.mappingStatus === 'UNMAPPED' ||
+          e.mappingStatus === 'MANIFEST_NOT_READY' ||
+          e.mappingStatus === 'INVALID_MAPPING'
+        );
+
+        if (isExplicitUnmappedOrUnavailable) {
+          e.evidenceSufficient = false;
+          if (e.mappingStatus !== 'UNMAPPED') anyRejected = true;
+          return e;
+        }
+
+        const v = verifyId(cid);
+        if (!v.ok) {
+          anyRejected = true;
+          sanitizedUnsupported = true;
+          if (cid) rejectedCompetencyIds.push(cid);
+          e.competencyId = cid || null;
+          e.mappingStatus = 'INVALID_MAPPING';
+          e.evidenceSufficient = false;
+          e.permittedCompetencyOutcome = 'rejected_invalid_mapping';
+          e.competencyDemonstrated = false;
+          e.promoted = false;
+          e.limitation = v.reason;
+        }
+        return e;
+      });
+
+      ev.competencyEvidence = cleanEntries;
+      ev.anyCompetencyDemonstrated = false;
+      ev.anyCompetencyPromoted = false;
+      if (anyRejected) {
+        ev.competencyAssessmentOk = false;
+        ev.hasInsufficientModality = true;
+      }
+      if (sanitizedUnsupported) {
+        ev.sanitizedUnsupportedCompetencyEvidence = true;
+        ev.rejectedCompetencyIds = Array.from(new Set(rejectedCompetencyIds));
+      }
+      safe.competencyEvidenceEvaluation = ev;
+    }
+
+    // 2. Sanitize top-level competencyLinks if a caller attempted to attach them directly
+    if (Array.isArray(safe.competencyLinks) && safe.competencyLinks.length > 0) {
+      const validLinks = [];
+      for (const l of safe.competencyLinks) {
+        const cid = l && typeof l.competencyId === 'string' ? l.competencyId.trim() : '';
+        const v = verifyId(cid);
+        if (v.ok) {
+          validLinks.push(l);
+        } else {
+          sanitizedUnsupported = true;
+          if (cid) rejectedCompetencyIds.push(cid);
+        }
+      }
+      safe.competencyLinks = validLinks;
+    }
+
+    // 3. Block unapproved FW-07-shaped competencyId / competencyIds fields
+    if (typeof safe.competencyId === 'string' && safe.competencyId.trim()) {
+      const v = verifyId(safe.competencyId.trim());
+      if (!v.ok) {
+        sanitizedUnsupported = true;
+        rejectedCompetencyIds.push(safe.competencyId.trim());
+        delete safe.competencyId;
+      }
+    }
+    if (Array.isArray(safe.competencyIds)) {
+      const kept = [];
+      for (const rawId of safe.competencyIds) {
+        const cid = typeof rawId === 'string' ? rawId.trim() : '';
+        const v = verifyId(cid);
+        if (v.ok) kept.push(cid);
+        else {
+          sanitizedUnsupported = true;
+          if (cid) rejectedCompetencyIds.push(cid);
+        }
+      }
+      safe.competencyIds = kept;
+    }
+
+    if (sanitizedUnsupported || callerForgedVerificationStatus) {
+      safe._sanitizedUnsupportedCompetencyEvidence = true;
+      safe._rejectedCompetencyIds = Array.from(new Set(rejectedCompetencyIds));
+    }
+
+    // W1.2 R8: Independently derive/verify top-level qualifiesAsIndependentDemo via centralized authority
+    const contracts = getContracts();
+    // W1.2 R9 Findings A, C & D: Always derive qualification fail-closed with ZERO manifest-not-ready exception
+    if (!contracts || typeof contracts.deriveTrustedAttemptQualification !== 'function') {
+      safe.qualifiesAsIndependentDemo = false;
+      safe._sanitizedUnsupportedCompetencyEvidence = true;
+      safe.nonQualifyingReason = 'qualification_authority_unavailable';
+    } else {
+      const derived = contracts.deriveTrustedAttemptQualification(safe, { expectedInstrumentId: expectedInst });
+      if (!derived || !derived.qualifies) {
+        safe.qualifiesAsIndependentDemo = false;
+        if (!derived || derived.competencyRejected) {
+          safe._sanitizedUnsupportedCompetencyEvidence = true;
+          safe.nonQualifyingReason = (derived && derived.reason) || 'rejected_competency_evidence';
+          if (safe.competencyEvidenceEvaluation && typeof safe.competencyEvidenceEvaluation === 'object') {
+            safe.competencyEvidenceEvaluation = Object.assign({}, safe.competencyEvidenceEvaluation, {
+              competencyAssessmentOk: false,
+              anyCompetencyDemonstrated: false,
+              anyCompetencyPromoted: false,
+              sanitizedUnsupportedCompetencyEvidence: true
+            });
+          } else if (derived && derived.authoritativeEvaluation) {
+            safe.competencyEvidenceEvaluation = derived.authoritativeEvaluation;
+          }
+        } else if (derived && derived.reason && !safe.nonQualifyingReason) {
+          safe.nonQualifyingReason = derived.reason;
+        }
+        if (derived && derived.authoritativePassScore !== null) {
+          safe.rubricPassScore = derived.authoritativePassScore;
+        }
+      } else {
+        safe.qualifiesAsIndependentDemo = true;
+        if (derived.authoritativeRubricId) safe.rubricId = derived.authoritativeRubricId;
+        if (derived.authoritativeRubricVersion) safe.rubricVersion = derived.authoritativeRubricVersion;
+        if (typeof derived.authoritativePassScore === 'number') safe.rubricPassScore = derived.authoritativePassScore;
+        if (derived.authoritativeEvaluation) {
+          safe.competencyEvidenceEvaluation = derived.authoritativeEvaluation;
+        }
+      }
+    }
+
+    return safe;
+  }
+
+  function sanitizeStateCompetencyEvidence(stateObj, expectedInstrumentId) {
+    if (!stateObj || typeof stateObj !== 'object') return stateObj;
+    const clone = Object.assign({}, stateObj);
+    const stateInst = (typeof clone.instrumentId === 'string' && clone.instrumentId.trim())
+      ? clone.instrumentId.trim().toLowerCase()
+      : ((typeof expectedInstrumentId === 'string' && expectedInstrumentId.trim()) ? expectedInstrumentId.trim().toLowerCase() : null);
+    if (stateInst) clone.instrumentId = stateInst;
+
+    const isolatedConflicts = Array.isArray(clone.conflicts) ? clone.conflicts.slice() : [];
+    const rejectedAttemptIds = new Set();
+    let anyAttemptSanitizedOrIsolated = false;
+
+    if (Array.isArray(clone.attempts)) {
+      const keptAttempts = [];
+      for (const a of clone.attempts) {
+        if (!a || typeof a !== 'object') {
+          anyAttemptSanitizedOrIsolated = true;
+          continue;
+        }
+        const childInst = (typeof a.instrumentId === 'string' && a.instrumentId.trim())
+          ? a.instrumentId.trim().toLowerCase()
+          : null;
+        // Matrix B7: Isolate cross-instrument or missing-instrument child attempts so they NEVER contaminate this instrument container
+        if (stateInst && (!childInst || childInst !== stateInst)) {
+          anyAttemptSanitizedOrIsolated = true;
+          if (a.attemptId) rejectedAttemptIds.add(a.attemptId);
+          isolatedConflicts.push({
+            attemptId: a.attemptId || null,
+            reason: !childInst ? 'missing_child_instrument_isolated' : 'cross_instrument_attempt_isolated',
+            detectedAt: new Date().toISOString()
+          });
+          continue;
+        }
+        const safeA = sanitizeAttemptCompetencyEvidence(a, stateInst);
+        if (safeA._sanitizedUnsupportedCompetencyEvidence || safeA.qualifiesAsIndependentDemo !== true) {
+          if (safeA._sanitizedUnsupportedCompetencyEvidence) anyAttemptSanitizedOrIsolated = true;
+          if (safeA.attemptId) rejectedAttemptIds.add(safeA.attemptId);
+        }
+        keptAttempts.push(safeA);
+      }
+      clone.attempts = keptAttempts;
+      if (isolatedConflicts.length > (Array.isArray(stateObj.conflicts) ? stateObj.conflicts.length : 0)) {
+        clone.conflicts = isolatedConflicts.slice(-MAX_CONFLICTS);
+      }
+    }
+
+    if (clone.masteryByBundle && typeof clone.masteryByBundle === 'object' && !Array.isArray(clone.masteryByBundle)) {
+      const cleanMastery = {};
+      const rt = getRuntimeAuthority();
+      const engine = getEngine();
+      const contracts = getContracts();
+      Object.keys(clone.masteryByBundle).forEach((k) => {
+        const keyTrim = String(k || '').trim();
+        if (!keyTrim) return;
+        // W1.2 R9 Finding B: Validate every persisted masteryByBundle key against canonical targets for stateInst
+        let keyAllowed = false;
+        if (contracts && stateInst) {
+          const canonRubric = typeof contracts.findCanonicalRubricById === 'function'
+            ? contracts.findCanonicalRubricById(keyTrim, stateInst)
+            : null;
+          if (canonRubric && canonRubric.qualifiesForMastery) {
+            keyAllowed = true;
+          } else if (rt && typeof rt.isApprovedCompetencyId === 'function') {
+            const chk = rt.isApprovedCompetencyId(keyTrim, stateInst);
+            if (chk && chk.registerReady && chk.approved && chk.applicable) {
+              keyAllowed = true;
+            }
+          }
+          if (!keyAllowed && rt && typeof rt.resolveApprovedCompetencyLinks === 'function') {
+            const resolved = rt.resolveApprovedCompetencyLinks(stateInst, keyTrim);
+            if (resolved && resolved.status === 'mapped' && Array.isArray(resolved.links) && resolved.links.length > 0) {
+              keyAllowed = true;
+            }
+          }
+          if (!keyAllowed && typeof contracts.getOriginalMilestoneTask === 'function') {
+            const ms = contracts.getOriginalMilestoneTask(stateInst, keyTrim);
+            if (ms) keyAllowed = true;
+          }
+        }
+        if (!keyAllowed) {
+          return; // Strip fabricated, generic, unapproved, or cross-instrument masteryByBundle key
+        }
+        const rec = clone.masteryByBundle[k];
+        if (rec && typeof rec === 'object' && rejectedAttemptIds.size > 0) {
+          const filteredDemos = Array.isArray(rec.qualifyingIndependentDemos)
+            ? rec.qualifyingIndependentDemos.filter((d) => d && !rejectedAttemptIds.has(d.attemptId))
+            : [];
+          const filteredRet = Array.isArray(rec.retentionChecks)
+            ? rec.retentionChecks.filter((c) => c && !rejectedAttemptIds.has(c.attemptId))
+            : [];
+          const rebuilt = Object.assign({}, rec, {
+            qualifyingIndependentDemos: filteredDemos,
+            retentionChecks: filteredRet
+          });
+          if (engine && typeof engine.evaluateMasteryState === 'function') {
+            const ev = engine.evaluateMasteryState(rebuilt, rebuilt.lastPractisedAt || new Date().toISOString());
+            rebuilt.state = ev.state;
+            rebuilt.retentionEligibleAt = ev.retentionEligibleAt;
+            rebuilt.blocksGuidedPath = false;
+          }
+          cleanMastery[k] = rebuilt;
+        } else {
+          cleanMastery[k] = rec;
+        }
+      });
+      clone.masteryByBundle = cleanMastery;
+    }
+
+    // Recompute competencyProfile from clean kept attempts if any attempt was rejected/isolated
+    if (anyAttemptSanitizedOrIsolated && stateInst && Array.isArray(clone.attempts)) {
+      const contracts = getContracts();
+      let rebuiltProfile = contracts ? contracts.createEmptyCompetencyProfile(stateInst) : null;
+      for (const att of clone.attempts) {
+        rebuiltProfile = updateCompetencyProfileFromAttempt(rebuiltProfile, att);
+      }
+      clone.competencyProfile = rebuiltProfile;
+    }
+
+    return clone;
   }
 
   const ASSESSMENT_KEY_SUFFIX = 'assessment_v1';
@@ -228,10 +585,12 @@
       if (!raw) return createEmptyInstrumentAssessmentState(inst);
       const parsed = JSON.parse(raw);
       if (parsed && typeof parsed === 'object' && parsed.schemaVersion === 1) {
-        return Object.assign(createEmptyInstrumentAssessmentState(inst), parsed, {
+        const hydrated = Object.assign(createEmptyInstrumentAssessmentState(inst), parsed, {
           instrumentId: inst,
           conflicts: Array.isArray(parsed.conflicts) ? parsed.conflicts : []
         });
+        markPersistedAttemptHistory(hydrated.attempts);
+        return sanitizeStateCompetencyEvidence(hydrated, inst);
       }
     } catch (e) {}
     return createEmptyInstrumentAssessmentState(inst);
@@ -240,9 +599,39 @@
   function saveInstrumentAssessmentState(stateObj, opts) {
     const store = getStore(opts && opts.storage);
     if (!store || typeof store.setItem !== 'function') return false;
-    const key = getAssessmentStorageKey(opts);
+    if (!stateObj || typeof stateObj !== 'object' || Array.isArray(stateObj)) return false;
+    const contracts = getContracts();
+    const o = opts || {};
+    const rawOptsInst = o.instrumentId !== undefined ? o.instrumentId : undefined;
+    const rawStateInst = stateObj.instrumentId !== undefined ? stateObj.instrumentId : undefined;
+
+    // W1.2 R8 Finding B: At least one explicit valid canonical instrumentId MUST be supplied (never infer from child attempts or default to ukulele)
+    if (rawOptsInst === undefined && rawStateInst === undefined) {
+      return false;
+    }
+    if (rawOptsInst !== undefined) {
+      if (typeof rawOptsInst !== 'string' || !rawOptsInst.trim() || (contracts && !contracts.isValidInstrumentId(rawOptsInst.trim().toLowerCase()))) {
+        return false;
+      }
+    }
+    if (rawStateInst !== undefined) {
+      if (typeof rawStateInst !== 'string' || !rawStateInst.trim() || (contracts && !contracts.isValidInstrumentId(rawStateInst.trim().toLowerCase()))) {
+        return false;
+      }
+    }
+    const normOptsInst = typeof rawOptsInst === 'string' ? rawOptsInst.trim().toLowerCase() : null;
+    const normStateInst = typeof rawStateInst === 'string' ? rawStateInst.trim().toLowerCase() : null;
+    if (normOptsInst && normStateInst && normOptsInst !== normStateInst) {
+      return false;
+    }
+    const resolvedInst = normOptsInst || normStateInst;
+    if (!resolvedInst || (contracts && !contracts.isValidInstrumentId(resolvedInst))) {
+      return false;
+    }
+    const key = getAssessmentStorageKey(Object.assign({}, o, { instrumentId: resolvedInst }));
     try {
-      store.setItem(key, JSON.stringify(stateObj));
+      const safeState = sanitizeStateCompetencyEvidence(Object.assign({}, stateObj, { instrumentId: resolvedInst }), resolvedInst);
+      store.setItem(key, JSON.stringify(safeState));
       return true;
     } catch (e) {
       return false;
@@ -319,8 +708,30 @@
    */
   function updateCompetencyProfileFromAttempt(profile, attempt) {
     const contracts = getContracts();
-    const prof = profile ? JSON.parse(JSON.stringify(profile)) : contracts.createEmptyCompetencyProfile(attempt.instrumentId);
+    const rawAttemptInst = attempt && typeof attempt === 'object' && typeof attempt.instrumentId === 'string'
+      ? attempt.instrumentId.trim().toLowerCase()
+      : null;
+    const attemptInstValid = Boolean(
+      rawAttemptInst &&
+      (!contracts || typeof contracts.isValidInstrumentId !== 'function' || contracts.isValidInstrumentId(rawAttemptInst))
+    );
+    const prof = profile ? JSON.parse(JSON.stringify(profile)) : (attemptInstValid ? contracts.createEmptyCompetencyProfile(rawAttemptInst) : null);
     if (!prof || !prof.dimensions) return prof;
+    if (!attempt || typeof attempt !== 'object' || !attemptInstValid) return prof;
+    const profInst = typeof prof.instrumentId === 'string' && prof.instrumentId.trim()
+      ? prof.instrumentId.trim().toLowerCase()
+      : null;
+    if (profInst && profInst !== rawAttemptInst) return prof;
+
+    // W1.2 R9 Findings A & C: Fail closed when qualification authority is unavailable;
+    // never fall back to caller-supplied attempt.qualifiesAsIndependentDemo
+    if (!contracts || typeof contracts.deriveTrustedAttemptQualification !== 'function') {
+      return prof;
+    }
+    const qualCheck = contracts.deriveTrustedAttemptQualification(attempt, { expectedInstrumentId: profInst || rawAttemptInst });
+    if (!qualCheck || qualCheck.competencyRejected || attempt._sanitizedUnsupportedCompetencyEvidence === true || attempt._forgedVerificationStatus === true) {
+      return prof;
+    }
 
     const rawDims = Array.isArray(attempt.dimensions) && attempt.dimensions.length
       ? attempt.dimensions
@@ -344,7 +755,7 @@
       }
       if (attempt.confidence !== 'unassessable' && attempt.confidence !== 'low' && typeof attempt.score === 'number') {
         d.latestScore = attempt.score;
-        if (attempt.qualifiesAsIndependentDemo) {
+        if (qualCheck.qualifies) {
           d.independentCount = (Number(d.independentCount) || 0) + 1;
           d.state = d.independentCount >= 2 ? 'mastery_confirmed' : 'independently_demonstrated';
         } else if (d.state === 'not_started' || d.state === 'provisional_placement') {
@@ -402,18 +813,85 @@
    */
   function recordAttempt(attempt, opts) {
     const engine = getEngine();
-    const state = loadInstrumentAssessmentState(opts);
-    const safeAttempt = Object.assign({}, attempt, {
-      verification_status: 'client_reported',
-      rawAudioRetained: false,
-      rawAudioUploaded: false
-    });
+    const store = getStore(opts && opts.storage);
+    const contracts = getContracts();
+
+    // W1.2 R2/R7: Validate attempt payload & canonical instrument identity BEFORE loading or mutating any state
+    if (!attempt || typeof attempt !== 'object' || typeof attempt.attemptId !== 'string' || !attempt.attemptId.trim() || typeof attempt.instrumentId !== 'string' || !attempt.instrumentId.trim() || typeof attempt.evidenceClass !== 'string' || !attempt.evidenceClass.trim()) {
+      const rejectedState = createEmptyInstrumentAssessmentState(opts);
+      rejectedState._lastRecordStatus = 'invalid_payload';
+      rejectedState._lastPersistenceResult = {
+        ok: false,
+        status: 'invalid_payload',
+        persisted: false,
+        duplicate: false,
+        attemptId: attempt && attempt.attemptId ? attempt.attemptId : null,
+        reason: (!attempt || typeof attempt !== 'object' || typeof attempt.instrumentId !== 'string' || !attempt.instrumentId.trim())
+          ? 'unsupported_or_missing_instrument_id'
+          : 'missing_required_attempt_fields'
+      };
+      return rejectedState;
+    }
+    const normAttemptInst = attempt.instrumentId.trim().toLowerCase();
+    if (contracts && typeof contracts.isValidInstrumentId === 'function' && !contracts.isValidInstrumentId(normAttemptInst)) {
+      const rejectedState = createEmptyInstrumentAssessmentState(opts);
+      rejectedState._lastRecordStatus = 'invalid_payload';
+      rejectedState._lastPersistenceResult = {
+        ok: false,
+        status: 'invalid_payload',
+        persisted: false,
+        duplicate: false,
+        attemptId: attempt.attemptId,
+        reason: 'unsupported_or_missing_instrument_id'
+      };
+      return rejectedState;
+    }
+    if (opts && opts.instrumentId !== undefined) {
+      const normOptsInst = (typeof opts.instrumentId === 'string' && opts.instrumentId.trim()) ? opts.instrumentId.trim().toLowerCase() : null;
+      if (!normOptsInst || normOptsInst !== normAttemptInst) {
+        const rejectedState = createEmptyInstrumentAssessmentState(opts);
+        rejectedState._lastRecordStatus = 'invalid_payload';
+        rejectedState._lastPersistenceResult = {
+          ok: false,
+          status: 'invalid_payload',
+          persisted: false,
+          duplicate: false,
+          attemptId: attempt.attemptId,
+          reason: !normOptsInst ? 'unsupported_or_missing_instrument_id' : 'conflicting_instrument_id'
+        };
+        return rejectedState;
+      }
+    }
+    const effectiveOpts = Object.assign({}, opts, { instrumentId: normAttemptInst });
+    const state = loadInstrumentAssessmentState(effectiveOpts);
+    if (attempt.evidenceClass === 'non_audio_task' && (!attempt.rubricId || typeof attempt.score !== 'number' || !Number.isFinite(attempt.score))) {
+      state._lastRecordStatus = 'invalid_payload';
+      state._lastPersistenceResult = {
+        ok: false,
+        status: 'invalid_payload',
+        persisted: false,
+        duplicate: false,
+        attemptId: attempt.attemptId,
+        reason: 'invalid_non_audio_evidence_payload'
+      };
+      return state;
+    }
+
+    const safeAttempt = sanitizeAttemptCompetencyEvidence(attempt, normAttemptInst);
 
     const existing = state.attempts.find((a) => a.attemptId === safeAttempt.attemptId);
     if (existing) {
       if (attemptFingerprint(existing) === attemptFingerprint(safeAttempt)) {
         // Exact duplicate replay -> TRUE NO-OP across attempts, profile, mastery, history, and queue!
         state._lastRecordStatus = 'duplicate_noop';
+        state._lastPersistenceResult = {
+          ok: true,
+          status: 'persisted',
+          persisted: true,
+          duplicate: true,
+          attemptId: safeAttempt.attemptId,
+          reason: null
+        };
         return state;
       }
       // Conflicting immutable content under same attemptId -> DO NOT overwrite; record conflict
@@ -425,7 +903,7 @@
       state.conflicts = (state.conflicts || []).concat([conflict]).slice(-MAX_CONFLICTS);
       state._lastRecordStatus = 'conflict_rejected';
       state._lastConflict = conflict;
-      saveInstrumentAssessmentState(state, opts);
+      saveInstrumentAssessmentState(state, effectiveOpts);
       return state;
     }
 
@@ -466,7 +944,11 @@
       state.nonAudioOutcomesByTask[naKey] = prevNa;
     } else {
       const bundleId = safeAttempt.competencyBundleId || safeAttempt.taskId;
-      if (engine && bundleId) {
+      const targetCheck = (contracts && typeof contracts.validateMasteryTarget === 'function' && bundleId)
+        ? contracts.validateMasteryTarget(bundleId, safeAttempt, safeAttempt.instrumentId)
+        : { valid: false, reason: 'mastery_target_authority_unavailable' };
+      const allowBundleMastery = Boolean(engine && bundleId && targetCheck && targetCheck.valid === true);
+      if (allowBundleMastery) {
         state.masteryByBundle[bundleId] = engine.applyAttemptToMastery(
           state.masteryByBundle[bundleId],
           safeAttempt,
@@ -477,8 +959,40 @@
 
     state.attempts = boundAttemptsPreservingMastery(state.attempts, state.masteryByBundle);
     state.updatedAt = safeAttempt.recordedAt || new Date().toISOString();
+    if (!store || typeof store.setItem !== 'function') {
+      state._lastRecordStatus = 'store_unavailable';
+      state._lastPersistenceResult = {
+        ok: false,
+        status: 'unavailable',
+        persisted: false,
+        duplicate: false,
+        attemptId: safeAttempt.attemptId,
+        reason: 'storage_unavailable'
+      };
+      return state;
+    }
+    const savedOk = saveInstrumentAssessmentState(state, effectiveOpts);
+    if (!savedOk) {
+      state._lastRecordStatus = 'persistence_failed';
+      state._lastPersistenceResult = {
+        ok: false,
+        status: 'failed',
+        persisted: false,
+        duplicate: false,
+        attemptId: safeAttempt.attemptId,
+        reason: 'storage_write_failed'
+      };
+      return state;
+    }
     state._lastRecordStatus = 'recorded';
-    saveInstrumentAssessmentState(state, opts);
+    state._lastPersistenceResult = {
+      ok: true,
+      status: 'persisted',
+      persisted: true,
+      duplicate: false,
+      attemptId: safeAttempt.attemptId,
+      reason: null
+    };
 
     // Enqueue for signed-in cloud sync only (guest remains strictly local)
     const scopeId = getScopeId(opts);
@@ -498,13 +1012,20 @@
   }
 
   function savePlacement(placement, placementHistory, opts) {
-    const state = loadInstrumentAssessmentState(opts);
+    const explicitInst = (opts && typeof opts.instrumentId === 'string' && opts.instrumentId.trim())
+      ? opts.instrumentId.trim().toLowerCase()
+      : ((placement && typeof placement.instrumentId === 'string' && placement.instrumentId.trim())
+        ? placement.instrumentId.trim().toLowerCase()
+        : getInstId(opts));
+    const effectiveOpts = Object.assign({}, opts, { instrumentId: explicitInst });
+    const state = loadInstrumentAssessmentState(effectiveOpts);
+    state.instrumentId = explicitInst;
     state.placement = placement;
     if (Array.isArray(placementHistory)) {
       state.placementHistory = placementHistory.slice(-MAX_PLACEMENT_HISTORY);
     }
     state.updatedAt = (placement && placement.updatedAt) || new Date().toISOString();
-    saveInstrumentAssessmentState(state, opts);
+    saveInstrumentAssessmentState(state, effectiveOpts);
     return state;
   }
 
@@ -534,13 +1055,11 @@
 
     // 1. Deduplicate and time-order attempts by stable attemptId (detecting conflicts)
     const attemptMap = new Map();
+    markPersistedAttemptHistory(local.attempts);
+    markPersistedAttemptHistory(remote.attempts);
     [].concat(local.attempts || [], remote.attempts || []).forEach((a) => {
       if (!a || !a.attemptId) return;
-      const safe = Object.assign({}, a, {
-        verification_status: 'client_reported',
-        rawAudioRetained: false,
-        rawAudioUploaded: false
-      });
+      const safe = sanitizeAttemptCompetencyEvidence(a, inst);
       if (!attemptMap.has(a.attemptId)) {
         attemptMap.set(a.attemptId, safe);
       } else if (attemptFingerprint(attemptMap.get(a.attemptId)) !== attemptFingerprint(safe)) {
@@ -619,7 +1138,7 @@
       remote.updatedAt ? Date.parse(remote.updatedAt) : 0
     );
 
-    return {
+    return sanitizeStateCompetencyEvidence({
       schemaVersion: 1,
       instrumentId: inst,
       placement: mergedPlacement,
@@ -629,7 +1148,7 @@
       masteryByBundle: mergedMastery,
       conflicts: conflicts.slice(-MAX_CONFLICTS),
       updatedAt: latestUpdatedMs > 0 ? new Date(latestUpdatedMs).toISOString() : null
-    };
+    }, inst);
   }
 
   /**
@@ -676,7 +1195,7 @@
         if (!a || typeof a !== 'object' || typeof a.attemptId !== 'string') return false;
         if (!a.recordedAt || Number.isNaN(Date.parse(a.recordedAt))) return false;
         return true;
-      }).slice(-MAX_STORED_ATTEMPTS);
+      }).slice(-MAX_STORED_ATTEMPTS).map((a) => sanitizeAttemptCompetencyEvidence(a, instKey));
 
       let validPlacement = null;
       if (raw.placement && typeof raw.placement === 'object') {
@@ -836,7 +1355,14 @@
     flushOfflineQueueOnSyncSuccess
   });
 
-  QCoach.assessmentStore = assessmentStore;
+  if (!Object.getOwnPropertyDescriptor(QCoach, 'assessmentStore')) {
+    Object.defineProperty(QCoach, 'assessmentStore', {
+      value: assessmentStore,
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = assessmentStore;

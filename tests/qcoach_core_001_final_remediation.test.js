@@ -1,4 +1,5 @@
 'use strict';
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -239,11 +240,25 @@ test('C-01: buildWelcomeContextFromAppState connects persisted stores across all
     }, { user: userA, instrumentId: inst, storage, now: () => new Date(nowMs - 3600_000).toISOString() });
 
     const st = assessmentStore.loadInstrumentAssessmentState({ user: userA, instrumentId: inst, storage });
+    const instRubricMap = {
+      ukulele: { taskId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1' },
+      guitar: { taskId: 'drill-ch-em', rubricId: 'gtr_chord_progression_v1' },
+      piano: { taskId: 'drill-ch-c', rubricId: 'pno_triads_harmony_v1' },
+      bass: { taskId: 'drill-ch-dm', rubricId: 'bss_root_fifth_octave_v1' },
+      singing: { taskId: 'drill-sc-cmaj', rubricId: 'sng_pitch_intonation_v1' },
+      drums: { taskId: 'drill-rh-44', rubricId: 'drm_groove_tempo_v1' }
+    };
+    const ir = instRubricMap[inst] || { taskId: 'drill-ch-c', rubricId: 'uke_chord_progression_v1' };
     st.attempts.push({
+      attemptId: `att_welcome_${inst}_1`,
+      sessionId: `sess_welcome_${inst}_1`,
       instrumentId: inst,
-      taskId: `drill_${inst}_1`,
+      taskId: ir.taskId,
+      rubricId: ir.rubricId,
       rubricVersion: 'v1',
       evidenceClass: 'audio_independent',
+      score: 88,
+      passed: true,
       confidence: 'high',
       recordedAt: new Date(nowMs - 3600_000).toISOString()
     });

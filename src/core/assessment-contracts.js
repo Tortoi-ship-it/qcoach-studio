@@ -1192,10 +1192,53 @@
 
   function isTaskRelevantToCompetencyBundle(bundleId, attempt, instrumentId) {
     if (!attempt || typeof attempt !== 'object') return { relevant: false, reason: 'missing_attempt' };
-    const canon = findCanonicalRubricById(bundleId, instrumentId || attempt.instrumentId);
+    const inst = typeof (instrumentId || attempt.instrumentId) === 'string'
+      ? String(instrumentId || attempt.instrumentId).trim().toLowerCase()
+      : '';
+    const canon = findCanonicalRubricById(bundleId, inst);
     if (!canon) {
-      // Non-rubric custom/unit bundle: accept when bundleId matches or no mismatch exists
-      return { relevant: true, reason: 'custom_bundle' };
+      // W1.2 R9 Finding B: Never rubber-stamp arbitrary/generic bundle strings.
+      const bid = typeof bundleId === 'string' ? bundleId.trim() : '';
+      if (!bid || !inst || !isValidInstrumentId(inst)) {
+        return { relevant: false, reason: 'unauthorised_mastery_target' };
+      }
+      const rt = (typeof QCoach !== 'undefined' && QCoach && QCoach.assessmentRuntime) ? QCoach.assessmentRuntime : null;
+      const attTaskId = typeof attempt.taskId === 'string' ? attempt.taskId.trim() : '';
+      if (rt && typeof rt.isApprovedCompetencyId === 'function') {
+        const chk = rt.isApprovedCompetencyId(bid, inst);
+        if (chk && chk.registerReady && chk.approved && chk.applicable) {
+          if (WAVE1_COMPETENCY_INSTRUMENTS.includes(inst)) {
+            if (!attTaskId || typeof rt.resolveApprovedCompetencyLinks !== 'function') {
+              return { relevant: false, reason: 'unmapped_competency_target' };
+            }
+            const resolved = rt.resolveApprovedCompetencyLinks(inst, attTaskId);
+            const hasLink = Boolean(
+              resolved && resolved.status === 'mapped' && Array.isArray(resolved.links) &&
+              resolved.links.some((l) => l && l.competencyId === bid)
+            );
+            return hasLink
+              ? { relevant: true, reason: 'approved_competency_matched' }
+              : { relevant: false, reason: 'task_not_mapped_to_competency_target' };
+          }
+          return { relevant: true, reason: 'approved_competency_matched' };
+        }
+      }
+      if (attTaskId && bid === attTaskId) {
+        if (WAVE1_COMPETENCY_INSTRUMENTS.includes(inst)) {
+          if (!rt || typeof rt.resolveApprovedCompetencyLinks !== 'function') {
+            return { relevant: false, reason: 'traceability_unavailable_for_task_target' };
+          }
+          const resolved = rt.resolveApprovedCompetencyLinks(inst, bid);
+          return (resolved && resolved.status === 'mapped' && Array.isArray(resolved.links) && resolved.links.length > 0)
+            ? { relevant: true, reason: 'canonical_task_target_matched' }
+            : { relevant: false, reason: 'unmapped_task_target' };
+        }
+        const taskRubric = attempt.rubricId ? findCanonicalRubricById(attempt.rubricId, inst) : null;
+        return taskRubric
+          ? { relevant: true, reason: 'canonical_task_target_matched' }
+          : { relevant: false, reason: 'unauthorised_mastery_target' };
+      }
+      return { relevant: false, reason: 'unauthorised_mastery_target' };
     }
     if (attempt.evidenceClass === EVIDENCE_CLASSES.NON_AUDIO_TASK || attempt.evidenceClass === EVIDENCE_CLASSES.SELF_CHECK) {
       return { relevant: false, reason: 'non_audio_cannot_satisfy_audio_bundle' };
@@ -1975,6 +2018,1253 @@
     return { valid: errors.length === 0, errors };
   }
 
+  /**
+   * W1.2 (WP1): Deterministic assessment task-routing classifier.
+   * Ensures sight-reading IDs (`drill-sr-treble`, `drill-sr-rhythm-keys`) route strictly to
+   * validated non-audio pathways, rejects malformed/unsupported sightReadingMode values
+   * fail-closed, and blocks unverified/uncleared song milestones from exam-pool substitution.
+   */
+  const COMPETENCY_EVIDENCE_OUTCOMES = Object.freeze({
+    CANDIDATE_PRACTICE_ONLY: 'candidate_practice_evidence_only_not_gate',
+    NON_AUDIO_CANDIDATE_RECORDED: 'non_audio_candidate_evidence_recorded_non_gate',
+    INSUFFICIENT_MODALITY_NOT_DEMONSTRATED: 'insufficient_modality_not_demonstrated',
+    REJECTED_INVALID_MODALITY: 'rejected_invalid_modality',
+    REJECTED_INVALID_MAPPING: 'rejected_invalid_mapping',
+    MANIFEST_NOT_READY_NO_COMPETENCY_CLAIM: 'manifest_not_ready_no_competency_claim',
+    UNMAPPED_NO_COMPETENCY_CLAIM: 'unmapped_no_competency_claim'
+  });
+
+  const SUPPORTED_AVAILABLE_EVIDENCE_MODALITIES = Object.freeze([
+    'audio_mic_only',
+    'audio_independent',
+    'audio_guided',
+    'non_audio_notation_theory',
+    'non_audio_task',
+    'non_audio',
+    'human_observed_or_future_hybrid'
+  ]);
+
+  /**
+   * W1.2 R2 (WP2): Explicit separation between Task Evidence and Competency Evidence.
+   * Ensures microphone-only evidence cannot establish competencies requiring non-audio
+   * or human-observed/visual/kinesthetic modalities, while preserving valid non-audio
+   * evidence and never promoting any competency or activating any gate.
+   */
+  function evaluateCompetencyEvidenceModality(params) {
+    const p = params && typeof params === 'object' ? params : {};
+    const inst = (typeof p.instrumentId === 'string' && p.instrumentId.trim()) ? p.instrumentId.trim().toLowerCase() : null;
+    const taskId = typeof p.taskId === 'string' && p.taskId.trim() ? p.taskId.trim() : null;
+    const rawModality = typeof p.availableModality === 'string' ? p.availableModality.trim().toLowerCase() : '';
+    const modalityValid = SUPPORTED_AVAILABLE_EVIDENCE_MODALITIES.includes(rawModality);
+    const taskCompleted = p.taskCompleted === true;
+    const links = Array.isArray(p.competencyLinks) ? p.competencyLinks : [];
+
+    const taskEvidence = {
+      instrumentId: inst,
+      taskId,
+      availableEvidenceModality: modalityValid ? rawModality : (rawModality || null),
+      modalityValid,
+      taskOutcome: taskCompleted ? 'task_completed' : 'task_attempted'
+    };
+
+    const mappingStatusNorm = typeof p.mappingStatus === 'string' ? p.mappingStatus.trim().toLowerCase() : '';
+    const isInvalidMapping = p.mappingInvalid === true || mappingStatusNorm === 'invalid_mapping';
+    if (isInvalidMapping) {
+      return {
+        taskEvidence,
+        competencyEvidence: [{
+          competencyId: null,
+          mappingStatus: 'INVALID_MAPPING',
+          requiredEvidenceModality: 'invalid',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'malformed_or_invalid_competency_mapping'
+        }],
+        competencyAssessmentOk: false,
+        hasInsufficientModality: true,
+        anyCompetencyDemonstrated: false,
+        anyCompetencyPromoted: false
+      };
+    }
+
+    if (mappingStatusNorm === 'manifest_not_ready') {
+      return {
+        taskEvidence,
+        competencyEvidence: [{
+          competencyId: null,
+          mappingStatus: 'MANIFEST_NOT_READY',
+          requiredEvidenceModality: 'unavailable',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.MANIFEST_NOT_READY_NO_COMPETENCY_CLAIM,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'traceability_manifest_not_ready_no_competency_claim'
+        }],
+        competencyAssessmentOk: false,
+        hasInsufficientModality: true,
+        anyCompetencyDemonstrated: false,
+        anyCompetencyPromoted: false
+      };
+    }
+
+    if (mappingStatusNorm === 'missing_mapping') {
+      return {
+        taskEvidence,
+        competencyEvidence: [{
+          competencyId: null,
+          mappingStatus: 'MISSING_MAPPING',
+          requiredEvidenceModality: 'unavailable',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'task_mapping_missing_no_competency_claim'
+        }],
+        competencyAssessmentOk: false,
+        hasInsufficientModality: true,
+        anyCompetencyDemonstrated: false,
+        anyCompetencyPromoted: false
+      };
+    }
+
+    if (!links.length) {
+      return {
+        taskEvidence,
+        competencyEvidence: [{
+          competencyId: null,
+          mappingStatus: 'UNMAPPED',
+          requiredEvidenceModality: 'unassigned',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.UNMAPPED_NO_COMPETENCY_CLAIM,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'task_unmapped_no_competency_claim'
+        }],
+        competencyAssessmentOk: true,
+        hasInsufficientModality: false,
+        anyCompetencyDemonstrated: false,
+        anyCompetencyPromoted: false
+      };
+    }
+
+    const isAudioOnly = rawModality === 'audio_mic_only' || rawModality === 'audio_independent' || rawModality === 'audio_guided';
+    const isNonAudio = rawModality === 'non_audio_notation_theory' || rawModality === 'non_audio_task' || rawModality === 'non_audio';
+    const isHumanObserved = rawModality === 'human_observed_or_future_hybrid';
+
+    // W1.2 R6 Trust Boundary: Never trust caller-supplied approvedCompetencyIds/Sets/arrays/flags,
+    // and never fall back to a regex/format check. Query ONLY the locked authoritative runtime register.
+    const callerAuthorityOverrideIgnored = Boolean(
+      p.approvedCompetencyIds !== undefined ||
+      p.approvedIds !== undefined ||
+      p.approvedSet !== undefined ||
+      p.approvedMap !== undefined ||
+      p.trustedCompetencyIds !== undefined ||
+      p.bypassApprovedCheck !== undefined ||
+      p.manifestOverride !== undefined ||
+      p.instrument !== undefined ||
+      p.instrument_id !== undefined
+    );
+    let runtimeAuthority = null;
+    if (QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.isApprovedCompetencyId === 'function') {
+      runtimeAuthority = QCoach.assessmentRuntime;
+    } else if (typeof require === 'function') {
+      try {
+        const mod = require('./assessment-runtime.js');
+        if (mod && typeof mod.isApprovedCompetencyId === 'function') runtimeAuthority = mod;
+      } catch (_) {}
+    }
+
+    const seenCompIds = new Set();
+    const competencyEvidence = links.map((link) => {
+      const compId = link && typeof link.competencyId === 'string' ? link.competencyId.trim() : null;
+      const reqMod = link && typeof link.candidateModality === 'string' ? link.candidateModality.trim().toLowerCase() : '';
+      const reqIsAudio = reqMod.includes('audio') && reqMod !== 'non_audio';
+      const reqIsNonAudio = reqMod === 'non_audio';
+      const reqIsHumanObserved = reqMod.includes('human_observed') || reqMod.includes('observed') || reqMod.includes('hybrid');
+
+      if (!compId) {
+        return {
+          competencyId: null,
+          mappingStatus: 'INVALID_MAPPING',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'missing_competency_id'
+        };
+      }
+
+      if (!runtimeAuthority) {
+        return {
+          competencyId: compId,
+          mappingStatus: 'INVALID_MAPPING',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'approved_competency_register_unavailable'
+        };
+      }
+
+      const authCheck = runtimeAuthority.isApprovedCompetencyId(compId, p.instrumentId);
+      if (!authCheck || !authCheck.registerReady || !authCheck.approved || !authCheck.applicable) {
+        return {
+          competencyId: compId,
+          mappingStatus: 'INVALID_MAPPING',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: (authCheck && authCheck.reason) || 'approved_competency_register_unavailable'
+        };
+      }
+
+      if (seenCompIds.has(compId)) {
+        return {
+          competencyId: compId,
+          mappingStatus: 'INVALID_MAPPING',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: taskEvidence.availableEvidenceModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'duplicate_competency_id_in_mapping'
+        };
+      }
+      seenCompIds.add(compId);
+
+      if (!modalityValid) {
+        return {
+          competencyId: compId,
+          mappingStatus: 'MAPPED',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: rawModality || null,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MODALITY,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'invalid_or_unsupported_available_modality'
+        };
+      }
+
+      if (isAudioOnly) {
+        if (reqIsNonAudio) {
+          return {
+            competencyId: compId,
+            mappingStatus: 'MAPPED',
+            requiredEvidenceModality: reqMod,
+            availableEvidenceModality: rawModality,
+            evidenceSufficient: false,
+            permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.INSUFFICIENT_MODALITY_NOT_DEMONSTRATED,
+            competencyDemonstrated: false,
+            promoted: false,
+            limitation: 'microphone_only_cannot_establish_non_audio_construct'
+          };
+        }
+        if (reqIsHumanObserved) {
+          return {
+            competencyId: compId,
+            mappingStatus: 'MAPPED',
+            requiredEvidenceModality: reqMod,
+            availableEvidenceModality: rawModality,
+            evidenceSufficient: false,
+            permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.INSUFFICIENT_MODALITY_NOT_DEMONSTRATED,
+            competencyDemonstrated: false,
+            promoted: false,
+            limitation: 'microphone_only_cannot_establish_human_observed_construct'
+          };
+        }
+        if (reqIsAudio) {
+          return {
+            competencyId: compId,
+            mappingStatus: 'MAPPED',
+            requiredEvidenceModality: reqMod,
+            availableEvidenceModality: rawModality,
+            evidenceSufficient: true,
+            permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.CANDIDATE_PRACTICE_ONLY,
+            competencyDemonstrated: false,
+            promoted: false,
+            limitation: 'non_gate_candidate_evidence_pending_t0_validation'
+          };
+        }
+      }
+
+      if (isNonAudio) {
+        if (reqIsNonAudio) {
+          return {
+            competencyId: compId,
+            mappingStatus: 'MAPPED',
+            requiredEvidenceModality: reqMod,
+            availableEvidenceModality: rawModality,
+            evidenceSufficient: true,
+            permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.NON_AUDIO_CANDIDATE_RECORDED,
+            competencyDemonstrated: false,
+            promoted: false,
+            limitation: 'non_audio_evidence_does_not_prove_instrument_performance'
+          };
+        }
+        return {
+          competencyId: compId,
+          mappingStatus: 'MAPPED',
+          requiredEvidenceModality: reqMod || 'unknown',
+          availableEvidenceModality: rawModality,
+          evidenceSufficient: false,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.INSUFFICIENT_MODALITY_NOT_DEMONSTRATED,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'non_audio_evidence_cannot_establish_audio_or_observed_construct'
+        };
+      }
+
+      if (isHumanObserved && reqIsHumanObserved) {
+        return {
+          competencyId: compId,
+          mappingStatus: 'MAPPED',
+          requiredEvidenceModality: reqMod,
+          availableEvidenceModality: rawModality,
+          evidenceSufficient: true,
+          permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.CANDIDATE_PRACTICE_ONLY,
+          competencyDemonstrated: false,
+          promoted: false,
+          limitation: 'non_gate_human_observed_candidate_evidence'
+        };
+      }
+
+      return {
+        competencyId: compId,
+        mappingStatus: 'MAPPED',
+        requiredEvidenceModality: reqMod || 'unknown',
+        availableEvidenceModality: rawModality,
+        evidenceSufficient: false,
+        permittedCompetencyOutcome: COMPETENCY_EVIDENCE_OUTCOMES.INSUFFICIENT_MODALITY_NOT_DEMONSTRATED,
+        competencyDemonstrated: false,
+        promoted: false,
+        limitation: 'modality_mismatch'
+      };
+    });
+
+    const hasInvalidEntry = competencyEvidence.some((e) => e.permittedCompetencyOutcome === COMPETENCY_EVIDENCE_OUTCOMES.REJECTED_INVALID_MAPPING);
+    return {
+      taskEvidence,
+      competencyEvidence,
+      competencyAssessmentOk: !hasInvalidEntry,
+      hasInsufficientModality: competencyEvidence.some((e) => !e.evidenceSufficient),
+      anyCompetencyDemonstrated: false,
+      anyCompetencyPromoted: false,
+      callerAuthorityOverrideIgnored
+    };
+  }
+
+  /**
+   * W1.2 (WP1) + R2 hardening: Central deterministic assessment task-routing resolver.
+   * Validates task ID, instrument, task type, assessment construct, required evidence
+   * modality, and assessment contract compatibility. Fails closed on any mismatch.
+   */
+  function resolveAssessmentTaskRoute(instrumentId, drillMeta) {
+    const id = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    const reject = (reason, taskId, extra) => Object.assign({
+      valid: false,
+      route: 'reject',
+      reason,
+      instrumentId: id || null,
+      taskId: taskId || null,
+      taskType: null,
+      assessmentConstruct: null,
+      requiredEvidenceModality: null,
+      contractCompatible: false,
+      sightReadingMode: null,
+      audioRubric: null,
+      nonAudioRubric: null,
+      allowsExamPoolSubstitution: false,
+      qualifiesForMastery: false,
+      qualifiesForNonAudioOutcome: false
+    }, extra || {});
+
+    if (!isValidInstrumentId(id)) {
+      return reject('invalid_instrument', drillMeta && typeof drillMeta.id === 'string' ? drillMeta.id.trim() : null);
+    }
+    if (!drillMeta || typeof drillMeta !== 'object' || typeof drillMeta.id !== 'string' || !drillMeta.id.trim()) {
+      return reject('missing_or_invalid_task', null);
+    }
+
+    const taskId = drillMeta.id.trim();
+    const declaredInst = (typeof drillMeta.instrument === 'string' && drillMeta.instrument.trim())
+      ? drillMeta.instrument.trim().toLowerCase()
+      : ((typeof drillMeta.instrumentId === 'string' && drillMeta.instrumentId.trim())
+        ? drillMeta.instrumentId.trim().toLowerCase()
+        : null);
+    if (declaredInst && declaredInst !== id) {
+      return reject('instrument_mismatch', taskId);
+    }
+
+    const expectedConstruct = typeof drillMeta.expectedConstruct === 'string' && drillMeta.expectedConstruct.trim()
+      ? drillMeta.expectedConstruct.trim().toLowerCase()
+      : null;
+    const expectedTaskType = typeof drillMeta.expectedTaskType === 'string' && drillMeta.expectedTaskType.trim()
+      ? drillMeta.expectedTaskType.trim().toLowerCase()
+      : null;
+    const expectedModality = typeof drillMeta.expectedEvidenceModality === 'string' && drillMeta.expectedEvidenceModality.trim()
+      ? drillMeta.expectedEvidenceModality.trim().toLowerCase()
+      : null;
+
+    const sr = classifySightReadingMode(drillMeta.sightReadingMode);
+    if (sr.isSightReading || taskId === 'drill-sr-treble' || taskId === 'drill-sr-rhythm-keys') {
+      if (!sr.isSightReading || !sr.supported || sr.malformed) {
+        return reject('malformed_or_unsupported_sight_reading_mode', taskId);
+      }
+      if (taskId === 'drill-sr-treble' && sr.mode !== 'staff') {
+        return reject('sight_reading_task_mode_mismatch', taskId);
+      }
+      if (taskId === 'drill-sr-rhythm-keys' && sr.mode !== 'symbols') {
+        return reject('sight_reading_task_mode_mismatch', taskId);
+      }
+      const nonAudioRubric = resolveNonAudioTaskRubric(id, drillMeta);
+      if (!nonAudioRubric) {
+        return reject('missing_non_audio_rubric', taskId, { sightReadingMode: sr.mode });
+      }
+      const construct = nonAudioRubric.taskCategory;
+      const taskType = nonAudioRubric.taskCategory;
+      const requiredEvidenceModality = 'non_audio';
+      if (expectedConstruct && expectedConstruct !== construct) {
+        return reject('construct_mismatch', taskId);
+      }
+      if (expectedTaskType && expectedTaskType !== taskType) {
+        return reject('task_type_mismatch', taskId);
+      }
+      if (expectedModality && expectedModality !== requiredEvidenceModality) {
+        return reject('evidence_modality_mismatch', taskId);
+      }
+      return {
+        valid: true,
+        route: sr.mode === 'staff' ? 'sight_reading_staff' : 'sight_reading_symbols',
+        reason: null,
+        instrumentId: id,
+        taskId,
+        taskType,
+        assessmentConstruct: construct,
+        requiredEvidenceModality,
+        contractCompatible: true,
+        sightReadingMode: sr.mode,
+        audioRubric: null,
+        nonAudioRubric,
+        allowsExamPoolSubstitution: false,
+        qualifiesForMastery: false,
+        qualifiesForNonAudioOutcome: true
+      };
+    }
+
+    const spec = normalizeDrillToTaskSpec(id, drillMeta);
+    if (spec.taskType === 'song_milestone_uncleared') {
+      const construct = 'legacy_song_milestone_non_qualifying';
+      const requiredEvidenceModality = 'unassigned_pending_clearance';
+      if (expectedConstruct && expectedConstruct !== construct) {
+        return reject('construct_mismatch', taskId);
+      }
+      if (expectedTaskType && expectedTaskType !== spec.taskType) {
+        return reject('task_type_mismatch', taskId);
+      }
+      return {
+        valid: true,
+        route: 'legacy_song_milestone_non_qualifying',
+        reason: spec.nonQualifyingReason || 'uncleared_or_unarranged_song_milestone',
+        instrumentId: id,
+        taskId: spec.taskId,
+        taskType: spec.taskType,
+        assessmentConstruct: construct,
+        requiredEvidenceModality,
+        contractCompatible: false,
+        sightReadingMode: null,
+        audioRubric: null,
+        nonAudioRubric: null,
+        allowsExamPoolSubstitution: false,
+        originalExerciseAlternativeId: spec.originalExerciseAlternativeId || null,
+        qualifiesForMastery: false,
+        qualifiesForNonAudioOutcome: false
+      };
+    }
+
+    if (spec.rubric) {
+      if (spec.rubric.instrumentId && spec.rubric.instrumentId !== id) {
+        return reject('contract_instrument_mismatch', taskId);
+      }
+      const construct = spec.rubric.taskType || spec.taskType;
+      const requiredEvidenceModality = 'audio_bounded_candidate_subject_to_T0';
+      if (expectedConstruct && expectedConstruct !== construct) {
+        return reject('construct_mismatch', taskId);
+      }
+      if (expectedTaskType && expectedTaskType !== spec.taskType) {
+        return reject('task_type_mismatch', taskId);
+      }
+      if (expectedModality && expectedModality !== requiredEvidenceModality.toLowerCase()) {
+        return reject('evidence_modality_mismatch', taskId);
+      }
+      return {
+        valid: true,
+        route: 'stage_audio_drill',
+        reason: null,
+        instrumentId: id,
+        taskId: spec.taskId,
+        taskType: spec.taskType,
+        assessmentConstruct: construct,
+        requiredEvidenceModality,
+        contractCompatible: true,
+        sightReadingMode: null,
+        audioRubric: spec.rubric,
+        nonAudioRubric: null,
+        allowsExamPoolSubstitution: false,
+        qualifiesForMastery: Boolean(spec.qualifiesForMastery),
+        qualifiesForNonAudioOutcome: false
+      };
+    }
+
+    if (spec.nonAudioRubric) {
+      const construct = spec.nonAudioRubric.taskCategory || 'non_audio_task';
+      const requiredEvidenceModality = 'non_audio';
+      if (expectedConstruct && expectedConstruct !== construct) {
+        return reject('construct_mismatch', taskId);
+      }
+      return {
+        valid: true,
+        route: 'non_audio_task',
+        reason: null,
+        instrumentId: id,
+        taskId: spec.taskId,
+        taskType: construct,
+        assessmentConstruct: construct,
+        requiredEvidenceModality,
+        contractCompatible: true,
+        sightReadingMode: null,
+        audioRubric: null,
+        nonAudioRubric: spec.nonAudioRubric,
+        allowsExamPoolSubstitution: false,
+        qualifiesForMastery: false,
+        qualifiesForNonAudioOutcome: Boolean(spec.qualifiesForNonAudioOutcome)
+      };
+    }
+
+    return reject('unroutable_or_uncalibrated_task', spec.taskId || taskId);
+  }
+
+  /**
+   * W1.2 R2 (WP4): Fail-closed per-candidate exam-pool verification check.
+   * Requires explicit rights clearance, explicit arrangement verification, AND
+   * an explicit non-empty verifiedInstruments array containing the target instrument.
+   */
+  function evaluateExamPoolCandidate(instrumentId, candidate) {
+    const id = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    if (!isValidInstrumentId(id)) {
+      return { eligible: false, reason: 'invalid_instrument' };
+    }
+    if (!candidate || typeof candidate !== 'object') {
+      return { eligible: false, reason: 'missing_candidate' };
+    }
+    const rightsOk = candidate.rightsStatus === 'cleared' || candidate.rightsStatus === 'qcoach_original';
+    if (!rightsOk) {
+      return { eligible: false, reason: 'rights_clearance_missing' };
+    }
+    if (candidate.arrangementVerified !== true) {
+      return { eligible: false, reason: 'arrangement_verification_missing' };
+    }
+    if (!Array.isArray(candidate.verifiedInstruments)) {
+      return { eligible: false, reason: 'missing_instrument_verification' };
+    }
+    if (candidate.verifiedInstruments.length === 0) {
+      return { eligible: false, reason: 'empty_instrument_verification' };
+    }
+    const normalizedVerified = candidate.verifiedInstruments
+      .filter((v) => typeof v === 'string' && v.trim())
+      .map((v) => v.trim().toLowerCase());
+    if (!normalizedVerified.includes(id)) {
+      return { eligible: false, reason: 'instrument_not_verified' };
+    }
+    return { eligible: true, reason: null };
+  }
+
+  /**
+   * W1.2 (WP1 / WP2 / R2 WP4): Fail-closed exam-pool selector guard.
+   * Keeps FUTURE_SONG_CAPSTONE_ADAPTER_CONTRACT inactive in production and requires
+   * explicit instrument-specific verification, rights clearance, and arrangement verification.
+   */
+  function selectVerifiedExamPoolSong(instrumentId, drillId, poolTitles, catalogSongs, options) {
+    const id = typeof instrumentId === 'string' ? instrumentId.trim().toLowerCase() : '';
+    const titles = Array.isArray(poolTitles) ? poolTitles : [];
+    const songs = Array.isArray(catalogSongs) ? catalogSongs : [];
+    const opts = options && typeof options === 'object' ? options : {};
+
+    if (!isValidInstrumentId(id)) {
+      return {
+        eligible: false,
+        chosen: null,
+        candidates: [],
+        rejectedCount: titles.length,
+        rejectedDetails: [],
+        instrumentId: id || null,
+        drillId: drillId || null,
+        reason: 'invalid_instrument'
+      };
+    }
+
+    const adapterEval = (opts.adapterOverride && typeof opts.adapterOverride === 'object')
+      ? opts.adapterOverride
+      : FUTURE_SONG_CAPSTONE_ADAPTER_CONTRACT.evaluate();
+    const adapterActive = (opts.adapterOverride && typeof opts.adapterOverride === 'object')
+      ? opts.adapterOverride.active === true
+      : FUTURE_SONG_CAPSTONE_ADAPTER_CONTRACT.active === true;
+
+    if (!adapterActive || !adapterEval || !adapterEval.eligible) {
+      return {
+        eligible: false,
+        chosen: null,
+        candidates: [],
+        rejectedCount: titles.length,
+        rejectedDetails: [],
+        instrumentId: id,
+        drillId: drillId || null,
+        reason: (adapterEval && adapterEval.reason) || 'song_capstone_adapter_inactive_pending_m6_8_m6_9'
+      };
+    }
+
+    const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const verified = [];
+    const rejectedDetails = [];
+    let rejectedCount = 0;
+    for (let i = 0; i < titles.length; i += 1) {
+      const targetKey = norm(titles[i]);
+      const match = songs.find((sg) => sg && norm(sg.title) === targetKey);
+      if (!match) {
+        rejectedCount += 1;
+        rejectedDetails.push({ title: titles[i], reason: 'song_not_in_catalog' });
+        continue;
+      }
+      const check = evaluateExamPoolCandidate(id, match);
+      if (check.eligible) {
+        verified.push(match);
+      } else {
+        rejectedCount += 1;
+        rejectedDetails.push({ title: match.title || titles[i], reason: check.reason });
+      }
+    }
+
+    if (!verified.length) {
+      return {
+        eligible: false,
+        chosen: null,
+        candidates: [],
+        rejectedCount,
+        rejectedDetails,
+        instrumentId: id,
+        drillId: drillId || null,
+        reason: rejectedDetails.length === 1 ? rejectedDetails[0].reason : 'no_verified_cleared_exam_pool_candidates'
+      };
+    }
+
+    return {
+      eligible: true,
+      chosen: verified[0],
+      candidates: verified,
+      rejectedCount,
+      rejectedDetails,
+      instrumentId: id,
+      drillId: drillId || null,
+      reason: null
+    };
+  }
+
+
+  const WAVE1_COMPETENCY_INSTRUMENTS = Object.freeze(['ukulele', 'guitar']);
+
+  /**
+   * W1.2 R9: Centralized, fail-closed qualification authority (10-stage contract).
+   * Independently derives qualification from canonical instrument, Wave 1 traceability,
+   * authoritative task rubric + version + pass threshold, evidence class, mode,
+   * assistance/interruption, confidence, score, completion, and session/temporal provenance.
+   * Caller-supplied qualifiesAsIndependentDemo, rubricPassScore, verification_status,
+   * and nested competencyEvidenceEvaluation are NEVER treated as proof.
+   */
+
+  // =========================================================================
+  // W1.2 R10: Canonical Task-to-Rubric Registry (R10-A) & Sealed Finalisation
+  // Provenance Registry (R10-C) — client-local trust boundary only
+  // =========================================================================
+  const CANONICAL_TASK_RUBRIC_REGISTRY = Object.freeze(
+    Object.fromEntries(
+      Object.entries({"ukulele":{"drill-ch-c":"uke_chord_progression_v1","drill-ch-am":"uke_chord_progression_v1","drill-ch-f":"uke_chord_progression_v1","drill-ch-g":"uke_chord_progression_v1","drill-ch-dm":"uke_chord_progression_v1","drill-ch-d-a":"uke_chord_progression_v1","drill-ch-g7":"uke_chord_progression_v1","drill-ch-jazz-worship":"uke_chord_progression_v1","drill-tr-c-am":"uke_chord_progression_v1","drill-tr-c-f":"uke_chord_progression_v1","drill-tr-c-g":"uke_chord_progression_v1","drill-tr-f-g":"uke_chord_progression_v1","drill-tr-4chord":"uke_chord_progression_v1","drill-tr-key-g":"uke_chord_progression_v1","drill-tr-split-bar":"uke_chord_progression_v1","drill-tr-indian-minor":"uke_chord_progression_v1","drill-tr-key-d":"uke_chord_progression_v1","drill-tr-modulation":"uke_chord_progression_v1","drill-st-down":"uke_chord_progression_v1","drill-st-waltz":"uke_chord_progression_v1","drill-st-island":"uke_chord_progression_v1","drill-st-keherwa":"uke_chord_progression_v1","drill-st-dadra":"uke_chord_progression_v1","drill-st-dadra-chuck":"uke_chord_progression_v1","drill-st-chuck":"uke_chord_progression_v1","drill-st-driving":"uke_chord_progression_v1","drill-st-downup":"uke_chord_progression_v1","drill-st-folk":"uke_chord_progression_v1","drill-st-ballad-sync":"uke_chord_progression_v1","drill-st-driving16":"uke_chord_progression_v1","drill-st-waltz-chuck":"uke_chord_progression_v1","drill-st-sync-riff":"uke_chord_progression_v1","drill-wu-spider":"uke_chord_progression_v1","drill-wu-buzz":"uke_single_note_v1","drill-wu-bb":"uke_chord_progression_v1","drill-wu-bm":"uke_chord_progression_v1","drill-wu-barre-flow":"uke_chord_progression_v1","drill-sc-cmaj":"uke_single_note_v1","drill-sc-pent":"uke_single_note_v1","drill-sc-arp":"uke_single_note_v1","drill-sc-travis":"uke_single_note_v1","drill-sc-melodic-fill":"uke_single_note_v1","drill-sc-chord-melody":"uke_single_note_v1","drill-sc-arp6-master":"uke_single_note_v1","drill-sc-waltz-riff":"uke_chord_progression_v1","drill-ek-transpose":"uke_chord_progression_v1","drill-ek-maj-min":"uke_chord_progression_v1","drill-ek-ear-triads":"uke_chord_progression_v1","drill-ek-nashville":"uke_chord_progression_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"uke_chord_progression_v1","mile-2":"uke_chord_progression_v1","mile-3":"uke_chord_progression_v1","mile-4":"uke_chord_progression_v1","mile-5":"uke_chord_progression_v1","mile-6":"uke_chord_progression_v1","mile-hindi-bonus":"uke_chord_progression_v1","mile-7":"uke_chord_progression_v1","mile-8":"uke_chord_progression_v1"},"guitar":{"drill-ch-em":"gtr_chord_voicing_v1","drill-ch-c":"gtr_chord_voicing_v1","drill-ch-am":"gtr_chord_voicing_v1","drill-ch-f":"gtr_chord_voicing_v1","drill-ch-d":"gtr_chord_voicing_v1","drill-ch-g":"gtr_chord_voicing_v1","drill-ch-dm":"gtr_chord_voicing_v1","drill-ch-d-a":"gtr_chord_voicing_v1","drill-ch-g7":"gtr_chord_voicing_v1","drill-ch-jazz-worship":"gtr_chord_voicing_v1","drill-tr-c-am":"gtr_chord_voicing_v1","drill-tr-c-f":"gtr_chord_voicing_v1","drill-tr-c-g":"gtr_chord_voicing_v1","drill-tr-f-g":"gtr_chord_voicing_v1","drill-tr-4chord":"gtr_chord_voicing_v1","drill-tr-key-g":"gtr_chord_voicing_v1","drill-tr-split-bar":"gtr_chord_voicing_v1","drill-tr-indian-minor":"gtr_chord_voicing_v1","drill-tr-key-d":"gtr_chord_voicing_v1","drill-tr-modulation":"gtr_chord_voicing_v1","drill-st-down":"gtr_chord_voicing_v1","drill-st-waltz":"gtr_chord_voicing_v1","drill-st-island":"gtr_chord_voicing_v1","drill-st-keherwa":"gtr_chord_voicing_v1","drill-st-dadra":"gtr_chord_voicing_v1","drill-st-dadra-chuck":"gtr_chord_voicing_v1","drill-st-chuck":"gtr_chord_voicing_v1","drill-st-driving":"gtr_chord_voicing_v1","drill-st-downup":"gtr_chord_voicing_v1","drill-st-folk":"gtr_chord_voicing_v1","drill-st-ballad-sync":"gtr_chord_voicing_v1","drill-st-driving16":"gtr_chord_voicing_v1","drill-st-waltz-chuck":"gtr_chord_voicing_v1","drill-st-sync-riff":"gtr_chord_voicing_v1","drill-wu-spider":"gtr_chord_voicing_v1","drill-wu-buzz":"gtr_single_note_v1","drill-wu-bb":"gtr_chord_voicing_v1","drill-wu-bm":"gtr_chord_voicing_v1","drill-wu-barre-flow":"gtr_chord_voicing_v1","drill-sc-cmaj":"gtr_single_note_v1","drill-sc-pent":"gtr_single_note_v1","drill-sc-arp":"gtr_single_note_v1","drill-sc-travis":"gtr_single_note_v1","drill-sc-melodic-fill":"gtr_single_note_v1","drill-sc-chord-melody":"gtr_single_note_v1","drill-sc-arp6-master":"gtr_single_note_v1","drill-sc-waltz-riff":"gtr_chord_voicing_v1","drill-ek-transpose":"gtr_chord_voicing_v1","drill-ek-maj-min":"gtr_chord_voicing_v1","drill-ek-ear-triads":"gtr_chord_voicing_v1","drill-ek-nashville":"gtr_chord_voicing_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"gtr_chord_voicing_v1","mile-2":"gtr_chord_voicing_v1","mile-3":"gtr_chord_voicing_v1","mile-4":"gtr_chord_voicing_v1","mile-5":"gtr_chord_voicing_v1","mile-6":"gtr_chord_voicing_v1","mile-hindi-bonus":"gtr_chord_voicing_v1","mile-7":"gtr_chord_voicing_v1","mile-8":"gtr_chord_voicing_v1"},"piano":{"drill-ch-c":"pno_triads_harmony_v1","drill-ch-am":"pno_triads_harmony_v1","drill-ch-f":"pno_triads_harmony_v1","drill-ch-g":"pno_triads_harmony_v1","drill-ch-dm":"pno_triads_harmony_v1","drill-ch-d-a":"pno_triads_harmony_v1","drill-ch-g7":"pno_triads_harmony_v1","drill-ch-jazz-worship":"pno_triads_harmony_v1","drill-tr-c-am":"pno_triads_harmony_v1","drill-tr-c-f":"pno_triads_harmony_v1","drill-tr-c-g":"pno_triads_harmony_v1","drill-tr-f-g":"pno_triads_harmony_v1","drill-tr-4chord":"pno_triads_harmony_v1","drill-tr-key-g":"pno_triads_harmony_v1","drill-tr-split-bar":"pno_triads_harmony_v1","drill-tr-indian-minor":"pno_triads_harmony_v1","drill-tr-key-d":"pno_triads_harmony_v1","drill-tr-modulation":"pno_triads_harmony_v1","drill-st-down":"pno_triads_harmony_v1","drill-st-waltz":"pno_triads_harmony_v1","drill-st-island":"pno_triads_harmony_v1","drill-st-keherwa":"pno_triads_harmony_v1","drill-st-dadra":"pno_triads_harmony_v1","drill-st-dadra-chuck":"pno_triads_harmony_v1","drill-st-chuck":"pno_triads_harmony_v1","drill-st-driving":"pno_triads_harmony_v1","drill-st-downup":"pno_triads_harmony_v1","drill-st-folk":"pno_triads_harmony_v1","drill-st-ballad-sync":"pno_triads_harmony_v1","drill-st-driving16":"pno_triads_harmony_v1","drill-st-waltz-chuck":"pno_triads_harmony_v1","drill-st-sync-riff":"pno_triads_harmony_v1","drill-wu-spider":"pno_triads_harmony_v1","drill-wu-buzz":"pno_melody_onset_v1","drill-wu-bb":"pno_triads_harmony_v1","drill-wu-bm":"pno_triads_harmony_v1","drill-wu-barre-flow":"pno_triads_harmony_v1","drill-sc-cmaj":"pno_melody_onset_v1","drill-sc-pent":"pno_melody_onset_v1","drill-sc-arp":"pno_melody_onset_v1","drill-sc-travis":"pno_melody_onset_v1","drill-sc-melodic-fill":"pno_melody_onset_v1","drill-sc-chord-melody":"pno_melody_onset_v1","drill-sc-arp6-master":"pno_melody_onset_v1","drill-sc-waltz-riff":"pno_triads_harmony_v1","drill-ek-transpose":"pno_triads_harmony_v1","drill-ek-maj-min":"pno_triads_harmony_v1","drill-ek-ear-triads":"pno_triads_harmony_v1","drill-ek-nashville":"pno_triads_harmony_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"pno_triads_harmony_v1","mile-2":"pno_triads_harmony_v1","mile-3":"pno_triads_harmony_v1","mile-4":"pno_triads_harmony_v1","mile-5":"pno_triads_harmony_v1","mile-6":"pno_triads_harmony_v1","mile-hindi-bonus":"pno_triads_harmony_v1","mile-7":"pno_triads_harmony_v1","mile-8":"pno_triads_harmony_v1"},"bass":{"drill-ch-c":"bss_low_root_pocket_v1","drill-ch-am":"bss_low_root_pocket_v1","drill-ch-f":"bss_low_root_pocket_v1","drill-ch-g":"bss_low_root_pocket_v1","drill-ch-dm":"bss_low_root_pocket_v1","drill-ch-d-a":"bss_low_root_pocket_v1","drill-ch-g7":"bss_low_root_pocket_v1","drill-ch-jazz-worship":"bss_low_root_pocket_v1","drill-tr-c-am":"bss_low_root_pocket_v1","drill-tr-c-f":"bss_low_root_pocket_v1","drill-tr-c-g":"bss_low_root_pocket_v1","drill-tr-f-g":"bss_low_root_pocket_v1","drill-tr-4chord":"bss_low_root_pocket_v1","drill-tr-key-g":"bss_low_root_pocket_v1","drill-tr-split-bar":"bss_low_root_pocket_v1","drill-tr-indian-minor":"bss_low_root_pocket_v1","drill-tr-key-d":"bss_low_root_pocket_v1","drill-tr-modulation":"bss_low_root_pocket_v1","drill-st-down":"bss_low_root_pocket_v1","drill-st-waltz":"bss_low_root_pocket_v1","drill-st-island":"bss_low_root_pocket_v1","drill-st-keherwa":"bss_low_root_pocket_v1","drill-st-dadra":"bss_low_root_pocket_v1","drill-st-dadra-chuck":"bss_low_root_pocket_v1","drill-st-chuck":"bss_low_root_pocket_v1","drill-st-driving":"bss_low_root_pocket_v1","drill-st-downup":"bss_low_root_pocket_v1","drill-st-folk":"bss_low_root_pocket_v1","drill-st-ballad-sync":"bss_low_root_pocket_v1","drill-st-driving16":"bss_low_root_pocket_v1","drill-st-waltz-chuck":"bss_low_root_pocket_v1","drill-st-sync-riff":"bss_low_root_pocket_v1","drill-wu-spider":"bss_low_root_pocket_v1","drill-wu-buzz":"bss_root_fifth_octave_v1","drill-wu-bb":"bss_low_root_pocket_v1","drill-wu-bm":"bss_low_root_pocket_v1","drill-wu-barre-flow":"bss_low_root_pocket_v1","drill-sc-cmaj":"bss_root_fifth_octave_v1","drill-sc-pent":"bss_root_fifth_octave_v1","drill-sc-arp":"bss_root_fifth_octave_v1","drill-sc-travis":"bss_root_fifth_octave_v1","drill-sc-melodic-fill":"bss_root_fifth_octave_v1","drill-sc-chord-melody":"bss_root_fifth_octave_v1","drill-sc-arp6-master":"bss_root_fifth_octave_v1","drill-sc-waltz-riff":"bss_low_root_pocket_v1","drill-ek-transpose":"bss_low_root_pocket_v1","drill-ek-maj-min":"bss_low_root_pocket_v1","drill-ek-ear-triads":"bss_low_root_pocket_v1","drill-ek-nashville":"bss_low_root_pocket_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"bss_low_root_pocket_v1","mile-2":"bss_low_root_pocket_v1","mile-3":"bss_low_root_pocket_v1","mile-4":"bss_low_root_pocket_v1","mile-5":"bss_low_root_pocket_v1","mile-6":"bss_low_root_pocket_v1","mile-hindi-bonus":"bss_low_root_pocket_v1","mile-7":"bss_low_root_pocket_v1","mile-8":"bss_low_root_pocket_v1"},"harmonica":{"drill-ch-c":"hca_single_note_v1","drill-ch-am":"hca_single_note_v1","drill-ch-f":"hca_single_note_v1","drill-ch-g":"hca_single_note_v1","drill-ch-dm":"hca_single_note_v1","drill-ch-d-a":"hca_single_note_v1","drill-ch-g7":"hca_single_note_v1","drill-ch-jazz-worship":"hca_single_note_v1","drill-tr-c-am":"hca_single_note_v1","drill-tr-c-f":"hca_single_note_v1","drill-tr-c-g":"hca_single_note_v1","drill-tr-f-g":"hca_single_note_v1","drill-tr-4chord":"hca_single_note_v1","drill-tr-key-g":"hca_single_note_v1","drill-tr-split-bar":"hca_single_note_v1","drill-tr-indian-minor":"hca_single_note_v1","drill-tr-key-d":"hca_single_note_v1","drill-tr-modulation":"hca_single_note_v1","drill-st-down":"hca_single_note_v1","drill-st-waltz":"hca_single_note_v1","drill-st-island":"hca_single_note_v1","drill-st-keherwa":"hca_single_note_v1","drill-st-dadra":"hca_single_note_v1","drill-st-dadra-chuck":"hca_single_note_v1","drill-st-chuck":"hca_single_note_v1","drill-st-driving":"hca_single_note_v1","drill-st-downup":"hca_single_note_v1","drill-st-folk":"hca_single_note_v1","drill-st-ballad-sync":"hca_single_note_v1","drill-st-driving16":"hca_single_note_v1","drill-st-waltz-chuck":"hca_single_note_v1","drill-st-sync-riff":"hca_single_note_v1","drill-wu-spider":"hca_single_note_v1","drill-wu-buzz":"hca_single_note_v1","drill-wu-bb":"hca_single_note_v1","drill-wu-bm":"hca_single_note_v1","drill-wu-barre-flow":"hca_single_note_v1","drill-sc-cmaj":"hca_melody_sustain_v1","drill-sc-pent":"hca_melody_sustain_v1","drill-sc-arp":"hca_single_note_v1","drill-sc-travis":"hca_single_note_v1","drill-sc-melodic-fill":"hca_melody_sustain_v1","drill-sc-chord-melody":"hca_melody_sustain_v1","drill-sc-arp6-master":"hca_melody_sustain_v1","drill-sc-waltz-riff":"hca_single_note_v1","drill-ek-transpose":"hca_single_note_v1","drill-ek-maj-min":"hca_single_note_v1","drill-ek-ear-triads":"hca_single_note_v1","drill-ek-nashville":"hca_single_note_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"hca_single_note_v1","mile-2":"hca_single_note_v1","mile-3":"hca_single_note_v1","mile-4":"hca_single_note_v1","mile-5":"hca_single_note_v1","mile-6":"hca_single_note_v1","mile-hindi-bonus":"hca_single_note_v1","mile-7":"hca_single_note_v1","mile-8":"hca_single_note_v1"},"harmonium":{"drill-ch-c":"hrm_reed_chords_v1","drill-ch-am":"hrm_reed_chords_v1","drill-ch-f":"hrm_reed_chords_v1","drill-ch-g":"hrm_reed_chords_v1","drill-ch-dm":"hrm_reed_chords_v1","drill-ch-d-a":"hrm_reed_chords_v1","drill-ch-g7":"hrm_reed_chords_v1","drill-ch-jazz-worship":"hrm_reed_chords_v1","drill-tr-c-am":"hrm_reed_chords_v1","drill-tr-c-f":"hrm_reed_chords_v1","drill-tr-c-g":"hrm_reed_chords_v1","drill-tr-f-g":"hrm_reed_chords_v1","drill-tr-4chord":"hrm_reed_chords_v1","drill-tr-key-g":"hrm_reed_chords_v1","drill-tr-split-bar":"hrm_reed_chords_v1","drill-tr-indian-minor":"hrm_reed_chords_v1","drill-tr-key-d":"hrm_reed_chords_v1","drill-tr-modulation":"hrm_reed_chords_v1","drill-st-down":"hrm_reed_chords_v1","drill-st-waltz":"hrm_reed_chords_v1","drill-st-island":"hrm_reed_chords_v1","drill-st-keherwa":"hrm_reed_chords_v1","drill-st-dadra":"hrm_reed_chords_v1","drill-st-dadra-chuck":"hrm_reed_chords_v1","drill-st-chuck":"hrm_reed_chords_v1","drill-st-driving":"hrm_reed_chords_v1","drill-st-downup":"hrm_reed_chords_v1","drill-st-folk":"hrm_reed_chords_v1","drill-st-ballad-sync":"hrm_reed_chords_v1","drill-st-driving16":"hrm_reed_chords_v1","drill-st-waltz-chuck":"hrm_reed_chords_v1","drill-st-sync-riff":"hrm_reed_chords_v1","drill-wu-spider":"hrm_reed_chords_v1","drill-wu-buzz":"hrm_sargam_melody_v1","drill-wu-bb":"hrm_reed_chords_v1","drill-wu-bm":"hrm_reed_chords_v1","drill-wu-barre-flow":"hrm_reed_chords_v1","drill-sc-cmaj":"hrm_sargam_melody_v1","drill-sc-pent":"hrm_sargam_melody_v1","drill-sc-arp":"hrm_sargam_melody_v1","drill-sc-travis":"hrm_sargam_melody_v1","drill-sc-melodic-fill":"hrm_sargam_melody_v1","drill-sc-chord-melody":"hrm_sargam_melody_v1","drill-sc-arp6-master":"hrm_sargam_melody_v1","drill-sc-waltz-riff":"hrm_reed_chords_v1","drill-ek-transpose":"hrm_reed_chords_v1","drill-ek-maj-min":"hrm_reed_chords_v1","drill-ek-ear-triads":"hrm_reed_chords_v1","drill-ek-nashville":"hrm_reed_chords_v1","drill-sr-treble":null,"drill-sr-rhythm-keys":null,"mile-1":"hrm_reed_chords_v1","mile-2":"hrm_reed_chords_v1","mile-3":"hrm_reed_chords_v1","mile-4":"hrm_reed_chords_v1","mile-5":"hrm_reed_chords_v1","mile-6":"hrm_reed_chords_v1","mile-hindi-bonus":"hrm_reed_chords_v1","mile-7":"hrm_reed_chords_v1","mile-8":"hrm_reed_chords_v1"}}).map(([inst, map]) => [inst, Object.freeze(map)])
+    )
+  );
+
+  function resolveCanonicalTaskRubricBinding(instrumentId, taskId) {
+    const inst = (typeof instrumentId === 'string' && instrumentId.trim()) ? instrumentId.trim().toLowerCase() : null;
+    const tid = (typeof taskId === 'string' && taskId.trim()) ? taskId.trim() : null;
+    if (!inst || !isValidInstrumentId(inst)) {
+      return Object.freeze({ resolved: false, reason: 'unsupported_or_missing_instrument_id', rubricId: null, rubricVersion: null, passScore: null, rubric: null });
+    }
+    if (!tid) {
+      return Object.freeze({ resolved: false, reason: 'missing_task_id', rubricId: null, rubricVersion: null, passScore: null, rubric: null });
+    }
+    const instMap = CANONICAL_TASK_RUBRIC_REGISTRY[inst];
+    if (!instMap || typeof instMap !== 'object') {
+      return Object.freeze({ resolved: false, reason: 'missing_canonical_task_registry', rubricId: null, rubricVersion: null, passScore: null, rubric: null });
+    }
+    if (!Object.prototype.hasOwnProperty.call(instMap, tid)) {
+      const existsElsewhere = Object.keys(CANONICAL_TASK_RUBRIC_REGISTRY).some(
+        (other) => other !== inst && Object.prototype.hasOwnProperty.call(CANONICAL_TASK_RUBRIC_REGISTRY[other], tid)
+      );
+      return Object.freeze({
+        resolved: false,
+        reason: existsElsewhere ? 'task_instrument_mismatch' : 'unknown_or_unbound_task',
+        rubricId: null, rubricVersion: null, passScore: null, rubric: null
+      });
+    }
+    const boundRubricId = instMap[tid];
+    if (!boundRubricId) {
+      return Object.freeze({ resolved: false, reason: 'non_audio_or_uncalibrated_task', rubricId: null, rubricVersion: null, passScore: null, rubric: null });
+    }
+    const canonicalRubric = findCanonicalRubricById(boundRubricId, inst);
+    if (!canonicalRubric || !canonicalRubric.qualifiesForMastery || typeof canonicalRubric.passScore !== 'number') {
+      return Object.freeze({ resolved: false, reason: 'missing_canonical_task_registry', rubricId: null, rubricVersion: null, passScore: null, rubric: null });
+    }
+    return Object.freeze({
+      resolved: true,
+      reason: null,
+      instrumentId: inst,
+      taskId: tid,
+      rubricId: canonicalRubric.rubricId,
+      rubricVersion: canonicalRubric.rubricVersion || ACTIVE_RUBRIC_VERSION,
+      passScore: canonicalRubric.passScore,
+      rubric: canonicalRubric
+    });
+  }
+
+  // Private non-exported in-process finalisation & hydration provenance stores
+  const FINALIZED_ATTEMPT_REGISTRY = new Map();
+  const HYDRATED_PERSISTED_ATTEMPTS = new WeakSet();
+  let _engineAuthorityBound = false;
+  let _storeAuthorityBound = false;
+
+  function computeCanonicalAttemptDigest(attempt) {
+    if (!attempt || typeof attempt !== 'object') return '';
+    const assistKeys = (attempt.assistanceUsed && typeof attempt.assistanceUsed === 'object' && !Array.isArray(attempt.assistanceUsed))
+      ? Object.keys(attempt.assistanceUsed).sort()
+      : [];
+    const assistNorm = {};
+    for (const k of assistKeys) {
+      assistNorm[k] = attempt.assistanceUsed[k];
+    }
+    const canonicalObj = {
+      attemptId: typeof attempt.attemptId === 'string' ? attempt.attemptId.trim() : '',
+      sessionId: typeof attempt.sessionId === 'string' ? attempt.sessionId.trim() : '',
+      instrumentId: typeof attempt.instrumentId === 'string' ? attempt.instrumentId.trim().toLowerCase() : '',
+      taskId: typeof attempt.taskId === 'string' ? attempt.taskId.trim() : '',
+      rubricId: typeof attempt.rubricId === 'string' ? attempt.rubricId.trim() : '',
+      rubricVersion: typeof attempt.rubricVersion === 'string' ? attempt.rubricVersion.trim() : '',
+      requestedMode: attempt.requestedMode === undefined ? null : attempt.requestedMode,
+      effectiveMode: attempt.effectiveMode === undefined ? null : attempt.effectiveMode,
+      evidenceClass: attempt.evidenceClass === undefined ? null : attempt.evidenceClass,
+      score: typeof attempt.score === 'number' && Number.isFinite(attempt.score) ? attempt.score : null,
+      passed: attempt.passed === true,
+      confidence: typeof attempt.confidence === 'string' ? attempt.confidence : '',
+      interrupted: attempt.interrupted === undefined ? null : attempt.interrupted,
+      assistanceUsed: assistNorm,
+      downgradeReasons: Array.isArray(attempt.downgradeReasons) ? attempt.downgradeReasons.slice() : null,
+      recordedAt: typeof attempt.recordedAt === 'string' ? attempt.recordedAt : ''
+    };
+    const str = JSON.stringify(canonicalObj);
+    let h1 = 0x811c9dc5;
+    let h2 = 0x01000193;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 ^= (ch ^ (i & 0xff));
+      h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+    }
+    return 'qc10_' + h1.toString(16).padStart(8, '0') + '_' + h2.toString(16).padStart(8, '0');
+  }
+
+  function registerFinalizedAttemptInternal(attempt) {
+    if (!attempt || typeof attempt !== 'object' || typeof attempt.attemptId !== 'string' || !attempt.attemptId.trim()) {
+      return null;
+    }
+    const id = attempt.attemptId.trim();
+    const digest = computeCanonicalAttemptDigest(attempt);
+    const existing = FINALIZED_ATTEMPT_REGISTRY.get(id);
+    if (existing && existing.digest !== digest) {
+      // Do not overwrite an already finalized attemptId with conflicting payload (prevents replay/mutation)
+      return null;
+    }
+    FINALIZED_ATTEMPT_REGISTRY.set(id, Object.freeze({
+      digest,
+      sessionId: typeof attempt.sessionId === 'string' ? attempt.sessionId.trim() : '',
+      instrumentId: typeof attempt.instrumentId === 'string' ? attempt.instrumentId.trim().toLowerCase() : '',
+      taskId: typeof attempt.taskId === 'string' ? attempt.taskId.trim() : '',
+      rubricId: typeof attempt.rubricId === 'string' ? attempt.rubricId.trim() : ''
+    }));
+    return digest;
+  }
+
+  function registerHydratedPersistedAttemptInternal(attempt) {
+    if (!attempt || typeof attempt !== 'object') return false;
+    const prov = attempt.finalizationProvenance;
+    if (!prov || typeof prov !== 'object') return false;
+    if (prov.pathway !== 'assessment_engine_finalize' || prov.verificationBoundary !== 'client_local_only') return false;
+    if (typeof prov.canonicalDigest !== 'string' || !prov.canonicalDigest.startsWith('qc10_')) return false;
+    const recomputed = computeCanonicalAttemptDigest(attempt);
+    if (recomputed !== prov.canonicalDigest) return false;
+    HYDRATED_PERSISTED_ATTEMPTS.add(attempt);
+    return true;
+  }
+
+  function verifyFinalizationProvenance(attempt) {
+    if (!attempt || typeof attempt !== 'object') {
+      return { ok: false, reason: 'missing_or_unverified_finalization_provenance' };
+    }
+    const id = typeof attempt.attemptId === 'string' ? attempt.attemptId.trim() : '';
+    const prov = attempt.finalizationProvenance;
+    if (!prov || typeof prov !== 'object' || prov.pathway !== 'assessment_engine_finalize' || prov.verificationBoundary !== 'client_local_only') {
+      return { ok: false, reason: 'missing_or_unverified_finalization_provenance' };
+    }
+    const currentDigest = computeCanonicalAttemptDigest(attempt);
+    if (typeof prov.canonicalDigest !== 'string' || prov.canonicalDigest !== currentDigest) {
+      return { ok: false, reason: 'finalized_attempt_tampered' };
+    }
+    // Path 1: Live in-process finalized attempt registered by sealed assessmentEngine.finalizeAttemptEvidence
+    if (id && FINALIZED_ATTEMPT_REGISTRY.has(id)) {
+      const rec = FINALIZED_ATTEMPT_REGISTRY.get(id);
+      if (rec.digest !== currentDigest) {
+        return { ok: false, reason: 'finalized_attempt_tampered' };
+      }
+      if (rec.sessionId !== (typeof attempt.sessionId === 'string' ? attempt.sessionId.trim() : '')) {
+        return { ok: false, reason: 'cross_session_attempt_reuse' };
+      }
+      return { ok: true, reason: null, source: 'live_engine_registry' };
+    }
+    // W1.2 R11-B: Persisted or external records CANNOT self-authenticate via unkeyed digest or public provenance fields.
+    return {
+      ok: false,
+      reason: attempt.persistedHistoryOnly === true
+        ? 'persisted_record_not_origin_authenticated'
+        : 'persisted_or_external_record_not_origin_authenticated'
+    };
+  }
+
+  function deriveTrustedAttemptQualification(attempt, opts) {
+    const o = opts && typeof opts === 'object' ? opts : {};
+    const fail = (reason, competencyRejected, extra) => Object.freeze(Object.assign({
+      qualifies: false,
+      competencyRejected: Boolean(competencyRejected),
+      reason,
+      authoritativeEvaluation: null,
+      authoritativeRubricId: null,
+      authoritativeRubricVersion: null,
+      authoritativePassScore: null
+    }, extra || {}));
+
+    if (!attempt || typeof attempt !== 'object') {
+      return fail('missing_attempt', true);
+    }
+
+    // Stage 1: Canonical instrument identity & expected instrument consistency
+    const rawInst = (typeof attempt.instrumentId === 'string' && attempt.instrumentId.trim())
+      ? attempt.instrumentId.trim().toLowerCase()
+      : null;
+    if (!rawInst || !isValidInstrumentId(rawInst)) {
+      return fail('unsupported_or_missing_instrument_id', true);
+    }
+    const expectedInst = (typeof o.expectedInstrumentId === 'string' && o.expectedInstrumentId.trim())
+      ? o.expectedInstrumentId.trim().toLowerCase()
+      : null;
+    if (expectedInst && expectedInst !== rawInst) {
+      return fail('conflicting_instrument_id', true);
+    }
+
+    // Stage 2: Anti-forgery checks (verification_status & prior sanitization markers)
+    const rawVer = attempt.verification_status;
+    if (rawVer !== undefined && rawVer !== null && rawVer !== 'client_reported') {
+      return fail('forged_verification_status', true);
+    }
+    if (attempt._sanitizedUnsupportedCompetencyEvidence === true || attempt._forgedVerificationStatus === true) {
+      return fail('rejected_competency_evidence', true);
+    }
+
+    const rt = (typeof QCoach !== 'undefined' && QCoach && QCoach.assessmentRuntime && typeof QCoach.assessmentRuntime.isApprovedCompetencyId === 'function')
+      ? QCoach.assessmentRuntime
+      : null;
+
+    const ev = (attempt.competencyEvidenceEvaluation && typeof attempt.competencyEvidenceEvaluation === 'object')
+      ? attempt.competencyEvidenceEvaluation
+      : null;
+
+    if (ev) {
+      if (ev.sanitizedUnsupportedCompetencyEvidence === true || ev.competencyAssessmentOk === false) {
+        return fail('rejected_competency_evidence', true);
+      }
+      if (ev.anyCompetencyDemonstrated === true || ev.anyCompetencyPromoted === true) {
+        return fail('forged_competency_evaluation', true);
+      }
+    }
+
+    // Validate all explicitly attached competency IDs / entries
+    const referencedIds = [];
+    if (ev && Array.isArray(ev.competencyEvidence)) {
+      if (ev.competencyEvidence.length === 0) {
+        return fail('missing_or_unmapped_competency_mapping', true);
+      }
+      for (const entry of ev.competencyEvidence) {
+        if (!entry || typeof entry !== 'object') {
+          return fail('malformed_competency_evidence_entry', true);
+        }
+        if (entry.competencyDemonstrated === true || entry.promoted === true) {
+          return fail('forged_competency_evaluation', true);
+        }
+        if (entry.mappingStatus === 'INVALID_MAPPING' || entry.mappingStatus === 'MANIFEST_NOT_READY' || entry.mappingStatus === 'MISSING_MAPPING' || entry.mappingStatus === 'UNMAPPED') {
+          return fail('missing_or_unmapped_competency_mapping', true);
+        }
+        const cid = typeof entry.competencyId === 'string' ? entry.competencyId.trim() : '';
+        if (!cid) {
+          return fail('missing_competency_id', true);
+        }
+        referencedIds.push(cid);
+      }
+    }
+
+    if (Array.isArray(attempt.competencyLinks)) {
+      if (attempt.competencyLinks.length === 0 && !ev) {
+        return fail('missing_or_unmapped_competency_mapping', true);
+      }
+      for (const l of attempt.competencyLinks) {
+        const cid = l && typeof l.competencyId === 'string' ? l.competencyId.trim() : '';
+        if (!cid) {
+          return fail('malformed_competency_link', true);
+        }
+        referencedIds.push(cid);
+      }
+    }
+
+    if (typeof attempt.competencyId === 'string' && attempt.competencyId.trim()) {
+      referencedIds.push(attempt.competencyId.trim());
+    }
+    if (Array.isArray(attempt.competencyIds)) {
+      for (const rawCid of attempt.competencyIds) {
+        const cid = typeof rawCid === 'string' ? rawCid.trim() : '';
+        if (!cid) {
+          return fail('malformed_competency_id', true);
+        }
+        referencedIds.push(cid);
+      }
+    }
+    if (typeof attempt.competencyBundleId === 'string' && /^[A-Z]{2,4}-\d{2,3}$/.test(attempt.competencyBundleId.trim())) {
+      referencedIds.push(attempt.competencyBundleId.trim());
+    }
+
+    if (referencedIds.length > 0) {
+      if (!rt) {
+        return fail('approved_competency_register_unavailable', true);
+      }
+      for (const cid of referencedIds) {
+        const chk = rt.isApprovedCompetencyId(cid, rawInst);
+        if (!chk || !chk.registerReady || !chk.approved || !chk.applicable) {
+          return fail((chk && chk.reason) || 'approved_competency_register_unavailable', true);
+        }
+      }
+    }
+
+    // Stage 3: Wave 1 authoritative traceability & modality verification (fail closed, ZERO manifest-not-ready bypass)
+    const isWave1Instrument = WAVE1_COMPETENCY_INSTRUMENTS.includes(rawInst);
+    const attTaskId = (typeof attempt.taskId === 'string' && attempt.taskId.trim()) ? attempt.taskId.trim() : null;
+    let authoritativeEvaluation = null;
+    if (isWave1Instrument) {
+      if (!rt || typeof rt.getCompetencyTraceabilityStatus !== 'function' || typeof rt.resolveApprovedCompetencyLinks !== 'function') {
+        return fail('traceability_authority_unavailable', true);
+      }
+      const traceStatus = rt.getCompetencyTraceabilityStatus(rawInst);
+      const regStatus = typeof rt.getApprovedCompetencyRegisterStatus === 'function' ? rt.getApprovedCompetencyRegisterStatus() : null;
+      if (!regStatus || regStatus.status !== 'ready' || !traceStatus || traceStatus.status !== 'ready') {
+        return fail('traceability_or_register_not_ready', true);
+      }
+      if (!attTaskId) {
+        return fail('missing_task_id_for_competency_verification', true);
+      }
+      const resolved = rt.resolveApprovedCompetencyLinks(rawInst, attTaskId);
+      if (!resolved || resolved.status !== 'mapped' || !Array.isArray(resolved.links) || resolved.links.length === 0) {
+        return fail('missing_or_unmapped_competency_mapping', true);
+      }
+      const availMod = attempt.evidenceClass === EVIDENCE_CLASSES.NON_AUDIO_TASK
+        ? 'non_audio_notation_theory'
+        : 'audio_mic_only';
+      authoritativeEvaluation = evaluateCompetencyEvidenceModality({
+        instrumentId: rawInst,
+        taskId: attTaskId,
+        availableModality: availMod,
+        taskCompleted: attempt.passed !== false,
+        mappingStatus: 'MAPPED',
+        competencyLinks: resolved.links
+      });
+      if (!authoritativeEvaluation || authoritativeEvaluation.competencyAssessmentOk !== true) {
+        return fail('competency_evidence_not_ok', true, { authoritativeEvaluation });
+      }
+      // Verify nested evaluation entries against authoritative evaluation (Matrix A4)
+      if (ev && Array.isArray(ev.competencyEvidence)) {
+        const authById = new Map();
+        for (const ae of authoritativeEvaluation.competencyEvidence) {
+          if (ae && ae.competencyId) authById.set(ae.competencyId, ae);
+        }
+        for (const ce of ev.competencyEvidence) {
+          const cid = typeof ce.competencyId === 'string' ? ce.competencyId.trim() : '';
+          const ae = authById.get(cid);
+          if (!ae) {
+            return fail('forged_competency_evaluation', true, { authoritativeEvaluation });
+          }
+          if (ce.evidenceSufficient === true && ae.evidenceSufficient !== true) {
+            return fail('forged_competency_evaluation', true, { authoritativeEvaluation });
+          }
+        }
+      }
+    }
+
+    // Stage 4: Mandatory canonical task-to-rubric binding, active version & threshold derivation (R10-A)
+    if (attempt.uncalibrated === true || attempt.sightReadingMode || (typeof attempt.nonAudioTaskType === 'string' && attempt.nonAudioTaskType.trim())) {
+      return fail('non_audio_or_uncalibrated_task', false, { authoritativeEvaluation });
+    }
+    if (!attTaskId) {
+      return fail('missing_task_id', false, { authoritativeEvaluation });
+    }
+    const taskBinding = resolveCanonicalTaskRubricBinding(rawInst, attTaskId);
+    if (!taskBinding || !taskBinding.resolved || !taskBinding.rubric) {
+      return fail((taskBinding && taskBinding.reason) || 'unknown_or_unbound_task', false, { authoritativeEvaluation });
+    }
+    const rawRubricId = (typeof attempt.rubricId === 'string' && attempt.rubricId.trim()) ? attempt.rubricId.trim() : null;
+    const rawRubricVersion = (typeof attempt.rubricVersion === 'string' && attempt.rubricVersion.trim()) ? attempt.rubricVersion.trim() : null;
+    if (!rawRubricId || !rawRubricVersion) {
+      return fail('missing_rubric_identity_or_version', false, { authoritativeEvaluation });
+    }
+    const canonicalRubric = findCanonicalRubricById(rawRubricId, rawInst);
+    if (!canonicalRubric || !canonicalRubric.qualifiesForMastery || typeof canonicalRubric.passScore !== 'number' || !Number.isFinite(canonicalRubric.passScore)) {
+      return fail('unknown_inactive_or_wrong_instrument_rubric', false, { authoritativeEvaluation });
+    }
+    // Mandatory R10-A check: attempt rubric MUST match canonical task-bound rubric regardless of optional caller fields
+    if (canonicalRubric.rubricId !== taskBinding.rubricId) {
+      return fail('task_rubric_binding_mismatch', false, { authoritativeEvaluation });
+    }
+    const activeRubricVersion = taskBinding.rubricVersion || ACTIVE_RUBRIC_VERSION;
+    if (rawRubricVersion !== activeRubricVersion) {
+      return fail('invalid_or_retired_rubric_version', false, { authoritativeEvaluation });
+    }
+    if (classifyEvidenceVersion(attempt, { instrumentId: rawInst }) !== EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) {
+      return fail('evidence_not_current_versioned', false, { authoritativeEvaluation });
+    }
+    if (attempt.taskType || attempt.playMode || attempt.strumCode || attempt.rubricKey) {
+      const expectedRubric = resolveTaskRubric(rawInst, {
+        id: attTaskId,
+        taskType: attempt.taskType,
+        playMode: attempt.playMode,
+        strumCode: attempt.strumCode,
+        rubricKey: attempt.rubricKey,
+        sightReadingMode: attempt.sightReadingMode,
+        nonAudioTaskType: attempt.nonAudioTaskType,
+        uncalibrated: attempt.uncalibrated
+      });
+      if (!expectedRubric || expectedRubric.rubricId !== taskBinding.rubricId) {
+        return fail('rubric_task_mismatch', false, { authoritativeEvaluation });
+      }
+    }
+    const authoritativePassScore = taskBinding.passScore;
+    const rubricMeta = {
+      authoritativeEvaluation,
+      authoritativeRubricId: taskBinding.rubricId,
+      authoritativeRubricVersion: activeRubricVersion,
+      authoritativePassScore
+    };
+
+    // Stage 5: Mandatory explicit mode, assistance, interruption & downgrade provenance (R10-B)
+    if (attempt.evidenceClass !== EVIDENCE_CLASSES.AUDIO_INDEPENDENT) {
+      return fail('non_independent_evidence_class', false, rubricMeta);
+    }
+    if (typeof attempt.requestedMode !== 'string' || !attempt.requestedMode.trim()) {
+      return fail('missing_requested_mode', false, rubricMeta);
+    }
+    if (attempt.requestedMode !== 'independent') {
+      return fail('mode_not_independent', false, rubricMeta);
+    }
+    if (typeof attempt.effectiveMode !== 'string' || !attempt.effectiveMode.trim()) {
+      return fail('missing_effective_mode', false, rubricMeta);
+    }
+    if (attempt.effectiveMode !== 'independent') {
+      return fail('mode_not_independent', false, rubricMeta);
+    }
+    if (attempt.modeSwitched === true || attempt.modeSwitchDetected === true || attempt.prohibitedAssistanceUsed === true) {
+      return fail('prohibited_assistance_or_mode_switch', false, rubricMeta);
+    }
+    if (!attempt.assistanceUsed || typeof attempt.assistanceUsed !== 'object' || Array.isArray(attempt.assistanceUsed)) {
+      return fail('missing_assistance_provenance', false, rubricMeta);
+    }
+    const assistKeys = Object.keys(attempt.assistanceUsed);
+    if (assistKeys.length === 0) {
+      return fail('missing_assistance_provenance', false, rubricMeta);
+    }
+    for (const k of assistKeys) {
+      const val = attempt.assistanceUsed[k];
+      if (typeof val !== 'boolean') {
+        return fail('malformed_assistance_provenance', false, rubricMeta);
+      }
+      const norm = String(k || '').trim().toLowerCase();
+      if (val === true && norm !== 'metronome' && norm !== 'beat' && norm !== 'click') {
+        return fail('prohibited_assistance_or_mode_switch', false, rubricMeta);
+      }
+    }
+    if (attempt.interrupted === true || (Array.isArray(attempt.interruptionReasons) && attempt.interruptionReasons.length > 0)) {
+      return fail('attempt_interrupted', false, rubricMeta);
+    }
+    if (attempt.interrupted !== false) {
+      return fail('missing_interruption_provenance', false, rubricMeta);
+    }
+    if (!Array.isArray(attempt.downgradeReasons)) {
+      return fail('missing_downgrade_provenance', false, rubricMeta);
+    }
+    if (attempt.downgradeReasons.length > 0) {
+      return fail('attempt_downgraded', false, rubricMeta);
+    }
+
+    // Stage 6: Confidence, score vs authoritative rubric threshold & explicit pass provenance
+    const minConfReq = canonicalRubric.minConfidence || CONFIDENCE_STATES.MEDIUM;
+    if ((attempt.confidence !== CONFIDENCE_STATES.HIGH && attempt.confidence !== CONFIDENCE_STATES.MEDIUM) ||
+        !meetsConfidenceThreshold(attempt.confidence, minConfReq)) {
+      return fail('insufficient_confidence', false, rubricMeta);
+    }
+    if (typeof attempt.score !== 'number' || !Number.isFinite(attempt.score)) {
+      return fail('invalid_score', false, rubricMeta);
+    }
+    if (attempt.score < authoritativePassScore) {
+      return fail('below_authoritative_rubric_pass_score', false, rubricMeta);
+    }
+    if (attempt.passed !== true) {
+      return fail('attempt_not_passed', false, rubricMeta);
+    }
+
+    // Stage 7: Attempt identity, session identity & temporal provenance
+    if (typeof attempt.attemptId !== 'string' || !attempt.attemptId.trim()) {
+      return fail('missing_attempt_id', false, rubricMeta);
+    }
+    if (typeof attempt.sessionId !== 'string' || !attempt.sessionId.trim()) {
+      return fail('missing_session_id', false, rubricMeta);
+    }
+    if (typeof attempt.recordedAt !== 'string' || Number.isNaN(Date.parse(attempt.recordedAt))) {
+      return fail('invalid_recorded_at', false, rubricMeta);
+    }
+
+    // Stage 8: Controlled assessment finalisation provenance (R10-C)
+    const finCheck = verifyFinalizationProvenance(attempt);
+    if (!finCheck || !finCheck.ok) {
+      return fail((finCheck && finCheck.reason) || 'missing_or_unverified_finalization_provenance', false, rubricMeta);
+    }
+
+    // Stage 9: Consistency guard — an explicitly non-qualifying attempt is never promoted to qualifying
+    if (attempt.qualifiesAsIndependentDemo === false) {
+      return fail('explicitly_non_qualifying', false, rubricMeta);
+    }
+
+    return Object.freeze(Object.assign({
+      qualifies: true,
+      competencyRejected: false,
+      reason: null
+    }, rubricMeta));
+  }
+
+  /**
+   * W1.2 R9 Finding B: Authoritative mastery target validator.
+   * Rejects arbitrary, generic, fabricated, cross-instrument, or task-mismatched bundle keys.
+   */
+  function validateMasteryTarget(bundleId, attempt, instrumentId) {
+    const bid = typeof bundleId === 'string' ? bundleId.trim() : '';
+    const inst = typeof (instrumentId || (attempt && attempt.instrumentId)) === 'string'
+      ? String(instrumentId || (attempt && attempt.instrumentId)).trim().toLowerCase()
+      : '';
+    if (!bid) {
+      return Object.freeze({ valid: false, reason: 'missing_mastery_target', targetType: null });
+    }
+    if (!inst || !isValidInstrumentId(inst)) {
+      return Object.freeze({ valid: false, reason: 'invalid_target_instrument', targetType: null });
+    }
+    if (attempt && typeof attempt === 'object') {
+      const attInst = typeof attempt.instrumentId === 'string' ? attempt.instrumentId.trim().toLowerCase() : '';
+      if (attInst && attInst !== inst) {
+        return Object.freeze({ valid: false, reason: 'target_instrument_mismatch', targetType: null });
+      }
+      const attBundle = typeof attempt.competencyBundleId === 'string' ? attempt.competencyBundleId.trim() : '';
+      if (attBundle && attBundle !== bid) {
+        return Object.freeze({ valid: false, reason: 'competency_bundle_alias_mismatch', targetType: null });
+      }
+    }
+
+    // 1. Canonical rubric bundle for this exact instrument
+    const canonRubric = findCanonicalRubricById(bid, inst);
+    if (canonRubric && canonRubric.qualifiesForMastery) {
+      if (attempt && typeof attempt === 'object') {
+        if (attempt.rubricId && attempt.rubricId !== canonRubric.rubricId) {
+          return Object.freeze({ valid: false, reason: 'rubric_target_mismatch', targetType: null });
+        }
+        const rel = isTaskRelevantToCompetencyBundle(bid, attempt, inst);
+        if (!rel || !rel.relevant) {
+          return Object.freeze({ valid: false, reason: (rel && rel.reason) || 'rubric_target_mismatch', targetType: null });
+        }
+      }
+      return Object.freeze({ valid: true, reason: 'canonical_rubric_bundle', targetType: 'rubric_bundle' });
+    }
+
+    // 2. Approved 105-competency ID applicable to this instrument & mapped to attempt.taskId
+    const rt = (typeof QCoach !== 'undefined' && QCoach && QCoach.assessmentRuntime) ? QCoach.assessmentRuntime : null;
+    if (rt && typeof rt.isApprovedCompetencyId === 'function') {
+      const chk = rt.isApprovedCompetencyId(bid, inst);
+      if (chk && chk.registerReady && chk.approved && chk.applicable) {
+        if (WAVE1_COMPETENCY_INSTRUMENTS.includes(inst)) {
+          const attTaskId = attempt && typeof attempt.taskId === 'string' ? attempt.taskId.trim() : '';
+          if (!attTaskId || typeof rt.resolveApprovedCompetencyLinks !== 'function') {
+            return Object.freeze({ valid: false, reason: 'missing_task_for_competency_target', targetType: null });
+          }
+          const resolved = rt.resolveApprovedCompetencyLinks(inst, attTaskId);
+          if (!resolved || resolved.status !== 'mapped' || !Array.isArray(resolved.links) ||
+              !resolved.links.some((l) => l && l.competencyId === bid)) {
+            return Object.freeze({ valid: false, reason: 'task_not_mapped_to_competency_target', targetType: null });
+          }
+        }
+        return Object.freeze({ valid: true, reason: 'approved_competency_target', targetType: 'competency_id' });
+      }
+    }
+
+    // 3. Canonical task target explicitly matching attempt.taskId and verified in authoritative registry
+    const attTaskId = attempt && typeof attempt.taskId === 'string' ? attempt.taskId.trim() : '';
+    if (attTaskId && bid === attTaskId) {
+      if (WAVE1_COMPETENCY_INSTRUMENTS.includes(inst)) {
+        if (!rt || typeof rt.resolveApprovedCompetencyLinks !== 'function') {
+          return Object.freeze({ valid: false, reason: 'traceability_unavailable_for_task_target', targetType: null });
+        }
+        const resolved = rt.resolveApprovedCompetencyLinks(inst, bid);
+        if (resolved && resolved.status === 'mapped' && Array.isArray(resolved.links) && resolved.links.length > 0) {
+          return Object.freeze({ valid: true, reason: 'canonical_task_target', targetType: 'task_id' });
+        }
+        return Object.freeze({ valid: false, reason: 'unmapped_task_target', targetType: null });
+      }
+      const attRubric = attempt && attempt.rubricId ? findCanonicalRubricById(attempt.rubricId, inst) : null;
+      if (attRubric && attRubric.qualifiesForMastery) {
+        return Object.freeze({ valid: true, reason: 'canonical_task_target', targetType: 'task_id' });
+      }
+    }
+
+    return Object.freeze({ valid: false, reason: 'unauthorised_mastery_target', targetType: null });
+  }
+
   const assessmentContracts = Object.freeze({
     ASSESSMENT_SCHEMA_VERSION,
     ASSESSMENT_ENGINE_VERSION,
@@ -2041,11 +3331,33 @@
     buildExpectedProgressionTarget,
     normalizeDrillToTaskSpec,
     createEmptyCompetencyProfile,
+    COMPETENCY_EVIDENCE_OUTCOMES,
+    SUPPORTED_AVAILABLE_EVIDENCE_MODALITIES,
+    evaluateCompetencyEvidenceModality,
+    resolveCanonicalTaskRubricBinding,
+    deriveTrustedAttemptQualification,
+    validateMasteryTarget,
+    // W1.2 R11-B: computeCanonicalAttemptDigest and store self-authentication hydration removed from public API.
+    __bindEngineFinalizationOnce: function () {
+      if (_engineAuthorityBound) return null;
+      _engineAuthorityBound = true;
+      return Object.freeze({ registerFinalizedAttempt: registerFinalizedAttemptInternal });
+    },
+    resolveAssessmentTaskRoute,
+    evaluateExamPoolCandidate,
+    selectVerifiedExamPoolSong,
     validateAttemptEvidence,
     validatePlacementRecord
   });
 
-  QCoach.assessmentContracts = assessmentContracts;
+  if (!Object.getOwnPropertyDescriptor(QCoach, 'assessmentContracts')) {
+    Object.defineProperty(QCoach, 'assessmentContracts', {
+      value: assessmentContracts,
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = assessmentContracts;

@@ -19,6 +19,7 @@ const config = require(path.join(ROOT, 'src/core/config.js'));
 const storage = require(path.join(ROOT, 'src/core/storage.js'));
 const practiceSession = require(path.join(ROOT, 'src/core/practice-session.js'));
 const contracts = require(path.join(ROOT, 'src/core/assessment-contracts.js'));
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const audio = require(path.join(ROOT, 'src/core/assessment-audio.js'));
 const placement = require(path.join(ROOT, 'src/core/assessment-placement.js'));
 const engine = require(path.join(ROOT, 'src/core/assessment-engine.js'));
@@ -292,14 +293,16 @@ test('AS-01/AS-02/AS-03: Independent mode permits metronome only; prohibited ass
   assert.strictEqual(constraints.waitMode, false);
   assert.strictEqual(constraints.autoSlowdown, false);
 
-  // Clean independent attempt qualifies
-  const tClean = engine.createAttemptTracker({
+  // Clean independent attempt qualifies (W1.2 R11-A: via real approved audio runtime pathway)
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  const evClean = createCanonicalFinalizedAttempt(engine, {
     instrumentId: 'ukulele',
     taskId: 'drill-ch-c',
     requestedMode: 'independent',
-    sessionId: 'sess-1'
+    sessionId: 'sess-1',
+    score: 88,
+    confidence: 'high'
   });
-  const evClean = engine.finalizeAttemptEvidence(tClean, { score: 88, confidence: 'high', evidenceClass: 'audio_independent' });
   assert.strictEqual(evClean.effectiveMode, 'independent');
   assert.strictEqual(evClean.evidenceClass, 'audio_independent');
   assert.strictEqual(evClean.qualifiesAsIndependentDemo, true);
@@ -484,7 +487,7 @@ test('INS-06/INS-07: Harmonium Sargam/Western melody + explicit physical-techniq
 test('MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions + >=7d UTC retention; skip/fail preserves history and never blocks Guided Path', () => {
   assert.strictEqual(engine.isGuidedPathBlockedByMastery(), false);
 
-  let rec = engine.createEmptyMasteryRecord('bundle-u1-chords', 'ukulele');
+  let rec = engine.createEmptyMasteryRecord('uke_chord_progression_v1', 'ukulele');
   const day0 = '2026-12-01T10:00:00Z';
   const day0Later = '2026-12-01T10:15:00Z';
   const day2 = '2026-12-03T10:00:00Z';
@@ -492,26 +495,27 @@ test('MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions +
   const day9Exact7 = '2026-12-10T10:00:00Z';  // Exactly 7 days after day2
   const day11 = '2026-12-12T10:00:00Z';
 
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
   // 1st independent demo (session A)
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-1', sessionId: 'sess-A', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 86, qualifiesAsIndependentDemo: true, recordedAt: day0
-  });
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-1', sessionId: 'sess-A', instrumentId: 'ukulele', taskId: 'drill-ch-c',
+    competencyBundleId: 'uke_chord_progression_v1', score: 86, confidence: 'high', recordedAt: day0
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated');
 
   // 2nd independent demo in SAME session A -> MUST NOT qualify as 2nd separate-session demo!
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-2', sessionId: 'sess-A', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 90, qualifiesAsIndependentDemo: true, recordedAt: day0Later
-  });
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-2', sessionId: 'sess-A', instrumentId: 'ukulele', taskId: 'drill-tr-c-g',
+    competencyBundleId: 'uke_chord_progression_v1', score: 90, confidence: 'high', recordedAt: day0Later
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated');
   assert.strictEqual(rec.qualifyingIndependentDemos.length, 1);
 
   // 2nd independent demo in SEPARATE session B -> mastery_confirmed!
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-3', sessionId: 'sess-B', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 88, qualifiesAsIndependentDemo: true, recordedAt: day2
-  });
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-3', sessionId: 'sess-B', instrumentId: 'ukulele', taskId: 'drill-tr-c-g',
+    competencyBundleId: 'uke_chord_progression_v1', score: 88, confidence: 'high', recordedAt: day2
+  }));
   assert.strictEqual(rec.state, 'mastery_confirmed');
   assert.strictEqual(rec.qualifyingIndependentDemos.length, 2);
 
@@ -528,7 +532,8 @@ test('MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions +
 
   // Skipping retention check leaves pending, preserves history, does NOT block
   rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-skip', sessionId: 'sess-C', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
+    attemptId: 'att-skip', sessionId: 'sess-C', instrumentId: 'ukulele', taskId: 'drill-tr-4chord',
+    rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', competencyBundleId: 'uke_chord_progression_v1',
     recordedAt: day9Exact7
   }, { isRetentionCheck: true, skipped: true });
   assert.strictEqual(rec.state, 'retention_pending');
@@ -537,7 +542,9 @@ test('MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions +
 
   // Failed retention check -> needs_review, preserves ALL prior demos & history, never blocks
   rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-ret-fail', sessionId: 'sess-D', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
+    attemptId: 'att-ret-fail', sessionId: 'sess-D', instrumentId: 'ukulele', taskId: 'drill-tr-4chord',
+    rubricId: 'uke_chord_progression_v1', rubricVersion: 'v1', competencyBundleId: 'uke_chord_progression_v1',
+    dimensions: ['chord_accuracy', 'strum_rhythm'], passed: false,
     evidenceClass: 'audio_independent', confidence: 'high', score: 52, qualifiesAsIndependentDemo: false, recordedAt: day11
   }, { isRetentionCheck: true });
   assert.strictEqual(rec.state, 'needs_review');
@@ -545,10 +552,10 @@ test('MAS-01/MAS-02/MAS-03/MAS-04/MAS-05: Mastery requires 2 separate sessions +
   assert.strictEqual(rec.blocksGuidedPath, false);
 
   // Later passing retention check -> retention_confirmed (and anti-treadmill stops re-prompting)
-  rec = engine.applyAttemptToMastery(rec, {
-    attemptId: 'att-ret-pass', sessionId: 'sess-E', instrumentId: 'ukulele', competencyBundleId: 'bundle-u1-chords',
-    evidenceClass: 'audio_independent', confidence: 'high', score: 91, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-14T10:00:00Z'
-  }, { isRetentionCheck: true });
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
+    attemptId: 'att-ret-pass', sessionId: 'sess-E', instrumentId: 'ukulele', taskId: 'drill-tr-4chord',
+    competencyBundleId: 'uke_chord_progression_v1', score: 91, confidence: 'high', recordedAt: '2026-12-14T10:00:00Z'
+  }), { isRetentionCheck: true });
   assert.strictEqual(rec.state, 'retention_confirmed');
   const evalConfirmed = engine.evaluateMasteryState(rec, '2026-12-20T10:00:00Z');
   assert.strictEqual(evalConfirmed.shouldPromptRetention, false);

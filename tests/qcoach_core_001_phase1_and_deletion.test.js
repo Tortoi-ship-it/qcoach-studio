@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const contracts = require('../src/core/assessment-contracts.js');
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const engine = require('../src/core/assessment-engine.js');
 const achievementEngine = require('../src/core/achievement-engine.js');
 const placement = require('../src/core/assessment-placement.js');
@@ -44,26 +45,17 @@ function makeSyllabus() {
 }
 
 function makeVerifiedCapstone(grade, attemptId) {
-  return {
-    schemaVersion: 1,
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  return createCanonicalFinalizedAttempt(engine, {
     attemptId: attemptId || `cap_${grade}`,
     sessionId: `sess_cap_${grade}`,
-    instrumentId: 'ukulele',
+    instrumentId: 'piano',
     taskId: `mile-${grade}`,
-    competencyBundleId: 'uke_chord_progression_v1',
-    rubricId: 'uke_chord_progression_v1',
-    rubricVersion: 'v1',
-    rubricPassScore: 72,
-    evidenceClass: 'audio_independent',
+    competencyBundleId: 'pno_triads_harmony_v1',
     score: 88,
     confidence: 'high',
-    qualifiesAsIndependentDemo: true,
-    assistanceUsed: { metronome: true, hints: false, displayedSolutions: false, liveCorrectnessFeedback: false, slowedPlayback: false, backingAccompaniment: false, waitMode: false, autoSlowdown: false },
-    verification_status: 'client_reported',
-    rawAudioRetained: false,
-    rawAudioUploaded: false,
     recordedAt: `2026-12-0${grade}T10:00:00.000Z`
-  };
+  });
 }
 
 // ============================================================================
@@ -125,9 +117,9 @@ test('T-RUB-01..05: Verifiable rubricId + rubricVersion classification & no sile
   assert.strictEqual(pbList.length, 1);
   assert.strictEqual(pbList[0].rubricVersion, null);
 
-  // New attempts finalized by assessment-engine.js carry explicit rubricVersion: 'v1'
-  const tracker = engine.createAttemptTracker({ instrumentId: 'ukulele', taskId: 'u1-d1', requestedMode: 'independent', sessionId: 's1' });
-  const finalized = engine.finalizeAttemptEvidence(tracker, { score: 86, confidence: 'high', evidenceClass: 'audio_independent', passed: true });
+  // New attempts finalized via approved audio runtime carry explicit rubricVersion: 'v1' (W1.2 R11-A)
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  const finalized = createCanonicalFinalizedAttempt(engine, { instrumentId: 'ukulele', taskId: 'drill-ch-c', requestedMode: 'independent', sessionId: 's1', score: 86, confidence: 'high' });
   assert.strictEqual(finalized.rubricVersion, 'v1');
   assert.strictEqual(finalized.qualifiesAsIndependentDemo, true);
 });

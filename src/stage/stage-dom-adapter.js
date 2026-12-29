@@ -187,6 +187,9 @@
     // replacement, interruption, completion, or returnToLearn always tears down listenEngine cleanly.
     if (typeof shell.registerMicCleanup === 'function') {
       shell.registerMicCleanup(() => {
+        if (typeof host.stopSightReadingMic === 'function') {
+          try { host.stopSightReadingMic(); } catch (e) {}
+        }
         if (typeof host.stopChordListener === 'function') {
           host.stopChordListener(true, { fromShellRelease: true });
         } else if (host.listenEngine) {

@@ -557,12 +557,12 @@
       const m = taskId.match(/^mile-([1-8])$/);
       if (!m) continue;
       const g = Number(m[1]);
-      if (a.qualifiesAsIndependentDemo !== true) continue;
       if (a.evidenceClass !== 'audio_independent') continue;
-      if (contracts) {
-        if (contracts.classifyEvidenceVersion(a, { retiredRubricVersions }) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
-        if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
-      }
+      if (!contracts || typeof contracts.deriveTrustedAttemptQualification !== 'function') continue;
+      const _r9Qual = contracts.deriveTrustedAttemptQualification(a, { expectedInstrumentId: p.instrumentId || a.instrumentId });
+      if (!_r9Qual || _r9Qual.qualifies !== true) continue;
+      if (contracts.classifyEvidenceVersion(a, { retiredRubricVersions }) !== contracts.EVIDENCE_VERSION_STATUSES.CURRENT_VERSIONED) continue;
+      if (!contracts.meetsConfidenceThreshold(a.confidence, contracts.CONFIDENCE_STATES.MEDIUM)) continue;
       verifiedCapstoneGrades.add(g);
       if (g > currentVerifiedGrade) currentVerifiedGrade = g;
     }

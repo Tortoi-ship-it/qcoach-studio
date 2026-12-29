@@ -16,6 +16,7 @@ const contracts = require(path.join(ROOT, 'src/core/assessment-contracts.js'));
 const audio = require(path.join(ROOT, 'src/core/assessment-audio.js'));
 const engine = require(path.join(ROOT, 'src/core/assessment-engine.js'));
 const runtime = require(path.join(ROOT, 'src/core/assessment-runtime.js'));
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const store = require(path.join(ROOT, 'src/core/assessment-store.js'));
 const config = require(path.join(ROOT, 'src/core/config.js'));
 

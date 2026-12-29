@@ -371,12 +371,16 @@
       ? mapConfidenceToCoachCertainty(confidenceBand)
       : 'withheld';
 
+    const _r9Contracts = getAssessmentContracts();
+    const _r9Qual = (_r9Contracts && typeof _r9Contracts.deriveTrustedAttemptQualification === 'function' && attempt)
+      ? _r9Contracts.deriveTrustedAttemptQualification(attempt, { expectedInstrumentId: p.instrumentId || (attempt && attempt.instrumentId) })
+      : { qualifies: false, competencyRejected: true, reason: 'qualification_authority_unavailable' };
     const canClaimVerifiedProficiency = Boolean(
       isCurrentVersioned &&
       meetsConf &&
       attempt &&
       attempt.evidenceClass === 'audio_independent' &&
-      attempt.qualifiesAsIndependentDemo === true
+      _r9Qual && _r9Qual.qualifies === true
     );
     const canClaimUnitVerified = Boolean(unitProgressionStatus === 'verified');
 

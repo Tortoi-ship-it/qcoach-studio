@@ -442,7 +442,11 @@
         evidenceClass: typeof a.evidenceClass === 'string' ? a.evidenceClass : 'unassessable',
         confidence: typeof a.confidence === 'string' ? a.confidence : 'unassessable',
         score: (typeof a.score === 'number' && Number.isFinite(a.score)) ? a.score : null,
-        qualifiesAsIndependentDemo: Boolean(a.qualifiesAsIndependentDemo),
+        qualifiesAsIndependentDemo: Boolean(
+          contracts &&
+          typeof contracts.deriveTrustedAttemptQualification === 'function' &&
+          contracts.deriveTrustedAttemptQualification(a, { expectedInstrumentId: instrumentId }).qualifies === true
+        ),
         musicalOutcome: typeof a.musicalOutcome === 'string' ? a.musicalOutcome : null,
         metrics: (a.metrics && typeof a.metrics === 'object') ? Object.assign({}, a.metrics) : {},
         recordedAt: a.recordedAt,

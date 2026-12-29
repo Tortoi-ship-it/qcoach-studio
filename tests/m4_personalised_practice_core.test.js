@@ -12,6 +12,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const contracts = require('../src/core/assessment-contracts.js');
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const assessmentEngine = require('../src/core/assessment-engine.js');
 const assessmentStore = require('../src/core/assessment-store.js');
 const dashboard = require('../src/core/dashboard.js');
@@ -44,6 +45,8 @@ function makeAttempt(overrides) {
     competencyBundleId: 'uke_chord_progression_v1',
     dimensions: ['chord_accuracy', 'strum_rhythm'],
     rubricId: 'uke_chord_progression_v1',
+    rubricVersion: 'v1',
+    passed: true,
     rubricPassScore: 72,
     requestedMode: 'guided',
     effectiveMode: 'guided',
@@ -435,15 +438,14 @@ test('A10 & A11: Revision scheduling is deterministic, local-date/DST-safe, hand
 
   // Build real M3 mastery record with 2 separate-session demos (MASTERY_CONFIRMED, 7d retention gate)
   let masteryRec = assessmentEngine.createEmptyMasteryRecord('uke_chord_progression_v1', 'ukulele');
-  const demo1 = makeAttempt({
-    attemptId: 'm3_d1', sessionId: 'sess_1', evidenceClass: 'audio_independent',
-    score: 85, confidence: 'high', qualifiesAsIndependentDemo: true,
-    recordedAt: '2026-11-20T10:00:00.000Z'
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  const demo1 = createCanonicalFinalizedAttempt(assessmentEngine, {
+    attemptId: 'm3_d1', sessionId: 'sess_1', instrumentId: 'ukulele', taskId: 'drill-ch-c',
+    competencyBundleId: 'uke_chord_progression_v1', score: 85, confidence: 'high', recordedAt: '2026-11-20T10:00:00.000Z'
   });
-  const demo2 = makeAttempt({
-    attemptId: 'm3_d2', sessionId: 'sess_2', taskId: 'drill-tr-c-g', evidenceClass: 'audio_independent',
-    score: 88, confidence: 'high', qualifiesAsIndependentDemo: true,
-    recordedAt: '2026-11-24T10:00:00.000Z'
+  const demo2 = createCanonicalFinalizedAttempt(assessmentEngine, {
+    attemptId: 'm3_d2', sessionId: 'sess_2', instrumentId: 'ukulele', taskId: 'drill-tr-c-g',
+    competencyBundleId: 'uke_chord_progression_v1', score: 88, confidence: 'high', recordedAt: '2026-11-24T10:00:00.000Z'
   });
   masteryRec = assessmentEngine.applyAttemptToMastery(masteryRec, demo1, { nowIso: demo1.recordedAt });
   masteryRec = assessmentEngine.applyAttemptToMastery(masteryRec, demo2, { nowIso: demo2.recordedAt });

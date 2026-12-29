@@ -27,6 +27,7 @@ const placement = require(path.join(ROOT, 'src/core/assessment-placement.js'));
 const engine = require(path.join(ROOT, 'src/core/assessment-engine.js'));
 const store = require(path.join(ROOT, 'src/core/assessment-store.js'));
 const runtime = require(path.join(ROOT, 'src/core/assessment-runtime.js'));
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 
 function createMemoryStorage() {
   const map = new Map();
@@ -332,7 +333,7 @@ test('A15–A20: Scale/melody drills require full ordered sequence & exact octav
 test('A21–A26: Multi-chord progressions require full ordered changes; first-chord-only, missing chord, wrong order, wrong chord, silence, noise FAIL mastery; Bass excluded from polyphonic chord progression', () => {
   const sr = 44100;
   const mem = createMemoryStorage();
-  const progDrill = { id: 'drill-prog-worship', title: 'C-F-G-C Worship Progression', chords: ['C', 'F', 'G', 'C'], meter: '4/4', bpm: 76 };
+  const progDrill = { id: 'drill-ch-c', title: 'C-F-G-C Worship Progression', chords: ['C', 'F', 'G', 'C'], meter: '4/4', bpm: 76 };
 
   runtime.setIndependentModeRequested(true);
   ['ukulele', 'guitar', 'piano', 'harmonium'].forEach((inst) => {

@@ -13,6 +13,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const contracts = require('../src/core/assessment-contracts.js');
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 const engine = require('../src/core/assessment-engine.js');
 const store = require('../src/core/assessment-store.js');
 
@@ -183,29 +184,24 @@ test('C-10/C-11: M3.3A core integrity contracts and M3.3B six-instrument parity/
   assert.strictEqual(specDm.qualifiesForMastery, true);
   assert.strictEqual(specKeyG.qualifiesForMastery, true);
 
-  let rec = engine.createEmptyMasteryRecord('bss_root_fifth_octave_v1', 'bass');
-  rec = engine.applyAttemptToMastery(rec, {
+  const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+  let rec = engine.createEmptyMasteryRecord('bss_low_root_pocket_v1', 'bass');
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'b1', sessionId: 's1', instrumentId: 'bass', taskId: specDm.taskId,
-    rubricId: 'bss_root_fifth_octave_v1', competencyBundleId: 'bss_root_fifth_octave_v1',
-    dimensions: ['root_fifth_octave_pattern', 'pluck_onset_timing'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 84, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-01T10:00:00Z'
-  });
+    competencyBundleId: 'bss_low_root_pocket_v1', score: 84, confidence: 'high', recordedAt: '2026-12-01T10:00:00Z'
+  }));
   // Repeating same Bass drill in s2 blocked by M3.3A diversity
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'b2-rep', sessionId: 's2', instrumentId: 'bass', taskId: specDm.taskId,
-    rubricId: 'bss_root_fifth_octave_v1', competencyBundleId: 'bss_root_fifth_octave_v1',
-    dimensions: ['root_fifth_octave_pattern', 'pluck_onset_timing'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 86, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-02T10:00:00Z'
-  });
+    competencyBundleId: 'bss_low_root_pocket_v1', score: 86, confidence: 'high', recordedAt: '2026-12-02T10:00:00Z'
+  }));
   assert.strictEqual(rec.state, 'independently_demonstrated');
 
   // Second distinct M3.3B Bass drill in s3 confirms mastery
-  rec = engine.applyAttemptToMastery(rec, {
+  rec = engine.applyAttemptToMastery(rec, createCanonicalFinalizedAttempt(engine, {
     attemptId: 'b3-dist', sessionId: 's3', instrumentId: 'bass', taskId: specKeyG.taskId,
-    rubricId: 'bss_root_fifth_octave_v1', competencyBundleId: 'bss_root_fifth_octave_v1',
-    dimensions: ['root_fifth_octave_pattern', 'pluck_onset_timing'],
-    evidenceClass: 'audio_independent', confidence: 'high', score: 85, qualifiesAsIndependentDemo: true, recordedAt: '2026-12-03T10:00:00Z'
-  });
+    competencyBundleId: 'bss_low_root_pocket_v1', score: 85, confidence: 'high', recordedAt: '2026-12-03T10:00:00Z'
+  }));
   assert.strictEqual(rec.state, 'mastery_confirmed');
   assert.deepStrictEqual(rec.qualifyingIndependentDemos.map((d) => d.taskId), ['drill-ch-dm', 'drill-tr-key-g']);
 

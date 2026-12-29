@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const catalogue = require(path.join(ROOT, 'src/core/achievement-catalogue.js'));
 const engine = require(path.join(ROOT, 'src/core/achievement-engine.js'));
 const contracts = require(path.join(ROOT, 'src/core/assessment-contracts.js'));
+require('./_helpers/register_w1_1_traceability_fixture.js').registerAuthoritativeWave1Fixtures(globalThis);
 
 const ALL_INSTRUMENTS = ['ukulele', 'guitar', 'piano', 'bass', 'harmonica', 'harmonium'];
 const SYLLABUS_FILES = {
@@ -38,7 +39,33 @@ function test(name, fn) {
   }
 }
 
+const assessmentEngine = require(path.join(ROOT, 'src/core/assessment-engine.js'));
+const { createCanonicalFinalizedAttempt } = require('./_helpers/register_w1_1_traceability_fixture.js');
+
 function makeAttempt(overrides) {
+  const o = overrides || {};
+  const isIndep = (o.evidenceClass === undefined || o.evidenceClass === 'audio_independent') &&
+    o.qualifiesAsIndependentDemo !== false &&
+    o.interrupted !== true &&
+    o.verification_status !== 'forged_server_verified';
+  if (isIndep && !o._rawUnfinalized && (!o.rubricVersion || o.rubricVersion === 'v1')) {
+    const fin = createCanonicalFinalizedAttempt(assessmentEngine, {
+      attemptId: o.attemptId || `att_${Math.random().toString(36).slice(2, 10)}`,
+      sessionId: o.sessionId || 'sess_1',
+      instrumentId: o.instrumentId || 'ukulele',
+      taskId: o.taskId || 'drill-ch-c',
+      competencyBundleId: o.competencyBundleId || o.taskId || 'drill-ch-c',
+      dimensions: o.dimensions,
+      score: o.score !== undefined ? o.score : 75,
+      confidence: o.confidence || 'high',
+      evidenceClass: o.evidenceClass || 'audio_independent',
+      recordedAt: o.recordedAt || '2026-12-01T10:00:00.000Z'
+    });
+    if (o.metrics) fin.metrics = o.metrics;
+    if (o.timingMetadataAvailable !== undefined) fin.timingMetadataAvailable = o.timingMetadataAvailable;
+    if (o.bpm !== undefined) fin.bpm = o.bpm;
+    return fin;
+  }
   return Object.assign({
     attemptId: `att_${Math.random().toString(36).slice(2, 10)}`,
     instrumentId: 'ukulele',
@@ -46,6 +73,7 @@ function makeAttempt(overrides) {
     competencyBundleId: 'drill-ch-c',
     rubricId: 'uke_chord_progression_v1',
     rubricVersion: 'v1',
+    passed: true,
     dimensions: ['chord_accuracy', 'strum_rhythm'],
     score: 75,
     confidence: 'high',
@@ -56,7 +84,7 @@ function makeAttempt(overrides) {
     recordedAt: '2026-12-01T10:00:00.000Z',
     sessionId: 'sess_1',
     metrics: {}
-  }, overrides || {});
+  }, o);
 }
 
 console.log('=== QCoach Studio M5 Core Rules & Six-Instrument Parity Tests ===');
@@ -349,10 +377,10 @@ test('M5-06 (Section B): Equal six-instrument integration against real syllabi a
     const firstDrillId = unit1.lessonIds[0];
 
     const attempts = [
-      makeAttempt({ attemptId: `${inst}_1`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 68, recordedAt: '2026-11-28T10:00:00Z', sessionId: 's1' }),
-      makeAttempt({ attemptId: `${inst}_2`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 70, recordedAt: '2026-11-29T10:00:00Z', sessionId: 's1' }),
-      makeAttempt({ attemptId: `${inst}_3`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 76, recordedAt: '2026-11-30T10:00:00Z', sessionId: 's2' }),
-      makeAttempt({ attemptId: `${inst}_4`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 78, recordedAt: '2026-12-01T10:00:00Z', sessionId: 's2' })
+      makeAttempt({ attemptId: `${inst}_1`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 72, recordedAt: '2026-11-28T10:00:00Z', sessionId: 's1' }),
+      makeAttempt({ attemptId: `${inst}_2`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 74, recordedAt: '2026-11-29T10:00:00Z', sessionId: 's1' }),
+      makeAttempt({ attemptId: `${inst}_3`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 82, recordedAt: '2026-11-30T10:00:00Z', sessionId: 's2' }),
+      makeAttempt({ attemptId: `${inst}_4`, instrumentId: inst, taskId: firstDrillId, competencyBundleId: firstDrillId, rubricId: firstRubric.rubricId, dimensions: firstRubric.dimensions, score: 84, recordedAt: '2026-12-01T10:00:00Z', sessionId: 's2' })
     ];
 
     const res = engine.evaluateAllAchievements({

@@ -28,6 +28,20 @@
     return null;
   }
 
+  // W1.2 R10-C + R11-A: One-time sealed finalisation authority + private tracker & audio execution registries
+  const VALID_TRACKERS = new WeakSet();
+  const TRUSTED_AUDIO_EXECUTIONS = new WeakMap();
+  const RESULT_TO_EXECUTION = new WeakMap();
+  const CONSUMED_AUDIO_RESULTS = new WeakSet();
+  let _runtimeExecutionAuthorityBound = false;
+  let _sealedFinalizationAuthority = null;
+  (function bindFinalizationOnce() {
+    const c = getContracts();
+    if (c && typeof c.__bindEngineFinalizationOnce === 'function') {
+      _sealedFinalizationAuthority = c.__bindEngineFinalizationOnce();
+    }
+  })();
+
   const RETENTION_MIN_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000; // Exactly 7 days in UTC milliseconds
 
   function buildIndependentModeConstraints() {
@@ -59,19 +73,27 @@
           autoSlowdown: Boolean(p.autoSlowdown)
         };
 
-    const inst = (p.instrumentId || 'ukulele').toLowerCase();
+    const inst = (typeof p.instrumentId === 'string' && p.instrumentId.trim()) ? p.instrumentId.trim().toLowerCase() : null;
     const contracts = getContracts();
-    const resolvedRubric = p.taskRubric !== undefined
-      ? p.taskRubric
-      : (contracts && typeof contracts.resolveTaskRubric === 'function'
-        ? contracts.resolveTaskRubric(inst, p.taskSpec || { taskId: p.taskId, taskType: p.taskType, uncalibrated: p.uncalibrated })
-        : null);
+    let resolvedRubric = null;
+    if (p.taskRubric !== undefined) {
+      resolvedRubric = p.taskRubric;
+    } else if (contracts && typeof contracts.resolveCanonicalTaskRubricBinding === 'function' && inst && p.taskId && p.uncalibrated !== true && !(p.taskSpec && (p.taskSpec.uncalibrated === true || p.taskSpec.sightReadingMode || p.taskSpec.nonAudioTaskType))) {
+      const bound = contracts.resolveCanonicalTaskRubricBinding(inst, p.taskId);
+      resolvedRubric = (bound && bound.resolved && bound.rubric) ? bound.rubric : (
+        typeof contracts.resolveTaskRubric === 'function'
+          ? contracts.resolveTaskRubric(inst, p.taskSpec || { taskId: p.taskId, taskType: p.taskType, uncalibrated: p.uncalibrated })
+          : null
+      );
+    } else if (contracts && typeof contracts.resolveTaskRubric === 'function') {
+      resolvedRubric = contracts.resolveTaskRubric(inst, p.taskSpec || { taskId: p.taskId, taskType: p.taskType, uncalibrated: p.uncalibrated });
+    }
 
     const dims = Array.isArray(p.dimensions) && p.dimensions.length
       ? Array.from(new Set(p.dimensions))
       : (resolvedRubric && Array.isArray(resolvedRubric.dimensions) ? resolvedRubric.dimensions.slice() : []);
 
-    return {
+    const trackerObj = {
       attemptId: p.attemptId || `att_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       sessionId: p.sessionId || `sess_default`,
       instrumentId: inst,
@@ -86,6 +108,8 @@
       interruptionReasons: [],
       modeSwitchedMidAttempt: false
     };
+    VALID_TRACKERS.add(trackerObj);
+    return trackerObj;
   }
 
   function recordAssistanceUsage(tracker, flagName, used) {
@@ -169,9 +193,10 @@
 
     // M3.1 Finding 6: Require explicit task rubric or explicit caller criterion; never silently apply 75
     const rubric = options.taskRubric !== undefined ? options.taskRubric : tracker.taskRubric;
-    const explicitPassScore = typeof options.independentPassScore === 'number'
-      ? options.independentPassScore
-      : (rubric && rubric.qualifiesForMastery && typeof rubric.passScore === 'number' ? rubric.passScore : null);
+    const canonicalPassScore = (rubric && rubric.qualifiesForMastery && typeof rubric.passScore === 'number') ? rubric.passScore : null;
+    const explicitPassScore = canonicalPassScore !== null
+      ? canonicalPassScore
+      : (typeof options.independentPassScore === 'number' ? options.independentPassScore : null);
 
     const minConfReq = (rubric && rubric.minConfidence) ? rubric.minConfidence : 'medium';
     const meetsConfidence = (contracts && typeof contracts.meetsConfidenceThreshold === 'function')
@@ -187,8 +212,114 @@
       nonQualifyingReason = 'uncalibrated_task_rubric';
     }
 
+    const hasValidTrackerInstrument = Boolean(
+      typeof tracker.instrumentId === 'string' &&
+      tracker.instrumentId.trim() &&
+      contracts && typeof contracts.isValidInstrumentId === 'function' &&
+      contracts.isValidInstrumentId(tracker.instrumentId.trim().toLowerCase())
+    );
+    const normTrackerInst = typeof tracker.instrumentId === 'string' ? tracker.instrumentId.trim().toLowerCase() : '';
+    const isWave1TrackerInst = normTrackerInst === 'ukulele' || normTrackerInst === 'guitar';
+    const hasExplicitCompInputs = Boolean(
+      (opts && Array.isArray(opts.competencyLinks) && opts.competencyLinks.length > 0) ||
+      (opts && opts.mappingStatus) ||
+      (opts && opts.mappingInvalid)
+    );
+    let resolvedCompLinks = (opts && Array.isArray(opts.competencyLinks)) ? opts.competencyLinks : null;
+    let resolvedMappingStatus = (opts && opts.mappingStatus) || undefined;
+    let resolvedMappingInvalid = Boolean(opts && opts.mappingInvalid);
+    if (isWave1TrackerInst && !hasExplicitCompInputs) {
+      let rt = QCoach.assessmentRuntime || null;
+      if (!rt && typeof require === 'function') {
+        try { rt = require('./assessment-runtime.js'); } catch (_) {}
+      }
+      if (rt && typeof rt.resolveApprovedCompetencyLinks === 'function') {
+        const tr = rt.resolveApprovedCompetencyLinks(normTrackerInst, tracker.taskId);
+        const trStatus = tr && typeof tr.status === 'string' ? tr.status.trim().toLowerCase() : '';
+        const trLinks = tr && Array.isArray(tr.links) ? tr.links : (tr && Array.isArray(tr.competencyLinks) ? tr.competencyLinks : []);
+        if (trStatus === 'mapped' && trLinks.length > 0) {
+          resolvedCompLinks = trLinks;
+          resolvedMappingStatus = 'mapped';
+        } else if (trStatus) {
+          resolvedCompLinks = [];
+          resolvedMappingStatus = trStatus;
+          if (trStatus === 'invalid_mapping') resolvedMappingInvalid = true;
+        }
+      }
+    }
+    const competencyEvidenceEvaluation = (contracts && typeof contracts.evaluateCompetencyEvidenceModality === 'function' && (isWave1TrackerInst || hasExplicitCompInputs))
+      ? contracts.evaluateCompetencyEvidenceModality({
+        instrumentId: tracker.instrumentId,
+        taskId: tracker.taskId,
+        availableModality: (opts && opts.availableModality) || 'audio_mic_only',
+        taskCompleted: true,
+        mappingStatus: resolvedMappingStatus,
+        mappingInvalid: resolvedMappingInvalid,
+        competencyLinks: Array.isArray(resolvedCompLinks) ? resolvedCompLinks : []
+      })
+      : null;
+    // W1.2 R9 Finding D: ZERO manifest-not-ready exception in production finalization
+    const competencyRejectedInEval = Boolean(
+      competencyEvidenceEvaluation && competencyEvidenceEvaluation.competencyAssessmentOk === false
+    );
+    const attemptPassed = Boolean(
+      res.passed !== false &&
+      typeof score === 'number' &&
+      explicitPassScore !== null &&
+      score >= explicitPassScore
+    );
     const hasVerifiableRubric = Boolean(rubric && rubric.rubricId && rubricVersion);
+    const isCanonicalTracker = VALID_TRACKERS.has(tracker);
+
+    // W1.2 R11-A: Verify assessment-result origin bound to an active, unconsumed, unmutated audio execution
+    const execRec = isCanonicalTracker ? TRUSTED_AUDIO_EXECUTIONS.get(tracker) : null;
+    const resultOwnerTracker = (audioResult && typeof audioResult === 'object') ? RESULT_TO_EXECUTION.get(audioResult) : null;
+    let audioResultOriginVerified = false;
+    let audioOriginReason = null;
+
+    if (!isCanonicalTracker) {
+      audioOriginReason = 'unverified_attempt_tracker';
+    } else if (!execRec) {
+      audioOriginReason = 'unverified_audio_result_origin';
+    } else if (execRec.consumed || (audioResult && CONSUMED_AUDIO_RESULTS.has(audioResult))) {
+      audioOriginReason = 'audio_result_replayed';
+    } else if (execRec.status !== 'active') {
+      audioOriginReason = 'execution_cancelled_or_closed';
+    } else if (resultOwnerTracker && resultOwnerTracker !== tracker) {
+      audioOriginReason = 'audio_result_tracker_mismatch';
+    } else if (!execRec.boundResult || execRec.boundResult !== audioResult || !execRec.snapshot) {
+      audioOriginReason = 'unverified_audio_result_origin';
+    } else if (
+      execRec.instrumentId !== normTrackerInst ||
+      execRec.taskId !== tracker.taskId ||
+      execRec.sessionId !== tracker.sessionId ||
+      execRec.attemptId !== tracker.attemptId ||
+      (execRec.rubricId && rubric && rubric.rubricId && execRec.rubricId !== rubric.rubricId)
+    ) {
+      audioOriginReason = 'audio_result_context_mismatch';
+    } else if (
+      audioResult.score !== execRec.snapshot.score ||
+      audioResult.confidence !== execRec.snapshot.confidence ||
+      audioResult.evidenceClass !== execRec.snapshot.evidenceClass ||
+      (audioResult.passed !== false) !== execRec.snapshot.passed
+    ) {
+      audioOriginReason = 'audio_result_mutated';
+    } else {
+      audioResultOriginVerified = true;
+    }
+
+    // Consume and close active execution so a bound audio result can never be replayed
+    if (execRec && execRec.boundResult && audioResult === execRec.boundResult) {
+      execRec.consumed = true;
+      execRec.status = 'closed';
+      CONSUMED_AUDIO_RESULTS.add(audioResult);
+    }
+
     const qualifiesAsIndependentDemo = (
+      isCanonicalTracker &&
+      audioResultOriginVerified &&
+      hasValidTrackerInstrument &&
+      !competencyRejectedInEval &&
       hasVerifiableRubric &&
       explicitPassScore !== null &&
       res.passed !== false &&
@@ -200,7 +331,13 @@
       !tracker.interrupted
     );
 
-    return {
+    const effectiveNonQualReason = !isCanonicalTracker
+      ? 'unverified_attempt_tracker'
+      : ((!audioResultOriginVerified && evidenceClass === contracts.EVIDENCE_CLASSES.AUDIO_INDEPENDENT)
+        ? audioOriginReason
+        : nonQualifyingReason);
+
+    const finalizedAttempt = {
       schemaVersion: contracts.ASSESSMENT_SCHEMA_VERSION,
       engineVersion: contracts.ASSESSMENT_ENGINE_VERSION,
       attemptId: tracker.attemptId,
@@ -213,11 +350,13 @@
       rubricVersion,
       rubricPassScore: explicitPassScore,
       rubricRationale: rubric ? rubric.rationale : null,
-      nonQualifyingReason,
+      nonQualifyingReason: effectiveNonQualReason,
+      originTrustClass: qualifiesAsIndependentDemo ? 'client_local_in_process_finalized' : 'unverified_or_non_qualifying',
       requestedMode: tracker.requestedMode,
       effectiveMode,
       evidenceClass,
       score,
+      passed: (isCanonicalTracker && (audioResultOriginVerified || evidenceClass !== contracts.EVIDENCE_CLASSES.AUDIO_INDEPENDENT)) ? attemptPassed : false,
       confidence,
       musicalOutcome: res.musicalOutcome || (confidence === 'low' ? 'inconclusive_signal' : 'practised'),
       assistanceUsed: assistance,
@@ -230,8 +369,25 @@
       verification_status: 'client_reported',
       rawAudioRetained: false,
       rawAudioUploaded: false,
-      recordedAt: nowIso
+      recordedAt: nowIso,
+      competencyEvidenceEvaluation
     };
+
+    // W1.2 R10-C: Register canonical finalized attempt in sealed in-process registry & stamp client-local provenance
+    if (isCanonicalTracker && _sealedFinalizationAuthority && typeof _sealedFinalizationAuthority.registerFinalizedAttempt === 'function') {
+      const digest = _sealedFinalizationAuthority.registerFinalizedAttempt(finalizedAttempt);
+      if (digest) {
+        finalizedAttempt.finalizationProvenance = Object.freeze({
+          pathway: 'assessment_engine_finalize',
+          engineVersion: contracts.ASSESSMENT_ENGINE_VERSION,
+          canonicalDigest: digest,
+          finalizedAt: nowIso,
+          verificationBoundary: 'client_local_only'
+        });
+      }
+    }
+
+    return finalizedAttempt;
   }
 
   // =========================================================================
@@ -243,7 +399,7 @@
     return {
       bundleId,
       instrumentId,
-      state: contracts.COMPETENCY_STATES.NOT_STARTED,
+      state: (contracts && contracts.COMPETENCY_STATES && contracts.COMPETENCY_STATES.NOT_STARTED) || 'not_started',
       qualifyingIndependentDemos: [],
       retentionChecks: [],
       retentionEligibleAt: null,
@@ -399,7 +555,7 @@
       : createEmptyMasteryRecord(attempt.competencyBundleId, attempt.instrumentId);
 
     // M3.3A (A5 / DEC-M3-05): non_audio_task can NEVER enter audio mastery or audio retention
-    if (attempt && attempt.evidenceClass === contracts.EVIDENCE_CLASSES.NON_AUDIO_TASK) {
+    if (attempt && attempt.evidenceClass === ((contracts && contracts.EVIDENCE_CLASSES && contracts.EVIDENCE_CLASSES.NON_AUDIO_TASK) || 'non_audio_task')) {
       const ts = attempt.recordedAt || new Date().toISOString();
       appendUniqueHistoryEvent(rec.history, {
         event: 'non_audio_task_excluded_from_audio_mastery',
@@ -416,6 +572,32 @@
 
     const nowIso = attempt.recordedAt || new Date().toISOString();
     const attemptMs = Date.parse(nowIso);
+
+    // W1.2 R9 Findings A, B & C: Fail closed when qualification or target authority is unavailable;
+    // validate EVERY mastery target against authoritative registry (no regex-only default-allow).
+    if (!contracts || typeof contracts.deriveTrustedAttemptQualification !== 'function' || typeof contracts.validateMasteryTarget !== 'function') {
+      return rec;
+    }
+    const attemptForAuth = Object.assign({}, attempt, {
+      instrumentId: attempt.instrumentId !== undefined ? attempt.instrumentId : rec.instrumentId
+    });
+    const trustedQual = contracts.deriveTrustedAttemptQualification(attemptForAuth, { expectedInstrumentId: rec.instrumentId });
+    const targetCheck = contracts.validateMasteryTarget(rec.bundleId, attemptForAuth, rec.instrumentId);
+    const bundleApproved = Boolean(targetCheck && targetCheck.valid === true);
+    if (!trustedQual || trustedQual.competencyRejected || !bundleApproved) {
+      if (!bundleApproved && targetCheck && (targetCheck.reason === 'rubric_target_mismatch' || targetCheck.reason === 'irrelevant_task_for_competency')) {
+        rec.history.push({
+          at: nowIso,
+          attemptId: attempt.attemptId,
+          taskId: attempt.taskId || null,
+          event: 'irrelevant_task_for_competency',
+          reason: targetCheck.reason
+        });
+      }
+      return rec;
+    }
+    const attemptQualifiesTrusted = Boolean(trustedQual.qualifies && bundleApproved);
+
     const prevLastMs = rec.lastPractisedAt ? Date.parse(rec.lastPractisedAt) : 0;
     if (!Number.isNaN(attemptMs) && attemptMs >= prevLastMs) {
       rec.lastPractisedAt = nowIso;
@@ -438,9 +620,16 @@
             recordedAt: nowIso
           });
           appendUniqueHistoryEvent(rec.history, { event: 'retention_skipped', attemptId: checkId, at: nowIso, preservedPriorDemos: rec.qualifyingIndependentDemos.length });
+        } else if (trustedQual.competencyRejected || !bundleApproved) {
+          appendUniqueHistoryEvent(rec.history, {
+            event: 'rejected_unverified_competency_retention_attempt',
+            attemptId: checkId,
+            reason: trustedQual.reason || 'unapproved_competency_bundle',
+            at: nowIso
+          });
         } else if (attempt.evidenceClass === contracts.EVIDENCE_CLASSES.AUDIO_INDEPENDENT &&
                    (attempt.confidence === 'high' || attempt.confidence === 'medium')) {
-          if (attempt.qualifiesAsIndependentDemo) {
+          if (attemptQualifiesTrusted) {
             rec.retentionChecks.push({
               attemptId: checkId,
               sessionId: attempt.sessionId,
@@ -469,7 +658,7 @@
           appendUniqueHistoryEvent(rec.history, { event: 'non_qualifying_retention_attempt', attemptId: checkId, evidenceClass: attempt.evidenceClass, confidence: attempt.confidence, at: nowIso });
         }
       }
-    } else if (attempt.qualifiesAsIndependentDemo) {
+    } else if (attemptQualifiesTrusted) {
       const relCheck = (contracts && typeof contracts.isTaskRelevantToCompetencyBundle === 'function')
         ? contracts.isTaskRelevantToCompetencyBundle(rec.bundleId, attempt, rec.instrumentId)
         : { relevant: true, reason: 'ok' };
@@ -562,9 +751,16 @@
   function finalizeNonAudioTaskEvidence(params) {
     const contracts = getContracts();
     const p = params || {};
-    const inst = (p.instrumentId || 'ukulele').toLowerCase();
+    const rawInst = (typeof p.instrumentId === 'string' && p.instrumentId.trim())
+      ? p.instrumentId.trim().toLowerCase()
+      : null;
+    const validInst = Boolean(
+      rawInst &&
+      (!contracts || typeof contracts.isValidInstrumentId !== 'function' || contracts.isValidInstrumentId(rawInst))
+    );
+    const inst = validInst ? rawInst : null;
     const nowIso = p.nowIso || new Date().toISOString();
-    const rubric = contracts && typeof contracts.resolveNonAudioTaskRubric === 'function'
+    const rubric = (validInst && contracts && typeof contracts.resolveNonAudioTaskRubric === 'function')
       ? contracts.resolveNonAudioTaskRubric(inst, p.taskSpec || p)
       : null;
 
@@ -597,7 +793,18 @@
       verification_status: 'client_reported',
       rawAudioRetained: false,
       rawAudioUploaded: false,
-      recordedAt: nowIso
+      recordedAt: nowIso,
+      competencyEvidenceEvaluation: (contracts && typeof contracts.evaluateCompetencyEvidenceModality === 'function')
+        ? contracts.evaluateCompetencyEvidenceModality({
+          instrumentId: p.instrumentId,
+          taskId: p.taskId || (p.taskSpec && p.taskSpec.id) || 'non-audio-task',
+          availableModality: p.availableModality || 'non_audio_notation_theory',
+          taskCompleted: score !== null,
+          mappingStatus: p.mappingStatus || undefined,
+          mappingInvalid: Boolean(p.mappingInvalid),
+          competencyLinks: Array.isArray(p.competencyLinks) ? p.competencyLinks : []
+        })
+        : null
     };
   }
 
@@ -619,10 +826,71 @@
     createEmptyMasteryRecord,
     evaluateMasteryState,
     applyAttemptToMastery,
-    isGuidedPathBlockedByMastery
+    isGuidedPathBlockedByMastery,
+    // W1.2 R11-A: One-time sealed binder for assessment-runtime audio execution lifecycle (subsequent calls return null)
+    __bindRuntimeExecutionAuthorityOnce: function () {
+      if (_runtimeExecutionAuthorityBound) return null;
+      _runtimeExecutionAuthorityBound = true;
+      return Object.freeze({
+        registerActiveExecution: function (tracker, meta) {
+          if (!tracker || !VALID_TRACKERS.has(tracker)) return false;
+          const m = meta && typeof meta === 'object' ? meta : {};
+          TRUSTED_AUDIO_EXECUTIONS.set(tracker, {
+            status: 'active',
+            consumed: false,
+            instrumentId: typeof m.instrumentId === 'string' ? m.instrumentId.trim().toLowerCase() : null,
+            taskId: typeof m.taskId === 'string' ? m.taskId : null,
+            sessionId: typeof m.sessionId === 'string' ? m.sessionId : null,
+            attemptId: typeof m.attemptId === 'string' ? m.attemptId : null,
+            rubricId: typeof m.rubricId === 'string' ? m.rubricId : null,
+            boundResult: null,
+            snapshot: null
+          });
+          return true;
+        },
+        markExecutionCancelledOrClosed: function (tracker, reason) {
+          if (!tracker) return false;
+          const rec = TRUSTED_AUDIO_EXECUTIONS.get(tracker);
+          if (!rec) return false;
+          rec.status = reason || 'cancelled';
+          rec.boundResult = null;
+          rec.snapshot = null;
+          return true;
+        },
+        bindExecutionResult: function (tracker, audioResult, snapshot) {
+          if (!tracker || !audioResult || typeof audioResult !== 'object') return false;
+          const rec = TRUSTED_AUDIO_EXECUTIONS.get(tracker);
+          if (!rec || rec.status !== 'active' || rec.consumed) return false;
+          if (CONSUMED_AUDIO_RESULTS.has(audioResult)) return false;
+          if (RESULT_TO_EXECUTION.has(audioResult) && RESULT_TO_EXECUTION.get(audioResult) !== tracker) return false;
+          const snap = snapshot && typeof snapshot === 'object'
+            ? Object.freeze({
+                score: snapshot.score,
+                confidence: snapshot.confidence,
+                evidenceClass: snapshot.evidenceClass,
+                passed: snapshot.passed !== false,
+                instrumentId: snapshot.instrumentId || rec.instrumentId,
+                taskId: snapshot.taskId || rec.taskId
+              })
+            : null;
+          if (!snap) return false;
+          rec.boundResult = audioResult;
+          rec.snapshot = snap;
+          RESULT_TO_EXECUTION.set(audioResult, tracker);
+          return true;
+        }
+      });
+    }
   });
 
-  QCoach.assessmentEngine = assessmentEngine;
+  if (!Object.getOwnPropertyDescriptor(QCoach, 'assessmentEngine')) {
+    Object.defineProperty(QCoach, 'assessmentEngine', {
+      value: assessmentEngine,
+      writable: false,
+      configurable: false,
+      enumerable: true
+    });
+  }
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = assessmentEngine;
