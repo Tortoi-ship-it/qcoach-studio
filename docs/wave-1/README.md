@@ -6,6 +6,8 @@
 
 ## Read these first
 
+0. [Architect Transition & Commercial Launch Handoff](../ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md) — current product direction, architect operating rules and path to commercial Wave 1 launch.
+
 1. [Wave 1 Delivery Plan](WAVE_1_DELIVERY_PLAN.md) — controlling Wave 1 scope, sequence and G1–G10 gates.
 2. [W1.2 R11 Architect QA Disposition](W1_2_R11_ARCHITECT_QA_DISPOSITION.md) — interim R11 acceptance, qualifications and evidence.
 3. [Product Owner Decision DEC-R11-01](PRODUCT_OWNER_DECISION_DEC_R11_01_SERVER_BACKED_ATTESTATION.md) — approved target architecture and authentication/offline rules.
