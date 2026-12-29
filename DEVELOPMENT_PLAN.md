@@ -1431,7 +1431,7 @@ W1.1 acceptance does not pass Wave 1 G1–G10. The 12 QCD-23 proposals remain re
 
 ## W1.1 R2 implementation publication — 17 December 2026
 
-Publication is now complete on GitHub `main`: all ten original W1.1 R2 changed files are present at the specified paths, and all ten Git blob SHA values match the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. The W1.2 Developer Kit Revision 0.9 is published as preparation material only; W1.2 implementation remains unstarted and requires explicit Product Owner approval.
+Publication is now complete on GitHub `main`: all ten original W1.1 R2 changed files are present at the specified paths, and all ten Git blob SHA values match the original accepted R2 payload. Latest publication commit: `04b510ca643ca58ba523cbcfec24098c73defa07`. At that historical point the W1.2 Developer Kit Revision 0.9 was preparation material only; subsequent Product Owner approval and W1.2 implementation returns are recorded in Sections 14–15.
 
 Architect-side fresh clone of the updated remote and independent full-suite rerun remain outstanding. Developer-reported 329/329 Node tests must continue to be identified as developer-executed. W1.1 disposition remains ACCEPT WITH CONDITIONS and does not pass Wave 1 G1–G10. Wave 1 remains NOT_READY. QCD-23 proposals remain review-only. No restricted authority changes.
 
