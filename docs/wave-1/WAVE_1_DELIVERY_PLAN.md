@@ -128,7 +128,7 @@ The Product Owner has authorised W1.2 implementation under `W1_2_DEVELOPER_KIT.m
 
 ## 12. W1.2 R11 disposition and server-backed mastery direction — 29 December 2026
 
-R11 is accepted with qualification as the interim fail-closed client implementation, not final W1.2 closure. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported full repository regression is 84/84 test files PASS; W1.1 16/16, W1.2 unit 43/43 and R11 browser 4/4. These are developer-reported results, not an independent Architect rerun. The cumulative R11 source overlay is not yet published to GitHub `main`.
+R11 is accepted with qualification as the interim fail-closed client implementation, not final W1.2 closure. Return SHA-256: `32f7f1ba13e2cd587c50b1e68276bec94c67f4cb164504f61e48d199326155bf`. Developer-reported full repository regression is 84/84 test files PASS; W1.1 16/16, W1.2 unit 43/43 and R11 browser 4/4. These are developer-reported results, not an independent Architect rerun. The cumulative R11 source overlay is published to GitHub `main` at commit `9e8a0511ae1175d935c5191f84fa5641603b2d91`; see Section 13 and the R11 Source Publication Inventory.
 
 The Product Owner approved DEC-R11-01: server-backed attestation is the target architecture for durable evidence. Additional clarification:
 - Learner must already be signed in when the assessment is completed for it to contribute to durable mastery.
