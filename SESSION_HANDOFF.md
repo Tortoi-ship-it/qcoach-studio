@@ -8,7 +8,7 @@
 **CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
-**Overall estimate:** approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band).
+**Overall estimate:** Historical 17 December estimate of approximately 45% to controlled commercial launch and native distribution (40–50% uncertainty band); not recalculated on 29 December and not a current forecast.
 
 ## 1. Mandatory first actions
 
