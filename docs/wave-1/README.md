@@ -21,6 +21,8 @@
 
 Historical approvals are preserved. R11 is a later implementation return and disposition.
 
+- [R11 Source Publication Inventory](R11_SOURCE_PUBLICATION_INVENTORY.md) — exact 36 repository paths and publication baseline.
+
 ## Current controls
 
 - Only assessments completed while already signed in may contribute to durable mastery.
