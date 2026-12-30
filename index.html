@@ -5548,6 +5548,7 @@
   <script src="./src/core/assessment-engine.js"></script>
   <script src="./src/core/assessment-store.js"></script>
   <script src="./src/core/assessment-runtime.js"></script>
+  <script src="./src/core/sba-client.js"></script>
   <script src="./src/core/mic-readiness-calibration.js"></script>
   <script src="./src/core/personalised-practice.js"></script>
   <script src="./src/core/achievement-catalogue.js"></script>
@@ -28221,6 +28222,11 @@
               return { ok: false, code: 'REAUTH_PROVIDER_UNAVAILABLE', message: 'Authentication provider is unavailable in this environment. Your account has not been deleted.' };
             }
             try {
+              // R5-05/R5-07: Attempt to refresh the provider session JWT; server-side sba_issue_reauth_proof
+              // remains the sole authority (requires verified JWT auth_time and session_id claims).
+              if (typeof sb.auth.refreshSession === 'function') {
+                try { await sb.auth.refreshSession(); } catch (_) {}
+              }
               const sessRes = typeof sb.auth.getSession === 'function' ? await sb.auth.getSession() : null;
               const liveSession = sessRes && sessRes.data ? sessRes.data.session : null;
               const userRes = typeof sb.auth.getUser === 'function' ? await sb.auth.getUser() : null;
@@ -28272,7 +28278,7 @@
             getSession: () => (typeof qcoachCloudSession !== 'undefined' ? qcoachCloudSession : null),
             reauthTracker,
             requestReauth: requestProviderReauthForDeletion,
-            serverDeleteExecutor: null // Dormant by design until approved server RPC is deployed
+            serverDeleteExecutor: (typeof QCoach !== 'undefined' && QCoach.bootstrap && typeof QCoach.bootstrap.getAccountDeletionExecutor === 'function') ? QCoach.bootstrap.getAccountDeletionExecutor() : null
           });
         }
 

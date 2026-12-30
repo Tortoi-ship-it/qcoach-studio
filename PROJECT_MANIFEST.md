@@ -1,11 +1,11 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.15  
-**Prepared:** 29 December 2026  
+**Manifest revision:** 4.16  
+**Prepared:** 30 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
 **R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits follow; fetch current `main` for the live HEAD).  
-**Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; separate FW-01 CAL-01 R1.1 software integration is also published  
+**Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; W1.2-SBA R7 is architect-accepted for publication (GitHub publication pending)  
 **M6 programme readiness:** **NOT_READY**  
 **Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 
@@ -235,3 +235,39 @@ Next: W1.2-SBA architecture discovery/security design only. No schema, Edge Func
 - R11 remains accepted with qualification as interim fail-closed client implementation; W1.2 is not finally closed.
 - Next objective: commercial launch of Wave 1 Ukulele + Guitar V1, then Wave 2 Piano/Bass and Wave 3 Harmonium/Harmonica. See `docs/ARCHITECT_TRANSITION_HANDOFF_COMMERCIAL_LAUNCH_2026-12-29.md`.
 - M6 and Wave 1 remain NOT_READY until their distinct gates are evidenced and approved.
+
+## W1.2-SBA Implementation R1 Update (2026-12-30)
+
+- **Baseline Commit Verified (Read-Only):** `bbc352f5131ce6109dfa3fc2ed442e5d5851e83f` (`2026-12-29T10:30:54Z`).
+- **Status Separation:** **Implemented Locally** (WP0–WP6 complete) | **Tested Locally** (`10/10` local QA steps PASS on disposable PostgreSQL 15.20, Python 3.11.2, Node v18.20.4 + `7/7` `qcoach_core_001_phase1_and_deletion.test.js` + `4/4` `w1_2_r11_browser_origin_and_persistence.test.js`) | **Hosted Staging / Production:** **NOT PERFORMED** (prohibited under local implementation work order).
+- **Approved PO Decisions Implemented (`DEC-SBA-01..10`):** Frozen Option B six-wrapper surface (`public.sba_rpc_*`), `sba_internal` excluded from PostgREST, `DEC-SBA-02` Option B (distinct UTC calendar day only; 30-min idle rule superseded), 15m TTL (`DEC-SBA-03`), 3,000 ms weak signal (`DEC-SBA-04`), admin-only atomic cycle-free supersession (`DEC-SBA-05`), 10/20/10 per-user per-UTC-minute rate limits (`DEC-SBA-06`), keyed HMAC-SHA256 purge audit with Vault/KMS lookup and fail-closed `55000` (`DEC-SBA-07`), 24h expired-unconsumed session cleanup grace (`DEC-SBA-08`), and `src/core/account-deletion.js` `QCoach.auth` fix (`DEC-SBA-10`).
+- **R3 Correction Status (`2026-12-30`):** Resolved all 18 R3 Architect acceptance items (`R3-01`–`R3-18`) while preserving R2 `C-01`–`C-16`: wired concrete authenticated `public.sba_create_deletion_request` RPC adapter + reload persistence/reconciliation into `src/core/account-deletion.js` and `src/app/bootstrap.js`, implemented authoritative `sba_account_access_blocks` + `auth.sessions` revocation + fail-closed `42501 ACCOUNT_ACCESS_BLOCKED` triggers/RLS/API guards (verified by failure-injection), replaced caller-supplied approval with non-spoofable authenticated `aal2` `public.sba_submit_deletion_approval` + `assessment-deletion-approve` Edge Function (zero `service_role` approval privilege), implemented cryptographic operator MFA attestation verification + `scripts/operator_sba_deletion_runner.mjs` (`PGUSER=sba_privacy_runner -> SET LOCAL ROLE sba_privacy_ops`), and implemented operator-controlled `sba_internal.operator_delete_user_identity` with purge-audit-first gating and partial-failure reconciliation (`14/14` local QA steps including live end-to-end `E2E-DEC-SBA-11A` + both repo regression suites PASS on PG 15.20 / Node v18.20.4). Option B worker remains NOT selected and ABSENT.
+- **Remaining Open Gates (`Wave 1 = NOT_READY`):** PostgreSQL 17 parity (**NOT RUN** locally — VM has PG 15.20), native Deno `deno check`/`deno test` (**NOT RUN** locally — `deno` not installed), Counsel/Privacy & Security/Ops sign-offs for `DEC-SBA-07`/`08`, remaining `DEC-SBA-09` read-only PostgREST/custom-role/Vault audit checks, hosted staging/production (**NOT PERFORMED**), and separate Product Owner staging deployment authorisation.
+## Historical W1.2-SBA R6 Closure Status — superseded by R7 (30 December 2026)
+
+> Historical R6 status only. This pending-review disposition was superseded by the R7 Architect acceptance recorded in `implementation/W1_2_SBA_ARCHITECT_ACCEPTANCE_R7.md`. See the current R7 status section/addendum later in this document.
+
+- **Package:** `QCoach_W1_2_SBA_Implementation_Return_R6_2026-12-30.zip` (read-only baseline `Tortoi-ship-it/qcoach-studio` `main` `bbc352f5131ce6109dfa3fc2ed442e5d5851e83f`).
+- **Authority Distinction:** All R6 closure artifacts and local QA results are **developer implementation claims**; independent Architect review and acceptance remain **PENDING**.
+- **R6 Closure Deliverables Implemented:**
+  - Machine-readable access-surface fixture (`tests/fixtures/access_surface_inventory.json`) and live PostgreSQL catalog audit (`supabase/tests/w1_2_sba_r6_catalog_inventory_audit.sql`), which caught and closed a real MIG-05 gap by adding `RESTRICTIVE` policy `p_sba_restrictive_block_access` to `assessment_task_catalog` and `assessment_evidence_supersessions` in MIG-06 (`R6-10` PASS on PG 15.20).
+  - Expanded `tests/external_runtime/w1_2_sba_local_supabase_auth_integration.test.mjs` to exercise all 29 protected tables, all 9 wrapped RPCs, all 6 Edge Functions, and real GoTrue TOTP MFA (`aal1 -> aal2` via RFC 6238 TOTP) + full 8-case admin approval Edge HTTP matrix (`R6-01`–`R6-06`).
+  - Pinned disposable CI workflow (`.github/workflows/w1_2_sba_external_runtime_matrix.yml`: Supabase CLI `2.22.6`, Deno `v2.1.4`, Node `18.20.4`, zero hosted refs/secrets verified by static scan `R6-12`, `if: always()` artifact upload & `supabase stop --no-backup`) plus clean-start local runner `scripts/run_w1_2_sba_external_runtime_ci.sh`.
+- **Local QA (`15 PASS / 0 FAIL / 10 EXTERNAL GATES NOT RUN`):** Executed on Node `v18.20.4`, PostgreSQL `15.20`, and headless Chromium (controlled fake Supabase client).
+- **Open External Runtime & Provider Gates (`NOT RUN` in VM):** `R6-01`–`R6-08` (real GoTrue/PostgREST/MFA/Deno Edge HTTP — `docker`, `supabase` CLI, and `deno` absent), `R6-09` (PostgreSQL `17.12` parity — `postgresql-17` absent), `R6-11` execution (read-only GitHub + no local Docker), plus external provider dependencies `R5-02` (enterprise IdP/bastion) and `R5-10` (live DSAR email bridge).
+- **Developer Self-QC Declaration:** `NOT READY — one or more Critical criteria failed or remain untested` (see `implementation/R6_DEVELOPER_SELF_QC_REPORT.md` and `implementation/R6_REQUIREMENT_TRACEABILITY_MATRIX.md`).
+- **Launch Gate:** `Wave 1 = NOT_READY`. Zero GitHub writes and zero hosted Supabase mutations performed.
+
+
+## 10. W1.2-SBA R7 package and publication status — 30 December 2026
+
+- **R7 implementation disposition:** Architect accepted for publication; the five R6 correction findings are closed. No further developer correction round is requested.
+- **R7 baseline:** `bbc352f5131ce6109dfa3fc2ed442e5d5851e83f` (read-only baseline used by the return). Product Owner must fetch current `main` and verify no baseline drift before applying.
+- **Migration history:** MIG-06 `20261230120500` is restored byte-for-byte to the R5 version. MIG-07 `20261230120600_w1_2_sba_r7_catalog_rls_closure.sql` contains the forward-only catalog RLS correction.
+- **Developer QA claim:** 16/16 local QA steps passed on Node 18.20.4, PostgreSQL 15.20, Chromium and Python 3.11.2. Architect independently reran the two core Node suites (14/14) and external-runtime test syntax; full 16-step independent rerun was not possible in the review environment.
+- **Not yet demonstrated:** clean-start local Supabase/GoTrue/PostgREST/Edge HTTP integration, native Deno execution and PostgreSQL 17.12 parity remain NOT RUN.
+- **External dependencies:** R5-02 enterprise IdP/bastion and R5-10 live DSAR notification bridge remain OPEN. Counsel/Privacy and Security/Ops approvals for DEC-SBA-07/08/11A remain outstanding.
+- **Publication:** no developer GitHub writes occurred. Product Owner publication to `main` is pending. No hosted Supabase mutation or deployment is authorised.
+- **Readiness:** Wave 1 remains **NOT_READY**.
+
+The exact changed-file list is `R7_CHANGED_FILES.md`. R7 implementation, acceptance, traceability and architect disposition are documented in `R7_IMPLEMENTATION_REPORT.md`, `R7_ACCEPTANCE_MATRIX_RESULTS.md`, `R7_REQUIREMENT_TRACEABILITY_MATRIX.md`, and `implementation/W1_2_SBA_ARCHITECT_ACCEPTANCE_R7.md`.
