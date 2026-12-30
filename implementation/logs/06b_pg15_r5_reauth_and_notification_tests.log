@@ -1,0 +1,2 @@
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r5_reauth_and_notification_tests.sql:228: NOTICE:  PASS [R5-05, R5-06, R5-08]: Strict JWT auth_time + JWT session_id + replay/cross-user/cross-session SQL tests passed.
+DO

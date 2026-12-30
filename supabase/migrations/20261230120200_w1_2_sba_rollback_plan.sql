@@ -1,0 +1,85 @@
+-- =============================================================================
+-- LOCAL IMPLEMENTATION AUTHORISED — NOT AUTHORISED FOR HOSTED APPLICATION; do not apply to hosted Supabase without separate Product Owner authorisation and closed external gates. — DO NOT APPLY TO ANY DATABASE
+-- =============================================================================
+-- QCoach Studio W1.2-SBA (R7 / R4 Hardening) — Rollback Plan
+-- =============================================================================
+
+-- PHASE A: ZERO-DATA-LOSS SOFT ROLLBACK (< 2 minutes; PREFERRED FOR PRODUCTION)
+-- 1. Set Edge Function environment secret: SBA_ENABLED=false
+-- 2. Disable all catalog tasks (DBA/migration role only):
+--    update public.assessment_task_catalog set sba_enabled = false;
+-- Result:
+--   * No new sessions can be issued; no new attempts can be submitted.
+--   * Existing append-only ledger, supersessions, and projections remain safely
+--     readable (SELECT-only under RLS).
+--   * Client falls back cleanly to R11 fail-closed mode with clear user notice.
+
+-- PHASE B: FULL SCHEMA TEARDOWN (STAGING OR PRE-LAUNCH EMERGENCY ONLY; REQUIRES OFF-SITE BACKUP)
+-- Safety guard: statements below are commented out to prevent accidental execution.
+-- begin;
+--   -- 1. Restore wrapped M2/M5/M6.1/M6.4 SECURITY DEFINER RPCs from sba_internal.*_r4_impl
+--   --    and drop p_sba_restrictive_block_access RESTRICTIVE policies on all public.* tables.
+--   -- 2. Drop R4 (MIG-05) functions and tables in reverse dependency order:
+--   drop function if exists public.sba_check_deletion_receipt_status(text);
+--   drop function if exists public.sba_create_deletion_request(uuid, text, text, text);
+--   drop function if exists public.sba_issue_reauth_proof(text);
+--   drop function if exists sba_internal.operator_delete_user_identity(uuid, text, jsonb, boolean, boolean);
+--   drop function if exists sba_internal.operator_execute_deletion_purge(uuid, text, text, jsonb);
+--   drop function if exists sba_internal.record_notification_delivery_attempt(uuid, text, text, text);
+--   drop function if exists sba_internal.get_deletion_notification_outbox(uuid);
+--   drop function if exists sba_internal.enqueue_deletion_completion_notice(uuid, text);
+--   drop function if exists sba_internal.verify_operator_mfa_attestation_v2(uuid, text, text, jsonb);
+--   drop function if exists sba_internal.canonical_utc_second(timestamptz);
+--   drop table if exists sba_internal.sba_user_reauth_proofs;
+--   drop table if exists public.sba_deletion_notifications;
+--   drop table if exists sba_internal.sba_operator_attestation_jtis;
+--   drop table if exists sba_internal.sba_operator_attestation_keys;
+--   drop table if exists sba_internal.sba_operator_attestation_config;
+--   -- 3. Drop MIG-04 deletion workflow objects:
+--   drop trigger if exists trg_sba_rate_limit_block_check on public.sba_rate_limit_buckets;
+--   drop trigger if exists trg_sba_sessions_block_check on public.assessment_sessions;
+--   drop trigger if exists trg_sba_ledger_block_check on public.assessment_evidence_ledger;
+--   drop function if exists sba_internal.enforce_account_not_access_blocked();
+--   drop function if exists sba_internal.operator_record_deletion_issue(uuid, text, text);
+--   drop function if exists public.sba_submit_deletion_approval(uuid, text, text);
+--   drop function if exists sba_internal.bind_deletion_dsar_ticket(uuid, text);
+--   drop function if exists sba_internal.revoke_user_auth_sessions(uuid);
+--   drop function if exists public.sba_is_account_access_blocked(uuid) cascade;
+--   drop trigger if exists trg_sba_deletion_transitions_immutable on public.sba_deletion_state_transitions;
+--   drop trigger if exists trg_sba_deletion_approvals_immutable on public.sba_deletion_approvals;
+--   drop table if exists public.sba_deletion_state_transitions;
+--   drop table if exists public.sba_deletion_approvals;
+--   drop table if exists public.sba_account_access_blocks;
+--   drop table if exists public.sba_account_deletion_requests;
+--   -- 4. Drop MIG-01 / MIG-02 SBA objects:
+--   drop function if exists public.sba_rpc_consume_rate_limit(uuid, text, int, int);
+--   drop function if exists public.sba_rpc_issue_session(uuid, text, text, text, bytea, text);
+--   drop function if exists public.sba_rpc_submit_attested_attempt(uuid, uuid, bytea, uuid, jsonb);
+--   drop function if exists public.sba_rpc_supersede_attempt(uuid, uuid, text, text, uuid);
+--   drop function if exists public.sba_rpc_cleanup_expired_sessions(interval, int);
+--   drop function if exists public.sba_rpc_cleanup_rate_limit_buckets(interval, int);
+--   drop function if exists public.sba_get_my_mastery_state(text);
+--   drop function if exists sba_internal.privacy_purge_user_data(uuid, text, text);
+--   drop function if exists sba_internal.resolve_purge_hmac_secret(text);
+--   drop function if exists sba_internal.cleanup_rate_limit_buckets(interval, int);
+--   drop function if exists sba_internal.cleanup_expired_sessions(interval, int);
+--   drop function if exists sba_internal.supersede_attempt(uuid, uuid, text, text, uuid);
+--   drop function if exists sba_internal.submit_attested_attempt(uuid, uuid, bytea, uuid, jsonb);
+--   drop function if exists sba_internal.issue_session(uuid, text, text, text, bytea, text);
+--   drop function if exists sba_internal.recompute_mastery_projection(uuid, text, text);
+--   drop function if exists sba_internal.compute_canonical_payload_sha256(uuid, jsonb);
+--   drop function if exists sba_internal.consume_rate_limit(uuid, text, int, int);
+--   drop trigger if exists trg_sba_purge_audit_immutable on public.sba_privacy_purge_audit;
+--   drop trigger if exists trg_sba_supersessions_immutable on public.assessment_evidence_supersessions;
+--   drop trigger if exists trg_sba_ledger_immutable on public.assessment_evidence_ledger;
+--   drop table if exists public.sba_rate_limit_buckets;
+--   drop table if exists public.assessment_mastery_projections;
+--   drop table if exists public.assessment_evidence_supersessions;
+--   drop table if exists public.assessment_evidence_ledger;
+--   drop table if exists public.assessment_sessions;
+--   drop table if exists public.assessment_task_catalog;
+--   drop table if exists public.sba_privacy_purge_audit;
+--   drop function if exists sba_internal.prevent_immutable_table_mutation();
+--   drop schema if exists sba_internal;
+--   notify pgrst, 'reload schema';
+-- commit;

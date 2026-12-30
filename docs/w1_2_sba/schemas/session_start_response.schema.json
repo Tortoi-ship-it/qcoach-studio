@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "W1.2-SBA R7 Approved Architecture Contract — Local Implementation Baseline (Not Deployed to Hosted)",
+  "title": "AssessmentSessionStartResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ok",
+    "sessionId",
+    "challengeNonce",
+    "issuedAt",
+    "expiresAt",
+    "boundTask",
+    "trustBoundaryNote"
+  ],
+  "properties": {
+    "ok": {
+      "const": true
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "challengeNonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "issuedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiresAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "boundTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrumentId",
+        "taskId",
+        "rubricId",
+        "rubricVersion",
+        "passScore",
+        "competencyBundleId",
+        "competencyIds"
+      ],
+      "properties": {
+        "instrumentId": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        },
+        "rubricId": {
+          "type": "string"
+        },
+        "rubricVersion": {
+          "type": "string"
+        },
+        "passScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "competencyBundleId": {
+          "type": "string"
+        },
+        "competencyIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "trustBoundaryNote": {
+      "const": "server_attested_receipt_only"
+    }
+  }
+}

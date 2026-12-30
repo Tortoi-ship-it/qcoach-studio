@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# QCoach Studio — W1.2-SBA Reproducible Clean-Start External-Runtime Runner (R7 / R6-01..R6-11)
+# Runs the exact same disposable local Docker + Supabase CLI + PG 17 + Deno matrix
+# locally on any developer/CI machine that has Docker, Supabase CLI, and Deno installed.
+# NEVER contacts hosted Supabase or requires GitHub write access.
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOG_DIR="${ROOT_DIR}/implementation/logs/ci_external_runtime"
+mkdir -p "${LOG_DIR}"
+
+MISSING=()
+for bin in docker supabase deno node psql; do
+  if ! command -v "${bin}" >/dev/null 2>&1; then
+    MISSING+=("${bin}")
+  fi
+done
+
+if [ "${#MISSING[@]}" -gt 0 ]; then
+  echo "NOT RUN: Missing required external runtimes in this host: ${MISSING[*]}" | tee "${LOG_DIR}/00_not_run_reason.log"
+  exit 2
+fi
+
+cleanup() {
+  (cd "${ROOT_DIR}" && supabase stop --no-backup >/dev/null 2>&1 || true)
+}
+trap cleanup EXIT
+
+{
+  echo "UTC_TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "DOCKER_VERSION=$(docker --version)"
+  echo "SUPABASE_CLI_VERSION=$(supabase --version)"
+  echo "DENO_VERSION=$(deno --version | tr '\n' ' ')"
+  echo "NODE_VERSION=$(node --version)"
+  echo "PSQL_CLIENT_VERSION=$(psql --version)"
+} | tee "${LOG_DIR}/00_runtime_versions.log"
+
+cd "${ROOT_DIR}"
+for fn in entitlements assessment-session-start assessment-attempt-submit assessment-supersede-attempt assessment-maintenance assessment-deletion-approve; do
+  deno check "supabase/functions/${fn}/index.ts" 2>&1 | tee -a "${LOG_DIR}/01_deno_check.log"
+done
+deno test --allow-env supabase/functions/tests/assessment_deletion_approve_deno_test.ts 2>&1 | tee "${LOG_DIR}/02_deno_unit_test.log"
+
+supabase stop --no-backup || true
+supabase start 2>&1 | tee "${LOG_DIR}/03_supabase_start.log"
+supabase status -o env > /tmp/local_supabase_r7.env
+# shellcheck disable=SC1091
+source /tmp/local_supabase_r7.env
+
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -c "SELECT version();" 2>&1 | tee -a "${LOG_DIR}/00_runtime_versions.log"
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_security_and_logic.sql 2>&1 | tee "${LOG_DIR}/04_pg17_security_and_logic.log"
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_wrappers_and_privileges.sql 2>&1 | tee "${LOG_DIR}/05_pg17_wrappers_and_privileges.log"
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_r4_security_and_access_tests.sql 2>&1 | tee "${LOG_DIR}/06_pg17_r4_security_and_access.log"
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_r5_reauth_and_notification_tests.sql 2>&1 | tee "${LOG_DIR}/07_pg17_r5_reauth_and_notification.log"
+psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_r6_catalog_inventory_audit.sql 2>&1 | tee "${LOG_DIR}/08_pg17_r7_catalog_audit.log"
+
+supabase functions serve --no-verify-jwt > "${LOG_DIR}/09_edge_serve.log" 2>&1 &
+EDGE_PID=$!
+sleep 6
+
+LOCAL_SUPABASE_URL="${API_URL}" \
+LOCAL_SUPABASE_ANON_KEY="${ANON_KEY}" \
+LOCAL_SUPABASE_SERVICE_ROLE_KEY="${SERVICE_ROLE_KEY}" \
+LOCAL_GOTRUE_JWT_SECRET="${JWT_SECRET}" \
+EXTERNAL_RESULTS_JSON="${LOG_DIR}/10_external_runtime_matrix_results.json" \
+node tests/external_runtime/w1_2_sba_local_supabase_auth_integration.test.mjs 2>&1 | tee "${LOG_DIR}/10_gotrue_postgrest_edge_matrix.log"
+
+kill "${EDGE_PID}" >/dev/null 2>&1 || true
+echo "PASS: Clean-start R7 external runtime matrix completed cleanly."

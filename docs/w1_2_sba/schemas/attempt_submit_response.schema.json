@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qcoach.studio/schemas/w1.2-sba-r2/attempt_submit_response.schema.json",
+  "title": "W1.2-SBA R2 Attempt Submit Response (R7 Approved)",
+  "description": "Server-attested durable receipt returned by POST /functions/v1/assessment-attempt-submit. Uses truthful serverRulePassed and Phase-1-only trustLevel = server_attested.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ledgerId",
+    "sessionId",
+    "idempotencyKey",
+    "idempotentReplay",
+    "trustLevel",
+    "scoreOrigin",
+    "serverRulePassed",
+    "qualifiesForMastery",
+    "disqualificationReasons",
+    "receivedAtUtc",
+    "practiceSessionBucketId",
+    "projection"
+  ],
+  "properties": {
+    "ledgerId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "idempotentReplay": {
+      "type": "boolean"
+    },
+    "trustLevel": {
+      "const": "server_attested"
+    },
+    "scoreOrigin": {
+      "const": "client_calculated"
+    },
+    "serverRulePassed": {
+      "type": "boolean"
+    },
+    "qualifiesForMastery": {
+      "type": "boolean"
+    },
+    "disqualificationReasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "receivedAtUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "practiceSessionBucketId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "projection": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "instrumentId",
+        "competencyBundleId",
+        "masteryState",
+        "highestTrustLevel",
+        "qualifyingDemoCount",
+        "distinctSessionDemoCount",
+        "retentionDue",
+        "blocksGuidedPath",
+        "recomputedAt"
+      ],
+      "properties": {
+        "instrumentId": {
+          "type": "string",
+          "enum": [
+            "ukulele",
+            "guitar",
+            "piano",
+            "bass",
+            "harmonica",
+            "harmonium"
+          ]
+        },
+        "competencyBundleId": {
+          "type": "string"
+        },
+        "masteryState": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "practised",
+            "independently_demonstrated",
+            "mastery_confirmed",
+            "retention_pending",
+            "retention_confirmed",
+            "needs_review"
+          ]
+        },
+        "highestTrustLevel": {
+          "type": "string",
+          "enum": [
+            "none",
+            "server_attested"
+          ]
+        },
+        "qualifyingDemoCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "distinctSessionDemoCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "secondDemoReceivedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retentionEligibleAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "retentionDue": {
+          "type": "boolean"
+        },
+        "latestRetentionOutcome": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "passed",
+            "failed",
+            "skipped",
+            null
+          ]
+        },
+        "blocksGuidedPath": {
+          "const": false
+        },
+        "recomputedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

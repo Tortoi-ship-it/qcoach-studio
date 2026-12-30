@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qcoach.studio/schemas/w1.2-sba-r4/attempt_submit_request.schema.json",
+  "title": "W1.2-SBA R4 Attempt Submit Request (R7 Approved)",
+  "description": "Client-claimed attempt submission payload. Enforces 64-char lowercase hex challengeNonce (32 random bytes), complete top-level allowlist (additionalProperties: false), explicit 8-flag assistanceUsed policy, interrupted/interruptionReasons consistency, strict metric ranges, and 8192-byte cap.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sessionId",
+    "challengeNonce",
+    "idempotencyKey",
+    "instrumentId",
+    "taskId",
+    "rubricId",
+    "rubricVersion",
+    "effectiveMode",
+    "evidenceClass",
+    "claimedScore",
+    "claimedConfidence",
+    "claimedMusicalOutcome",
+    "assistanceUsed",
+    "interrupted"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "challengeNonce": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "64 lowercase hexadecimal characters encoding 32 CSPRNG bytes returned by assessment-session-start."
+    },
+    "idempotencyKey": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "instrumentId": {
+      "type": "string",
+      "enum": [
+        "ukulele",
+        "guitar",
+        "piano",
+        "bass",
+        "harmonica",
+        "harmonium"
+      ]
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "rubricId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "rubricVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 32
+    },
+    "effectiveMode": {
+      "type": "string",
+      "enum": [
+        "independent",
+        "guided"
+      ]
+    },
+    "evidenceClass": {
+      "type": "string",
+      "enum": [
+        "audio_independent",
+        "audio_guided",
+        "non_audio_task",
+        "self_check"
+      ]
+    },
+    "claimedScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "claimedConfidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unassessable"
+      ]
+    },
+    "claimedMusicalOutcome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "assistanceUsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Client-claimed assistance flags (NOT tamper-proof; all 8 explicit boolean flags required per R4-07 / VAL-R4-05).",
+      "required": [
+        "metronome",
+        "hints",
+        "displayedSolutions",
+        "liveCorrectnessFeedback",
+        "slowedPlayback",
+        "backingAccompaniment",
+        "waitMode",
+        "autoSlowdown"
+      ],
+      "properties": {
+        "metronome": {
+          "type": "boolean"
+        },
+        "hints": {
+          "type": "boolean"
+        },
+        "displayedSolutions": {
+          "type": "boolean"
+        },
+        "liveCorrectnessFeedback": {
+          "type": "boolean"
+        },
+        "slowedPlayback": {
+          "type": "boolean"
+        },
+        "backingAccompaniment": {
+          "type": "boolean"
+        },
+        "waitMode": {
+          "type": "boolean"
+        },
+        "autoSlowdown": {
+          "type": "boolean"
+        }
+      }
+    },
+    "interrupted": {
+      "type": "boolean"
+    },
+    "interruptionReasons": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "metricsSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Bounded scalar summary metrics allowlist (zero raw audio; exact parity with SQL in R4-07).",
+      "properties": {
+        "pitchAccuracyPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "rhythmAccuracyPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "chordMatchPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "onsetCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "validWindowCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "snrDb": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 120
+        }
+      }
+    },
+    "clientDurationMs": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1800000
+    },
+    "clientReportedAt": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "maxLength": 40
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "interrupted": {
+            "const": false
+          }
+        },
+        "required": [
+          "interrupted"
+        ]
+      },
+      "then": {
+        "properties": {
+          "interruptionReasons": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "interrupted": {
+            "const": true
+          }
+        },
+        "required": [
+          "interrupted"
+        ]
+      },
+      "then": {
+        "required": [
+          "interruptionReasons"
+        ],
+        "properties": {
+          "interruptionReasons": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

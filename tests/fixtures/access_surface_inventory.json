@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.1.0",
+  "baselineCommit": "bbc352f5131ce6109dfa3fc2ed442e5d5851e83f",
+  "verifiedAgainst": [
+    "supabase/schema.sql",
+    "supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql",
+    "supabase/migrations/20261201120000_m0_security_hardening.sql",
+    "supabase/migrations/20261201180000_m2_progress_and_entitlements.sql",
+    "supabase/migrations/20261202120000_m5_achievements_and_motivation.sql",
+    "supabase/migrations/20261206120000_m6_1_analytics_foundation.sql",
+    "supabase/migrations/20261207120000_m6_4_experimentation_cohort_insights.sql",
+    "supabase/migrations/20261230120000_w1_2_sba_ledger_and_sessions.sql",
+    "supabase/migrations/20261230120100_w1_2_sba_rls_grants_and_rpcs.sql",
+    "supabase/migrations/20261230120300_w1_2_sba_dec_sba_11a_deletion_workflow.sql",
+    "supabase/migrations/20261230120400_w1_2_sba_r4_security_and_access_hardening.sql",
+    "supabase/migrations/20261230120500_w1_2_sba_r5_reauth_and_notification_hardening.sql",
+    "supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql"
+  ],
+  "protectedTables": [
+    { "schema": "public", "name": "profiles", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "song_progress", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "drill_scorecards", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "practice_events", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "community_song_submissions", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "instrument_learning_states", "origin": "M2", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "guest_progress_migrations", "origin": "M2", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "subscription_plans", "origin": "M2", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "user_subscriptions", "origin": "M2", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "account_achievement_preferences", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "achievement_drill_thresholds", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "achievement_event_inbox", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "achievement_ledger", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "achievement_day_facts", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "achievement_guest_imports", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "achievement_guest_import_batches", "origin": "M5", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "account_analytics_preferences", "origin": "M6.1", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
+    { "schema": "public", "name": "analytics_events", "origin": "M6.1", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "analytics_daily_rollups", "origin": "M6.1", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": false, "userWritablePreBlock": false },
+    { "schema": "public", "name": "analytics_governance_audit_log", "origin": "M6.1", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": false, "userWritablePreBlock": false },
+    { "schema": "public", "name": "experiment_definitions", "origin": "M6.4", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "experiment_assignments", "origin": "M6.4", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "analytics_reporting_domains", "origin": "M6.4", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": false, "userWritablePreBlock": false },
+    { "schema": "public", "name": "analytics_disclosure_ledger", "origin": "M6.4", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": false, "userWritablePreBlock": false },
+    { "schema": "public", "name": "assessment_task_catalog", "origin": "MIG-01/MIG-07", "category": "sba_user", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "assessment_sessions", "origin": "MIG-01", "category": "sba_user", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "assessment_evidence_ledger", "origin": "MIG-01", "category": "sba_user", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "assessment_evidence_supersessions", "origin": "MIG-01/MIG-07", "category": "sba_user", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false },
+    { "schema": "public", "name": "assessment_mastery_projections", "origin": "MIG-01", "category": "sba_user", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": false }
+  ],
+  "revokedOperationalSbaTables": [
+    "sba_rate_limit_buckets",
+    "sba_privacy_purge_audit",
+    "sba_account_deletion_requests",
+    "sba_account_access_blocks",
+    "sba_deletion_approvals",
+    "sba_deletion_state_transitions",
+    "sba_deletion_notifications"
+  ],
+  "wrappedSecurityDefinerRpcs": [
+    { "name": "get_my_entitlements", "origin": "M2", "sampleArgs": {}, "expectedPostBlockCode": "42501" },
+    { "name": "set_account_achievement_timezone", "origin": "M5", "sampleArgs": { "p_timezone": "UTC" }, "expectedPostBlockCode": "42501" },
+    { "name": "submit_achievement_event", "origin": "M5", "sampleArgs": { "p_event_type": "practice_ping", "p_payload": {} }, "expectedPostBlockCode": "42501" },
+    { "name": "sync_client_reported_achievements", "origin": "M5", "sampleArgs": { "p_records": [] }, "expectedPostBlockCode": "42501" },
+    { "name": "import_guest_achievements", "origin": "M5", "sampleArgs": { "p_batch_id": "00000000-0000-4000-8000-000000000001", "p_records": [] }, "expectedPostBlockCode": "42501" },
+    { "name": "get_my_analytics_preferences", "origin": "M6.1", "sampleArgs": {}, "expectedPostBlockCode": "42501" },
+    { "name": "set_analytics_consent", "origin": "M6.1", "sampleArgs": { "p_consent": false }, "expectedPostBlockCode": "42501" },
+    { "name": "ingest_analytics_events", "origin": "M6.1", "sampleArgs": { "p_events": [] }, "expectedPostBlockCode": "42501" },
+    { "name": "get_or_create_experiment_assignment", "origin": "M6.4", "sampleArgs": { "p_experiment_key": "r7_smoke_exp" }, "expectedPostBlockCode": "42501" }
+  ],
+  "documentedSafeStatusExceptions": [
+    {
+      "name": "sba_check_deletion_receipt_status",
+      "reason": "Privacy-preserving signed-out receipt check bound strictly to 64-hex opaque SHA-256 receipt token; never discloses account existence for unknown tokens.",
+      "callableBy": ["anon", "authenticated"]
+    }
+  ],
+  "edgeFunctions": [
+    {
+      "name": "entitlements",
+      "adminOnly": false,
+      "requiresAal2": false,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 403,
+      "expectedServiceRoleStatus": 401,
+      "expectedActiveUserStatus": 200,
+      "expectedActiveUserClassification": "authenticated_success",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "User-facing endpoint: unauth/service_role fail GoTrue getUser (401); blocked user fails get_my_entitlements (403 ACCOUNT_DELETION_PENDING); active user returns 200."
+    },
+    {
+      "name": "assessment-session-start",
+      "adminOnly": false,
+      "requiresAal2": false,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 403,
+      "expectedServiceRoleStatus": 401,
+      "expectedActiveUserStatus": 400,
+      "expectedActiveUserClassification": "authenticated_validation_rejected",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "User-facing endpoint: unauth/service_role fail verifyBearerJwt (401); blocked user fails rate-limit/block gate (403 ACCOUNT_ACCESS_BLOCKED); active user with empty {} payload passes auth and hits schema validation (400 INVALID_REQUEST)."
+    },
+    {
+      "name": "assessment-attempt-submit",
+      "adminOnly": false,
+      "requiresAal2": false,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 403,
+      "expectedServiceRoleStatus": 401,
+      "expectedActiveUserStatus": 400,
+      "expectedActiveUserClassification": "authenticated_validation_rejected",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "User-facing endpoint: unauth/service_role fail verifyBearerJwt (401); blocked user fails rate-limit/block gate (403 ACCOUNT_ACCESS_BLOCKED); active user with empty {} payload passes auth and hits schema validation (400 INVALID_REQUEST)."
+    },
+    {
+      "name": "assessment-supersede-attempt",
+      "adminOnly": true,
+      "requiresAal2": false,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 403,
+      "expectedServiceRoleStatus": 401,
+      "expectedActiveUserStatus": 400,
+      "expectedActiveUserClassification": "authenticated_validation_rejected",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "Admin endpoint: unauth/service_role fail verifyBearerJwt (401); blocked user fails rate-limit/block gate (403 ACCOUNT_ACCESS_BLOCKED); active user with empty {} payload passes auth and hits schema validation (400 INVALID_REQUEST) before admin RPC check."
+    },
+    {
+      "name": "assessment-maintenance",
+      "adminOnly": true,
+      "requiresAal2": false,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 401,
+      "expectedServiceRoleStatus": 401,
+      "expectedActiveUserStatus": 401,
+      "expectedActiveUserClassification": "maintenance_token_required",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "Dedicated maintenance-token endpoint (SBA_MAINTENANCE_BEARER_TOKEN); intentionally rejects unauth, service_role, blocked user JWT, and active user JWT with exact 401 UNAUTHORIZED."
+    },
+    {
+      "name": "assessment-deletion-approve",
+      "adminOnly": true,
+      "requiresAal2": true,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 403,
+      "expectedServiceRoleStatus": 403,
+      "expectedActiveUserStatus": 403,
+      "expectedActiveUserClassification": "authenticated_authz_rejected",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "Admin+aal2 endpoint: unauth/tampered/expired fail auth with 401 UNAUTHORIZED; service_role fails upfront guard with 403 SERVICE_ROLE_FORBIDDEN; active or blocked aal1 ordinary user authenticates via getUser and reaches authorization gate returning 403 APPROVER_MFA_REQUIRED."
+    }
+  ],
+  "storageBuckets": []
+}

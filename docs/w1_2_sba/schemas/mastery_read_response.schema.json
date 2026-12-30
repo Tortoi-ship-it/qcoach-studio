@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qcoach.studio/schemas/w1.2-sba-r2/mastery_read_response.schema.json",
+  "title": "W1.2-SBA R2 Mastery Read Response (R7 Approved)",
+  "description": "Response from RPC public.sba_get_my_mastery_state(). Phase 1 highestTrustLevel is restricted to none | server_attested.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "serverNowUtc",
+    "projections",
+    "recentReceipts"
+  ],
+  "properties": {
+    "serverNowUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "projections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instrumentId",
+          "competencyBundleId",
+          "masteryState",
+          "highestTrustLevel",
+          "qualifyingDemoCount",
+          "distinctSessionDemoCount",
+          "retentionDue",
+          "blocksGuidedPath",
+          "recomputedAt"
+        ],
+        "properties": {
+          "instrumentId": {
+            "type": "string",
+            "enum": [
+              "ukulele",
+              "guitar",
+              "piano",
+              "bass",
+              "harmonica",
+              "harmonium"
+            ]
+          },
+          "competencyBundleId": {
+            "type": "string"
+          },
+          "masteryState": {
+            "type": "string",
+            "enum": [
+              "not_started",
+              "practised",
+              "independently_demonstrated",
+              "mastery_confirmed",
+              "retention_pending",
+              "retention_confirmed",
+              "needs_review"
+            ]
+          },
+          "highestTrustLevel": {
+            "type": "string",
+            "enum": [
+              "none",
+              "server_attested"
+            ]
+          },
+          "qualifyingDemoCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "distinctSessionDemoCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "secondDemoReceivedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "retentionEligibleAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "retentionDue": {
+            "type": "boolean"
+          },
+          "latestRetentionOutcome": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "passed",
+              "failed",
+              "skipped",
+              null
+            ]
+          },
+          "blocksGuidedPath": {
+            "const": false
+          },
+          "recomputedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "recentReceipts": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ledgerId",
+          "instrumentId",
+          "taskId",
+          "competencyBundleId",
+          "trustLevel",
+          "scoreOrigin",
+          "claimedScore",
+          "claimedConfidence",
+          "serverRulePassed",
+          "qualifiesForMastery",
+          "disqualificationReasons",
+          "receivedAtUtc",
+          "superseded"
+        ],
+        "properties": {
+          "ledgerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "instrumentId": {
+            "type": "string"
+          },
+          "taskId": {
+            "type": "string"
+          },
+          "competencyBundleId": {
+            "type": "string"
+          },
+          "trustLevel": {
+            "const": "server_attested"
+          },
+          "scoreOrigin": {
+            "const": "client_calculated"
+          },
+          "claimedScore": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "claimedConfidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unassessable"
+            ]
+          },
+          "serverRulePassed": {
+            "type": "boolean"
+          },
+          "qualifiesForMastery": {
+            "type": "boolean"
+          },
+          "disqualificationReasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "receivedAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "superseded": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  }
+}

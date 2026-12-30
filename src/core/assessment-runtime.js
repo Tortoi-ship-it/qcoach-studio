@@ -2171,7 +2171,21 @@
     completeSightReadingActivity,
     retrySightReadingPersistence,
     getActiveAttempt,
-    getActivePlacementSession
+    getActivePlacementSession,
+    submitAttemptToSbaIfEligible: async function submitAttemptToSbaIfEligible(params) {
+      const client = QCoach.sbaClient || (typeof require === 'function' ? (() => { try { return require('./sba-client.js'); } catch (_) { return null; } })() : null);
+      if (!client || typeof client.submitAssessmentAttempt !== 'function') {
+        return {
+          ok: false,
+          saved: false,
+          countsTowardMastery: false,
+          queuedOffline: false,
+          errorCode: 'SBA_CLIENT_UNAVAILABLE',
+          userMessage: 'Not saved — will not count toward mastery.'
+        };
+      }
+      return client.submitAssessmentAttempt(params);
+    }
   });
 
   // Objective A: Lock QCoach.assessmentRuntime as non-writable and non-configurable in production

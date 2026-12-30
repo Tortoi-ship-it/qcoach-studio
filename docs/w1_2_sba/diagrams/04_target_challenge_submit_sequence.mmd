@@ -1,0 +1,48 @@
+sequenceDiagram
+    autonumber
+    participant Client as Browser SPA (Authenticated)
+    participant Edge as Supabase Edge Function<br/>(assessment-attempt-submit)
+    participant Auth as Supabase Auth<br/>(auth.getUser)
+    participant PGRST as PostgREST `public` Wrapper<br/>(Option B, service_role ONLY)
+    participant RL as sba_internal.consume_rate_limit<br/>(Step 1: Auto-Committed TX)
+    participant Biz as sba_internal.submit_attested_attempt<br/>(Step 2: Business TX)
+    participant DB as PostgreSQL Tables<br/>(ENABLE RLS, 0 BYPASSRLS)
+
+    Client->>Edge: POST /assessment-attempt-submit<br/>Bearer JWT + JSON body (<= 8192 B, 64-hex nonce)
+    alt Body > 8192 bytes
+        Edge-->>Client: 413 PAYLOAD_TOO_LARGE (Ingress guard; no DB call)
+    end
+    Edge->>Auth: Verify Bearer JWT (server-side)
+    alt Invalid / Missing JWT
+        Edge-->>Client: 401 UNAUTHENTICATED
+    end
+    Auth-->>Edge: verifiedUserId (auth.uid)
+
+    Note over Edge,RL: Step 1 — Standalone Committed Rate-Limit TX (BEFORE JSON parse)
+    Edge->>PGRST: supabaseAdmin.rpc('sba_rpc_consume_rate_limit', ...)<br/>(Server-side SUPABASE_SERVICE_ROLE_KEY)
+    alt PostgREST PGRST202 (Schema Cache Stale) or Transport Error
+        PGRST-->>Edge: Error PGRST202 / Connection Error
+        Edge-->>Client: 503 SERVICE_SCHEMA_CACHE_STALE / RATE_LIMITER_UNAVAILABLE<br/>(Fail closed; Step 2 NEVER invoked)
+    end
+    PGRST->>RL: Guard current_user = 'service_role' -> delegate
+    RL->>DB: Upsert & increment public.sba_rate_limit_buckets
+    RL-->>Edge: { allowed, currentHits, limit, resetAtUtc }
+    alt allowed = false
+        Edge-->>Client: 429 RATE_LIMITED (Step 2 NEVER invoked)
+    end
+
+    Note over Edge: Strict JSON parse, allowlist, forbidden-key & 64-hex nonce check<br/>(SHA-256 of 32 decoded raw bytes; raw nonce never logged)
+    alt Malformed JSON / Unknown or Server-Owned Field / Bad Nonce
+        Edge-->>Client: 400 VALIDATION_ERROR (Step 1 hit already committed)
+    end
+
+    Note over Edge,Biz: Step 2 — Atomic Business TX (Verified Actor ID Only)
+    Edge->>PGRST: supabaseAdmin.rpc('sba_rpc_submit_attested_attempt', ...)<br/>(Server-side SUPABASE_SERVICE_ROLE_KEY)
+    alt PostgREST PGRST202 (Schema Cache Stale)
+        PGRST-->>Edge: Error PGRST202
+        Edge-->>Client: 503 SERVICE_SCHEMA_CACHE_STALE (Recovery: NOTIFY pgrst, 'reload schema')
+    end
+    PGRST->>Biz: Guard current_user = 'service_role' -> delegate
+    Biz->>DB: Lock session + verify nonce hash + idempotency + rubric + mastery projection
+    Biz-->>Edge: Attested Receipt (ledgerId, trustLevel='server_attested', masteryState)
+    Edge-->>Client: 200 OK (Attested Receipt; zero raw nonce / zero service_role key)

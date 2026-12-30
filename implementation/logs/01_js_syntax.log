@@ -1,0 +1,16 @@
+SYNTAX OK: /tmp/w12_sba_impl_r7/src/core/sba-client.js
+SYNTAX OK: /tmp/w12_sba_impl_r7/src/core/assessment-runtime.js
+SYNTAX OK: /tmp/w12_sba_impl_r7/src/core/account-deletion.js
+SYNTAX OK: /tmp/w12_sba_impl_r7/src/app/bootstrap.js
+SYNTAX OK: /tmp/w12_sba_impl_r7/scripts/operator_attestation_provider_client.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/scripts/dsar_notification_bridge_adapter.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/fixtures/fake_operator_attestation_issuer.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/fixtures/fake_dsar_notification_bridge.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_notification_bridge.test.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/external_runtime/w1_2_sba_local_supabase_auth_integration.test.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/scripts/operator_sba_deletion_runner.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_client_and_deletion.test.js
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_edge_functions.test.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_dec_sba_11a_local_pg_harness.test.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_inventory_traceability.test.mjs
+SYNTAX OK: /tmp/w12_sba_impl_r7/tests/w1_2_sba_browser_deletion_ui.test.mjs

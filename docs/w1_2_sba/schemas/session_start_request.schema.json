@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "W1.2-SBA R7 Approved Architecture Contract — Local Implementation Baseline (Not Deployed to Hosted)",
+  "title": "AssessmentSessionStartRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "instrumentId",
+    "taskId",
+    "requestedMode"
+  ],
+  "properties": {
+    "instrumentId": {
+      "type": "string",
+      "enum": [
+        "ukulele",
+        "guitar",
+        "piano",
+        "bass",
+        "harmonica",
+        "harmonium"
+      ]
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "requestedMode": {
+      "type": "string",
+      "enum": [
+        "independent",
+        "guided"
+      ]
+    },
+    "clientAppVersion": {
+      "type": "string",
+      "maxLength": 32
+    }
+  }
+}

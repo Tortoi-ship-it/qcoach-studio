@@ -11,6 +11,7 @@
 
   let initialized = false;
   let traceabilityReadyPromise = null;
+  let accountDeletionExecutor = null;
 
   function verifyCoreArchitecture() {
     const missing = [];
@@ -40,6 +41,7 @@
       'assessmentEngine',
       'assessmentStore',
       'assessmentRuntime',
+      'sbaClient',
       'achievementCatalogue',
       'achievementEngine',
       'achievementStore',
@@ -110,6 +112,11 @@
         instruments: status.registeredInstruments
       });
     }
+    if (QCoach.accountDeletion && typeof QCoach.accountDeletion.createSbaDeletionRequestAdapter === 'function') {
+      accountDeletionExecutor = QCoach.accountDeletion.createSbaDeletionRequestAdapter({
+        authModule: null
+      });
+    }
     registerServiceWorkerIfSupported(opts);
     const loc = (opts && opts.location) || (typeof location !== 'undefined' ? location : null);
     const isLocalFile = Boolean(loc && (loc.protocol === 'file:' || loc.protocol === 'about:' || loc.protocol === 'data:'));
@@ -123,10 +130,20 @@
     return traceabilityReadyPromise;
   }
 
+  function getAccountDeletionExecutor() {
+    if (!accountDeletionExecutor && QCoach.accountDeletion && typeof QCoach.accountDeletion.createSbaDeletionRequestAdapter === 'function') {
+      accountDeletionExecutor = QCoach.accountDeletion.createSbaDeletionRequestAdapter({
+        authModule: null
+      });
+    }
+    return accountDeletionExecutor;
+  }
+
   const bootstrapModule = Object.freeze({
     verifyCoreArchitecture,
     registerServiceWorkerIfSupported,
     getTraceabilityReadyPromise,
+    getAccountDeletionExecutor,
     initShell
   });
 

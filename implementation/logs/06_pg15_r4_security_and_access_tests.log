@@ -1,0 +1,7 @@
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-15]: canonical_utc_second verified across fractional seconds, +05:30, -04:00, and leap day
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-07 precheck]: User A reads tables and calls SECURITY DEFINER RPCs before block
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-05]: Server-enforced reauth proof verified (valid/missing/forged/stale/expired/replayed/cross-account/wrong-session)
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-06/07/08]: Application-wide account access block verified across RLS tables, SECURITY DEFINER RPCs, and is_admin()
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-01..04, R4-13, R4-17]: Operator v2 attestation, JTI replay, partial/retry identity delete, and notification outbox verified
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r4_security_and_access_tests.sql:555: NOTICE:  PASS [R4-14]: Privacy-preserving signed-out receipt status check verified
+DO

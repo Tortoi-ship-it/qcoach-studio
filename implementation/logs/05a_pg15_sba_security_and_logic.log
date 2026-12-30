@@ -1,0 +1,30 @@
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:99: NOTICE:  PASS [QC-R4-01, QC-R4-02, PUR-R4-03, PUR-R4-05]: 7 tables ENABLE RLS (0 FORCE), 0 BYPASSRLS, 10 purge policies, runner->ops membership verified
+DO
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-01]: SQL canonical digest = 6a369e07c29e6745e02c80c32bf61efec11039ee094c20ea7b86639cade00cf3
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-02]: no collision between "a\": b, \"c" (a90bf739a1eadac1) and "a\":b,\"c" (0fbe297ebcd76aad)
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-03]: escaped quotes/backslashes & Unicode NFC (1a16e1eb8eaf198a) vs NFD (825e02c0b34aef22) deterministic
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-04]: -0 / 85.0 / 8.5e1 / 85 normalized identically (78b69d9d6f5ffb97)
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-05]: omitted vs explicit null clientDurationMs equivalent (ed02cb2bb2937020)
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:228: NOTICE:  PASS [CAN-R4-06, CAN-R4-07]: array order preserved and distinct payloads produce distinct digests
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:332: NOTICE:  PASS [VAL-R4-01..VAL-R4-06]: all SQL payload type, range, assistance-flag, and interruption-state validations enforced
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-02]: same-bucket two attempts counted as 1 independent demo
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-01, MAS-R4-03, MAS-R4-04]: 2 distinct-bucket demos on SAME UTC day -> mastery_confirmed; retentionEligibleAt = Demo2 + 7d UTC
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-05]: attempt at Demo2 + 7d - 1s does NOT confirm retention
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-06, MAS-R4-07]: qualifying attempt at exact Demo2 + 7d UTC -> retention_confirmed
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-08]: failed post-checkpoint attempt -> needs_review
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:508: NOTICE:  PASS [MAS-R4-09]: superseding Demo 2 atomically recomputed projection to 1 distinct demo / independently_demonstrated
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:638: NOTICE:  PASS [PUR-R4-02]: authenticated, service_role, and anon all denied privacy_purge_user_data
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:638: NOTICE:  PASS [PUR-R4-04]: GUC bypass rejected and forged ticket ref rejected
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:638: NOTICE:  PASS [PUR-R4-01]: privacy_purge_user_data succeeded under RLS with zero BYPASSRLS; audit effective_role=sba_purge_owner verified
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:743: NOTICE:  PASS [API-R5-02, API-R5-03]: service_role invoked public.sba_rpc_* Option B wrappers end-to-end
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:743: NOTICE:  PASS [API-R5-04]: anon and authenticated denied direct execution of public.sba_rpc_* wrappers
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:986: NOTICE:  PASS [IMPL-R1 / DEC-SBA-02,03,04,06,07,08]: UTC-day-only bucket + UTC midnight boundary, 15m TTL, 3000ms signal, 10/20/10 limits, 24h cleanup grace, keyed HMAC-SHA256 + fail-closed verified
+DO
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_security_and_logic.sql:1063: NOTICE:  PASS [R2-C01-C02]: independent/guided accepted, assessment rejected, \x<64-hex> == 32-byte decode on start & submit
+DO

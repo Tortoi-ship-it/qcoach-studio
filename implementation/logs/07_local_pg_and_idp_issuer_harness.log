@@ -1,0 +1,7 @@
+=== [R4-04] Verify operator runner has zero signing capability ===
+PASS [R4-04]: Runner rejects signing secrets and contains zero signing primitives
+=== [R4-15] Verify JS vs SQL canonical UTC-second parity ===
+PASS [R4-15]: All 8 timezone/fractional/leap-day timestamps match identically in JS and SQL
+=== [R4-01..05, R4-13..14] Separated Issuer + Runner + Controller Harness ===
+PASS: Controller-to-local-PostgreSQL & Separated IdP-Issuer Harness complete
+PASS [R5-01/R5-03/R5-04]: Local PG15 harness + synthetic fixture + production provider contract verified (NOT live IdP).

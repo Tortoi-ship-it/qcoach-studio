@@ -1,0 +1,55 @@
+TAP version 13
+# Subtest: C-01 sbaClient.startAssessmentSession: defaults to independent, allows guided, rejects invalid modes before fetch
+ok 1 - C-01 sbaClient.startAssessmentSession: defaults to independent, allows guided, rejects invalid modes before fetch
+  ---
+  duration_ms: 2.509032
+  ...
+# Subtest: WP3 sbaClient: Wave 1 Ukulele & Guitar only; non-Wave-1 instruments make zero network calls
+ok 2 - WP3 sbaClient: Wave 1 Ukulele & Guitar only; non-Wave-1 instruments make zero network calls
+  ---
+  duration_ms: 0.527055
+  ...
+# Subtest: WP3 sbaClient: Guest remains local-only (zero server calls, zero backfill)
+ok 3 - WP3 sbaClient: Guest remains local-only (zero server calls, zero backfill)
+  ---
+  duration_ms: 0.222035
+  ...
+# Subtest: WP3 sbaClient: Offline refusal returns truthful message and NEVER queues offline
+ok 4 - WP3 sbaClient: Offline refusal returns truthful message and NEVER queues offline
+  ---
+  duration_ms: 0.118409
+  ...
+# Subtest: WP3 sbaClient: Raw audio fields strictly blocked before transport
+ok 5 - WP3 sbaClient: Raw audio fields strictly blocked before transport
+  ---
+  duration_ms: 0.148349
+  ...
+# Subtest: WP3 sbaClient: Signed-in online submit succeeds (server_attested/client_calculated) and server error yields truthful message
+ok 6 - WP3 sbaClient: Signed-in online submit succeeds (server_attested/client_calculated) and server error yields truthful message
+  ---
+  duration_ms: 0.548732
+  ...
+# Subtest: WP3 sbaClient: Owner mastery read calls public.sba_get_my_mastery_state only when signed in
+ok 7 - WP3 sbaClient: Owner mastery read calls public.sba_get_my_mastery_state only when signed in
+  ---
+  duration_ms: 0.368707
+  ...
+# Subtest: WP4 DEC-SBA-10 & DEC-SBA-11 Option A: QCoach.auth resolution, approved Option A contract, and truthful UI status
+ok 8 - WP4 DEC-SBA-10 & DEC-SBA-11 Option A: QCoach.auth resolution, approved Option A contract, and truthful UI status
+  ---
+  duration_ms: 0.283176
+  ...
+# Subtest: R4-05 / R4-14: account-deletion adapter enforces server reauth proof and signed-out receipt status recovery
+ok 9 - R4-05 / R4-14: account-deletion adapter enforces server reauth proof and signed-out receipt status recovery
+  ---
+  duration_ms: 1.962659
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.187113

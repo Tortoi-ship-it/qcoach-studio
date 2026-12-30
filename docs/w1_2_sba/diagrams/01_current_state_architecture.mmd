@@ -1,0 +1,24 @@
+%% PROPOSED REFERENCE DIAGRAM — CURRENT STATE AT HEAD bbc352f5131ce6109dfa3fc2ed442e5d5851e83f
+flowchart LR
+  subgraph TB1["TB-1: Untrusted Acoustic Input"]
+    MIC["Web Audio API / Microphone (Transient PCM Only)"]
+  end
+  subgraph TB2["TB-2: Browser Client Runtime (R11 Fail-Closed)"]
+    RT["assessment-runtime.js<br/>(R11-A Execution Binding)"]
+    AUD["assessment-audio.js<br/>(WeakMap Audio Verifier)"]
+    ENG["assessment-engine.js<br/>(10-Stage Contract & Mastery)"]
+    STR["assessment-store.js<br/>(localStorage: assessment_v1,<br/>assessment_queue_v1)"]
+    CONS["Downstream Consumers<br/>(Coach, M4 Practice, Dashboard, Achievements)"]
+  end
+  subgraph TB3["TB-3: Supabase PostgREST (Direct Client Writes)"]
+    PROF["public.profiles<br/>(learning_state.m3Assessment)"]
+    DSC["public.drill_scorecards<br/>(client_reported aggregate)"]
+    PEV["public.practice_events<br/>(append-only telemetry)"]
+  end
+
+  MIC --> AUD --> RT --> ENG --> STR
+  STR --> CONS
+  STR -- "syncCloudProgressQuietly (index.html:20309)" --> PROF
+  RT -- "upsertDrillScorecardToServer (index.html:16422)" --> DSC
+  RT -- "logPracticeEvent (index.html:16449)" --> PEV
+  PROF -- "Reload: R11-B marks unverified_persisted_client_record" --> STR

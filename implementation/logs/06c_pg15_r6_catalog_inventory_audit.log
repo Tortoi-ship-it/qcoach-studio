@@ -1,0 +1,2 @@
+psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_r6_catalog_inventory_audit.sql:162: NOTICE:  PASS [R7-B / R6-10]: Catalog audit verified 29/29 protected tables (pg_class.relrowsecurity=true + exactly 1 RESTRICTIVE p_sba_restrictive_block_access), 7/7 operational SBA tables, 9/9 wrapped RPCs, is_admin(), safe receipt-status exception, 0 uninventoried tables, and 0 storage buckets.
+DO

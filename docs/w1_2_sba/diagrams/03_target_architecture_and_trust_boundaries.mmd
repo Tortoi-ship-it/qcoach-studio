@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph Client["TB-1: Untrusted Browser Client (Zero Raw Audio Upload)"]
+        DSP["Local Web Audio DSP\n(score_origin = client_calculated)"]
+        UI["Assessment UI\n(Clear 'Not saved' on failure)"]
+        DSP --> UI
+    end
+
+    subgraph Edge["TB-2: Supabase Edge Functions (Server-Side SUPABASE_SERVICE_ROLE_KEY Only)"]
+        EIngress["Ingress <=8192B Guard\n+ Pre-JWT Edge/IP Throttle"]
+        EAuth["Verify Bearer JWT\n(supabase.auth.getUser)"]
+        ERLGate["Per-user rate-limit decision\n(before JSON parse / schema validation)"]
+        EVal["Strict JSON Parse + Schema Allowlist\n(after Step 1 commit)"]
+        EIngress --> EAuth --> ERLGate --> EVal
+    end
+
+    subgraph PostgREST["TB-3: PostgREST Exposed `public` Schema (Option B Wrappers Only)"]
+        WRL["public.sba_rpc_consume_rate_limit\n(SECURITY INVOKER, service_role ONLY)"]
+        WSess["public.sba_rpc_issue_session\n(SECURITY INVOKER, service_role ONLY)"]
+        WSub["public.sba_rpc_submit_attested_attempt\n(SECURITY INVOKER, service_role ONLY)"]
+        WSup["public.sba_rpc_supersede_attempt\n(SECURITY INVOKER, service_role ONLY)"]
+        WCleanSess["public.sba_rpc_cleanup_expired_sessions\n(SECURITY INVOKER, service_role ONLY)"]
+        WCleanRL["public.sba_rpc_cleanup_rate_limit_buckets\n(SECURITY INVOKER, service_role ONLY)"]
+    end
+
+    subgraph Internal["TB-4: Private `sba_internal` Schema (Unexposed to PostgREST)"]
+        IRL["sba_internal.consume_rate_limit\n(SECURITY DEFINER, sba_definer_owner)"]
+        IBiz["sba_internal.issue_session /\nsubmit_attested_attempt / supersede_attempt\n(SECURITY DEFINER, sba_definer_owner)"]
+        IPurge["sba_internal.privacy_purge_user_data\n(NO public wrapper; sba_purge_owner;\nRLS-bound, zero BYPASSRLS)"]
+    end
+
+    subgraph Tables["PostgreSQL Tables (ENABLE RLS on All 7 Tables, 0 FORCE, 0 BYPASSRLS)"]
+        T1["assessment_sessions\nassessment_evidence_ledger\nassessment_mastery_projections\nassessment_evidence_supersessions"]
+        T2["public.sba_rate_limit_buckets"]
+        T3["sba_privacy_purge_audit"]
+    end
+
+    subgraph Ops["Dedicated Privacy Operator Path (Direct SQL / No PostgREST)"]
+        Runner["sba_privacy_runner (LOGIN, NOINHERIT)\n-> SET LOCAL ROLE sba_privacy_ops"]
+    end
+
+    UI -->|"HTTPS + Bearer JWT\n(No service_role key)"| EIngress
+    ERLGate -->|"Step 1: service_role .rpc()\nAuto-Committed TX"| WRL
+    WRL --> IRL
+    IRL --> ERLGate
+    EVal -->|"Step 2: service_role .rpc()\n(Only after Step 1 allowed=true + validation)"| WSub
+    EVal -->|"service_role .rpc()"| WSess
+    EVal -->|"service_role .rpc()"| WSup
+    WSess --> IBiz
+    WSub --> IBiz
+    WSup --> IBiz
+    WCleanSess --> IBiz
+    WCleanRL --> IRL
+    IRL --> T2
+    IBiz --> T1
+    Runner -->|"Direct SQL TX"| IPurge
+    IPurge --> T1
+    IPurge --> T2
+    IPurge --> T3

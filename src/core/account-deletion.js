@@ -72,7 +72,7 @@
   }
 
   function getAuthModule() {
-    if (QCoach.supabaseAuth) return QCoach.supabaseAuth;
+    if (QCoach.auth) return QCoach.auth;
     if (typeof require === 'function') {
       try { return require('./supabase-auth.js'); } catch (_) {}
     }
@@ -195,10 +195,22 @@
       }
       activeUserId = uid;
       csrfToken = String(p.csrfToken || `csrf_${now}_${Math.random().toString(36).slice(2, 10)}`);
-      deletionRequestId = String(p.deletionRequestId || `del_${now}_${Math.random().toString(36).slice(2, 10)}`);
+      const persisted = loadPersistedDeletionRequest(uid, p.storage !== undefined ? p.storage : o.storage);
+      deletionRequestId = String(
+        p.deletionRequestId
+        || (persisted && persisted.idempotencyKey)
+        || generateUuidV4()
+      );
       state = DELETION_STATES.STEP1_CONSEQUENCES;
       lastResult = null;
-      return { ok: true, state, csrfToken, deletionRequestId, consequences: CONSEQUENCE_SUMMARY_ITEMS };
+      return {
+        ok: true,
+        state,
+        csrfToken,
+        deletionRequestId,
+        persistedRequest: persisted || null,
+        consequences: CONSEQUENCE_SUMMARY_ITEMS
+      };
     }
 
     function cancelDeletion() {
@@ -257,10 +269,18 @@
         return { ok: false, code: 'REAUTH_REQUIRED', state, maxReauthAgeMs };
       }
 
-      // Server-authoritative deletion executor is mandatory (never rely on localStorage alone)
-      const serverDeleteExecutor = typeof p.serverDeleteExecutor === 'function'
+      // Server-authoritative deletion executor: explicit override -> default concrete DEC-SBA-11A RPC adapter
+      let serverDeleteExecutor = typeof p.serverDeleteExecutor === 'function'
         ? p.serverDeleteExecutor
         : (typeof o.serverDeleteExecutor === 'function' ? o.serverDeleteExecutor : null);
+      if (!serverDeleteExecutor) {
+        const defaultAuth = p.authModule || o.authModule || getAuthModule();
+        const defaultStore = p.storage !== undefined ? p.storage : o.storage;
+        const autoAdapter = createSbaDeletionRequestAdapter({ authModule: defaultAuth, storage: defaultStore });
+        if (autoAdapter) {
+          serverDeleteExecutor = autoAdapter;
+        }
+      }
       if (!serverDeleteExecutor) {
         state = DELETION_STATES.FAILED_RETRYABLE;
         return { ok: false, code: 'SERVER_DELETION_ENDPOINT_UNAVAILABLE', state, retryable: true };
@@ -308,14 +328,20 @@
       if (!serverRes || serverRes.ok !== true) {
         const isPending = Boolean(serverRes && serverRes.status === 'pending_async');
         state = isPending ? DELETION_STATES.PENDING_ASYNC : DELETION_STATES.FAILED_RETRYABLE;
+        const uiStatus = formatDeletionStatusForUi(serverRes && serverRes.serverStatus);
         lastResult = {
           ok: false,
           code: isPending ? 'DELETION_PENDING_ASYNC' : 'PARTIAL_OR_FAILED_SUBSYSTEM',
           state,
           retryable: true,
+          requestId: (serverRes && serverRes.requestId) || null,
+          idempotencyKey: (serverRes && serverRes.idempotencyKey) || reqId,
+          serverStatus: (serverRes && serverRes.serverStatus) || null,
+          accessBlocked: Boolean(serverRes && serverRes.accessBlocked),
+          uiLabel: isPending ? uiStatus.label : 'Deletion processing',
           failedSubsystems: (serverRes && Array.isArray(serverRes.failedSubsystems)) ? serverRes.failedSubsystems : ['server'],
           message: isPending
-            ? 'Your account deletion request is being processed. We will not mark it complete until all required steps finish.'
+            ? `${uiStatus.label} — your account access is blocked and we will not mark deletion complete until all required server steps finish.`
             : 'We could not complete account deletion right now. Your request can be retried safely.'
         };
         return lastResult;
@@ -702,8 +728,9 @@
           explicitPermanentDelete: true,
           reauthenticatedAtMs: getReauthAtMs(),
           storage: o.storage,
+          authModule: o.authModule || getAuthModule(),
           onRevokeSession: o.onRevokeSession,
-          serverDeleteExecutor: o.serverDeleteExecutor || null
+          serverDeleteExecutor: o.serverDeleteExecutor || (QCoach.bootstrap && typeof QCoach.bootstrap.getAccountDeletionExecutor === 'function' ? QCoach.bootstrap.getAccountDeletionExecutor() : undefined)
         });
         if (!res.ok) {
           if (res.code === 'REAUTH_REQUIRED') {
@@ -740,7 +767,437 @@
     });
   }
 
+  // W1.2-SBA Privacy Purge Integration Boundary (DEC-SBA-10 & DEC-SBA-11 Option A APPROVED — 29 Dec 2026):
+  // Option A (operator-mediated asynchronous deletion) is approved for local implementation.
+  // Option B (automated privileged worker) was NOT selected and must NOT be implemented.
+  // Browser, anon, authenticated, and ordinary Edge service_role MUST NEVER invoke
+  // sba_internal.privacy_purge_user_data. UI MUST show "Deletion processing" for all
+  // pending/retry/reconciliation states and NEVER show "complete" until both purge audit
+  // and identity deletion (public.profiles + auth.users) are verified.
+  const DEC_SBA_11A_STATES = Object.freeze({
+    PENDING: 'pending',
+    ACCESS_BLOCKED: 'access_blocked',
+    AWAITING_APPROVALS: 'awaiting_approvals',
+    APPROVED_FOR_OPERATOR: 'approved_for_operator',
+    PURGE_IN_PROGRESS: 'purge_in_progress',
+    PURGE_VERIFIED: 'purge_verified',
+    IDENTITY_DELETION_PENDING: 'identity_deletion_pending',
+    FAILED_RETRYABLE: 'failed_retryable',
+    RECONCILIATION_REQUIRED: 'reconciliation_required',
+    COMPLETED: 'completed'
+  });
+
+  function formatDeletionStatusForUi(status, notificationStatus) {
+    const st = String(status || 'awaiting_approvals');
+    const nSt = String(notificationStatus || 'not_applicable');
+    const notificationDelivered = (st === DEC_SBA_11A_STATES.COMPLETED && nSt === 'sent');
+    if (st === DEC_SBA_11A_STATES.COMPLETED) {
+      const detail = notificationDelivered
+        ? 'Your QCoach account deletion is complete and your confirmation notice has been sent via your DSAR ticket.'
+        : 'Your QCoach account deletion is complete. Confirmation notice delivery via the external DSAR bridge is pending.';
+      return { completed: true, label: 'Account deletion complete', status: st, detail, notificationDelivered, needsEscalation: false };
+    }
+    if (st === DEC_SBA_11A_STATES.PURGE_IN_PROGRESS || st === DEC_SBA_11A_STATES.PURGE_VERIFIED || st === DEC_SBA_11A_STATES.IDENTITY_DELETION_PENDING) {
+      return {
+        completed: false,
+        label: 'Deletion processing',
+        status: st,
+        detail: 'Your deletion request is approved and data purge is currently in progress.',
+        notificationDelivered: false,
+        needsEscalation: false
+      };
+    }
+    if (st === DEC_SBA_11A_STATES.FAILED_RETRYABLE || st === DEC_SBA_11A_STATES.RECONCILIATION_REQUIRED || st === 'partial_identity_cleanup_required') {
+      return {
+        completed: false,
+        label: 'Deletion processing',
+        status: st,
+        detail: 'Your deletion request requires operator retry or support escalation. Your account remains blocked while recovery completes.',
+        notificationDelivered: false,
+        needsEscalation: true
+      };
+    }
+    return {
+      completed: false,
+      label: 'Deletion processing',
+      status: st,
+      detail: 'Your deletion request is awaiting dual-control privacy review. Your account access is blocked.',
+      notificationDelivered: false,
+      needsEscalation: false
+    };
+  }
+
+  function renderSignedOutDeletionReceiptStatus(doc, receiptResult) {
+    if (!doc || typeof doc.getElementById !== 'function') return false;
+    const banner = doc.getElementById('settingsDeleteStatusBanner');
+    if (!banner) return false;
+    if (!receiptResult || !receiptResult.found || !receiptResult.ui) {
+      banner.textContent = 'No active deletion status was found for this receipt token.';
+      banner.classList.remove('hidden');
+      return false;
+    }
+    banner.textContent = `${receiptResult.ui.label}: ${receiptResult.ui.detail}`;
+    banner.classList.remove('hidden');
+    return true;
+  }
+
+  const SBA_PURGE_DELETION_CONTRACT = Object.freeze({
+    decisionId: 'DEC-SBA-11',
+    selectedOption: 'Option A',
+    orchestrationStatus: 'APPROVED_OPERATOR_MEDIATED_ASYNC',
+    optionBWorkerSelected: false,
+    browserCanInvokePurge: false,
+    serviceRoleCanInvokePurge: false,
+    publicPurgeWrapperAllowed: false,
+    requiredRoleChain: 'sba_privacy_runner -> SET LOCAL ROLE sba_privacy_ops -> sba_internal.privacy_purge_user_data',
+    requiresTwoPersonApproval: true,
+    requiresDistinctApprovers: true,
+    deleteProfileOnlyAfterPurgeAuditConfirmed: true,
+    pendingUserMessage: 'Deletion processing'
+  });
+
+  function generateUuidV4() {
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    const bytes = new Uint8Array(16);
+    if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+      crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+  }
+
+  function isUuid(v) {
+    return typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+  }
+
+  function getDeletionPersistenceKey(userId) {
+    return `qcoach_acct_${String(userId)}_sba_deletion_request_v1`;
+  }
+
+  function loadPersistedDeletionRequest(userId, storageOverride) {
+    if (!userId || String(userId) === 'guest') return null;
+    const store = getStore(storageOverride);
+    if (!store || typeof store.getItem !== 'function') return null;
+    try {
+      const raw = store.getItem(getDeletionPersistenceKey(userId));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !isUuid(parsed.idempotencyKey)) return null;
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function savePersistedDeletionRequest(userId, record, storageOverride) {
+    if (!userId || String(userId) === 'guest' || !record) return false;
+    const store = getStore(storageOverride);
+    if (!store || typeof store.setItem !== 'function') return false;
+    try {
+      // Strictly non-PII durable request metadata for reload recovery & idempotent reconciliation
+      const safeRec = {
+        requestId: record.requestId || null,
+        idempotencyKey: record.idempotencyKey,
+        serverStatus: record.serverStatus || 'pending',
+        accessBlocked: Boolean(record.accessBlocked),
+        accessBlockedAt: record.accessBlockedAt || null,
+        updatedAt: new Date().toISOString()
+      };
+      store.setItem(getDeletionPersistenceKey(userId), JSON.stringify(safeRec));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  const SIGNED_OUT_RECEIPT_KEY = 'qcoach_sba_signed_out_deletion_receipt_v1';
+
+  function saveSignedOutDeletionReceipt(receiptToken, meta, storageOverride) {
+    if (!receiptToken || !/^[0-9a-f]{64}$/i.test(String(receiptToken))) return false;
+    const store = getStore(storageOverride);
+    if (!store || typeof store.setItem !== 'function') return false;
+    try {
+      const safe = {
+        receiptToken: String(receiptToken).toLowerCase(),
+        status: (meta && meta.status) || 'awaiting_approvals',
+        submittedAt: (meta && meta.submittedAt) || new Date().toISOString(),
+        notificationChannel: 'dsar_ticket_email_bridge'
+      };
+      store.setItem(SIGNED_OUT_RECEIPT_KEY, JSON.stringify(safe));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function loadSignedOutDeletionReceipt(storageOverride) {
+    const store = getStore(storageOverride);
+    if (!store || typeof store.getItem !== 'function') return null;
+    try {
+      const raw = store.getItem(SIGNED_OUT_RECEIPT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || !/^[0-9a-f]{64}$/i.test(String(parsed.receiptToken || ''))) return null;
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /**
+   * R4-05: Obtains a server-verified, single-use reauthentication proof bound to
+   * (auth.uid(), session_id) and server-observed auth_time (<= 5 min).
+   * Client timestamps are NEVER treated as reauthentication authority.
+   */
+  async function issueServerReauthProof(opts) {
+    const o = opts || {};
+    const authMod = o.authModule || getAuthModule();
+    const client = o.client || (authMod && typeof authMod.getClient === 'function' ? authMod.getClient() : null);
+    if (!client || typeof client.rpc !== 'function') {
+      return { ok: false, code: 'REAUTH_PROVIDER_UNAVAILABLE' };
+    }
+    const rpcRes = await client.rpc('sba_issue_reauth_proof', {
+      p_session_id: o.sessionId || null
+    });
+    if (!rpcRes || rpcRes.error || !rpcRes.data || !rpcRes.data.proofToken) {
+      const msg = String((rpcRes && rpcRes.error && rpcRes.error.message) || '');
+      const code = msg.includes('REAUTH_EXPIRED') || msg.includes('REAUTH_REQUIRED')
+        ? 'REAUTH_REQUIRED'
+        : (msg.includes('REAUTH_SESSION_MISMATCH') ? 'REAUTH_SESSION_MISMATCH' : 'REAUTH_PROOF_UNAVAILABLE');
+      return { ok: false, code, error: rpcRes && rpcRes.error ? rpcRes.error : null };
+    }
+    return {
+      ok: true,
+      proofId: rpcRes.data.proofId,
+      proofToken: rpcRes.data.proofToken,
+      sessionId: rpcRes.data.sessionId,
+      authTime: rpcRes.data.authTime,
+      expiresAt: rpcRes.data.expiresAt
+    };
+  }
+
+  /**
+   * R4-14: Privacy-preserving signed-out deletion status recovery.
+   * Uses ONLY the high-entropy opaque receipt token (never email/user_id and
+   * never requires a revoked session). Never discloses arbitrary account existence.
+   */
+  async function checkSignedOutDeletionStatus(opts) {
+    const o = opts || {};
+    const receipt = o.receiptToken || (loadSignedOutDeletionReceipt(o.storage) || {}).receiptToken || '';
+    if (!receipt || !/^[0-9a-f]{64}$/i.test(String(receipt))) {
+      return { found: false, ui: null };
+    }
+    const authMod = o.authModule || getAuthModule();
+    const client = o.client || (authMod && typeof authMod.getClient === 'function' ? authMod.getClient() : null);
+    if (!client || typeof client.rpc !== 'function') {
+      return { found: false, unavailable: true, ui: null };
+    }
+    const rpcRes = await client.rpc('sba_check_deletion_receipt_status', {
+      p_receipt_token: String(receipt).toLowerCase()
+    });
+    if (!rpcRes || rpcRes.error || !rpcRes.data || !rpcRes.data.found) {
+      return { found: false, ui: null };
+    }
+    const status = String(rpcRes.data.status || 'awaiting_approvals');
+    return {
+      found: true,
+      status,
+      submittedAt: rpcRes.data.submittedAt || null,
+      completedAt: rpcRes.data.completedAt || null,
+      notificationStatus: rpcRes.data.notificationStatus || 'not_applicable',
+      ui: formatDeletionStatusForUi(status, rpcRes.data.notificationStatus || 'not_applicable')
+    };
+  }
+
+  /**
+   * R3-01 / R3-02 / R4-05 / R4-13 / R4-14: Concrete authenticated DEC-SBA-11 Option A RPC adapter.
+   * - Requires a server-issued single-use reauth proof via `public.sba_issue_reauth_proof`
+   *   (never trusts client timestamps as authority).
+   * - Invokes ONLY `public.sba_create_deletion_request` via the user's authenticated client;
+   *   NEVER invokes any purge function.
+   * - Persists the UUID idempotency key BEFORE network transport and saves the opaque
+   *   signed-out status receipt token upon acceptance.
+   */
+  function createSbaDeletionRequestAdapter(opts) {
+    const o = opts || {};
+
+    return async function sbaCreateDeletionRequestExecutor(params) {
+      const p = params || {};
+      const authMod = o.authModule || getAuthModule();
+      const client = o.client
+        || (authMod && typeof authMod.getClient === 'function' ? authMod.getClient() : null)
+        || (typeof globalThis !== 'undefined' && globalThis.qcoachSupabaseClient ? globalThis.qcoachSupabaseClient : null);
+      if (!client || typeof client.rpc !== 'function') {
+        return {
+          ok: false,
+          status: 'failed_retryable',
+          serverStatus: 'failed_retryable',
+          accessBlocked: false,
+          failedSubsystems: ['supabase_client_unavailable']
+        };
+      }
+
+      const uid = String(p.userId || '');
+      const sessionId = p.sessionId || (p.session && (p.session.session_id || p.session.id || p.session.access_token && 'active_session')) || null;
+      const persisted = loadPersistedDeletionRequest(uid, o.storage);
+      const idempotencyKey = isUuid(persisted && persisted.idempotencyKey)
+        ? persisted.idempotencyKey
+        : (isUuid(p.deletionRequestId) ? p.deletionRequestId : generateUuidV4());
+
+      // Obtain server-verified single-use reauth proof (R4-05)
+      let reauthProofToken = typeof p.reauthProofToken === 'string' ? p.reauthProofToken : '';
+      let effectiveSessionId = sessionId;
+      if (!reauthProofToken) {
+        const proofRes = await issueServerReauthProof({ client, sessionId });
+        if (!proofRes.ok) {
+          return {
+            ok: false,
+            code: proofRes.code || 'REAUTH_REQUIRED',
+            status: 'reauth_required',
+            serverStatus: 'reauth_required',
+            idempotencyKey,
+            accessBlocked: false,
+            failedSubsystems: ['sba_issue_reauth_proof']
+          };
+        }
+        reauthProofToken = proofRes.proofToken;
+        effectiveSessionId = proofRes.sessionId || effectiveSessionId;
+      }
+
+      // Persist durable idempotency key BEFORE RPC so network ambiguity / reload reconciles cleanly
+      savePersistedDeletionRequest(uid, {
+        requestId: (persisted && persisted.requestId) || null,
+        idempotencyKey,
+        serverStatus: (persisted && persisted.serverStatus) || 'pending',
+        accessBlocked: Boolean(persisted && persisted.accessBlocked),
+        accessBlockedAt: (persisted && persisted.accessBlockedAt) || null
+      }, o.storage);
+
+      const rpcRes = await client.rpc('sba_create_deletion_request', {
+        p_idempotency_key: idempotencyKey,
+        p_reauth_proof_token: reauthProofToken,
+        p_confirmation_phrase: 'DELETE',
+        p_session_id: effectiveSessionId
+      });
+
+      if (!rpcRes || rpcRes.error || !rpcRes.data) {
+        const msg = String((rpcRes && rpcRes.error && rpcRes.error.message) || '');
+        const isReauthErr = msg.includes('REAUTH_');
+        return {
+          ok: false,
+          code: isReauthErr ? 'REAUTH_REQUIRED' : 'DELETION_REQUEST_FAILED',
+          status: isReauthErr ? 'reauth_required' : 'failed_retryable',
+          serverStatus: isReauthErr ? 'reauth_required' : 'failed_retryable',
+          idempotencyKey,
+          accessBlocked: false,
+          failedSubsystems: ['sba_create_deletion_request']
+        };
+      }
+
+      const data = rpcRes.data;
+      const serverStatus = String(data.status || 'awaiting_approvals');
+      const accessBlocked = Boolean(data.accessBlockedAt || data.accessBlocked !== false);
+
+      savePersistedDeletionRequest(uid, {
+        requestId: data.requestId || null,
+        idempotencyKey: data.idempotencyKey || idempotencyKey,
+        serverStatus,
+        accessBlocked,
+        accessBlockedAt: data.accessBlockedAt || null
+      }, o.storage);
+
+      if (data.receiptToken) {
+        saveSignedOutDeletionReceipt(data.receiptToken, {
+          status: serverStatus,
+          submittedAt: data.submittedAt
+        }, o.storage);
+      }
+
+      if (serverStatus === 'failed_retryable' || !accessBlocked) {
+        return {
+          ok: false,
+          status: 'failed_retryable',
+          serverStatus,
+          requestId: data.requestId || null,
+          idempotencyKey: data.idempotencyKey || idempotencyKey,
+          accessBlocked: false,
+          failedSubsystems: ['access_block_enforcement']
+        };
+      }
+
+      // Trigger global client sign-out once server has durably blocked access & revoked sessions
+      if (authMod && typeof authMod.signOut === 'function') {
+        try { await authMod.signOut({ scope: 'global' }); } catch (_) {}
+      } else if (client && client.auth && typeof client.auth.signOut === 'function') {
+        try { await client.auth.signOut({ scope: 'global' }); } catch (_) {}
+      }
+
+      if (serverStatus === DEC_SBA_11A_STATES.COMPLETED) {
+        return {
+          ok: true,
+          status: 'completed',
+          serverStatus,
+          requestId: data.requestId || null,
+          idempotencyKey: data.idempotencyKey || idempotencyKey,
+          receiptToken: data.receiptToken || null,
+          accessBlocked: true
+        };
+      }
+
+      return {
+        ok: false,
+        status: 'pending_async',
+        serverStatus,
+        requestId: data.requestId || null,
+        idempotencyKey: data.idempotencyKey || idempotencyKey,
+        receiptToken: data.receiptToken || null,
+        accessBlocked: true,
+        failedSubsystems: []
+      };
+    };
+  }
+
+  /**
+   * R3-02 / R4-14: Reconciles durable deletion status after reload or sign-out.
+   * Prefers privacy-preserving receipt status check (does not require revoked session).
+   */
+  async function reconcileDeletionRequestAfterReload(opts) {
+    const o = opts || {};
+    const receiptRec = loadSignedOutDeletionReceipt(o.storage);
+    if (receiptRec && receiptRec.receiptToken) {
+      const receiptStatus = await checkSignedOutDeletionStatus({
+        receiptToken: receiptRec.receiptToken,
+        authModule: o.authModule,
+        client: o.client,
+        storage: o.storage
+      });
+      if (receiptStatus && receiptStatus.found) {
+        return {
+          found: true,
+          reconciled: true,
+          viaReceipt: true,
+          record: receiptStatus,
+          ui: receiptStatus.ui
+        };
+      }
+    }
+    const uid = String(o.userId || '');
+    const persisted = loadPersistedDeletionRequest(uid, o.storage);
+    if (!persisted) return { found: false, ui: null };
+    return { found: true, reconciled: false, record: persisted, ui: formatDeletionStatusForUi(persisted.serverStatus) };
+  }
+
   const accountDeletionModule = Object.freeze({
+    DEC_SBA_11A_STATES,
+    formatDeletionStatusForUi,
+    SBA_PURGE_DELETION_CONTRACT,
+    getAuthModule,
     DELETION_STATES,
     DEFAULT_MAX_REAUTH_AGE_MS,
     DEFAULT_RATE_LIMIT_MS,
@@ -751,6 +1208,16 @@
     purgeLocalAccountStorage,
     createProviderReauthTracker,
     createAccountDeletionController,
+    generateUuidV4,
+    loadPersistedDeletionRequest,
+    savePersistedDeletionRequest,
+    saveSignedOutDeletionReceipt,
+    loadSignedOutDeletionReceipt,
+    issueServerReauthProof,
+    checkSignedOutDeletionStatus,
+    renderSignedOutDeletionReceiptStatus,
+    createSbaDeletionRequestAdapter,
+    reconcileDeletionRequestAfterReload,
     mountAccountDeletionSettingsUi
   });
 

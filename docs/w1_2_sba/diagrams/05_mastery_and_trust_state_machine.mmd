@@ -1,0 +1,27 @@
+stateDiagram-v2
+    direction LR
+    state "Phase 1 Trust Boundary (Structural)" as Trust {
+        [*] --> client_reported : Guest / Legacy localStorage (NEVER durable mastery)
+        [*] --> server_attested : Backend-only sba_internal RPC (client_calculated score + server rule attestation)
+        server_attested --> server_verified_future : Future Phase 2+ ONLY (Separate migration & independent evaluator)
+    }
+
+    state "Session Lifecycle (ON DELETE RESTRICT)" as Session {
+        [*] --> issued : sba_internal.issue_session() (15m UTC TTL)
+        issued --> consumed : Atomic ledger insert (NEVER routinely deleted while ledger exists)
+        issued --> cleanup_eligible : expires_at < now() - grace (Dynamic expiry; cleaned by cleanup_expired_sessions)
+        consumed --> purged : sba_internal.privacy_purge_user_data() ONLY (sba_privacy_ops)
+    }
+
+    state "Server-Computed Mastery Projection (Controlling R11 Policy — UTC)" as Mastery {
+        [*] --> not_started
+        not_started --> practised : Non-qualifying attested attempt
+        not_started --> independently_demonstrated : 1st qualifying audio_independent demo
+        practised --> independently_demonstrated : 1st qualifying audio_independent demo
+        independently_demonstrated --> mastery_confirmed : 2nd qualifying demo in distinct practice session (NO 3-day gap)
+        mastery_confirmed --> retention_pending : server now() >= second_demo_received_at + 7 UTC days
+        retention_pending --> retention_confirmed : Qualifying delayed retention check passed
+        retention_pending --> needs_review : Delayed retention check failed server_rule_passed
+        needs_review --> retention_confirmed : Subsequent qualifying retention check passed
+        mastery_confirmed --> independently_demonstrated : Admin supersession removes Demo 2
+    }

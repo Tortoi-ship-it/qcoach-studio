@@ -1,0 +1,22 @@
+%% CURRENT STATE SEQUENCE AT HEAD bbc352f5131ce6109dfa3fc2ed442e5d5851e83f
+sequenceDiagram
+  autonumber
+  actor Learner
+  participant Runtime as assessment-runtime.js
+  participant Audio as assessment-audio.js
+  participant Engine as assessment-engine.js
+  participant Store as assessment-store.js
+  participant Supa as Supabase PostgREST
+
+  Learner->>Runtime: Start Independent Drill
+  Runtime->>Engine: createAttemptTracker() [VALID_TRACKERS WeakSet]
+  Learner->>Audio: Plays instrument (transient PCM, zero retention)
+  Audio-->>Runtime: audioResult [EVALUATED_AUDIO_RESULTS WeakMap]
+  Runtime->>Engine: bindExecutionResult() + finalizeAttemptEvidence()
+  Engine-->>Runtime: finalizedAttempt (verification_status='client_reported')
+  Runtime->>Store: recordAttempt() -> localStorage assessment_v1 + queue
+  Store->>Supa: upsert profiles.learning_state.m3Assessment (if online)
+  Note over Learner,Store: Browser Reload Occurs
+  Supa-->>Store: hydrateCloudAssessmentPayload()
+  Store->>Store: R11-B markPersistedAttemptHistory() -> unverified_persisted_client_record
+  Note over Store: Cross-reload 2-demo / 7-day mastery CANNOT accumulate reliably

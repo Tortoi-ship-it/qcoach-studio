@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qcoach.studio/schemas/w1.2-sba-r2/supersede_attempt_request.schema.json",
+  "title": "W1.2-SBA R2 Supersede Attempt Request (R7 Approved)",
+  "description": "Admin-only request payload for POST /functions/v1/assessment-attempt-supersede.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "supersededLedgerId",
+    "reasonCode"
+  ],
+  "properties": {
+    "supersededLedgerId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "reasonCode": {
+      "type": "string",
+      "enum": [
+        "rubric_defect",
+        "abuse_revocation",
+        "duplicate_remediation",
+        "admin_correction"
+      ]
+    },
+    "reasonNote": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 1000
+    },
+    "replacementLedgerId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    }
+  }
+}
