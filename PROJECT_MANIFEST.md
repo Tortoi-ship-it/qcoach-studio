@@ -302,3 +302,8 @@ R8 implementation overlay publication commit: `3ebc06cd137327fc397793484080413c5
 Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51, local QA 19/19. These results are not independently rerun by the Architect. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow execution remain NOT RUN.
 
 Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path, not active consumer blockers. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
+
+
+## R8.1 publication record — 31 December 2026
+
+R8.1 documentation/workflow remediation is based on main HEAD `267a0300a6a8e8cb6f734d58597994298de1f675`. R8 implementation publication at `3ebc06cd137327fc397793484080413c56f9fd3c` is preserved. R8.1 adds current-state audit/validation records, an R8 consumer deletion runbook, a manually dispatchable external-runtime workflow and a fail-closed PostgreSQL server-version check. This is not evidence that the workflow or runtime matrix passed. PostgreSQL 17.12 and MIG-09 historical-upgrade validation remain NOT RUN pending execution; Deno and Supabase HTTP checks remain NOT RUN until workflow evidence is available. No application source, migration or hosted Supabase state is changed. Counsel/Privacy and Security/Ops approvals remain OPEN; Wave 1 remains NOT_READY.
