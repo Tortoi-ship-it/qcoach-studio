@@ -150,6 +150,6 @@ export async function handleDeletionApproveRequest(
   return jsonResponse(200, data);
 }
 
-if (typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
+if (import.meta.main && typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
   Deno.serve((req: Request): Promise<Response> => handleDeletionApproveRequest(req));
 }
