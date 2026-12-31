@@ -34,3 +34,8 @@ Historical approvals are preserved. R11 is a later implementation return and dis
 - Existing qualification/mastery rules remain unchanged.
 - Server receipt of a client-reported score is not server verification of musical correctness.
 - No implementation, schema migration, production Supabase operation, audio upload/retention or deployment is authorised by DEC-R11-01.
+
+
+## W1.2-SBA R8.1 current records (31 December 2026)
+
+Read the R8.1 independent audit, external-runtime validation plan, R8 consumer self-service deletion runbook and architect handoff before further operational or validation work. R8 remains accepted for repository publication only. External runtime and specialist approval gates remain open/not run; Wave 1 remains NOT_READY. Hosted operations are not authorised.
