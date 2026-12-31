@@ -6,7 +6,7 @@
 **Status:** Controlling forward-looking development plan, published on GitHub `main`; Product Owner decisions remain the highest authority.  
 **Supersedes:** `DEVELOPMENT_PLAN.md` Revision 3.14 (earlier revisions remain historical)  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
-**R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91`; W1.2-SBA R7 package is architect-accepted for publication but is not yet verified on GitHub `main`. Current baseline before applying this package: `bbc352f5131ce6109dfa3fc2ed442e5d5851e83f`. Always fetch current `main`.  
+**Latest verified GitHub `main`:** `3ebc06cd137327fc397793484080413c56f9fd3c` (31 December 2026). W1.2-SBA R8 implementation and documentation are published. R8 is accepted for repository publication, not release or hosted deployment. Always fetch current `main` before further work.  
 **Current accepted implementation references:** M6.4 R4 (qualified); M6.6 published with programme readiness NOT_READY; FW-01 CAL-01 R1.1 accepted for software integration at `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.  
 **Product Owner:** QCoach Studio owner  
 **Plan authority:** Product Owner decisions and directions recorded through 29 December 2026  
@@ -1570,3 +1570,14 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## W1.2-SBA R8 publication verified — 31 December 2026
+
+The Product Owner uploaded the R8 remaining-implementation overlay. GitHub `main` is verified at `3ebc06cd137327fc397793484080413c56f9fd3c`, one commit after the Architect's documentation publication commit `8a8e9cdbbab3ae6f7ecb1c14aa2d7c136ef82c80`. The upload comparison reports 48 changed repository paths, including the R8 Edge Function, client implementation, MIG-08/MIG-09, consumer Node/SQL suites, historical migration fixtures, reports and raw logs. The updated `MANIFEST_SHA256.txt` contains 48 repository-file entries.
+
+Developer-reported local evidence is consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51 and local QA 19/19. These remain developer-executed results; no fresh independent full-suite rerun is claimed. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow execution remain NOT RUN.
+
+R8 consumer deletion design follows the Product Owner's simplified in-app self-service direction. R5-02 enterprise IdP/bastion dual approval and R5-10 external DSAR notification bridge are retired from the normal consumer path and retained as historical context, not active consumer blockers. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. Hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
+
+The next architect should first perform a source-grounded current-main audit, reconcile remaining stale historical status references, review the deletion implementation and test evidence, and establish the external-runtime validation plan. Do not begin a new feature milestone or infer deployment authority from R8 publication.
