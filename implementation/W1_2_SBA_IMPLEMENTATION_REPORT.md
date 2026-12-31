@@ -1,10 +1,10 @@
 # QCoach Studio W1.2-SBA — Current Implementation & Acceptance Status
 
-**Current package:** R7 (`QCoach_W1_2_SBA_Implementation_Return_R7_2026-12-30.zip`)  
+**Current package:** R8 consumer self-service deletion remediation (published on GitHub `main`)  
 **Date:** 30 December 2026  
 **Baseline used by R7:** `bbc352f5131ce6109dfa3fc2ed442e5d5851e83f`  
 **Architect disposition:** **ACCEPTED FOR PUBLICATION**  
-**GitHub publication:** **PENDING PRODUCT OWNER**  
+**GitHub publication:** **VERIFIED — `3ebc06cd137327fc397793484080413c56f9fd3c`**  
 **Wave 1 readiness:** **NOT_READY**
 
 ## 1. Current disposition
@@ -69,3 +69,12 @@ R4/R5/R6 implementation reports and logs remain historical records. They are not
 ## R8 Final Implementation Update — 31 December 2026
 
 R8 is accepted for GitHub publication. MIG-09 includes historical completed-record scrubbing and a completed-state constraint, with executable pre-migration fixture assertions. Developer-reported evidence is 21/21 consumer Node tests, 124/124 consumer SQL assertions and 51/51 historical scrub assertions. External runtime and hosted deployment remain outside this acceptance.
+
+
+## R8 Publication Verification — 31 December 2026
+
+The R8 implementation overlay is present on GitHub `main` at `3ebc06cd137327fc397793484080413c56f9fd3c`. The commit comparison against the preceding documentation commit reports 48 changed repository paths. The published files include the consumer deletion Edge Function, client deletion logic, MIG-08 and MIG-09, executable Node and SQL suites, historical pre-MIG-09 fixtures/assertions, QA reports and raw logs. The updated root `MANIFEST_SHA256.txt` lists 48 repository-file hashes.
+
+Developer-reported evidence: 21/21 consumer Node tests, 124/124 consumer PostgreSQL assertions, 51/51 MIG-09 historical scrub assertions and 19/19 local QA steps. These results have not been independently rerun in a clean clone by the Architect. PostgreSQL 17.12, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and live GitHub Actions workflow execution remain NOT RUN.
+
+R5-02 enterprise IdP/bastion and R5-10 external DSAR notification bridge are retired from the normal consumer deletion path, not active blockers. Counsel/Privacy retention and pseudonymisation and Security/Ops approvals remain OPEN. Wave 1 remains NOT_READY. Hosted Supabase operations remain NOT AUTHORISED.
