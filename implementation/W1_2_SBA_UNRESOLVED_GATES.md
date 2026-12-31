@@ -1,9 +1,9 @@
 # QCoach Studio W1.2-SBA — Current Open Gates Register
 
-**Current package:** R7  
+**Current package:** R8 consumer self-service deletion remediation  
 **Date:** 30 December 2026  
-**Architect disposition:** R7 accepted for publication  
-**GitHub publication:** Pending Product Owner  
+**Architect disposition:** R8 accepted for publication  
+**GitHub publication:** Verified at `3ebc06cd137327fc397793484080413c56f9fd3c`  
 **Wave 1 readiness:** **NOT_READY**
 
 ## 1. Closed engineering findings
@@ -60,3 +60,22 @@ R7 implementation is architect-accepted for publication. This does not close run
 ## R8 Gate Reconciliation — 31 December 2026
 
 R8 implementation remediation is accepted for GitHub publication. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired/not applicable to the normal consumer self-service deletion path; preserve them as historical decisions, not active consumer blockers. Remaining gates: Counsel/Privacy retention and pseudonymisation approval; Security/Ops approval; external runtime matrix, native Deno and PostgreSQL 17.12 parity NOT RUN. Wave 1 remains NOT_READY and hosted operations remain NOT AUTHORISED.
+
+
+## Current R8 publication and gate position — 31 December 2026
+
+R8 implementation and supporting evidence are published on GitHub `main` at `3ebc06cd137327fc397793484080413c56f9fd3c`. The 48-path overlay includes source, migrations, tests, fixtures, reports and raw logs. Developer-reported local results are 21/21 consumer Node, 124/124 consumer PostgreSQL, 51/51 MIG-09 historical scrub and 19/19 local QA. These are not independently rerun Architect results.
+
+| Gate | Current status | Required next action |
+|---|---|---|
+| PostgreSQL 17.12 parity | NOT RUN | Execute full migration and SQL test matrix on pinned PG 17.12 |
+| Native Deno check/test | NOT RUN | Run native Deno checks and Edge Function tests |
+| Disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix | NOT RUN | Run only in a disposable, isolated environment and retain redacted evidence |
+| GitHub Actions workflow dispatch | NOT RUN | Dispatch the repository workflow when the disposable runtime prerequisites are available |
+| Counsel/Privacy retention and pseudonymisation approval | OPEN | Obtain specialist review and explicit recorded approval |
+| Security/Ops approval | OPEN | Obtain specialist review of operational security, key/role and audit controls |
+| Hosted Supabase deployment / secrets / staging / production | NOT AUTHORISED | Requires separate explicit Product Owner authorisation after gates close |
+
+R5-02 enterprise IdP/bastion and R5-10 external DSAR notification bridge are retired from the normal consumer self-service deletion path. Preserve their prior decisions and artefacts as historical records; do not carry them forward as active blockers for the simplified consumer flow.
+
+Wave 1 remains **NOT_READY**. R8 GitHub publication is not deployment approval, release acceptance or permission to execute hosted migrations.
