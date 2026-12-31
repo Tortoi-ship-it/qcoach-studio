@@ -1,3 +1,9 @@
+> **HISTORICAL / SUPERSEDED — R4**
+>
+> Retained as historical evidence only; not the current operating procedure for normal consumer deletion. The operator-mediated dual-approval, enterprise IdP/bastion and external DSAR-bridge flow is retired from the normal consumer self-service path. Destructive rollback instructions must not be used. Use `implementation/W1_2_SBA_PRIVACY_AND_ROLLBACK_RUNBOOK_R8.md`. Security controls must not be dropped as rollback convenience; recover through reviewed forward-fix migrations. Specialist approvals remain open and hosted operations remain unauthorised.
+
+---
+
 # QCoach Studio W1.2-SBA — Privacy Purge, Operator Attestation & Rollback Runbook (R4)
 
 - **Document Role:** Developer R4 Operational Runbook (pending independent Architect review)
