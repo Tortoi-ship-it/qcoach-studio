@@ -650,6 +650,6 @@ export async function handleConsumerAccountDeleteRequest(
   });
 }
 
-if (typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
+if (import.meta.main && typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
   Deno.serve((req: Request): Promise<Response> => handleConsumerAccountDeleteRequest(req));
 }
