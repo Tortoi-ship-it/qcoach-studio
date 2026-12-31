@@ -307,3 +307,8 @@ Counsel/Privacy retention and pseudonymisation approval and Security/Ops approva
 ## R8.1 publication record — 31 December 2026
 
 R8.1 documentation/workflow remediation is based on main HEAD `267a0300a6a8e8cb6f734d58597994298de1f675`. R8 implementation publication at `3ebc06cd137327fc397793484080413c56f9fd3c` is preserved. R8.1 adds current-state audit/validation records, an R8 consumer deletion runbook, a manually dispatchable external-runtime workflow and a fail-closed PostgreSQL server-version check. This is not evidence that the workflow or runtime matrix passed. PostgreSQL 17.12 and MIG-09 historical-upgrade validation remain NOT RUN pending execution; Deno and Supabase HTTP checks remain NOT RUN until workflow evidence is available. No application source, migration or hosted Supabase state is changed. Counsel/Privacy and Security/Ops approvals remain OPEN; Wave 1 remains NOT_READY.
+
+
+### R8.1 GitHub publication verification — 31 December 2026
+
+The R8.1 remediation set was published directly to `main` in 15 fast-forward commits from baseline `267a0300a6a8e8cb6f734d58597994298de1f675`; the verified pre-manifest-recording HEAD was `2432a63b0227106a3ece008a9271122d102dd962`. The set adds the external-runtime workflow, exact PostgreSQL server-version assertion, current-state audit/validation/runbook/handoff records, and reconciles root README, development plan, roadmap, manifest, session handoff, open gates, Wave 1 index and historical R4 runbook. No app source, SQL migration or hosted Supabase operation was changed. Workflow execution has not been dispatched from this connection and all external runtime gates remain NOT RUN.
