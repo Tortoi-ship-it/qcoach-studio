@@ -165,3 +165,8 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## W1.2-SBA R8.1 — independent validation and current gates (31 December 2026)
+
+R8 implementation publication is preserved. R8.1 is a validation-infrastructure and documentation-remediation activity, not a new feature release. The referenced external-runtime workflow was absent from the current `main` tree and is being added. PostgreSQL 17.12 parity, native Deno checks/tests, disposable local Supabase/GoTrue/PostgREST/Edge HTTP integration and MIG-09 historical upgrade validation on PG17.12 remain NOT RUN until real evidence is produced. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path. Hosted operations are NOT AUTHORISED; Wave 1 remains **NOT_READY**. See the R8.1 audit, runtime validation plan and R8 runbook under `implementation/`.
