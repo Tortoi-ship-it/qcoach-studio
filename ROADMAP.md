@@ -259,3 +259,8 @@ R8 consumer self-service deletion implementation and evidence are published on G
 External runtime gates (PostgreSQL 17.12, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and workflow dispatch) remain NOT RUN. Counsel/Privacy retention and pseudonymisation and Security/Ops approvals remain OPEN. R5-02 and R5-10 are retired from the normal consumer self-service path. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
 
 **Recommended immediate handover:** transition to a new architect now that R8 is published and the current-main documentation has been reconciled. The incoming architect's first assignment is a source-grounded R8 repository audit and external-runtime validation plan—not a new feature milestone or hosted deployment.
+
+
+## W1.2-SBA R8.1 closeout (31 December 2026)
+
+R8 consumer self-service deletion is accepted for GitHub publication. R8.1 addresses validation infrastructure and stale operational documentation. The external-runtime workflow was absent from current main and is being added; workflow publication is not a passing test result. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP integration and MIG-09 historical upgrade testing on PG17.12 remain NOT RUN until evidence is produced. Counsel/Privacy and Security/Ops approvals remain OPEN. R5-02/R5-10 are retired from the normal consumer path. Hosted operations are NOT AUTHORISED; Wave 1 remains NOT_READY.
