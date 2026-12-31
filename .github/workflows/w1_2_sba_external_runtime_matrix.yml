@@ -1,0 +1,69 @@
+name: W1.2-SBA External Runtime Matrix
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/run_w1_2_sba_external_runtime_ci.sh"
+      - ".github/workflows/w1_2_sba_external_runtime_matrix.yml"
+      - "supabase/**"
+      - "tests/external_runtime/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w1-2-sba-external-runtime
+  cancel-in-progress: false
+
+jobs:
+  disposable-local-runtime:
+    name: Disposable local Supabase / Deno / PostgreSQL gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18.20.4"
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: "v2.1.4"
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Install Supabase CLI
+        run: |
+          curl -fsSL https://github.com/supabase/cli/releases/download/v2.22.6/supabase_linux_amd64.tar.gz -o /tmp/supabase.tar.gz
+          tar -xzf /tmp/supabase.tar.gz -C /tmp
+          sudo install /tmp/supabase /usr/local/bin/supabase
+          supabase --version
+
+      - name: Static safety scan
+        shell: bash
+        run: |
+          if grep -RniE 'supabase\\.co|SUPABASE_ACCESS_TOKEN|--project-ref|--linked' scripts/run_w1_2_sba_external_runtime_ci.sh supabase/config.toml; then
+            echo "FAIL: hosted Supabase reference or credential marker detected"
+            exit 1
+          fi
+
+      - name: Run disposable external runtime matrix
+        shell: bash
+        run: bash scripts/run_w1_2_sba_external_runtime_ci.sh
+
+      - name: Upload redacted runtime logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w1-2-sba-external-runtime-${{ github.sha }}
+          path: implementation/logs/ci_external_runtime/
+          if-no-files-found: warn
+          retention-days: 14
