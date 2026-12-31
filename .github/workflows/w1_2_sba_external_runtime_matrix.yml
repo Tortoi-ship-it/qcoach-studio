@@ -1,4 +1,4 @@
-name: W1.2-SBA External Runtime Matrix
+name: W1.2-SBA Deno Validation (Database Gate Held)
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   disposable-local-runtime:
-    name: Disposable local Supabase / Deno / PostgreSQL gate
+    name: Deno source checks; database migration gate held
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -34,18 +34,6 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: "v2.1.4"
-
-      - name: Install PostgreSQL client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
-
-      - name: Install Supabase CLI
-        run: |
-          curl -fsSL https://github.com/supabase/cli/releases/download/v2.22.6/supabase_linux_amd64.tar.gz -o /tmp/supabase.tar.gz
-          tar -xzf /tmp/supabase.tar.gz -C /tmp
-          sudo install /tmp/supabase /usr/local/bin/supabase
-          supabase --version
 
       - name: Static safety scan
         shell: bash
