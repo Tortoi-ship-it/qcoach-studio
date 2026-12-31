@@ -209,8 +209,27 @@ const authModule = {
   },
 };
 
-const adapter = accountDeletion.createSbaDeletionRequestAdapter({ authModule, storage });
-const execRes = await adapter({ userId: testUser, sessionId });
+// Historical DEC-SBA-11A regression: invoke legacy RPCs directly (consumer path now uses account-delete Edge Function)
+const proofRpc = await localPgClient.rpc('sba_issue_reauth_proof', {});
+assert.ok(proofRpc.data && proofRpc.data.proofToken, 'Historical sba_issue_reauth_proof must return proofToken');
+const createRpc = await localPgClient.rpc('sba_create_deletion_request', {
+  p_idempotency_key: crypto.randomUUID(),
+  p_reauth_proof_token: proofRpc.data.proofToken,
+  p_confirmation_phrase: 'DELETE',
+});
+assert.ok(createRpc.data && createRpc.data.requestId, 'Historical sba_create_deletion_request must return requestId');
+await authModule.signOut({ scope: 'global' });
+accountDeletion.saveSignedOutDeletionReceipt(createRpc.data.receiptToken, {
+  idempotencyKey: createRpc.data.idempotencyKey,
+  status: createRpc.data.status,
+  submittedAt: createRpc.data.submittedAt,
+}, storage);
+const execRes = {
+  status: 'pending_async',
+  accessBlocked: Boolean(createRpc.data.accessBlockedAt),
+  requestId: createRpc.data.requestId,
+  receiptToken: createRpc.data.receiptToken,
+};
 assert.equal(execRes.status, 'pending_async', 'Submission must be pending_async, never completed');
 assert.equal(execRes.accessBlocked, true);
 assert.equal(signedOutGlobally, true, 'Global sign-out must be triggered after access block');

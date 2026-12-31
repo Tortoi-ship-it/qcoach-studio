@@ -1,7 +1,7 @@
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-default-acl-probe]: verified default NULL proacl detection via acldefault()/aclexplode(grantee=0)
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-acl-catalogue]: all 6 public.sba_rpc_* wrappers verified via proacl/aclexplode (grantee=0 PUBLIC denied, anon/authenticated denied, service_role granted)
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-internal]: all 7 sba_internal delegates SECURITY DEFINER, search_path="", least-privilege owners; 0 public purge wrappers
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-runtime-deny]: anon and authenticated effectively denied execution on all 6 public.sba_rpc_* wrappers
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-runtime-service]: all 6 public.sba_rpc_* wrappers executed cleanly as service_role (including 42501/FORBIDDEN non-admin check & cleanup no-op)
-psql:/tmp/w12_sba_impl_r7/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:328: NOTICE:  PASS [R7-03-cleanup]: synthetic R7 wrapper fixtures purged cleanly
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-default-acl-probe]: verified default NULL proacl detection via acldefault()/aclexplode(grantee=0)
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-acl-catalogue]: all 6 public.sba_rpc_* wrappers verified via proacl/aclexplode (grantee=0 PUBLIC denied, anon/authenticated denied, service_role granted)
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-internal]: all 7 sba_internal delegates SECURITY DEFINER, search_path="", least-privilege owners; zero unauthorized public purge wrappers
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-runtime-deny]: anon and authenticated effectively denied execution on all 6 public.sba_rpc_* wrappers
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-runtime-service]: all 6 public.sba_rpc_* wrappers executed cleanly as service_role (including 42501/FORBIDDEN non-admin check & cleanup no-op)
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_wrappers_and_privileges.sql:339: NOTICE:  PASS [R7-03-cleanup]: synthetic R7 wrapper fixtures purged cleanly
 DO

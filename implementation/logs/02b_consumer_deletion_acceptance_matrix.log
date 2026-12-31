@@ -1,0 +1,117 @@
+TAP version 13
+# {"ts":"2026-12-31T03:27:28.375Z","level":"warn","scope":"account-delete","event":"rate_limit_exceeded","requestId":"req_1798687648373_cf0n51uh","action":"account_delete","retryAfterSec":60}
+# {"ts":"2026-12-31T03:27:28.379Z","level":"error","scope":"account-delete","event":"auth_admin_verify_service_error","requestId":"req_1798687648379_jufxgqcn","status":500}
+# Subtest: R8-01.1: deleteUser succeeds + getUserById definitive 404 => ok: true
+ok 1 - R8-01.1: deleteUser succeeds + getUserById definitive 404 => ok: true
+  ---
+  duration_ms: 2.750353
+  ...
+# Subtest: R8-01.2: deleteUser returns 404 (already absent) still invokes getUserById and succeeds only on definitive 404
+ok 2 - R8-01.2: deleteUser returns 404 (already absent) still invokes getUserById and succeeds only on definitive 404
+  ---
+  duration_ms: 0.277455
+  ...
+# Subtest: R8-01.3: user still present after deleteUser => fail closed AUTH_DELETE_VERIFICATION_FAILED
+ok 3 - R8-01.3: user still present after deleteUser => fail closed AUTH_DELETE_VERIFICATION_FAILED
+  ---
+  duration_ms: 0.283577
+  ...
+# Subtest: R8-01.4: getUserById returns mismatched user ID => fail closed AUTH_VERIFY_USER_MISMATCH
+ok 4 - R8-01.4: getUserById returns mismatched user ID => fail closed AUTH_VERIFY_USER_MISMATCH
+  ---
+  duration_ms: 0.174449
+  ...
+# Subtest: R8-01.5: getUserById returns HTTP 500/503/429 service error (even with "User not found" text) => fail closed AUTH_VERIFY_SERVICE_ERROR
+ok 5 - R8-01.5: getUserById returns HTTP 500/503/429 service error (even with "User not found" text) => fail closed AUTH_VERIFY_SERVICE_ERROR
+  ---
+  duration_ms: 0.298972
+  ...
+# Subtest: R8-01.6: getUserById throws network/timeout exception => fail closed AUTH_VERIFY_EXCEPTION
+ok 6 - R8-01.6: getUserById throws network/timeout exception => fail closed AUTH_VERIFY_EXCEPTION
+  ---
+  duration_ms: 0.465855
+  ...
+# Subtest: R8-01.7: getUserById returns ambiguous empty { data: { user: null }, error: null } => fail closed AUTH_VERIFY_MALFORMED_RESPONSE
+ok 7 - R8-01.7: getUserById returns ambiguous empty { data: { user: null }, error: null } => fail closed AUTH_VERIFY_MALFORMED_RESPONSE
+  ---
+  duration_ms: 0.193554
+  ...
+# Subtest: R8-01.8: getUserById returns malformed/null/undefined/missing-id shapes => fail closed AUTH_VERIFY_MALFORMED_RESPONSE
+ok 8 - R8-01.8: getUserById returns malformed/null/undefined/missing-id shapes => fail closed AUTH_VERIFY_MALFORMED_RESPONSE
+  ---
+  duration_ms: 0.484705
+  ...
+# Subtest: R8-01.9: deleteUser non-404 error or exception fails closed without calling getUserById
+ok 9 - R8-01.9: deleteUser non-404 error or exception fails closed without calling getUserById
+  ---
+  duration_ms: 0.391148
+  ...
+# Subtest: R8-01.10: handler leaves request pending/reconcilable (503) and never completes when Auth verify fails closed
+ok 10 - R8-01.10: handler leaves request pending/reconcilable (503) and never completes when Auth verify fails closed
+  ---
+  duration_ms: 49.32221
+  ...
+# Subtest: DEL-01: unauthenticated, service_role, non-POST, and oversized (>8KB) requests rejected before RPC
+ok 11 - DEL-01: unauthenticated, service_role, non-POST, and oversized (>8KB) requests rejected before RPC
+  ---
+  duration_ms: 3.313089
+  ...
+# Subtest: DEL-02 / DEL-03 / DEL-04: ordinary aal1 consumer completes full self-service deletion without MFA, admin approval, or external DSAR bridge
+ok 12 - DEL-02 / DEL-03 / DEL-04: ordinary aal1 consumer completes full self-service deletion without MFA, admin approval, or external DSAR bridge
+  ---
+  duration_ms: 1.584713
+  ...
+# Subtest: DEL-05: rejects any client-supplied userId / targetUserId override with 400 FORBIDDEN_USER_ID_OVERRIDE
+ok 13 - DEL-05: rejects any client-supplied userId / targetUserId override with 400 FORBIDDEN_USER_ID_OVERRIDE
+  ---
+  duration_ms: 3.602652
+  ...
+# Subtest: DEL-06: stale or missing reauthentication rejected with 403 REAUTH_REQUIRED; iat alone never satisfies reauth
+ok 14 - DEL-06: stale or missing reauthentication rejected with 403 REAUTH_REQUIRED; iat alone never satisfies reauth
+  ---
+  duration_ms: 3.32426
+  ...
+# Subtest: DEL-07: missing/wrong confirmationPhrase or non-UUID idempotencyKey rejected with 400 INVALID_REQUEST
+ok 15 - DEL-07: missing/wrong confirmationPhrase or non-UUID idempotencyKey rejected with 400 INVALID_REQUEST
+  ---
+  duration_ms: 1.741901
+  ...
+# Subtest: DEL-08: rate limit exceeded returns 429 RATE_LIMITED with Retry-After and does not invoke purge
+ok 16 - DEL-08: rate limit exceeded returns 429 RATE_LIMITED with Retry-After and does not invoke purge
+  ---
+  duration_ms: 3.853309
+  ...
+# Subtest: DEL-09: idempotent replay of already-completed deletion returns 200 idempotentReplay without re-invoking Auth admin
+ok 17 - DEL-09: idempotent replay of already-completed deletion returns 200 idempotentReplay without re-invoking Auth admin
+  ---
+  duration_ms: 1.06453
+  ...
+# Subtest: DEL-10 / DEL-11: signed-out reconciliation mode completes verified purge and fails closed if Auth verify still fails
+ok 18 - DEL-10 / DEL-11: signed-out reconciliation mode completes verified purge and fails closed if Auth verify still fails
+  ---
+  duration_ms: 2.870447
+  ...
+# Subtest: DEL-12 / DEL-13 / R8-02m: client-side account-scoped localStorage purge preserves guest & User B data and documents browser-global IndexedDB/Cache API
+ok 19 - DEL-12 / DEL-13 / R8-02m: client-side account-scoped localStorage purge preserves guest & User B data and documents browser-global IndexedDB/Cache API
+  ---
+  duration_ms: 9.577319
+  ...
+# Subtest: DEL-11b: post-completion reconcile replay with pseudonymised userId=null returns 200 idempotentReplay without calling Auth admin
+ok 20 - DEL-11b: post-completion reconcile replay with pseudonymised userId=null returns 200 idempotentReplay without calling Auth admin
+  ---
+  duration_ms: 1.019122
+  ...
+# Subtest: DEL-14 / DEL-15: zero PII/tokens logged and zero enterprise dual-approval or DSAR bridge dependency in consumer path
+ok 21 - DEL-14 / DEL-15: zero PII/tokens logged and zero enterprise dual-approval or DSAR bridge dependency in consumer path
+  ---
+  duration_ms: 0.52986
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 313.739422

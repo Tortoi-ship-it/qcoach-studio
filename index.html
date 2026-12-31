@@ -5300,7 +5300,7 @@
               Sign Out / Switch
             </button>
           </div>
-          <!-- QCOACH-CORE-001 Account Deletion (Signed-in account owners only; two-step confirmation; server executor dormant) -->
+          <!-- QCOACH-CORE-001 / W1.2-SBA Consumer Self-Service Account Deletion (Signed-in account owners only; two-step confirmation; server-backed via account-delete Edge Function) -->
           <div id="settingsAccountDeletionPanel" role="region" aria-label="Account deletion settings" class="hidden pt-2 mt-2 border-t border-[#2C2C2E] space-y-2">
             <button id="btnSettingsDeleteAccount" type="button" class="w-full py-2 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 font-bold text-xs transition">
               Delete account
@@ -5322,7 +5322,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
                 <button id="btnSettingsDeleteCancel2" type="button" class="flex-1 py-2 rounded-lg border border-zinc-600 text-qtext font-bold text-xs">Cancel / Keep my account</button>
-                <button id="btnSettingsDeleteConfirmFinal" type="button" class="flex-1 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs">Permanently delete my account</button>
+                <button id="btnSettingsDeleteConfirmFinal" type="button" disabled class="flex-1 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs">Permanently delete my account</button>
               </div>
             </div>
             <div id="settingsDeleteStatusBanner" role="status" aria-live="polite" class="hidden rounded-lg border border-zinc-700 bg-zinc-900/80 px-2.5 py-2 text-[11px] text-qtext"></div>

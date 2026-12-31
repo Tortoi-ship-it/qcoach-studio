@@ -1,18 +1,17 @@
 #!/usr/bin/env node
 /**
- * QCoach Studio — W1.2-SBA R7 Inventory Traceability & Append-Only Migration Audit (Sections C & D)
+ * QCoach Studio — W1.2-SBA Inventory Traceability & Append-Only Migration Audit
  *
  * Verifies:
  * 1. Every path listed in `tests/fixtures/access_surface_inventory.json -> verifiedAgainst`
- *    exists in the repository checkout (reconciling return overlay + baseline repo root).
+ *    exists in the repository checkout (including MIG-07 and MIG-08).
  * 2. Inventory counts match the approved access surface (29 protected tables, 7 operational
- *    SBA tables, 9 wrapped RPCs, 6 Edge Functions, 0 storage buckets).
+ *    SBA tables, 9 wrapped RPCs, 7 Edge Functions including consumer `account-delete`, 0 storage buckets).
  * 3. Every Edge Function entry declares exact numeric status expectations (`expectedUnauthStatus`,
  *    `expectedBlockedStatus`, `expectedServiceRoleStatus`, `expectedActiveUserStatus`) and its
  *    implementation file exists under `supabase/functions/<name>/index.ts`.
- * 4. Append-only migration governance: `20261230120600_w1_2_sba_r7_catalog_rls_closure.sql`
- *    exists and `20261230120500_w1_2_sba_r5_reauth_and_notification_hardening.sql` does NOT
- *    contain R6/R7 catalog-closure edits.
+ * 4. Append-only migration governance: MIG-07 and MIG-08 exist as forward-only migrations and
+ *    prior published migrations (e.g. MIG-06) remain unmodified.
  */
 
 import test from 'node:test';
@@ -37,8 +36,8 @@ function resolveRepoFile(relPath) {
 }
 
 test('R7-C1: every verifiedAgainst path in access_surface_inventory.json exists', () => {
-  assert.ok(Array.isArray(inventory.verifiedAgainst) && inventory.verifiedAgainst.length >= 12,
-    'verifiedAgainst must list baseline and W1.2-SBA migrations');
+  assert.ok(Array.isArray(inventory.verifiedAgainst) && inventory.verifiedAgainst.length >= 14,
+    'verifiedAgainst must list baseline and W1.2-SBA migrations including MIG-07 and MIG-08');
 
   const missing = [];
   for (const relPath of inventory.verifiedAgainst) {
@@ -48,7 +47,6 @@ test('R7-C1: every verifiedAgainst path in access_surface_inventory.json exists'
   }
   assert.deepEqual(missing, [], `Missing verifiedAgainst paths: ${missing.join(', ')}`);
 
-  // Confirm required RLS/grants/RPCs migration and R7 closure migration are explicitly included
   assert.ok(
     inventory.verifiedAgainst.includes('supabase/migrations/20261230120100_w1_2_sba_rls_grants_and_rpcs.sql'),
     'verifiedAgainst must include 20261230120100_w1_2_sba_rls_grants_and_rpcs.sql',
@@ -57,14 +55,27 @@ test('R7-C1: every verifiedAgainst path in access_surface_inventory.json exists'
     inventory.verifiedAgainst.includes('supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql'),
     'verifiedAgainst must include 20261230120600_w1_2_sba_r7_catalog_rls_closure.sql',
   );
+  assert.ok(
+    inventory.verifiedAgainst.includes('supabase/migrations/20261230120700_w1_2_sba_consumer_self_service_deletion.sql'),
+    'verifiedAgainst must include 20261230120700_w1_2_sba_consumer_self_service_deletion.sql',
+  );
 });
 
 test('R7-C2: inventory surface counts and exact Edge Function HTTP status contracts are complete', () => {
   assert.equal(inventory.protectedTables.length, 29, 'Expected 29 protectedTables');
   assert.equal(inventory.revokedOperationalSbaTables.length, 7, 'Expected 7 revokedOperationalSbaTables');
   assert.equal(inventory.wrappedSecurityDefinerRpcs.length, 9, 'Expected 9 wrappedSecurityDefinerRpcs');
-  assert.equal(inventory.edgeFunctions.length, 6, 'Expected 6 edgeFunctions');
+  assert.equal(inventory.edgeFunctions.length, 7, 'Expected 7 edgeFunctions (including consumer account-delete)');
   assert.equal(inventory.storageBuckets.length, 0, 'Expected 0 storageBuckets');
+
+  const accountDeleteEntry = inventory.edgeFunctions.find((f) => f.name === 'account-delete');
+  assert.ok(accountDeleteEntry, 'Inventory must include account-delete Edge Function');
+  assert.equal(accountDeleteEntry.consumerSelfService, true);
+  assert.equal(accountDeleteEntry.requiresAal2, false);
+
+  const deprecatedApprove = inventory.edgeFunctions.find((f) => f.name === 'assessment-deletion-approve');
+  assert.ok(deprecatedApprove, 'Inventory must retain historical assessment-deletion-approve entry');
+  assert.equal(deprecatedApprove.deprecatedFromConsumerPath, true);
 
   for (const fn of inventory.edgeFunctions) {
     assert.equal(typeof fn.expectedUnauthStatus, 'number', `${fn.name} missing numeric expectedUnauthStatus`);
@@ -79,11 +90,13 @@ test('R7-C2: inventory surface counts and exact Edge Function HTTP status contra
   }
 });
 
-test('R7-D1: append-only migration governance — MIG-07 exists and R5 MIG-06 is unmodified', () => {
+test('R7-D1: append-only migration governance — MIG-07 & MIG-08 exist and prior MIG-06 is unmodified', () => {
   const mig06Path = resolveRepoFile('supabase/migrations/20261230120500_w1_2_sba_r5_reauth_and_notification_hardening.sql');
   const mig07Path = resolveRepoFile('supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql');
+  const mig08Path = resolveRepoFile('supabase/migrations/20261230120700_w1_2_sba_consumer_self_service_deletion.sql');
   assert.ok(mig06Path, 'MIG-06 must exist');
   assert.ok(mig07Path, 'MIG-07 forward-only closure migration must exist');
+  assert.ok(mig08Path, 'MIG-08 forward-only consumer self-service deletion migration must exist');
 
   const mig06 = fs.readFileSync(mig06Path, 'utf8');
   assert.equal(
@@ -97,4 +110,15 @@ test('R7-D1: append-only migration governance — MIG-07 exists and R5 MIG-06 is
   assert.ok(mig07.includes('assessment_evidence_supersessions'), 'MIG-07 must cover assessment_evidence_supersessions');
   assert.ok(mig07.includes('enable row level security'), 'MIG-07 must enable row level security');
   assert.ok(mig07.includes('p_sba_restrictive_block_access'), 'MIG-07 must create p_sba_restrictive_block_access');
+
+  const mig08 = fs.readFileSync(mig08Path, 'utf8');
+  assert.ok(mig08.includes('sba_rpc_execute_consumer_deletion_purge'), 'MIG-08 must define consumer purge wrapper');
+  assert.ok(mig08.includes('sba_rpc_complete_consumer_deletion'), 'MIG-08 must define consumer completion wrapper');
+  assert.ok(mig08.includes('account_delete'), 'MIG-08 must extend rate-limit action for account_delete');
+  const mig09Path = resolveRepoFile('supabase/migrations/20261231120000_w1_2_sba_post_completion_identifier_pseudonymisation.sql');
+  assert.ok(mig09Path, 'MIG-09 forward-only post-completion identifier pseudonymisation migration must exist');
+  const mig09 = fs.readFileSync(mig09Path, 'utf8');
+  assert.ok(mig09.includes('user_id_hash'), 'MIG-09 must add user_id_hash pseudonymisation column');
+  assert.ok(mig09.includes('populate_deletion_user_id_hash'), 'MIG-09 must define populate_deletion_user_id_hash trigger');
+  assert.ok(inventory.verifiedAgainst.includes('supabase/migrations/20261231120000_w1_2_sba_post_completion_identifier_pseudonymisation.sql'), 'verifiedAgainst must include MIG-09');
 });

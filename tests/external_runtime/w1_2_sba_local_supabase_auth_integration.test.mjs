@@ -243,6 +243,7 @@ const results = {
   rpcs: [],
   edgeFunctionCases: [],
   mfaApprovalCases: [],
+  consumerDeletionCases: [],
 };
 
 // 1. Provision real users & admins via local GoTrue
@@ -361,7 +362,7 @@ for (const fn of inventory.edgeFunctions) {
   }
 }
 
-// 7. Full 9-Case Admin Approval Edge Matrix with REAL GoTrue aal1/aal2 JWTs + EXPIRED JWT (A1, A6)
+// 7. HISTORICAL REGRESSION ONLY (Deprecated from Consumer Path): 9-Case Admin Approval Edge Matrix
 const ticket = `DSAR-${Math.floor(100000 + Math.random() * 899999)}`;
 await httpJson(`${SUPABASE_URL}/rest/v1/sba_account_deletion_requests?id=eq.${delRes.body.requestId}`, {
   method: 'PATCH',
@@ -407,6 +408,58 @@ for (const c of matrixCases) {
   );
 }
 
+// 8. Consumer Self-Service Account Deletion End-to-End (PO Decision 30 Dec 2026)
+// Verifies ordinary aal1 user (NO MFA required) can self-delete via POST /functions/v1/account-delete,
+// client-supplied userId override is rejected (400 FORBIDDEN_USER_ID_OVERRIDE), and Auth identity is removed.
+const consumerEmail = `consumer-e2e-${Date.now()}@example.test`;
+const uConsumer = await gotrueAdmin('/users', 'POST', { email: consumerEmail, password: pw, email_confirm: true });
+const consumerJwt = (await signInPassword(consumerEmail, pw)).access_token;
+assertRealGoTrueJwtClaims(consumerJwt, uConsumer.id, 'aal1', 'consumer_self_delete_aal1');
+
+// Tamper test: client-supplied userId must be rejected 400
+const tamperRes = await callEdge('account-delete', consumerJwt, {
+  idempotencyKey: crypto.randomUUID(),
+  confirmationPhrase: 'DELETE',
+  userId: uActive.id,
+});
+results.consumerDeletionCases.push({
+  caseId: 'CONSUMER:userId_override_rejected',
+  function: 'account-delete',
+  expectedStatus: 400,
+  actualStatus: tamperRes.status,
+  classification: 'denied_user_id_override',
+  pass: tamperRes.status === 400,
+});
+assert.equal(tamperRes.status, 400, `Expected 400 on userId override, got ${tamperRes.status}`);
+
+// Real self-deletion by ordinary aal1 user
+const selfDelIdem = crypto.randomUUID();
+const selfDelRes = await callEdge('account-delete', consumerJwt, {
+  idempotencyKey: selfDelIdem,
+  confirmationPhrase: 'DELETE',
+});
+results.consumerDeletionCases.push({
+  caseId: 'CONSUMER:aal1_self_delete_complete',
+  function: 'account-delete',
+  expectedStatus: 200,
+  actualStatus: selfDelRes.status,
+  classification: 'consumer_self_delete_completed',
+  pass: selfDelRes.status === 200 && selfDelRes.body && selfDelRes.body.completed === true,
+});
+assert.equal(selfDelRes.status, 200, `Consumer self-delete failed with HTTP ${selfDelRes.status}`);
+assert.equal(selfDelRes.body.completed, true, 'Consumer self-delete must return completed=true');
+assert.equal(selfDelRes.body.status, 'completed');
+
+// Verify signed-out receipt check reports notificationStatus='not_applicable'
+const consumerReceipt = await postgrestRpc(ANON_KEY, 'sba_check_deletion_receipt_status', {
+  p_receipt_token: selfDelRes.body.receiptToken,
+});
+assert.equal(consumerReceipt.ok, true);
+assert.equal(consumerReceipt.body.found, true);
+assert.equal(consumerReceipt.body.status, 'completed');
+assert.equal(consumerReceipt.body.notificationStatus, 'not_applicable');
+
 fs.mkdirSync(path.dirname(RESULTS_OUT), { recursive: true });
+
 fs.writeFileSync(RESULTS_OUT, JSON.stringify(results, null, 2));
-console.log(`PASS [R7 A1..A8 / R6-01..R6-06]: Verified 29 tables, 9 RPCs, 6 Edge Functions (exact status contracts), real GoTrue aal1/aal2 claims, expired JWT, and 9-case admin approval matrix. Redacted results written to ${RESULTS_OUT}.`);
+console.log(`PASS [R7 A1..A8 / R6-01..R6-06]: Verified 29 tables, 9 RPCs, 7 Edge Functions (including consumer account-delete) (exact status contracts), real GoTrue aal1/aal2 claims, expired JWT, and 9-case admin approval matrix. Redacted results written to ${RESULTS_OUT}.`);

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.1.0",
-  "baselineCommit": "bbc352f5131ce6109dfa3fc2ed442e5d5851e83f",
+  "schemaVersion": "1.2.0",
+  "baselineCommit": "a61e89b7c42a9e63aeceddb6e9b07a6bc295c8a9",
   "verifiedAgainst": [
     "supabase/schema.sql",
     "supabase/migrations/20261201094402_m0_role_constraint_and_rls_policy_optimization.sql",
@@ -14,7 +14,9 @@
     "supabase/migrations/20261230120300_w1_2_sba_dec_sba_11a_deletion_workflow.sql",
     "supabase/migrations/20261230120400_w1_2_sba_r4_security_and_access_hardening.sql",
     "supabase/migrations/20261230120500_w1_2_sba_r5_reauth_and_notification_hardening.sql",
-    "supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql"
+    "supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql",
+    "supabase/migrations/20261230120700_w1_2_sba_consumer_self_service_deletion.sql",
+    "supabase/migrations/20261231120000_w1_2_sba_post_completion_identifier_pseudonymisation.sql"
   ],
   "protectedTables": [
     { "schema": "public", "name": "profiles", "origin": "schema.sql", "category": "non_sba", "policy": "p_sba_restrictive_block_access", "userReadablePreBlock": true, "userWritablePreBlock": true },
@@ -136,16 +138,30 @@
       "statusContractNote": "Dedicated maintenance-token endpoint (SBA_MAINTENANCE_BEARER_TOKEN); intentionally rejects unauth, service_role, blocked user JWT, and active user JWT with exact 401 UNAUTHORIZED."
     },
     {
+      "name": "account-delete",
+      "adminOnly": false,
+      "requiresAal2": false,
+      "consumerSelfService": true,
+      "expectedUnauthStatus": 401,
+      "expectedBlockedStatus": 400,
+      "expectedServiceRoleStatus": 403,
+      "expectedActiveUserStatus": 400,
+      "expectedActiveUserClassification": "authenticated_validation_rejected",
+      "expectedServiceRoleDenied": true,
+      "statusContractNote": "Consumer self-service deletion endpoint (PO Decision 30 Dec 2026): unauth/tampered/expired fail auth with 401 UNAUTHORIZED; service_role fails upfront guard with 403 SERVICE_ROLE_FORBIDDEN; active or blocked aal1 user with empty {} payload passes live auth/reauth and hits confirmationPhrase/idempotencyKey validation (400 INVALID_REQUEST)."
+    },
+    {
       "name": "assessment-deletion-approve",
       "adminOnly": true,
       "requiresAal2": true,
+      "deprecatedFromConsumerPath": true,
       "expectedUnauthStatus": 401,
       "expectedBlockedStatus": 403,
       "expectedServiceRoleStatus": 403,
       "expectedActiveUserStatus": 403,
       "expectedActiveUserClassification": "authenticated_authz_rejected",
       "expectedServiceRoleDenied": true,
-      "statusContractNote": "Admin+aal2 endpoint: unauth/tampered/expired fail auth with 401 UNAUTHORIZED; service_role fails upfront guard with 403 SERVICE_ROLE_FORBIDDEN; active or blocked aal1 ordinary user authenticates via getUser and reaches authorization gate returning 403 APPROVER_MFA_REQUIRED."
+      "statusContractNote": "HISTORICAL / DEPRECATED FROM CONSUMER PATH (retained for historical regression only): Admin+aal2 endpoint rejects unauth (401), service_role (403 SERVICE_ROLE_FORBIDDEN), and aal1 ordinary user (403 APPROVER_MFA_REQUIRED)."
     }
   ],
   "storageBuckets": []

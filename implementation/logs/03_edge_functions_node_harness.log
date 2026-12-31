@@ -1,35 +1,40 @@
 TAP version 13
-# Subtest: WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, zero Option B worker
-ok 1 - WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, zero Option B worker
+# Subtest: WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, approved Edge Function surface
+ok 1 - WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, approved Edge Function surface
   ---
-  duration_ms: 2.173691
+  duration_ms: 3.113476
+  ...
+# Subtest: Consumer Self-Service account-delete Edge Function static security contract
+ok 2 - Consumer Self-Service account-delete Edge Function static security contract
+  ---
+  duration_ms: 0.470334
   ...
 # Subtest: C-01 / C-02 / C-03 Edge validation & bytea serialization contract
-ok 2 - C-01 / C-02 / C-03 Edge validation & bytea serialization contract
+ok 3 - C-01 / C-02 / C-03 Edge validation & bytea serialization contract
   ---
-  duration_ms: 0.984817
+  duration_ms: 1.042406
   ...
 # Subtest: WP2 canonical PostgREST SQLSTATE mapping (real { code, message } shapes)
-ok 3 - WP2 canonical PostgREST SQLSTATE mapping (real { code, message } shapes)
+ok 4 - WP2 canonical PostgREST SQLSTATE mapping (real { code, message } shapes)
   ---
-  duration_ms: 1.070799
+  duration_ms: 0.536788
   ...
 # Subtest: WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-01/C-02/C-03 pre-RPC rejection, and safe logging
-ok 4 - WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-01/C-02/C-03 pre-RPC rejection, and safe logging
+ok 5 - WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-01/C-02/C-03 pre-RPC rejection, and safe logging
   ---
-  duration_ms: 1.274364
+  duration_ms: 1.212296
   ...
-# Subtest: R4-12 / R4-07 assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed
-ok 5 - R4-12 / R4-07 assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed
+# Subtest: Historical assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed
+ok 6 - Historical assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed
   ---
-  duration_ms: 0.644886
+  duration_ms: 0.599512
   ...
-1..5
-# tests 5
+1..6
+# tests 6
 # suites 0
-# pass 5
+# pass 6
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 188.21435
+# duration_ms 199.176458

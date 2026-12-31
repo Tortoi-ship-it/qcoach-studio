@@ -1,5 +1,5 @@
-W1.2-SBA R7 EXTERNAL RUNTIME & EXTERNAL PROVIDER GATES — EXPLICITLY NOT RUN IN THIS VM
-=====================================================================================
+W1.2-SBA CONSUMER SELF-SERVICE RECONCILIATION — EXTERNAL RUNTIME GATES (NOT RUN IN THIS VM)
+===========================================================================================
 VM Environment Verified:
 - node: v18.20.4
 - psql / postgres: 15.20 (ephemeral local non-root cluster)
@@ -10,24 +10,18 @@ VM Environment Verified:
 - deno: NOT INSTALLED
 - postgresql-17: NOT INSTALLED
 
-Open Critical & High External Runtime Gates (NOT RUN — MUST NOT BE MARKED PASS):
-1. R6-01, R6-02 (Critical): All 29 protected tables tested via real GoTrue JWT before/after block — NOT RUN (`supabase` CLI + `docker` absent).
-2. R6-03 (Critical): All 9 wrapped RPCs tested via real GoTrue JWT before/after block — NOT RUN (`supabase` CLI + `docker` absent).
-3. R6-04 (Critical): All 6 Edge Functions HTTP caller-class matrix — NOT RUN (`supabase` CLI + `docker` + `deno` absent).
-4. R6-05, R6-06 (Critical): Real GoTrue TOTP MFA aal1->aal2 sessions & admin approval Edge HTTP matrix — NOT RUN (`supabase` CLI + `docker` + `deno` absent).
-5. R6-07 (Critical): Native `deno check` and `deno test` — NOT RUN (`deno` absent).
-6. R6-08 (Critical): Clean-start `supabase start` health & real GoTrue/PostgREST — NOT RUN (`supabase` CLI + `docker` absent).
-7. R6-09 (High): PostgreSQL 17.12 full migration & SQL suite parity — NOT RUN (`postgresql-17` absent; VM ran PG 15.20 only).
-8. R6-11 (High — live execution): Disposable CI workflow / local clean-start runner authored & statically scanned (`R6-12` PASS), execution NOT RUN in this VM.
+Open External Runtime Gates (NOT RUN — MUST NOT BE MARKED PASS):
+1. R6-01, R6-02: All 29 protected tables tested via real GoTrue JWT before/after block — NOT RUN (`supabase` CLI + `docker` absent).
+2. R6-03: All 9 wrapped RPCs tested via real GoTrue JWT before/after block — NOT RUN (`supabase` CLI + `docker` absent).
+3. R6-04: All 7 Edge Functions (including consumer `account-delete`) HTTP caller-class matrix — NOT RUN (`supabase` CLI + `docker` + `deno` absent).
+4. Consumer Self-Service Live GoTrue/Edge End-to-End Deletion (`POST /functions/v1/account-delete` against live GoTrue `auth.admin.deleteUser`) — NOT RUN (`supabase` CLI + `docker` + `deno` absent).
+5. R6-07: Native `deno check` (7 Edge Functions) and `deno test` (`account_delete_deno_test.ts`, `assessment_deletion_approve_deno_test.ts`) — NOT RUN (`deno` absent).
+6. R6-08: Clean-start `supabase start` health & real GoTrue/PostgREST — NOT RUN (`supabase` CLI + `docker` absent).
+7. R6-09: PostgreSQL 17 full migration (MIG-01..MIG-09) & SQL suite parity — NOT RUN (`postgresql-17` absent; VM ran PG 15.20 only).
+8. R6-11 (live execution): Disposable CI workflow `.github/workflows/w1_2_sba_external_runtime_matrix.yml` restored & statically verified, live dispatch NOT RUN in this VM.
 
-Open External Provider Dependencies (NOT DEVELOPER-INVENTABLE):
-- R5-02 / R6-13 (Critical external dependency): Enterprise IdP/bastion operator MFA issuer — OPEN / NOT RUN pending Product Owner / Platform Ops provisioning.
-- R5-10 / R6-13 (Critical external dependency): Live external DSAR email bridge — OPEN / NOT RUN pending Support / Platform provisioning.
+Retired from Normal Consumer Path (PO Decision, 30 Dec 2026):
+- Enterprise IdP/bastion dual-approval operator MFA issuer (R5-02): REMOVED from consumer deletion path (historical only).
+- External DSAR email notification bridge (R5-10): REMOVED from consumer deletion path (historical only).
 
-Runnable External-Runtime Closure Artifacts Included in R7 Return:
-- Machine-readable inventory: `tests/fixtures/access_surface_inventory.json`
-- Full 29-table / 9-RPC / 6-Edge / real GoTrue TOTP MFA test: `tests/external_runtime/w1_2_sba_local_supabase_auth_integration.test.mjs`
-- Pinned disposable CI workflow: `.github/workflows/w1_2_sba_external_runtime_matrix.yml`
-- Clean-start local runner: `scripts/run_w1_2_sba_external_runtime_ci.sh`
-
-Overall Developer Self-QC Declaration: NOT READY. Wave 1 = NOT_READY.
+Overall Declaration: 19/19 local QA steps PASS; 8 External Runtime Gates remain NOT RUN until dispatched in disposable CI/local Docker+Supabase+Deno runner. Wave 1 = NOT_READY for hosted deployment pending external runtime execution and open privacy/retention policy sign-off.

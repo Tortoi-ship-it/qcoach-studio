@@ -21,6 +21,7 @@ export const APPROVED_RATE_LIMITS = Object.freeze({
   session_start: 10,
   attempt_submit: 20,
   supersede_attempt: 10,
+  account_delete: 5,
   window_seconds: 60,
 });
 
@@ -424,7 +425,7 @@ export async function verifyBearerJwt(
 export async function consumeRateLimitStep1(
   supabaseAdmin: SupabaseAdminRpcClient,
   actorUserId: string,
-  action: 'session_start' | 'attempt_submit' | 'supersede_attempt',
+  action: 'session_start' | 'attempt_submit' | 'supersede_attempt' | 'account_delete',
   limit: number,
   windowSeconds: number,
   logger: SafeLogger,

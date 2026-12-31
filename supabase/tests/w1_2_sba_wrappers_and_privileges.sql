@@ -175,13 +175,24 @@ begin
     end if;
   end loop;
 
+  -- PO Decision (30 Dec 2026): public.sba_rpc_execute_consumer_deletion_purge is the ONLY authorized
+  -- service_role-only consumer self-deletion purge wrapper (strictly revoked from PUBLIC/anon/authenticated).
+  -- Zero legacy privacy_purge wrappers or anon/authenticated-callable purge wrappers are permitted in public.
   select count(*) into v_pub_purge
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-   where n.nspname = 'public' and (p.proname like '%sba%purge%' or p.proname like '%privacy_purge%');
+   where n.nspname = 'public'
+     and (
+       p.proname like '%privacy_purge%'
+       or (p.proname like '%sba%purge%' and p.proname <> 'sba_rpc_execute_consumer_deletion_purge')
+       or (p.proname = 'sba_rpc_execute_consumer_deletion_purge' and (
+             has_function_privilege('anon', p.oid, 'EXECUTE')
+             or has_function_privilege('authenticated', p.oid, 'EXECUTE')
+           ))
+     );
   if v_pub_purge <> 0 then
-    raise exception 'R7-03 FAIL: public schema must have 0 purge wrappers (found %)', v_pub_purge;
+    raise exception 'R7-03 FAIL: unauthorized or non-service_role public purge wrapper detected (found %)', v_pub_purge;
   end if;
-  raise notice 'PASS [R7-03-internal]: all 7 sba_internal delegates SECURITY DEFINER, search_path="", least-privilege owners; 0 public purge wrappers';
+  raise notice 'PASS [R7-03-internal]: all 7 sba_internal delegates SECURITY DEFINER, search_path="", least-privilege owners; zero unauthorized public purge wrappers';
 
   -- ---------------------------------------------------------------------------
   -- 2. Effective Runtime Denial for anon & authenticated on ALL SIX wrappers

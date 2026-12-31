@@ -1,0 +1,14 @@
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-11a]: Privilege denial verified for PUBLIC/anon/authenticated on all 4 consumer deletion RPCs
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-11b]: RLS enabled verified across 16 protected user and deletion tables
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-5]: FK-safe consumer purge executed cleanly for User A (requestId=90f24027-357f-45ea-a374-dcf615d350ce)
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-2 & Inv-3]: User A deleted across all 21 tables; User B intact across all seeded tables
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-4]: User A sessions & refresh tokens revoked and access block active; User B sessions intact
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-6]: Community submissions and governance audit log unlinked for User A, preserved for User B
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-7]: Idempotent replay and cross-user idempotency key rejection verified
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-8]: Partial-failure reconciliation, completion, and signed-out receipt verified
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-9]: account_delete rate limit (5/min allowed, 6th denied) verified
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  PASS [Inv-10 & Inv-12]: Post-completion raw UUID scrubbing (NULL user_id in requests & access_blocks), SHA-256 stale-JWT block, post-completion idempotency, signed-out receipt, and full prohibited-PII sweep verified
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  =============================================================================
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  W1.2-SBA CONSUMER SELF-SERVICE DELETION SQL SUITE SUMMARY: PASS (assertions=124, failures=0)
+psql:/tmp/qcoach_r8_repo/supabase/tests/w1_2_sba_consumer_self_service_deletion_tests.sql:610: NOTICE:  =============================================================================
+DO

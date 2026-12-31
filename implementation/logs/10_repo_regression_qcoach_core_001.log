@@ -2,37 +2,37 @@ TAP version 13
 # Subtest: T-CONF-01 & T-CONF-02: Canonical CONF_RANK, fail-closed normalization & zero lexical trap
 ok 1 - T-CONF-01 & T-CONF-02: Canonical CONF_RANK, fail-closed normalization & zero lexical trap
   ---
-  duration_ms: 1.251769
+  duration_ms: 1.353462
   ...
 # Subtest: T-RUB-01..05: Verifiable rubricId + rubricVersion classification & no silent v1 fallback
 ok 2 - T-RUB-01..05: Verifiable rubricId + rubricVersion classification & no silent v1 fallback
   ---
-  duration_ms: 36.423765
+  duration_ms: 39.666612
   ...
 # Subtest: T-PLACE-01..06: Supported conjunction (2 medium-only -> provisional; >=2 with agg high -> supported) & recalibration
 ok 3 - T-PLACE-01..06: Supported conjunction (2 medium-only -> provisional; >=2 with agg high -> supported) & recalibration
   ---
-  duration_ms: 0.874514
+  duration_ms: 1.023982
   ...
 # Subtest: T-ACC-01..10: Orthogonal unit/drill access, default_onboarding, partial access & BONUS_PREREQS
 ok 4 - T-ACC-01..10: Orthogonal unit/drill access, default_onboarding, partial access & BONUS_PREREQS
   ---
-  duration_ms: 33.341015
+  duration_ms: 42.600392
   ...
 # Subtest: T-EVID-01..05: Assisted run never latches pass, creditPriorGradesClearedByExam retired, Coach non-inference
 ok 5 - T-EVID-01..05: Assisted run never latches pass, creditPriorGradesClearedByExam retired, Coach non-inference
   ---
-  duration_ms: 12.759191
+  duration_ms: 10.49518
   ...
 # Subtest: T-SYNC-01..05: Fail-closed transfer consent, Terms != transfer consent, provenance preserved across merge
 ok 6 - T-SYNC-01..05: Fail-closed transfer consent, Terms != transfer consent, provenance preserved across merge
   ---
-  duration_ms: 3.188101
+  duration_ms: 3.132054
   ...
 # Subtest: DEL-01..17: Two-step confirmation, re-auth, CSRF, partial failure retry, billing mock, isolation & fresh start
 ok 7 - DEL-01..17: Two-step confirmation, re-auth, CSRF, partial failure retry, billing mock, isolation & fresh start
   ---
-  duration_ms: 3.670342
+  duration_ms: 3.181889
   ...
 1..7
 # tests 7
@@ -42,4 +42,4 @@ ok 7 - DEL-01..17: Two-step confirmation, re-auth, CSRF, partial failure retry, 
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 105.985932
+# duration_ms 119.330569

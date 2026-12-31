@@ -9,7 +9,7 @@
  *   client-side localStorage cleanup alone; partial subsystem failure reports pending/failed).
  * - Security controls: authenticated owner check, recent re-auth window (5 min), CSRF/nonce
  *   check, idempotency key (deletionRequestId), rate-limiting, cross-account isolation,
- *   and zero PII/tokens/passwords in audit records.
+ *   and zero raw PII/UUIDs/tokens/passwords in post-completion audit records (minimised SHA-256 pseudonyms only).
  * - Billing discovery via QCoach.billingBoundary (currently disabled_mock -> not_applicable;
  *   never activates billing or claims automatic refund).
  */
@@ -33,17 +33,17 @@
   const DEFAULT_RATE_LIMIT_MS = 10 * 1000; // 10 seconds between duplicate non-idempotent initiations
 
   const DATA_DELETION_INVENTORY = Object.freeze([
-    Object.freeze({ category: 'auth_identity_and_profile', store: 'Supabase Auth + public.profiles', action: 'delete', authority: 'server_authoritative', notes: 'Revokes sessions/tokens and permanently closes account; prevents re-sign-in.' }),
-    Object.freeze({ category: 'learner_assessment_and_placement', store: 'qcoach_u_<uid>_*_assessment_v1 + profiles.learning_state.m3Assessment', action: 'delete', authority: 'server_and_local', notes: 'Deleted on server profile purge and purged from local account-scoped storage across all 6 instruments.' }),
-    Object.freeze({ category: 'practice_history_grades_achievements', store: 'drill_scorecards, song_progress, practice_events, achievement_event_inbox, achievement_ledger, local proficiency_v6', action: 'delete', authority: 'server_and_local', notes: 'Permanently removed; new registration starts a fresh learning journey.' }),
-    Object.freeze({ category: 'preferences_and_coach_settings', store: 'qcoach_acct_<uid>_* (active_instrument, theme, coach prefs, transfer_v1)', action: 'delete', authority: 'server_and_local', notes: 'Cleared on account deletion without affecting guest or other accounts.' }),
-    Object.freeze({ category: 'user_generated_submissions', store: 'community_song_submissions', action: 'anonymise_or_delete', authority: 'server_authoritative', notes: 'User link removed or submission deleted per server deletion policy.' }),
-    Object.freeze({ category: 'account_linked_analytics', store: 'analytics_events, account_analytics_preferences, analytics_daily_rollups, experiment_assignments, analytics_governance_audit_log, local analytics queue', action: 'delete_or_retain_under_server_policy', authority: 'server_and_local', notes: 'Account-linked raw events and preferences are subject to the server deletion/consent-withdrawal paths. experiment_assignments references profiles with ON DELETE CASCADE. analytics_governance_audit_log.actor_user_id uses ON DELETE SET NULL and its retention/DSAR treatment remains subject to Counsel/Privacy approval. analytics_daily_rollups use k>=10 as a disclosure control only; this is not proof of irreversible anonymisation. Apply the approved server-side deletion policy and do not promise immediate erasure of retained audit/aggregate records.' }),
-    Object.freeze({ category: 'consent_and_policy_records', store: 'policy_acceptance_v1, assessment_transfer_consent_v1', action: 'delete_or_retain_minimised', authority: 'server_and_local', notes: 'Local copies purged; minimal legal proof of consent/deletion retained only if required by Counsel/Privacy policy [PLACEHOLDER: retention period].' }),
-    Object.freeze({ category: 'billing_and_payment_references', store: 'QCoach.billingBoundary (currently disabled_mock)', action: 'cancel_and_retain_statutory_min', authority: 'server_and_processor', notes: 'Currently not_applicable_billing_disabled. When live billing exists: cancel future renewals, remove stored tokens where permitted, retain statutory tax/accounting/chargeback minimum; external processor holds records under its own obligations; no automatic refund.' }),
-    Object.freeze({ category: 'logs_caches_offline_queues', store: 'assessment_queue_v1, service worker caches, volatile memory', action: 'delete', authority: 'local_and_server', notes: 'Offline queues and volatile tokens cleared immediately; server operational logs expire on rotation cycle [PLACEHOLDER: log retention window].' }),
-    Object.freeze({ category: 'backups_and_disaster_recovery', store: 'Supabase automated backups', action: 'expire_by_backup_cycle', authority: 'infrastructure', notes: 'Deleted data expires naturally through documented backup retention cycle [PLACEHOLDER: backup retention days]; never misrepresented as instant erasure.' }),
-    Object.freeze({ category: 'third_party_processors', store: 'Supabase (Auth/DB), GitHub Pages (static host), optional YouTube embed', action: 'processor_policy', authority: 'third_party', notes: 'No raw audio uploaded; external providers retain only data governed by their own policies.' })
+    Object.freeze({ category: 'auth_identity_and_profile', store: 'Supabase Auth (auth.users, auth.sessions, auth.refresh_tokens) + public.profiles', action: 'delete', authority: 'server_authoritative', notes: 'Immediately revokes sessions/tokens, blocks account access, deletes public.profiles, and deletes + server-verifies removal of the Supabase Auth identity.' }),
+    Object.freeze({ category: 'learner_assessment_and_placement', store: 'assessment_sessions, assessment_evidence_ledger, assessment_evidence_supersessions, assessment_mastery_projections, sba_rate_limit_buckets, qcoach_u_<uid>_*_assessment_v1, profiles.learning_state.m3Assessment', action: 'delete', authority: 'server_and_local', notes: 'Deleted in FK-safe order by server-side consumer self-service purge and purged from local account-scoped storage across all 6 instruments.' }),
+    Object.freeze({ category: 'practice_history_grades_achievements', store: 'drill_scorecards, song_progress, practice_events, instrument_learning_states, guest_progress_migrations, account_achievement_preferences, achievement_event_inbox, achievement_ledger, achievement_day_facts, achievement_guest_imports, achievement_guest_import_batches, local proficiency_v6', action: 'delete', authority: 'server_and_local', notes: 'Permanently removed on server and local account-scoped storage; new registration starts a fresh learning journey.' }),
+    Object.freeze({ category: 'preferences_and_coach_settings', store: 'qcoach_acct_<uid>_* (active_instrument, theme, coach prefs, transfer_v1, deletion request state)', action: 'delete', authority: 'server_and_local', notes: 'Cleared on account deletion without affecting guest or other accounts.' }),
+    Object.freeze({ category: 'user_generated_submissions', store: 'community_song_submissions', action: 'anonymise_or_delete', authority: 'server_authoritative', notes: 'Author link (submitted_by) is explicitly set to NULL during server-side consumer deletion.' }),
+    Object.freeze({ category: 'account_linked_analytics', store: 'analytics_events, account_analytics_preferences, experiment_assignments, analytics_daily_rollups, analytics_governance_audit_log, local analytics queue', action: 'delete_or_retain_under_server_policy', authority: 'server_and_local', notes: 'analytics_events, account_analytics_preferences, and experiment_assignments are deleted immediately during server-side consumer purge. analytics_governance_audit_log.actor_user_id is set to NULL (retention/DSAR treatment remains open for Counsel/Privacy approval). analytics_daily_rollups use k>=10 as a disclosure control only, not proof of irreversible anonymisation.' }),
+    Object.freeze({ category: 'consent_and_policy_records', store: 'policy_acceptance_v1, assessment_transfer_consent_v1, sba_account_deletion_requests, sba_account_access_blocks, sba_deletion_state_transitions, sba_privacy_purge_audit', action: 'delete_or_retain_minimised_pseudonymised', authority: 'server_and_local', notes: 'Local copies purged. Upon completion (MIG-09), raw user_id is scrubbed to NULL in sba_account_deletion_requests and sba_account_access_blocks; minimised pseudonymised operational/audit records (SHA-256 user_id_hash, status_receipt_hash, self:<16-hex> actor tag, HMAC-SHA256 purge audit; zero raw UUID/email/plaintext receipt token/passwords) are retained strictly for post-completion idempotency, stale-JWT access blocking, and signed-out receipt verification, pending Counsel/Privacy & Product Owner retention-period and pseudonymisation approval.' }),
+    Object.freeze({ category: 'billing_and_payment_references', store: 'user_subscriptions + QCoach.billingBoundary (currently disabled_mock)', action: 'cancel_and_retain_statutory_min', authority: 'server_and_processor', notes: 'user_subscriptions row deleted during server purge. Currently not_applicable_billing_disabled; when live billing is activated later: cancel future renewals, retain statutory tax/accounting minimum per Counsel/Finance policy; external processor holds records under its own obligations; no automatic refund.' }),
+    Object.freeze({ category: 'logs_caches_offline_queues', store: 'account-scoped localStorage queues (qcoach_u_<uid>_*, qcoach_acct_<uid>_*), volatile memory, server operational logs; browser-global IndexedDB (QCoachDB_v7, qcoach_fw01_mic_calibration_profiles) and static app-shell Cache API (qcoach-studio-*) preserved', action: 'delete_account_scoped_only', authority: 'local_and_server', notes: 'Account-scoped localStorage keys, cached cloud user, and volatile session state are purged immediately without touching guest/other-user data. IndexedDB QCoachDB_v7 (songs/audioBlobs), qcoach_fw01_mic_calibration_profiles (device mic readiness), and sw.js same-origin GET Cache API contain zero account-scoped PII and are intentionally preserved; server operational logs expire on infrastructure rotation cycle (exact window open for Ops/Privacy documentation).' }),
+    Object.freeze({ category: 'backups_and_disaster_recovery', store: 'Supabase automated backups', action: 'expire_by_backup_cycle', authority: 'infrastructure', notes: 'Deleted data expires naturally through the Supabase backup retention cycle (exact window documented at hosted environment provisioning); never misrepresented as instant erasure from backups.' }),
+    Object.freeze({ category: 'third_party_processors', store: 'Supabase (Auth/DB), GitHub Pages (static host), optional YouTube embed', action: 'processor_policy', authority: 'third_party', notes: 'No raw audio uploaded; no mandatory external DSAR or email bridge in consumer path; external providers retain only data governed by their own policies.' })
   ]);
 
   const CONSEQUENCE_SUMMARY_ITEMS = Object.freeze([
@@ -327,22 +327,32 @@
 
       if (!serverRes || serverRes.ok !== true) {
         const isPending = Boolean(serverRes && serverRes.status === 'pending_async');
+        const isReauth = Boolean(serverRes && (serverRes.code === 'REAUTH_REQUIRED' || serverRes.status === 'reauth_required'));
+        const isRateLimited = Boolean(serverRes && (serverRes.code === 'RATE_LIMITED' || serverRes.serverStatus === 'rate_limited'));
         state = isPending ? DELETION_STATES.PENDING_ASYNC : DELETION_STATES.FAILED_RETRYABLE;
         const uiStatus = formatDeletionStatusForUi(serverRes && serverRes.serverStatus);
+        const mappedCode = isReauth
+          ? 'REAUTH_REQUIRED'
+          : (isRateLimited ? 'RATE_LIMITED' : (isPending ? 'DELETION_PENDING_ASYNC' : 'PARTIAL_OR_FAILED_SUBSYSTEM'));
         lastResult = {
           ok: false,
-          code: isPending ? 'DELETION_PENDING_ASYNC' : 'PARTIAL_OR_FAILED_SUBSYSTEM',
+          code: mappedCode,
           state,
-          retryable: true,
+          retryable: !isReauth,
           requestId: (serverRes && serverRes.requestId) || null,
           idempotencyKey: (serverRes && serverRes.idempotencyKey) || reqId,
+          receiptToken: (serverRes && serverRes.receiptToken) || null,
           serverStatus: (serverRes && serverRes.serverStatus) || null,
           accessBlocked: Boolean(serverRes && serverRes.accessBlocked),
           uiLabel: isPending ? uiStatus.label : 'Deletion processing',
           failedSubsystems: (serverRes && Array.isArray(serverRes.failedSubsystems)) ? serverRes.failedSubsystems : ['server'],
-          message: isPending
-            ? `${uiStatus.label} — your account access is blocked and we will not mark deletion complete until all required server steps finish.`
-            : 'We could not complete account deletion right now. Your request can be retried safely.'
+          message: isReauth
+            ? 'Please complete recent sign-in verification (within 5 minutes) before permanently deleting your account.'
+            : (isRateLimited
+              ? 'Too many deletion attempts. Please wait a moment before retrying.'
+              : (isPending
+                ? `${uiStatus.label} — your account access is blocked and we will not mark deletion complete until all required server steps finish.`
+                : 'We could not complete account deletion right now. Your request can be retried safely.'))
         };
         return lastResult;
       }
@@ -586,6 +596,9 @@
           btnReauth.setAttribute('aria-busy', reauthInFlight ? 'true' : 'false');
         }
       }
+      if (btnConfirmFinal) {
+        btnConfirmFinal.disabled = !hasFreshReauth;
+      }
       return hasFreshReauth;
     }
 
@@ -720,7 +733,7 @@
 
     if (btnConfirmFinal) {
       btnConfirmFinal.addEventListener('click', async () => {
-        setStatus('Checking recent re-authentication and account deletion availability...', 'info');
+        setStatus('Deletion processing — verifying your session and permanently deleting your account...', 'info');
         const res = await ctrl.executeFinalDeletion({
           user: getUser(),
           csrfToken: activeCsrf,
@@ -767,18 +780,19 @@
     });
   }
 
-  // W1.2-SBA Privacy Purge Integration Boundary (DEC-SBA-10 & DEC-SBA-11 Option A APPROVED — 29 Dec 2026):
-  // Option A (operator-mediated asynchronous deletion) is approved for local implementation.
-  // Option B (automated privileged worker) was NOT selected and must NOT be implemented.
-  // Browser, anon, authenticated, and ordinary Edge service_role MUST NEVER invoke
-  // sba_internal.privacy_purge_user_data. UI MUST show "Deletion processing" for all
-  // pending/retry/reconciliation states and NEVER show "complete" until both purge audit
-  // and identity deletion (public.profiles + auth.users) are verified.
+  // W1.2-SBA Consumer Self-Service Account Deletion Contract (PO Decision, 30 Dec 2026):
+  // Supersedes operator-mediated dual-approval (DEC-SBA-11 Option A) for the initial
+  // consumer product. No routine two-person approval, admin/support contact, bastion/operator
+  // execution, external DSAR ticket, or external email/notification bridge is required.
+  // Browser NEVER invokes privileged purge directly and NEVER receives service_role credentials.
+  // Server-side `account-delete` Edge Function verifies the live JWT, enforces recent reauth
+  // (ordinary users do NOT require MFA), rate-limits, atomically blocks/revokes/purges DB data,
+  // deletes and server-verifies Supabase Auth identity removal, and only then reports completed.
   const DEC_SBA_11A_STATES = Object.freeze({
     PENDING: 'pending',
     ACCESS_BLOCKED: 'access_blocked',
-    AWAITING_APPROVALS: 'awaiting_approvals',
-    APPROVED_FOR_OPERATOR: 'approved_for_operator',
+    AWAITING_APPROVALS: 'awaiting_approvals', // Historical/deprecated in consumer path
+    APPROVED_FOR_OPERATOR: 'approved_for_operator', // Historical/deprecated in consumer path
     PURGE_IN_PROGRESS: 'purge_in_progress',
     PURGE_VERIFIED: 'purge_verified',
     IDENTITY_DELETION_PENDING: 'identity_deletion_pending',
@@ -788,13 +802,13 @@
   });
 
   function formatDeletionStatusForUi(status, notificationStatus) {
-    const st = String(status || 'awaiting_approvals');
+    const st = String(status || 'purge_in_progress');
     const nSt = String(notificationStatus || 'not_applicable');
     const notificationDelivered = (st === DEC_SBA_11A_STATES.COMPLETED && nSt === 'sent');
     if (st === DEC_SBA_11A_STATES.COMPLETED) {
       const detail = notificationDelivered
-        ? 'Your QCoach account deletion is complete and your confirmation notice has been sent via your DSAR ticket.'
-        : 'Your QCoach account deletion is complete. Confirmation notice delivery via the external DSAR bridge is pending.';
+        ? 'Your QCoach account and associated personal data have been permanently deleted, and confirmation was recorded.'
+        : 'Your QCoach account and associated personal data have been permanently deleted.';
       return { completed: true, label: 'Account deletion complete', status: st, detail, notificationDelivered, needsEscalation: false };
     }
     if (st === DEC_SBA_11A_STATES.PURGE_IN_PROGRESS || st === DEC_SBA_11A_STATES.PURGE_VERIFIED || st === DEC_SBA_11A_STATES.IDENTITY_DELETION_PENDING) {
@@ -802,7 +816,7 @@
         completed: false,
         label: 'Deletion processing',
         status: st,
-        detail: 'Your deletion request is approved and data purge is currently in progress.',
+        detail: 'Your account access is blocked and permanent account deletion is currently in progress.',
         notificationDelivered: false,
         needsEscalation: false
       };
@@ -812,16 +826,17 @@
         completed: false,
         label: 'Deletion processing',
         status: st,
-        detail: 'Your deletion request requires operator retry or support escalation. Your account remains blocked while recovery completes.',
+        detail: 'Your account access is blocked, but deletion did not finish completely yet. You can safely retry to finish deletion.',
         notificationDelivered: false,
-        needsEscalation: true
+        needsEscalation: false,
+        retryable: true
       };
     }
     return {
       completed: false,
       label: 'Deletion processing',
       status: st,
-      detail: 'Your deletion request is awaiting dual-control privacy review. Your account access is blocked.',
+      detail: 'Your account deletion request is being processed. Your account access is blocked until deletion is verified complete.',
       notificationDelivered: false,
       needsEscalation: false
     };
@@ -841,18 +856,42 @@
     return true;
   }
 
-  const SBA_PURGE_DELETION_CONTRACT = Object.freeze({
-    decisionId: 'DEC-SBA-11',
-    selectedOption: 'Option A',
-    orchestrationStatus: 'APPROVED_OPERATOR_MEDIATED_ASYNC',
-    optionBWorkerSelected: false,
+  const CONSUMER_SELF_SERVICE_DELETION_CONTRACT = Object.freeze({
+    decisionId: 'PO-DEC-CONSUMER-DELETION-2026-12-30',
+    supersedesDecisionId: 'DEC-SBA-11 Option A',
+    orchestrationStatus: 'CONSUMER_SELF_SERVICE_SUPABASE_NATIVE',
+    edgeFunction: 'account-delete',
     browserCanInvokePurge: false,
-    serviceRoleCanInvokePurge: false,
+    serviceRoleExposedToBrowser: false,
+    targetDerivedFromVerifiedJwtOnly: true,
+    requiresTwoPersonApproval: false,
+    requiresAdminApproval: false,
+    requiresOperatorBastion: false,
+    requiresExternalDsarTicket: false,
+    requiresExternalEmailProvider: false,
+    requiresMfaForOrdinaryUsers: false,
+    requiresRecentReauth: true,
+    deleteCompleteOnlyAfterVerifiedAuthRemoval: true,
+    pendingUserMessage: 'Deletion processing'
+  });
+
+  // Retained export name for backwards compatibility, reconciled to the 30 Dec 2026 PO consumer policy
+  const SBA_PURGE_DELETION_CONTRACT = Object.freeze({
+    decisionId: 'PO-DEC-CONSUMER-DELETION-2026-12-30',
+    supersedesDecisionId: 'DEC-SBA-11 Option A',
+    selectedOption: 'Consumer Self-Service (Supabase-Native)',
+    orchestrationStatus: 'CONSUMER_SELF_SERVICE_SUPABASE_NATIVE',
+    edgeFunction: 'account-delete',
+    browserCanInvokePurge: false,
+    serviceRoleExposedToBrowser: false,
     publicPurgeWrapperAllowed: false,
-    requiredRoleChain: 'sba_privacy_runner -> SET LOCAL ROLE sba_privacy_ops -> sba_internal.privacy_purge_user_data',
-    requiresTwoPersonApproval: true,
-    requiresDistinctApprovers: true,
+    requiresTwoPersonApproval: false,
+    requiresDistinctApprovers: false,
+    requiresExternalDsarTicket: false,
+    requiresExternalEmailProvider: false,
+    requiresMfaForOrdinaryUsers: false,
     deleteProfileOnlyAfterPurgeAuditConfirmed: true,
+    deleteCompleteOnlyAfterVerifiedAuthRemoval: true,
     pendingUserMessage: 'Deletion processing'
   });
 
@@ -925,9 +964,10 @@
     try {
       const safe = {
         receiptToken: String(receiptToken).toLowerCase(),
-        status: (meta && meta.status) || 'awaiting_approvals',
+        idempotencyKey: (meta && isUuid(meta.idempotencyKey)) ? meta.idempotencyKey : null,
+        status: (meta && meta.status) || 'purge_in_progress',
         submittedAt: (meta && meta.submittedAt) || new Date().toISOString(),
-        notificationChannel: 'dsar_ticket_email_bridge'
+        notificationChannel: 'in_app_receipt_status'
       };
       store.setItem(SIGNED_OUT_RECEIPT_KEY, JSON.stringify(safe));
       return true;
@@ -951,9 +991,9 @@
   }
 
   /**
-   * R4-05: Obtains a server-verified, single-use reauthentication proof bound to
-   * (auth.uid(), session_id) and server-observed auth_time (<= 5 min).
-   * Client timestamps are NEVER treated as reauthentication authority.
+   * Optional server-verified reauth proof helper (retained for compatibility with
+   * PostgreSQL reauth-proof RPC tests; consumer Edge Function verifies live JWT
+   * `auth_time`/`amr[].timestamp` + `session_id` directly).
    */
   async function issueServerReauthProof(opts) {
     const o = opts || {};
@@ -983,7 +1023,7 @@
   }
 
   /**
-   * R4-14: Privacy-preserving signed-out deletion status recovery.
+   * Privacy-preserving signed-out deletion status recovery.
    * Uses ONLY the high-entropy opaque receipt token (never email/user_id and
    * never requires a revoked session). Never discloses arbitrary account existence.
    */
@@ -1004,7 +1044,7 @@
     if (!rpcRes || rpcRes.error || !rpcRes.data || !rpcRes.data.found) {
       return { found: false, ui: null };
     }
-    const status = String(rpcRes.data.status || 'awaiting_approvals');
+    const status = String(rpcRes.data.status || 'purge_in_progress');
     return {
       found: true,
       status,
@@ -1015,157 +1055,282 @@
     };
   }
 
+  function resolveSupabaseConfig(o, authMod, client) {
+    const cfg = (QCoach.config && QCoach.config.SUPABASE) || {};
+    const url = String(
+      o.supabaseUrl
+      || (client && (client.supabaseUrl || (client.functions && client.functions.url)))
+      || (authMod && typeof authMod.getSupabaseUrl === 'function' && authMod.getSupabaseUrl())
+      || cfg.url
+      || ''
+    ).replace(/\/+$/, '');
+    const anonKey = String(
+      o.anonKey
+      || (client && client.supabaseKey)
+      || cfg.anonKey
+      || ''
+    );
+    return { url, anonKey };
+  }
+
+  async function resolveAccessToken(p, o, authMod, client) {
+    if (p && typeof p.accessToken === 'string' && p.accessToken.trim()) return p.accessToken.trim();
+    if (p && p.session && typeof p.session.access_token === 'string' && p.session.access_token.trim()) {
+      return p.session.access_token.trim();
+    }
+    if (typeof o.getAccessToken === 'function') {
+      const t = await o.getAccessToken();
+      if (typeof t === 'string' && t.trim()) return t.trim();
+    }
+    if (authMod && typeof authMod.getSession === 'function') {
+      const s = await authMod.getSession();
+      if (s && typeof s.access_token === 'string' && s.access_token.trim()) return s.access_token.trim();
+    }
+    if (client && client.auth && typeof client.auth.getSession === 'function') {
+      const res = await client.auth.getSession();
+      const tok = res && res.data && res.data.session && res.data.session.access_token;
+      if (typeof tok === 'string' && tok.trim()) return tok.trim();
+    }
+    return '';
+  }
+
   /**
-   * R3-01 / R3-02 / R4-05 / R4-13 / R4-14: Concrete authenticated DEC-SBA-11 Option A RPC adapter.
-   * - Requires a server-issued single-use reauth proof via `public.sba_issue_reauth_proof`
-   *   (never trusts client timestamps as authority).
-   * - Invokes ONLY `public.sba_create_deletion_request` via the user's authenticated client;
-   *   NEVER invokes any purge function.
-   * - Persists the UUID idempotency key BEFORE network transport and saves the opaque
-   *   signed-out status receipt token upon acceptance.
+   * Consumer Self-Service Account Deletion Adapter (PO Decision, 30 Dec 2026).
+   * - Calls server-side Edge Function `POST /functions/v1/account-delete` with the
+   *   authenticated user's live Bearer JWT and `{ idempotencyKey, confirmationPhrase: 'DELETE' }`.
+   * - NEVER sends `userId` in the request body (target is derived solely from verified JWT).
+   * - NEVER invokes privileged purge functions or touches service-role credentials.
+   * - Supports safe signed-out receipt reconciliation (`mode: 'reconcile'`) if DB purge
+   *   completed but Auth identity deletion previously failed (DEL-11).
+   * - Reports completion ONLY when the server returns verified `completed: true`.
    */
-  function createSbaDeletionRequestAdapter(opts) {
+  function createConsumerSelfServiceDeletionAdapter(opts) {
     const o = opts || {};
 
-    return async function sbaCreateDeletionRequestExecutor(params) {
+    return async function consumerSelfServiceDeletionExecutor(params) {
       const p = params || {};
       const authMod = o.authModule || getAuthModule();
       const client = o.client
         || (authMod && typeof authMod.getClient === 'function' ? authMod.getClient() : null)
         || (typeof globalThis !== 'undefined' && globalThis.qcoachSupabaseClient ? globalThis.qcoachSupabaseClient : null);
-      if (!client || typeof client.rpc !== 'function') {
+      const fetchFn = o.fetchFn || (typeof fetch === 'function' ? fetch : null);
+      const { url, anonKey } = resolveSupabaseConfig(o, authMod, client);
+
+      const uid = String(p.userId || '');
+      const persisted = loadPersistedDeletionRequest(uid, o.storage);
+      const savedReceipt = loadSignedOutDeletionReceipt(o.storage);
+      const idempotencyKey = isUuid(p.idempotencyKey)
+        ? p.idempotencyKey
+        : (isUuid(persisted && persisted.idempotencyKey)
+          ? persisted.idempotencyKey
+          : (isUuid(p.deletionRequestId) ? p.deletionRequestId : generateUuidV4()));
+
+      // Check if we are reconciling an already-purged request via opaque receiptToken
+      const reconcileReceiptToken = p.reconcileReceiptToken
+        || (p.mode === 'reconcile' ? p.receiptToken : null)
+        || ((persisted && persisted.accessBlocked && persisted.serverStatus !== 'completed' && savedReceipt && savedReceipt.receiptToken)
+          ? savedReceipt.receiptToken
+          : null);
+
+      const endpointUrl = o.endpointUrl
+        || (o.functionsBaseUrl ? `${String(o.functionsBaseUrl).replace(/\/+$/, '')}/account-delete` : '')
+        || (url ? `${url}/functions/v1/account-delete` : '');
+      if (!endpointUrl || !fetchFn) {
         return {
           ok: false,
+          code: 'SERVER_DELETION_ENDPOINT_UNAVAILABLE',
           status: 'failed_retryable',
           serverStatus: 'failed_retryable',
+          idempotencyKey,
           accessBlocked: false,
-          failedSubsystems: ['supabase_client_unavailable']
+          failedSubsystems: ['account_delete_endpoint_unconfigured']
         };
       }
 
-      const uid = String(p.userId || '');
-      const sessionId = p.sessionId || (p.session && (p.session.session_id || p.session.id || p.session.access_token && 'active_session')) || null;
-      const persisted = loadPersistedDeletionRequest(uid, o.storage);
-      const idempotencyKey = isUuid(persisted && persisted.idempotencyKey)
-        ? persisted.idempotencyKey
-        : (isUuid(p.deletionRequestId) ? p.deletionRequestId : generateUuidV4());
-
-      // Obtain server-verified single-use reauth proof (R4-05)
-      let reauthProofToken = typeof p.reauthProofToken === 'string' ? p.reauthProofToken : '';
-      let effectiveSessionId = sessionId;
-      if (!reauthProofToken) {
-        const proofRes = await issueServerReauthProof({ client, sessionId });
-        if (!proofRes.ok) {
-          return {
-            ok: false,
-            code: proofRes.code || 'REAUTH_REQUIRED',
-            status: 'reauth_required',
-            serverStatus: 'reauth_required',
-            idempotencyKey,
-            accessBlocked: false,
-            failedSubsystems: ['sba_issue_reauth_proof']
-          };
-        }
-        reauthProofToken = proofRes.proofToken;
-        effectiveSessionId = proofRes.sessionId || effectiveSessionId;
-      }
-
-      // Persist durable idempotency key BEFORE RPC so network ambiguity / reload reconciles cleanly
+      // Persist durable idempotency key BEFORE transport so network ambiguity reconciles cleanly
       savePersistedDeletionRequest(uid, {
         requestId: (persisted && persisted.requestId) || null,
         idempotencyKey,
-        serverStatus: (persisted && persisted.serverStatus) || 'pending',
+        serverStatus: (persisted && persisted.serverStatus) || 'purge_in_progress',
         accessBlocked: Boolean(persisted && persisted.accessBlocked),
         accessBlockedAt: (persisted && persisted.accessBlockedAt) || null
       }, o.storage);
 
-      const rpcRes = await client.rpc('sba_create_deletion_request', {
-        p_idempotency_key: idempotencyKey,
-        p_reauth_proof_token: reauthProofToken,
-        p_confirmation_phrase: 'DELETE',
-        p_session_id: effectiveSessionId
-      });
+      const headers = { 'Content-Type': 'application/json' };
+      if (anonKey) headers.apikey = anonKey;
 
-      if (!rpcRes || rpcRes.error || !rpcRes.data) {
-        const msg = String((rpcRes && rpcRes.error && rpcRes.error.message) || '');
-        const isReauthErr = msg.includes('REAUTH_');
-        return {
-          ok: false,
-          code: isReauthErr ? 'REAUTH_REQUIRED' : 'DELETION_REQUEST_FAILED',
-          status: isReauthErr ? 'reauth_required' : 'failed_retryable',
-          serverStatus: isReauthErr ? 'reauth_required' : 'failed_retryable',
+      let reqBody;
+      if (reconcileReceiptToken && /^[0-9a-f]{64}$/i.test(String(reconcileReceiptToken))) {
+        reqBody = {
+          mode: 'reconcile',
+          receiptToken: String(reconcileReceiptToken).toLowerCase(),
+          idempotencyKey
+        };
+      } else {
+        const accessToken = await resolveAccessToken(p, o, authMod, client);
+        if (!accessToken) {
+          return {
+            ok: false,
+            code: 'AUTH_REQUIRED',
+            status: 'failed_retryable',
+            serverStatus: 'unauthorized',
+            idempotencyKey,
+            accessBlocked: false,
+            failedSubsystems: ['auth_session']
+          };
+        }
+        headers.Authorization = `Bearer ${accessToken}`;
+        // NEVER include userId in body — server derives target exclusively from verified JWT
+        reqBody = {
           idempotencyKey,
-          accessBlocked: false,
-          failedSubsystems: ['sba_create_deletion_request']
+          confirmationPhrase: 'DELETE'
         };
       }
 
-      const data = rpcRes.data;
-      const serverStatus = String(data.status || 'awaiting_approvals');
-      const accessBlocked = Boolean(data.accessBlockedAt || data.accessBlocked !== false);
+      let httpRes;
+      let data = null;
+      try {
+        httpRes = await fetchFn(endpointUrl, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(reqBody)
+        });
+        if (typeof httpRes.text === 'function') {
+          const text = await httpRes.text();
+          data = text ? JSON.parse(text) : null;
+        } else if (typeof httpRes.json === 'function') {
+          data = await httpRes.json();
+        }
+      } catch (_) {
+        return {
+          ok: false,
+          code: 'SERVER_DELETION_NETWORK_ERROR',
+          status: 'failed_retryable',
+          serverStatus: 'failed_retryable',
+          idempotencyKey,
+          accessBlocked: Boolean(persisted && persisted.accessBlocked),
+          failedSubsystems: ['network']
+        };
+      }
 
-      savePersistedDeletionRequest(uid, {
-        requestId: data.requestId || null,
-        idempotencyKey: data.idempotencyKey || idempotencyKey,
-        serverStatus,
-        accessBlocked,
-        accessBlockedAt: data.accessBlockedAt || null
-      }, o.storage);
+      if (httpRes.status === 401) {
+        return {
+          ok: false,
+          code: 'AUTH_REQUIRED',
+          status: 'failed_retryable',
+          serverStatus: 'unauthorized',
+          idempotencyKey,
+          accessBlocked: false,
+          failedSubsystems: ['auth']
+        };
+      }
 
-      if (data.receiptToken) {
+      if (httpRes.status === 403 && data && data.errorCode === 'REAUTH_REQUIRED') {
+        return {
+          ok: false,
+          code: 'REAUTH_REQUIRED',
+          status: 'reauth_required',
+          serverStatus: 'reauth_required',
+          idempotencyKey,
+          accessBlocked: false,
+          failedSubsystems: ['reauthentication']
+        };
+      }
+
+      if (httpRes.status === 429) {
+        return {
+          ok: false,
+          code: 'RATE_LIMITED',
+          status: 'failed_retryable',
+          serverStatus: 'rate_limited',
+          idempotencyKey,
+          accessBlocked: false,
+          failedSubsystems: ['rate_limit']
+        };
+      }
+
+      const serverStatus = String((data && data.status) || (httpRes.ok ? 'completed' : 'failed_retryable'));
+      const accessBlocked = Boolean(data && data.accessBlocked);
+
+      if (data && data.receiptToken) {
         saveSignedOutDeletionReceipt(data.receiptToken, {
+          idempotencyKey: data.idempotencyKey || idempotencyKey,
           status: serverStatus,
-          submittedAt: data.submittedAt
+          submittedAt: data.completedAt || new Date().toISOString()
         }, o.storage);
       }
 
-      if (serverStatus === 'failed_retryable' || !accessBlocked) {
-        return {
-          ok: false,
-          status: 'failed_retryable',
-          serverStatus,
-          requestId: data.requestId || null,
-          idempotencyKey: data.idempotencyKey || idempotencyKey,
-          accessBlocked: false,
-          failedSubsystems: ['access_block_enforcement']
-        };
+      savePersistedDeletionRequest(uid, {
+        requestId: (data && data.requestId) || (persisted && persisted.requestId) || null,
+        idempotencyKey: (data && data.idempotencyKey) || idempotencyKey,
+        serverStatus,
+        accessBlocked,
+        accessBlockedAt: accessBlocked ? new Date().toISOString() : null
+      }, o.storage);
+
+      // Sign out locally once server has blocked access or completed deletion
+      const isPartialPending = serverStatus === DEC_SBA_11A_STATES.RECONCILIATION_REQUIRED || serverStatus === DEC_SBA_11A_STATES.IDENTITY_DELETION_PENDING;
+      if (accessBlocked || isPartialPending || (httpRes.ok && data && data.completed === true)) {
+        if (authMod && typeof authMod.signOut === 'function') {
+          try { await authMod.signOut({ scope: 'local' }); } catch (_) {}
+        } else if (client && client.auth && typeof client.auth.signOut === 'function') {
+          try { await client.auth.signOut({ scope: 'local' }); } catch (_) {}
+        }
       }
 
-      // Trigger global client sign-out once server has durably blocked access & revoked sessions
-      if (authMod && typeof authMod.signOut === 'function') {
-        try { await authMod.signOut({ scope: 'global' }); } catch (_) {}
-      } else if (client && client.auth && typeof client.auth.signOut === 'function') {
-        try { await client.auth.signOut({ scope: 'global' }); } catch (_) {}
-      }
-
-      if (serverStatus === DEC_SBA_11A_STATES.COMPLETED) {
+      if (httpRes.ok && data && data.ok === true && data.completed === true && serverStatus === DEC_SBA_11A_STATES.COMPLETED) {
         return {
           ok: true,
+          completed: true,
           status: 'completed',
-          serverStatus,
+          serverStatus: 'completed',
           requestId: data.requestId || null,
           idempotencyKey: data.idempotencyKey || idempotencyKey,
           receiptToken: data.receiptToken || null,
-          accessBlocked: true
+          accessBlocked: true,
+          verifiedAuthDeleted: Boolean(data.verifiedAuthDeleted),
+          idempotentReplay: Boolean(data.idempotentReplay),
+          completedAt: data.completedAt || null
+        };
+      }
+
+      // Partial failure (e.g., DB purged, Auth delete pending reconciliation) — NEVER report success
+      if (serverStatus === DEC_SBA_11A_STATES.RECONCILIATION_REQUIRED || serverStatus === DEC_SBA_11A_STATES.IDENTITY_DELETION_PENDING || accessBlocked) {
+        return {
+          ok: false,
+          completed: false,
+          code: 'DELETION_PENDING_ASYNC',
+          status: 'pending_async',
+          serverStatus,
+          requestId: (data && data.requestId) || null,
+          idempotencyKey: (data && data.idempotencyKey) || idempotencyKey,
+          receiptToken: (data && data.receiptToken) || reconcileReceiptToken || null,
+          accessBlocked: true,
+          retryable: true,
+          failedSubsystems: ['auth_identity_deletion']
         };
       }
 
       return {
         ok: false,
-        status: 'pending_async',
+        code: (data && data.errorCode) || 'DELETION_REQUEST_FAILED',
+        status: 'failed_retryable',
         serverStatus,
-        requestId: data.requestId || null,
-        idempotencyKey: data.idempotencyKey || idempotencyKey,
-        receiptToken: data.receiptToken || null,
-        accessBlocked: true,
-        failedSubsystems: []
+        requestId: (data && data.requestId) || null,
+        idempotencyKey: (data && data.idempotencyKey) || idempotencyKey,
+        accessBlocked: false,
+        retryable: true,
+        failedSubsystems: ['account_delete_endpoint']
       };
     };
   }
 
+  // Backwards-compatible alias pointing to the consumer self-service adapter
+  const createSbaDeletionRequestAdapter = createConsumerSelfServiceDeletionAdapter;
+
   /**
-   * R3-02 / R4-14: Reconciles durable deletion status after reload or sign-out.
-   * Prefers privacy-preserving receipt status check (does not require revoked session).
+   * Reconciles durable deletion status after reload or sign-out.
+   * Uses privacy-preserving receipt status check (never requires a revoked session).
    */
   async function reconcileDeletionRequestAfterReload(opts) {
     const o = opts || {};
@@ -1196,6 +1361,7 @@
   const accountDeletionModule = Object.freeze({
     DEC_SBA_11A_STATES,
     formatDeletionStatusForUi,
+    CONSUMER_SELF_SERVICE_DELETION_CONTRACT,
     SBA_PURGE_DELETION_CONTRACT,
     getAuthModule,
     DELETION_STATES,
@@ -1216,6 +1382,7 @@
     issueServerReauthProof,
     checkSignedOutDeletionStatus,
     renderSignedOutDeletionReceiptStatus,
+    createConsumerSelfServiceDeletionAdapter,
     createSbaDeletionRequestAdapter,
     reconcileDeletionRequestAfterReload,
     mountAccountDeletionSettingsUi

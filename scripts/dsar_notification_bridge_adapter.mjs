@@ -1,4 +1,11 @@
 #!/usr/bin/env node
+// =============================================================================
+// DEPRECATED FROM CONSUMER PATH / HISTORICAL ONLY (PO Decision, 30 Dec 2026)
+// Consumer self-service account deletion (`supabase/functions/account-delete/index.ts`
+// + MIG-08) replaces operator-mediated dual-approval and external DSAR bridge
+// execution for the initial consumer product. Retained strictly for historical
+// regression coverage and optional future enterprise/regulated deployments.
+// =============================================================================
 /**
  * QCoach Studio — W1.2-SBA Zero-PII DSAR Notification Bridge Adapter Contract (R5)
  *

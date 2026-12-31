@@ -1,14 +1,15 @@
 /**
- * QCoach Studio — W1.2-SBA Edge Function Contract & Workflow Tests (R2)
+ * QCoach Studio — W1.2-SBA Edge Function Contract & Workflow Tests
  *
  * Verifies:
- * - Option B wrappers only, zero direct sba_internal calls, approved DEC-SBA-06 limits
+ * - Option B wrappers only, zero direct sba_internal calls, approved DEC-SBA-06 limits (+ account_delete)
  * - C-01: requestedMode strictly 'independent' | 'guided' (invalid rejected before RPC)
  * - C-02: encodeHex64ToPgBytea converts 64-hex nonce to '\x<64-hex>' (32 bytes at SQL)
  *         in BOTH assessment-session-start and assessment-attempt-submit; malformed rejected & never logged
  * - C-03: idempotencyKey strictly validated as UUID at Edge before RPC
  * - Canonical PostgREST SQLSTATE mapping, 8 KB cap, Step 1 -> Step 2 isolation, safe logging
- * - Zero Option B deletion worker or public purge wrapper
+ * - Consumer self-service `account-delete` Edge Function contract (live JWT verification,
+ *   no client userId override, fresh reauth without MFA requirement, rate-limit, purge + Auth delete)
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,10 +26,20 @@ const startSrc = fs.readFileSync(path.join(FN_DIR, 'assessment-session-start', '
 const submitSrc = fs.readFileSync(path.join(FN_DIR, 'assessment-attempt-submit', 'index.ts'), 'utf8');
 const supersedeSrc = fs.readFileSync(path.join(FN_DIR, 'assessment-supersede-attempt', 'index.ts'), 'utf8');
 const maintSrc = fs.readFileSync(path.join(FN_DIR, 'assessment-maintenance', 'index.ts'), 'utf8');
+const accountDeleteSrc = fs.readFileSync(path.join(FN_DIR, 'account-delete', 'index.ts'), 'utf8');
 
-test('WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, zero Option B worker', () => {
-  const fnDirs = fs.readdirSync(FN_DIR).filter((d) => !d.startsWith('_'));
-  assert.ok(!fnDirs.some((d) => /purge|delete|worker/i.test(d)), 'No Option B automated purge/deletion Edge worker permitted');
+test('WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/C-03 guards, approved Edge Function surface', () => {
+  const fnDirs = fs.readdirSync(FN_DIR).filter((d) => !d.startsWith('_') && d !== 'tests').sort();
+  const approved = [
+    'account-delete',
+    'assessment-attempt-submit',
+    'assessment-deletion-approve',
+    'assessment-maintenance',
+    'assessment-session-start',
+    'assessment-supersede-attempt',
+    'entitlements',
+  ];
+  assert.deepEqual(fnDirs, approved, `Unexpected Edge Function directory set: ${JSON.stringify(fnDirs)}`);
 
   for (const [name, src] of [
     ['_shared/sba.ts', sharedSrc],
@@ -36,15 +47,17 @@ test('WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/
     ['assessment-attempt-submit/index.ts', submitSrc],
     ['assessment-supersede-attempt/index.ts', supersedeSrc],
     ['assessment-maintenance/index.ts', maintSrc],
+    ['account-delete/index.ts', accountDeleteSrc],
   ]) {
     assert.ok(!/\.rpc\(\s*['"]sba_internal\./.test(src), `${name} must never call sba_internal.* via rpc`);
-    assert.ok(!/privacy_purge_user_data/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), `${name} must never invoke privacy_purge_user_data`);
+    assert.ok(!/privacy_purge_user_data/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), `${name} must never invoke legacy privacy_purge_user_data`);
   }
 
-  // DEC-SBA-06 limits & 8 KB cap
+  // DEC-SBA-06 limits (+ consumer account_delete) & 8 KB cap
   assert.match(sharedSrc, /session_start:\s*10/);
   assert.match(sharedSrc, /attempt_submit:\s*20/);
   assert.match(sharedSrc, /supersede_attempt:\s*10/);
+  assert.match(sharedSrc, /account_delete:\s*5/);
   assert.match(sharedSrc, /MAX_INGRESS_BYTES\s*=\s*8192/);
 
   // C-01: requestedMode canonical enum independent | guided (never assessment/practice)
@@ -69,6 +82,22 @@ test('WP2 static contract: Option B wrappers only, DEC-SBA-06 limits, C-01/C-02/
   assert.match(submitSrc, /Deno\.serve/);
   assert.match(supersedeSrc, /Deno\.serve/);
   assert.match(maintSrc, /Deno\.serve/);
+  assert.match(accountDeleteSrc, /Deno\.serve/);
+});
+
+test('Consumer Self-Service account-delete Edge Function static security contract', () => {
+  const code = accountDeleteSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  assert.match(code, /FORBIDDEN_USER_ID_OVERRIDE/);
+  assert.match(code, /SERVICE_ROLE_FORBIDDEN/);
+  assert.match(code, /REAUTH_REQUIRED/);
+  assert.match(code, /getUser\(jwt\)/);
+  assert.match(code, /sba_rpc_execute_consumer_deletion_purge/);
+  assert.match(code, /sba_rpc_complete_consumer_deletion/);
+  assert.match(code, /sba_rpc_mark_consumer_deletion_retryable/);
+  assert.match(code, /sba_rpc_lookup_reconcilable_deletion/);
+  assert.match(code, /deleteUser\(/);
+  assert.match(code, /getUserById\(/);
+  assert.equal(/APPROVER_MFA_REQUIRED/.test(code), false, 'Consumer account-delete must not require MFA for ordinary users');
 });
 
 // Pure JS mirrors of exact helpers in _shared/sba.ts
@@ -86,7 +115,6 @@ function encodeHex64ToPgBytea(hex64) {
 }
 
 test('C-01 / C-02 / C-03 Edge validation & bytea serialization contract', () => {
-  // C-01: independent & guided pass; assessment / practice / unknown fail before RPC
   const ALLOWED_MODES = new Set(['independent', 'guided']);
   assert.equal(ALLOWED_MODES.has('independent'), true);
   assert.equal(ALLOWED_MODES.has('guided'), true);
@@ -94,7 +122,6 @@ test('C-01 / C-02 / C-03 Edge validation & bytea serialization contract', () => 
     assert.equal(ALLOWED_MODES.has(badMode), false, `Mode ${String(badMode)} must be rejected`);
   }
 
-  // C-02: 64-hex nonce converts to PostgreSQL hex bytea '\\x' + 64 lowercase hex = 32 bytes
   const validHex64 = 'A1B2C3D4'.repeat(8);
   const pgBytea = encodeHex64ToPgBytea(validHex64);
   assert.equal(pgBytea, '\\x' + validHex64.toLowerCase());
@@ -104,14 +131,12 @@ test('C-01 / C-02 / C-03 Edge validation & bytea serialization contract', () => 
     assert.throws(() => encodeHex64ToPgBytea(badNonce), /INVALID_NONCE_HEX64/);
   }
 
-  // C-03: idempotencyKey UUID validation
   assert.equal(isUuid('11111111-2222-4333-8444-555555555555'), true);
   for (const badIdem of ['', 'not-a-uuid', 'idem-ok-1', '11111111-2222-4333-8444-55555555555z', null, 42]) {
     assert.equal(isUuid(badIdem), false, `Invalid UUID ${String(badIdem)} must be rejected`);
   }
 });
 
-// Pure JS mirror of mapPostgrestError & Step1->Step2 pipeline verified against _shared/sba.ts
 function mapPostgrestError(err) {
   const code = String(err?.code || '').trim();
   const msg = String(err?.message || '').trim();
@@ -182,7 +207,6 @@ test('WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-
     try { parsed = JSON.parse(rawBody); } catch { return { status: 400, errorCode: 'INVALID_JSON_PAYLOAD', rpcCalls }; }
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return { status: 400, errorCode: 'INVALID_JSON_PAYLOAD', rpcCalls };
 
-    // C-01 / C-02 / C-03 Edge pre-RPC validation
     if (action === 'session_start' && parsed.requestedMode !== undefined) {
       if (!['independent', 'guided'].includes(parsed.requestedMode)) {
         return { status: 400, errorCode: 'INVALID_REQUEST', rpcCalls };
@@ -250,7 +274,6 @@ test('WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-
     assert.equal(rOk.rpcCalls[1].fn, wf.step2Rpc);
   }
 
-  // C-01 invalid requestedMode rejected at Edge before business RPC
   const rBadMode = await runWorkflow({
     action: 'session_start',
     step2Rpc: 'sba_rpc_issue_session',
@@ -261,9 +284,8 @@ test('WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-
     step2Result: { data: { ok: true } },
   });
   assert.equal(rBadMode.status, 400);
-  assert.equal(rBadMode.rpcCalls.length, 1, 'Invalid mode must fail before business RPC');
+  assert.equal(rBadMode.rpcCalls.length, 1);
 
-  // C-02 malformed nonce rejected before business RPC & valid nonce serialized as '\\x<64-hex>'
   const rBadNonce = await runWorkflow({
     action: 'attempt_submit',
     step2Rpc: 'sba_rpc_submit_attested_attempt',
@@ -288,7 +310,6 @@ test('WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-
   assert.equal(rGoodNonce.status, 201);
   assert.equal(rGoodNonce.rpcCalls[1].p_nonce_hash, '\\x' + 'a'.repeat(64));
 
-  // C-03 invalid UUID idempotencyKey rejected before business RPC
   const rBadIdem = await runWorkflow({
     action: 'attempt_submit',
     step2Rpc: 'sba_rpc_submit_attested_attempt',
@@ -299,16 +320,15 @@ test('WP2 Step 1 -> Step 2 isolation, 8 KB cap, fail-closed PGRST202/429/503, C-
     step2Result: { data: { ok: true } },
   });
   assert.equal(rBadIdem.status, 400);
-  assert.equal(rBadIdem.rpcCalls.length, 1, 'Invalid UUID idempotencyKey must fail before business RPC');
+  assert.equal(rBadIdem.rpcCalls.length, 1);
 
-  // Verify safe logger never recorded Authorization or nonce
   const serializedLogs = JSON.stringify(logs);
   assert.ok(!serializedLogs.includes('Bearer tok'), 'Logs must never contain Bearer JWT');
   assert.ok(!serializedLogs.includes('secret-nonce'), 'Logs must never contain nonce');
   assert.ok(!serializedLogs.includes('bad-nonce-secret-999'), 'Logs must never contain malformed nonce');
 });
 
-test('R4-12 / R4-07 assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed', () => {
+test('Historical assessment-deletion-approve & entitlements Edge Functions: stateless JWT aal2/service_role & blocked-account 403 fail-closed', () => {
   const approveSrc = fs.readFileSync(path.join(FN_DIR, 'assessment-deletion-approve', 'index.ts'), 'utf8');
   const approveCode = approveSrc.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
   assert.ok(!/SUPABASE_SERVICE_ROLE_KEY/.test(approveCode), 'Approval Edge Function must NEVER use service_role key');
