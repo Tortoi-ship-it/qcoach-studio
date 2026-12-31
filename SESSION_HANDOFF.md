@@ -376,3 +376,10 @@ Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, M
 ### Handover timing
 
 This is the recommended handover point: R8 implementation is published and its acceptance scope is bounded. The incoming architect should inherit a stable repository state and begin with audit/validation. Hosted deployment is explicitly not authorised and is not a prerequisite for architect transition.
+
+
+## R8.1 architect handoff — 31 December 2026
+
+Current main before R8.1 publication: `267a0300a6a8e8cb6f734d58597994298de1f675`. R8 consumer self-service deletion remains accepted for GitHub publication. R8.1 is the next bounded closeout: independent runtime validation and documentation remediation. The previous audit found the referenced workflow missing from current main; the runner did not assert exact PostgreSQL 17.12 and omitted the MIG-09 historical fixture path. A new workflow and fail-closed version assertion are being published. Do not claim a successful run until it executes and evidence is inspected.
+
+Open: PG17.12 parity, Deno checks/tests, disposable local Supabase/GoTrue/PostgREST/Edge HTTP matrix, MIG-09 historical upgrade test on PG17.12, Counsel/Privacy retention/pseudonymisation approval, Security/Ops approval. R5-02/R5-10 are retired from the normal consumer path. Hosted operations are not authorised. Wave 1 remains NOT_READY. Next: inspect workflow execution; resolve toolchain/version failure without weakening gates; build the separate MIG-09 historical upgrade harness.
