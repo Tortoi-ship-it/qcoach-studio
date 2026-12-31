@@ -72,7 +72,7 @@ export interface SupabaseAdminRpcClient {
   rpc: (
     fnName: string,
     args: Record<string, unknown>,
-  ) => Promise<{ data: unknown; error: PostgrestErrorShape | null }>;
+  ) => PromiseLike<{ data: unknown; error: PostgrestErrorShape | null }>;
 }
 
 export interface SbaHandlerDeps {
