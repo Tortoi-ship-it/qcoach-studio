@@ -293,3 +293,12 @@ R8 implementation overlay publication commit: `3ebc06cd137327fc397793484080413c5
 Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51, local QA 19/19. These results are not independently rerun by the Architect. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow execution remain NOT RUN.
 
 Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path, not active consumer blockers. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
+
+
+## 8. W1.2-SBA R8 repository publication snapshot — 31 December 2026
+
+R8 implementation overlay publication commit: `3ebc06cd137327fc397793484080413c56f9fd3c`. The commit comparison reports 48 changed repository paths. The root `MANIFEST_SHA256.txt` contains 48 file entries for the overlay. The published scope includes the consumer deletion Edge Function and client logic, MIG-08/MIG-09, Node/SQL tests, historical migration fixture/assertions, developer reports and raw QA logs.
+
+Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51, local QA 19/19. These results are not independently rerun by the Architect. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow execution remain NOT RUN.
+
+Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path, not active consumer blockers. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
