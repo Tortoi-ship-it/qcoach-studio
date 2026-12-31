@@ -16,3 +16,8 @@
 The current runner now asserts exact server version but explicitly records the MIG-09 historical upgrade phase as NOT RUN because a dedicated pre-MIG-09 database harness is still required. A green workflow for the existing matrix would not close this separate gate. Do not call R8.1 runtime validation complete until the historical phase is implemented and passed.
 
 No hosted project reference, hosted URL, production secret or live deployment may be used. No retention change, billing activation or production operation is authorised. Any failed, skipped or unavailable check remains open.
+
+
+## R8.1 clean-start diagnosis addendum (31 Dec 2026)
+
+The original clean-start database stage is held. The canonical M0 schema exists in `supabase/schema.sql`, but the repository migration directory is not a safe generic replay sequence: the first historical M0 migration assumes `public.profiles` exists; the M0 migration filenames do not reflect recorded production application order; and the directory contains operational rollback/destructive teardown scripts plus W1.2-SBA SQL explicitly marked `DO NOT APPLY TO ANY DATABASE`. The runner and workflow have therefore been narrowed to seven Deno type checks and two Deno unit-test files. PostgreSQL/PostgREST/GoTrue/Edge integration tests are `NOT RUN`, not passed. See `implementation/W1_2_SBA_R8_1_CLEAN_START_DIAGNOSIS.md`. Wave 1 remains `NOT_READY`.
