@@ -64,3 +64,8 @@ R4/R5/R6 implementation reports and logs remain historical records. They are not
 - `R7_REQUIREMENT_TRACEABILITY_MATRIX.md`
 - `R7_CHANGED_FILES.md`
 - `W1_2_SBA_ARCHITECT_ACCEPTANCE_R7.md`
+
+
+## R8 Final Implementation Update — 31 December 2026
+
+R8 is accepted for GitHub publication. MIG-09 includes historical completed-record scrubbing and a completed-state constraint, with executable pre-migration fixture assertions. Developer-reported evidence is 21/21 consumer Node tests, 124/124 consumer SQL assertions and 51/51 historical scrub assertions. External runtime and hosted deployment remain outside this acceptance.

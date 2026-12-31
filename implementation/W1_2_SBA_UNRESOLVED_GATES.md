@@ -55,3 +55,8 @@ No further developer correction round is required for these findings.
 ## 6. Readiness
 
 R7 implementation is architect-accepted for publication. This does not close runtime, provider, specialist approval or release gates. **Wave 1 remains NOT_READY.**
+
+
+## R8 Gate Reconciliation — 31 December 2026
+
+R8 implementation remediation is accepted for GitHub publication. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired/not applicable to the normal consumer self-service deletion path; preserve them as historical decisions, not active consumer blockers. Remaining gates: Counsel/Privacy retention and pseudonymisation approval; Security/Ops approval; external runtime matrix, native Deno and PostgreSQL 17.12 parity NOT RUN. Wave 1 remains NOT_READY and hosted operations remain NOT AUTHORISED.

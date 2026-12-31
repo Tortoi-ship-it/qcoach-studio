@@ -60,3 +60,8 @@
 - **New Forward-Only Migration:** `supabase/migrations/20261230120600_w1_2_sba_r7_catalog_rls_closure.sql` (`MIG-07`) applies `ENABLE ROW LEVEL SECURITY`, explicit write revokes (`INSERT, UPDATE, DELETE` from `anon, authenticated`), and the `RESTRICTIVE` account-block policy `p_sba_restrictive_block_access` to `public.assessment_task_catalog` and `public.assessment_evidence_supersessions`.
 - **Previously Issued Migrations Unchanged:** `20261230120500_w1_2_sba_r5_reauth_and_notification_hardening.sql` (`MIG-06`) and all earlier migrations remain byte-for-byte unchanged in the append-only migration stream.
 - **No Destructive Security Rollback:** Recovery from any issue in `MIG-07` or any other W1.2-SBA security migration MUST be performed via a reviewed forward-fix migration. **Security controls (`relrowsecurity = true` and `p_sba_restrictive_block_access` RESTRICTIVE policies) must NEVER be dropped as a rollback convenience in an active environment.**
+
+
+## R8 Privacy and Retention Addendum — 31 December 2026
+
+MIG-09 scrubs raw identifiers from completed deletion records and corresponding completed access-block records after pseudonym backfill. Pending and reconciliation-required records retain identifiers only while required for safe completion and access blocking. SHA-256 pseudonyms are not anonymous data. Counsel/Privacy must still approve retention duration, pseudonymisation treatment and user-facing disclosures. Do not infer approval from R8 implementation acceptance.

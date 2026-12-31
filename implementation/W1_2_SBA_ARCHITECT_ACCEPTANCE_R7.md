@@ -82,3 +82,10 @@ A workflow definition or source-level test is not execution evidence.
 - Hosted operations: **NOT AUTHORISED / NOT PERFORMED**.
 - External provider integrations: **OPEN**.
 - Wave 1: **NOT_READY**.
+
+
+## R8 Consumer Deletion Remediation Acceptance Addendum — 31 December 2026
+
+The R8 consumer deletion remediation return is accepted for GitHub publication. The final correction closes the historical-record gap by backfilling pseudonyms and scrubbing raw UUIDs from pre-existing completed deletion requests and corresponding completed access-block records. Completed requests require a null raw `user_id` and a pseudonymous `user_id_hash`. Pending/reconciliation-required identifiers remain only as operationally required.
+
+This acceptance does not close external runtime gates, Counsel/Privacy retention approval, Security/Ops approval, or Wave 1 readiness. Hosted operations remain unauthorised. The original R7 acceptance record above is retained as historical evidence.

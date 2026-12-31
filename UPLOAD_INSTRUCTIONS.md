@@ -9,3 +9,8 @@
 7. PostgreSQL/pgTAP and Chromium suites, specialist approvals, Owner UAT and production gates remain separate.
 
 The pack does not contain the full repository. It contains only intended changed/additional files plus the two regenerated complete-tree checksum manifests and upload instructions. Preserve all other files.
+
+
+## R8 Publication Coordination Note — 31 December 2026
+
+The architect has committed the R8 documentation/status reconciliation separately to `main`. Use the companion remaining-implementation ZIP for the remaining files; do not overwrite the updated documentation paths from the original developer return. Verify the companion ZIP's own manifest. Repository publication does not authorise hosted Supabase migrations or deployments. Wave 1 remains NOT_READY.
