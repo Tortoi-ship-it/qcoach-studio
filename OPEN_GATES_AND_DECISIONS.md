@@ -351,3 +351,18 @@ R8 implementation is published on GitHub `main` at `3ebc06cd137327fc397793484080
 R5-02 enterprise IdP/bastion and R5-10 external DSAR notification bridge are retired from the normal consumer self-service deletion path. Preserve their historic decisions but do not treat them as active blockers for this simplified path. SHA-256 pseudonyms remain pseudonymous data, not anonymisation.
 
 **Recommended transition:** hand over to a new architect now. The first task is current-main source audit and external-runtime validation planning. R8 publication is not Wave 1 release acceptance or hosted deployment authority; Wave 1 remains NOT_READY.
+
+
+## W1.2-SBA R8.1 gate reconciliation — 31 December 2026
+
+| Gate | Status | Closure evidence required |
+|---|---|---|
+| Exact PostgreSQL server 17.12 parity | NOT RUN | Captured SHOW server_version and server_version_num plus full SQL evidence |
+| Native Deno checks/tests | NOT RUN | Logs for all seven function checks and both Deno test files |
+| Disposable local Supabase/GoTrue/PostgREST/Edge HTTP matrix | NOT RUN | Successful isolated workflow run and redacted result matrix |
+| MIG-09 historical pre-seed → migration → assertions on PG17.12 | NOT RUN | Dedicated disposable PG17.12 database evidence; workflow YAML alone does not close it |
+| Counsel/Privacy retention and pseudonymisation approval | OPEN | Explicit specialist approval recorded in repository |
+| Security/Ops approval | OPEN | Explicit specialist approval recorded in repository |
+| Hosted migration/deployment/secrets/staging/production | NOT AUTHORISED | Separate explicit Product Owner authorisation after prerequisite gates |
+
+R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service deletion path and are not active blockers for it. R8 publication acceptance is not external-runtime closure or release approval. **Wave 1 remains NOT_READY.**
