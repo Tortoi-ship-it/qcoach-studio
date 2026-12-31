@@ -1,11 +1,11 @@
 # QCoach Studio — Project Manifest & Current Repository Snapshot
 
-**Manifest revision:** 4.16  
-**Prepared:** 30 December 2026  
+**Manifest revision:** 4.17  
+**Prepared:** 31 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits follow; fetch current `main` for the live HEAD).  
-**Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; W1.2-SBA R7 is architect-accepted for publication (GitHub publication pending)  
+**Latest verified `main` HEAD:** `3ebc06cd137327fc397793484080413c56f9fd3c` (source publication); subsequent R8 status reconciliation commits follow. Fetch live `main` before any work.  
+**Latest M6 milestone represented:** M6.6 — Analytics Consolidation & M6 Readiness; W1.2-SBA R8 implementation published; Wave 1 remains NOT_READY  
 **M6 programme readiness:** **NOT_READY**  
 **Actual CAL-01 integration commit SHA:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`.
 
@@ -284,3 +284,12 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## 8. W1.2-SBA R8 repository publication snapshot — 31 December 2026
+
+R8 implementation overlay publication commit: `3ebc06cd137327fc397793484080413c56f9fd3c`. The commit adds/updates 48 repository paths. The root `MANIFEST_SHA256.txt` contains 48 file entries for the overlay. The published scope includes the consumer deletion Edge Function and client logic, MIG-08/MIG-09, Node/SQL tests, historical migration fixture/assertions, developer reports and raw QA logs.
+
+Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51, local QA 19/19. These results are not independently rerun by the Architect. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow execution remain NOT RUN.
+
+Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path, not active consumer blockers. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
