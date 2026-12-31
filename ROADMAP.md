@@ -1,11 +1,11 @@
 # QCoach Studio — Product & Delivery Roadmap
 
-**Revision:** 4.16  
-**Date:** 30 December 2026  
+**Revision:** 4.17  
+**Date:** 31 December 2026  
 **Controlling detailed plan:** [`DEVELOPMENT_PLAN.md`](DEVELOPMENT_PLAN.md), Revision 3.16  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits follow; fetch current `main` for the live HEAD).  
-**Latest milestone published by this update:** **M6.6 — Analytics Consolidation & M6 Readiness**  
+**Latest milestone publication:** M6.6 — Analytics Consolidation & M6 Readiness; W1.2-SBA R8 implementation published on `main`  
 **M6 programme status:** **NOT_READY**
 
 ## Current position
@@ -250,3 +250,12 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## W1.2-SBA R8 publication — 31 December 2026
+
+R8 consumer self-service deletion implementation and evidence are published on GitHub `main` at `3ebc06cd137327fc397793484080413c56f9fd3c`. The 48-path overlay includes source, migrations, tests, migration fixtures, reports and raw logs. Developer-reported evidence is consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51 and local QA 19/19. These are not independent Architect rerun results.
+
+External runtime gates (PostgreSQL 17.12, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and workflow dispatch) remain NOT RUN. Counsel/Privacy retention and pseudonymisation and Security/Ops approvals remain OPEN. R5-02 and R5-10 are retired from the normal consumer self-service path. Hosted Supabase operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
+
+**Recommended immediate handover:** transition to a new architect now that R8 is published and the current-main documentation has been reconciled. The incoming architect's first assignment is a source-grounded R8 repository audit and external-runtime validation plan—not a new feature milestone or hosted deployment.
