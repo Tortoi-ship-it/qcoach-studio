@@ -1,10 +1,10 @@
 # QCoach Studio — Architect Session Handoff
 
-**Revision:** 6.5  
-**Date:** 30 December 2026  
+**Revision:** 6.6  
+**Date:** 31 December 2026  
 **Repository:** `Tortoi-ship-it/qcoach-studio`  
 **Branch:** `main`  
-**R11 source publication commit:** `9e8a0511ae1175d935c5191f84fa5641603b2d91` (later documentation-only commits must be fetched from live `main`)  
+**Latest verified source publication commit:** `3ebc06cd137327fc397793484080413c56f9fd3c` (subsequent documentation reconciliation commits follow; fetch live `main`)  
 **CAL-01 source integration commit:** `1201175df480fef8e6e0cd8a43aeb084cdaa55c9`  
 **Parent:** `6c8ad513ee5dbc834eae08e87bda4a7e0f61879d`  
 **M6 programme readiness:** **NOT_READY**  
@@ -355,3 +355,24 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## 10. W1.2-SBA R8 publication and incoming architect transition — 31 December 2026
+
+R8 implementation overlay is published on GitHub `main` at `3ebc06cd137327fc397793484080413c56f9fd3c`; fetch live `main` before work because later documentation reconciliation commits follow. The overlay changed 48 repository paths, including the consumer deletion Edge Function and client logic, MIG-08/MIG-09, executable Node/SQL suites, historical migration fixtures, reports and raw logs.
+
+Developer-reported evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51 and local QA 19/19. These are not independent Architect rerun results. PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP and GitHub Actions workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path. Hosted Supabase migration, Edge Function deployment, secrets and staging/production remain NOT AUTHORISED. Wave 1 remains NOT_READY.
+
+### Incoming architect's first assignment
+
+1. Fetch and record live `main` HEAD; inspect the full repository, not only the R8 overlay.
+2. Read `DEVELOPMENT_PLAN.md`, `PROJECT_MANIFEST.md`, `ROADMAP.md`, `OPEN_GATES_AND_DECISIONS.md`, `implementation/W1_2_SBA_R8_PUBLICATION_STATUS.md`, the R8 implementation report, unresolved-gates register and actual source/migrations/tests.
+3. Reconcile stale historical R7 status text without rewriting historical acceptance records.
+4. Audit consumer deletion against the Product Owner's simplified self-service direction: authenticated account ownership, explicit irreversible confirmation, server-side deletion, truthful processing/completion state, no routine admin approval, and no unapproved hosted operation.
+5. Review MIG-08/MIG-09 ordering, pseudonymisation and pending/reconciliation semantics, fail-closed Auth deletion verification, browser storage scope, receipt/idempotency, RLS/grants and test coverage.
+6. Independently reproduce tests where a clean environment is available; label anything not reproduced. Prepare a controlled external-runtime matrix for PG17.12, Deno and disposable Supabase/GoTrue/PostgREST/Edge HTTP.
+7. Return a concise architect audit with Blocker/Major/Minor findings and recommend the next authorised milestone. Do not begin unrelated feature implementation until R8 is reconciled.
+
+### Handover timing
+
+This is the recommended handover point: R8 implementation is published and its acceptance scope is bounded. The incoming architect should inherit a stable repository state and begin with audit/validation. Hosted deployment is explicitly not authorised and is not a prerequisite for architect transition.
