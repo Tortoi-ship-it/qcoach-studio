@@ -559,3 +559,37 @@ export function createRequestId(): string {
   }
   return `req_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 }
+
+/**
+ * Historical compatibility helpers for the retained admin-approval Edge Function.
+ * This function is not part of the consumer self-service deletion path.
+ */
+export async function readBoundedJsonBody(
+  req: Request,
+  maxBytes: number = MAX_INGRESS_BYTES,
+): Promise<
+  | { ok: true; body: Record<string, unknown> }
+  | { ok: false; status: number; errorCode: string }
+> {
+  const raw = await readBoundedRawBody(req, maxBytes);
+  if (!raw.ok) {
+    return { ok: false, status: raw.mapped.status, errorCode: raw.mapped.errorCode };
+  }
+  const parsed = parseStrictJsonObject(raw.rawText);
+  if (!parsed.ok) {
+    return { ok: false, status: parsed.mapped.status, errorCode: parsed.mapped.errorCode };
+  }
+  return { ok: true, body: parsed.body };
+}
+
+/** Emit only explicitly supplied, non-sensitive event metadata. */
+export function safeLog(event: string, meta?: Record<string, unknown>): void {
+  console.info(JSON.stringify({
+    ts: new Date().toISOString(),
+    level: 'info',
+    scope: 'legacy-deletion-approval',
+    event,
+    ...sanitizeLogMeta(meta),
+  }));
+}
+
