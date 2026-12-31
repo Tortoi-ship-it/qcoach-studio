@@ -1,8 +1,8 @@
 # QCoach Studio — Open Gates & Approved Decisions
 
-**Register revision:** 3.5  
-**Prepared:** 30 December 2026  
-**Latest milestone publication:** M6.6; W1.2-SBA R7 architect-accepted for publication  
+**Register revision:** 3.6  
+**Prepared:** 31 December 2026  
+**Latest milestone publication:** M6.6; W1.2-SBA R8 implementation published on GitHub `main`  
 **Programme status:** **NOT_READY**  
 **R11 source publication baseline:** `9e8a0511ae1175d935c5191f84fa5641603b2d91`; fetch current `main` before action.
 
@@ -332,3 +332,22 @@ The accepted R8 return includes fail-closed Supabase Auth identity deletion veri
 **Still open / not run:** PostgreSQL 17.12 parity, native Deno runtime, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub workflow dispatch remain NOT RUN. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. SHA-256 pseudonyms are pseudonymous data, not proof of anonymisation.
 
 **Governance:** hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains **NOT_READY**.
+
+
+## 15. W1.2-SBA R8 current gate reconciliation — 31 December 2026
+
+R8 implementation is published on GitHub `main` at `3ebc06cd137327fc397793484080413c56f9fd3c`. The implementation overlay comprises 48 changed repository paths. Developer-reported evidence is consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51 and local QA 19/19. These results have not been independently rerun by the Architect.
+
+| Gate | Status |
+|---|---|
+| PostgreSQL 17.12 parity | NOT RUN |
+| Native Deno check/test | NOT RUN |
+| Disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix | NOT RUN |
+| GitHub Actions workflow dispatch | NOT RUN |
+| Counsel/Privacy retention and pseudonymisation approval | OPEN |
+| Security/Ops approval | OPEN |
+| Hosted Supabase migration, Edge deployment, secrets and staging/production | NOT AUTHORISED |
+
+R5-02 enterprise IdP/bastion and R5-10 external DSAR notification bridge are retired from the normal consumer self-service deletion path. Preserve their historic decisions but do not treat them as active blockers for this simplified path. SHA-256 pseudonyms remain pseudonymous data, not anonymisation.
+
+**Recommended transition:** hand over to a new architect now. The first task is current-main source audit and external-runtime validation planning. R8 publication is not Wave 1 release acceptance or hosted deployment authority; Wave 1 remains NOT_READY.
