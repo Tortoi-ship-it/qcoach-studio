@@ -2,14 +2,15 @@
 
 
 
-## Current W1.2-SBA status — 30 December 2026
+## Current W1.2-SBA status — 31 December 2026
 
-- **R7 implementation: ARCHITECT ACCEPTED FOR PUBLICATION.** The five R6 engineering findings are closed; no further developer revision is requested.
-- R7 includes the expired-GoTrue-JWT and exact Edge Function status matrix, explicit RLS-enabled catalog audit, corrected migration traceability, and append-only MIG-07 (`20261230120600`).
-- Developer-reported local QA: 16/16 passed. Architect independently reran the two core Node suites: 14/14 passed. Full independent reproduction of all 16 steps was not possible in the review environment.
-- Real local GoTrue/PostgREST/Edge HTTP, native Deno and PostgreSQL 17.12 parity remain **NOT RUN**. Enterprise IdP/bastion (`R5-02`) and live DSAR bridge (`R5-10`) remain **OPEN**.
-- GitHub publication is pending Product Owner action. No hosted Supabase operation or deployment is authorised. **Wave 1 remains NOT_READY.**
-- See `implementation/W1_2_SBA_ARCHITECT_ACCEPTANCE_R7.md` and `R7_ACCEPTANCE_MATRIX_RESULTS.md`.
+- **R8 consumer self-service deletion remediation is accepted and published on GitHub `main`.** Publication commit: `3ebc06cd137327fc397793484080413c56f9fd3c`.
+- The published implementation includes fail-closed Auth identity deletion verification, executable consumer deletion tests, MIG-09 historical completed-record identifier scrubbing, and corresponding test fixtures and evidence logs.
+- Developer-reported local evidence: consumer Node 21/21, consumer PostgreSQL 124/124, MIG-09 historical scrub 51/51, local QA 19/19. These are developer-executed results; do not describe them as independently rerun.
+- PostgreSQL 17.12 parity, native Deno, disposable Supabase/GoTrue/PostgREST/Edge HTTP matrix and GitHub Actions workflow execution remain **NOT RUN**.
+- Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain **OPEN**. R5-02 enterprise IdP/bastion and R5-10 external DSAR bridge are retired from the normal consumer self-service path, not active consumer blockers.
+- Hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain **NOT AUTHORISED**. **Wave 1 remains NOT_READY.**
+- See `implementation/W1_2_SBA_R8_PUBLICATION_STATUS.md`, `implementation/W1_2_SBA_IMPLEMENTATION_REPORT.md` and `implementation/W1_2_SBA_UNRESOLVED_GATES.md`.
 
 ## Current W1.2 status — 29 December 2026
 
