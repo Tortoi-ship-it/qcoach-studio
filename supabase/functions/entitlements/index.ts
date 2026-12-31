@@ -154,6 +154,6 @@ export async function handleEntitlementsRequest(req: Request, deps: {
   }
 }
 
-if (typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
+if (import.meta.main && typeof Deno !== 'undefined' && typeof Deno.serve === 'function') {
   Deno.serve((req: Request): Promise<Response> => handleEntitlementsRequest(req));
 }
