@@ -58,7 +58,21 @@ for required_var in DB_URL API_URL ANON_KEY SERVICE_ROLE_KEY JWT_SECRET; do
   fi
 done
 
-psql "${DB_URL}" -v ON_ERROR_STOP=1 -c "SELECT version();" 2>&1 | tee -a "${LOG_DIR}/00_runtime_versions.log"
+SERVER_VERSION="$(psql "${DB_URL}" -v ON_ERROR_STOP=1 -Atc "SHOW server_version")"
+SERVER_VERSION_NUM="$(psql "${DB_URL}" -v ON_ERROR_STOP=1 -Atc "SHOW server_version_num")"
+{
+  echo "POSTGRES_SERVER_VERSION=${SERVER_VERSION}"
+  echo "POSTGRES_SERVER_VERSION_NUM=${SERVER_VERSION_NUM}"
+} | tee -a "${LOG_DIR}/00_runtime_versions.log"
+if [ "${SERVER_VERSION}" != "17.12" ]; then
+  echo "FAIL: Expected PostgreSQL server 17.12 exactly; got ${SERVER_VERSION}. Major version 17 is not parity." | tee "${LOG_DIR}/00_postgres_version_gate.log"
+  exit 1
+fi
+# MIG-09 historical fixtures require a pre-MIG-09 database state. The normal
+# Supabase reset has already applied all migrations, so running the pre-seed
+# here would be invalid. Keep this gate explicitly NOT RUN until the dedicated
+# PG17.12 MIG-01..MIG-08 -> pre-seed -> MIG-09 -> assertion harness exists.
+echo "NOT RUN: MIG-09 historical upgrade path requires dedicated PG17.12 pre-MIG-09 harness; see R8.1 validation plan." | tee "${LOG_DIR}/09_mig09_historical_upgrade_not_run.log"
 psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_security_and_logic.sql 2>&1 | tee "${LOG_DIR}/04_pg17_security_and_logic.log"
 psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_wrappers_and_privileges.sql 2>&1 | tee "${LOG_DIR}/05_pg17_wrappers_and_privileges.log"
 psql "${DB_URL}" -v ON_ERROR_STOP=1 -f supabase/tests/w1_2_sba_r4_security_and_access_tests.sql 2>&1 | tee "${LOG_DIR}/06_pg17_r4_security_and_access.log"
