@@ -1581,3 +1581,12 @@ Developer-reported local evidence is consumer Node 21/21, consumer PostgreSQL 12
 R8 consumer deletion design follows the Product Owner's simplified in-app self-service direction. R5-02 enterprise IdP/bastion dual approval and R5-10 external DSAR notification bridge are retired from the normal consumer path and retained as historical context, not active consumer blockers. Counsel/Privacy retention and pseudonymisation approval and Security/Ops approval remain OPEN. Hosted Supabase migrations, Edge Function deployment, secret provisioning and staging/production operations remain NOT AUTHORISED. Wave 1 remains NOT_READY.
 
 The next architect should first perform a source-grounded current-main audit, reconcile remaining stale historical status references, review the deletion implementation and test evidence, and establish the external-runtime validation plan. Do not begin a new feature milestone or infer deployment authority from R8 publication.
+
+
+## R8.1 — W1.2-SBA independent runtime validation and documentation remediation (31 December 2026)
+
+R8 remains accepted for repository publication. R8.1 is a bounded validation and governance closeout, not a new consumer feature milestone. The current-main audit found the historically referenced external-runtime workflow absent; the existing runner printed PostgreSQL version but did not assert exact server version 17.12 and did not invoke the MIG-09 historical pre-seed/assertion fixtures.
+
+Required sequence: publish the manually dispatchable workflow and fail-closed version assertion; run native Deno checks/tests; run disposable local Supabase/GoTrue/PostgREST/Edge HTTP integration; implement and execute a separate PG17.12 MIG-01..MIG-08 → pre-seed → MIG-09 → assertions path; retain redacted logs and exact workflow/commit evidence; update gates only from observed results. Workflow existence is not test evidence.
+
+Current gates: PostgreSQL 17.12 parity NOT RUN; native Deno NOT RUN; real local Supabase HTTP matrix NOT RUN; MIG-09 historical upgrade path on PG17.12 NOT RUN; Counsel/Privacy retention and pseudonymisation approval OPEN; Security/Ops approval OPEN. R5-02/R5-10 are retired from the normal consumer path, not active blockers. Hosted migrations, deployments, secrets and staging/production operations remain NOT AUTHORISED. Wave 1 remains NOT_READY. See the R8.1 audit and validation plan under `implementation/`.
